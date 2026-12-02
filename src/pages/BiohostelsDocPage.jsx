@@ -11,6 +11,7 @@ import { BlockchainTransparencia, DashboardIoT, EcosistemaIoT } from '../section
 import { ElFlecho, ModeloInversion, RetornosProyecciones } from '../sections/biohostels-docs/PartC';
 import { BioCoin, MarcoLegal, Roadmap } from '../sections/biohostels-docs/PartD';
 import { BioQuest } from '../sections/biohostels-docs/PartBioQuest';
+import { EstructuraSocietariaGobernanza, PlanMaestroHow, PlanMaestroWhat, PlanMaestroWhen, PlanMaestroWhere, PlanMaestroWho, PlanMaestroWhy } from '../sections/biohostels-docs/PartPlanMaestro5W';
 
 const DOCS = [
   {
@@ -53,6 +54,14 @@ const DOCS = [
     tag: 'HTML',
     color: BIO.teal,
   },
+  {
+    href: '/documents/biohostels/Biohostels_Colombia_Plan_Maestro_5W.pdf',
+    name: 'BIOHOSTELS® S.A.S. · Plan Maestro y Estructura 5W',
+    file: 'Biohostels_Colombia_Plan_Maestro_5W.pdf',
+    desc: 'Plan maestro bajo metodología 5W: propósito, cap table, cobertura territorial, producto/22 Sellos BIO, roadmap de revalorización y modelo financiero/presupuesto.',
+    tag: 'PDF',
+    color: '#D4A373',
+  },
 ];
 
 const INDEX = [
@@ -72,6 +81,13 @@ const INDEX = [
   { id: 'legal', label: 'Marco Legal', cap: '13' },
   { id: 'bioquest', label: 'BioQuest · Gamificación', cap: '14' },
   { id: 'roadmap', label: 'Roadmap y Próximos Pasos', cap: '15' },
+  { id: 'pm-why', label: 'Plan Maestro 5W · WHY', cap: '16' },
+  { id: 'pm-who', label: 'Plan Maestro 5W · WHO', cap: '17' },
+  { id: 'pm-where', label: 'Plan Maestro 5W · WHERE', cap: '18' },
+  { id: 'pm-what', label: 'Plan Maestro 5W · WHAT', cap: '19' },
+  { id: 'pm-when', label: 'Plan Maestro 5W · WHEN', cap: '20' },
+  { id: 'pm-how', label: 'Plan Maestro 5W · HOW & HOW MUCH', cap: '21' },
+  { id: 'gobernanza', label: 'Estructura Societaria y Gobernanza', cap: '22' },
 ];
 
 function DownloadCard({ doc }) {
@@ -98,7 +114,7 @@ export default function BiohostelsDocPage() {
   useAnalytics('Biohostels Documentación', 'proyecto');
   usePageSEO({
     title: 'Biohostels · Documentación Completa',
-    description: 'Documentación completa del ecosistema Biohostels: IoT, blockchain, inversión, BioCoin, BioQuest gamificación, marco legal y roadmap.',
+    description: 'Documentación completa del ecosistema Biohostels: IoT, blockchain, inversión, BioCoin, BioQuest, Plan Maestro 5W, marco legal y roadmap.',
     path: '/proyectos/biohostels',
   });
   useScrollAnimation({ enabled: true, selector: 'section' });
@@ -126,10 +142,10 @@ export default function BiohostelsDocPage() {
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white">Biohostels · Terravista</h1>
         <p className="text-gray-400 text-sm md:text-base leading-relaxed mt-4 max-w-3xl">
           Documentación integral del ecosistema Biohostels: resumen ejecutivo, identidad de marca, libro maestro, modelo de negocio,
-          IoT, dashboard, blockchain, inversión, retornos, El Flecho, BioCoin, marco legal y roadmap. Todo organizado en micro-secciones claras.
+          IoT, dashboard, blockchain, inversión, retornos, El Flecho, BioCoin, marco legal, BioQuest, roadmap y Plan Maestro 5W (BIOHOSTELS® S.A.S.). Todo organizado en micro-secciones claras.
         </p>
         <div className="mt-6 flex flex-wrap gap-2">
-          {['15 micro-secciones', '5 documentos descargables', 'IoT + Blockchain', 'BioQuest Gamificación'].map((t) => (
+          {['22 micro-secciones', '6 documentos descargables', 'IoT + Blockchain', 'Plan Maestro 5W'].map((t) => (
             <span key={t} className="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-mono border border-white/[0.1] text-gray-300 bg-white/[0.02]">{t}</span>
           ))}
         </div>
@@ -142,9 +158,9 @@ export default function BiohostelsDocPage() {
       <div className="px-6 md:px-8 max-w-7xl mx-auto w-full">
         <div className="lg:grid lg:grid-cols-[260px_minmax(0,1fr)] gap-8">
           <aside className="hidden lg:block">
-            <div className="sticky top-24 py-8 pr-4">
+            <div className="sticky top-24 py-8 pr-4 max-h-[calc(100vh-7rem)] overflow-y-auto overscroll-contain">
               <div className="text-[10px] font-mono uppercase tracking-[0.24em] text-gray-500 mb-3">Índice</div>
-              <nav aria-label="Índice de documentación Biohostels" className="space-y-1">
+              <nav aria-label="Índice de documentación Biohostels" className="space-y-1 pr-1">
                 {INDEX.map((item) => {
                   const on = active === item.id;
                   return (
@@ -195,6 +211,13 @@ export default function BiohostelsDocPage() {
             <MarcoLegal />
             <BioQuest />
             <Roadmap />
+            <PlanMaestroWhy />
+            <PlanMaestroWho />
+            <PlanMaestroWhere />
+            <PlanMaestroWhat />
+            <PlanMaestroWhen />
+            <PlanMaestroHow />
+            <EstructuraSocietariaGobernanza />
 
             <section className="scroll-mt-28 py-14 border-t border-white/[0.08]">
               <div className="rounded-2xl border border-[#00C9A7]/25 bg-gradient-to-br from-[#0b1712] to-[#081018] p-6 md:p-8">

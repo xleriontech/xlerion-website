@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biohostels · Resumen Completo del Proyecto</title>
+<style>
+  @page { size: A4; margin: 18mm 14mm 18mm 14mm; }
+  :root {
+    --green:#1B4D3E; --dark:#0F3328; --teal:#00C9A7; --accent:#D4A373;
+    --cream:#FAFAF7; --text:#1f2937; --muted:#5f6b66; --line:#d7dfda;
+    --soft:#f3f7f4; --warn:#b45309; --danger:#b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", Arial, Helvetica, sans-serif; color:var(--text); background:#fff; line-height:1.45; font-size:10.5pt; }
+  h1,h2,h3,h4 { font-family: "Montserrat","Segoe UI",Arial,sans-serif; color:var(--dark); margin:0 0 0.45em; line-height:1.2; }
+  h1 { font-size:28pt; margin-bottom:0.2em; }
+  h2 { font-size:16pt; margin-top:1.2em; padding-top:0.35em; border-top:2px solid var(--line); page-break-after:avoid; }
+  h3 { font-size:12pt; margin-top:1em; color:var(--green); page-break-after:avoid; }
+  h4 { font-size:10.5pt; margin-top:0.8em; color:#24332d; }
+  p { margin:0 0 0.6em; }
+  ul,ol { margin:0.3em 0 0.7em 1.2em; padding:0; }
+  li { margin:0.2em 0; }
+  table { width:100%; border-collapse:collapse; margin:0.5em 0 0.9em; font-size:9.5pt; }
+  th,td { border:1px solid var(--line); padding:6px 7px; vertical-align:top; text-align:left; }
+  th { background:#eaf3ef; color:var(--dark); font-weight:700; }
+  tr:nth-child(even) td { background:#fbfdfc; }
+  .cover { min-height:250mm; display:flex; flex-direction:column; justify-content:space-between; padding:18mm 0 8mm; page-break-after:always; }
+  .brand { color:var(--green); font-weight:800; letter-spacing:0.02em; font-size:14pt; }
+  .subtitle { font-size:13pt; color:var(--muted); max-width:170mm; }
+  .meta { display:grid; grid-template-columns:repeat(2,1fr); gap:8px 18px; margin-top:20px; max-width:170mm; }
+  .meta div { border-top:1px solid var(--line); padding-top:6px; font-size:9.5pt; }
+  .meta strong { display:block; color:var(--dark); font-size:8.5pt; text-transform:uppercase; letter-spacing:0.08em; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:0.8em 0 1em; }
+  .kpi { border:1px solid var(--line); background:var(--soft); border-radius:8px; padding:8px; }
+  .kpi .v { font-size:16pt; font-weight:800; color:var(--green); line-height:1.1; }
+  .kpi .l { font-size:8.5pt; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; margin-top:2px; }
+  .kpi .h { font-size:8.5pt; color:#374151; margin-top:2px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:10px; background:#fff; page-break-inside:avoid; }
+  .card.soft { background:var(--soft); }
+  .card.warn { background:#fff7ed; border-color:#fed7aa; }
+  .card.danger { background:#fef2f2; border-color:#fecaca; }
+  .tag { display:inline-block; padding:2px 7px; border-radius:999px; font-size:8pt; font-weight:700; background:#e6f7f3; color:#0b6b58; margin:0 4px 4px 0; }
+  .muted { color:var(--muted); }
+  .small { font-size:9pt; }
+  .note { border-left:4px solid var(--teal); background:#f0fbf8; padding:8px 10px; margin:0.7em 0; font-size:9.5pt; }
+  .warnnote { border-left:4px solid var(--warn); background:#fff7ed; padding:8px 10px; margin:0.7em 0; font-size:9.5pt; }
+  .dangernote { border-left:4px solid var(--danger); background:#fef2f2; padding:8px 10px; margin:0.7em 0; font-size:9.5pt; }
+  .toc a { color:var(--dark); text-decoration:none; }
+  .toc li { margin:0.18em 0; }
+  .pb { page-break-before:always; }
+  .avoid { page-break-inside:avoid; }
+  .footer { margin-top:18px; padding-top:8px; border-top:1px solid var(--line); font-size:8.5pt; color:var(--muted); }
+  .code { font-family: Consolas, "Courier New", monospace; font-size:8.5pt; background:#f6f8f7; border:1px solid var(--line); padding:8px; border-radius:6px; white-space:pre-wrap; word-break:break-word; }
+  .pill-ok { color:#0b6b58; font-weight:700; }
+  .pill-warn { color:#92400e; font-weight:700; }
+  .pill-pend { color:#92400e; font-weight:700; }
+  .src { font-size:8.5pt; color:#4b5563; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div>
+    <div class="brand">Biohostels · Xlerion</div>
+    <p style="margin:4px 0 18px; color:var(--muted); font-size:10pt;">Documento de síntesis integral del proyecto</p>
+    <h1>Biohostels</h1>
+    <p class="subtitle">Resumen completo del ecosistema de ecoturismo regenerativo: modelo de negocio, arquitectura física, IoT, blockchain, BioCoin, BioQuest, inversión, marco legal, roadmap y análisis de realidad operativa.</p>
+    <div style="margin-top:14px;">
+      <span class="tag">Ecoturismo regenerativo</span>
+      <span class="tag">IoT</span>
+      <span class="tag">Blockchain</span>
+      <span class="tag">BioCoin</span>
+      <span class="tag">El Flecho</span>
+      <span class="tag">BioQuest</span>
+      <span class="tag">Inversión inmobiliaria</span>
+    </div>
+    <div class="meta">
+      <div><strong>Proyecto</strong>Biohostels / Biohostels · Terravista</div>
+      <div><strong>Versión de fuentes</strong>Documento Maestro v1.0 · Noviembre 2026 (según documentos fuente)</div>
+      <div><strong>Preparado para</strong>Revisión integral del proyecto</div>
+      <div><strong>Fecha de generación</strong>2026-05-20</div>
+      <div><strong>Equipo / contacto (fuentes)</strong>Miguel E. Rodriguez Martinez · Juliette Katherine González · miguelxlerion@gmail.com · +57 313 226 3265</div>
+      <div><strong>Ubicación</strong>Bogotá, Colombia · Disponible remoto</div>
+    </div>
+  </div>
+  <div class="footer">
+    Fuentes consolidadas desde el repositorio <span class="src">xlerion-website</span>: documentos HTML/PDF en <span class="src">biohostels_project/</span> y <span class="src">public/documents/biohostels/</span>, componentes de documentación en <span class="src">src/sections/biohostels-docs/</span>, y demo Terravista en <span class="src">src/sections/BiohostelsSection.jsx</span> y <span class="src">src/data/biohostels.js</span>.
+  </div>
+</section>
+
+<section>
+  <h2>Índice</h2>
+  <ol class="toc">
+    <li><a href="#resumen">Resumen ejecutivo</a></li>
+    <li><a href="#marca">Identidad de marca</a></li>
+    <li><a href="#libro">Libro Maestro de Ecoturismo</a></li>
+    <li><a href="#modelo">Modelo de negocio y arquitectura física</a></li>
+    <li><a href="#iot">Ecosistema IoT inteligente</a></li>
+    <li><a href="#dashboard">Dashboard IoT: vista privada y pública (demo)</a></li>
+    <li><a href="#blockchain">Blockchain y transparencia</a></li>
+    <li><a href="#inversion">Modelo de inversión</a></li>
+    <li><a href="#retornos">Retornos y proyecciones financieras</a></li>
+    <li><a href="#flecho">El Flecho: marketplace comunitario</a></li>
+    <li><a href="#biocoin">BioCoin (BIO)</a></li>
+    <li><a href="#bioquest">BioQuest: gamificación ecológica</a></li>
+    <li><a href="#legal">Marco legal colombiano</a></li>
+    <li><a href="#roadmap">Roadmap y próximos pasos</a></li>
+    <li><a href="#realidad">Análisis interno de realidad, costos y riesgos</a></li>
+    <li><a href="#repo">Implementación en este repositorio</a></li>
+    <li><a href="#fuentes">Fuentes</a></li>
+  </ol>
+</section>
+
+<section id="resumen" class="pb">
+  <h2>1. Resumen ejecutivo</h2>
+  <p><strong>Biohostels</strong> es una plataforma integral de ecoturismo regenerativo en Colombia. La propuesta combina inversión inmobiliaria fraccionada en lotes de 800 m², gestión inteligente de recursos naturales mediante IoT, transparencia blockchain, un marketplace comunitario local (“El Flecho”) y una criptomoneda ecosistémica (BioCoin) respaldada por activos reales.</p>
+  <p>Cada <strong>Biohostel</strong> (casa principal) contiene <strong>2 Microhostales</strong> (unidades de alquiler para extranjeros), generando ingresos recurrentes mientras se mantiene autosuficiencia energética, hídrica y alimentaria. La visión declarada es escalar a <strong>32 Biohostels</strong> (uno por departamento de Colombia), integrando inversión inmobiliaria, economía circular local y criptomoneda ecosistémica.</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">$400M</div><div class="l">Inversión inicial</div><div class="h">COP · 4 Biohostels piloto</div></div>
+    <div class="kpi"><div class="v">37.5%</div><div class="l">ROI Año 1</div><div class="h">Proyección documento inversionistas</div></div>
+    <div class="kpi"><div class="v">3-4</div><div class="l">Años payback</div><div class="h">Proyección documento inversionistas</div></div>
+    <div class="kpi"><div class="v">10-13%</div><div class="l">Dividendo anual</div><div class="h">Rango proyectado</div></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="v">32</div><div class="l">Departamentos</div><div class="h">Cobertura objetivo</div></div>
+    <div class="kpi"><div class="v">12</div><div class="l">Pestañas maestras</div><div class="h">Libro Maestro</div></div>
+    <div class="kpi"><div class="v">3,840</div><div class="l">Registros totales</div><div class="h">320 por pestaña</div></div>
+    <div class="kpi"><div class="v">4</div><div class="l">Biohostels piloto</div><div class="h">Fase inicial</div></div>
+  </div>
+
+  <h3>Pilares y propuesta de valor</h3>
+  <div class="grid3">
+    <div class="card soft"><h4>Sincronización confiable</h4><p>Cero overbooking. Transparencia total. La IA verifica disponibilidad en Booking, Airbnb e iCal antes de cobrar.</p></div>
+    <div class="card soft"><h4>Regeneración</h4><p>1 reserva = 1 árbol. Cada transacción genera impacto ambiental positivo medible y verificable.</p></div>
+    <div class="card soft"><h4>Innovación pragmática</h4><p>Tecnología compleja (Edge Computing / IA) con una experiencia de usuario simple e intuitiva.</p></div>
+  </div>
+
+  <h3>Misión y visión</h3>
+  <div class="grid2">
+    <div class="card"><h4>Misión</h4><p>Democratizar el acceso a alojamientos sostenibles en Colombia y el mundo, eliminando la fricción del overbooking mediante inteligencia artificial y garantizando un impacto ambiental positivo por cada transacción.</p></div>
+    <div class="card"><h4>Visión</h4><p>Ser la plataforma líder de ecoturismo regenerativo en Latinoamérica, integrando inversión inmobiliaria fraccionada, economía circular local y una criptomoneda ecosistémica (BioCoin) respaldada por activos reales.</p></div>
+  </div>
+
+  <h3>Diferenciadores clave</h3>
+  <ul>
+    <li><strong>Cero overbooking:</strong> IA verifica disponibilidad en Booking/Airbnb antes de cobrar.</li>
+    <li><strong>1 reserva = 1 árbol:</strong> impacto ambiental medible y verificable.</li>
+    <li><strong>IoT privado:</strong> cada inversionista controla su Biohostel desde app móvil.</li>
+    <li><strong>Blockchain público:</strong> impuestos, dividendos e inversiones 100% transparentes.</li>
+    <li><strong>BioCoin:</strong> criptomoneda ecosistémica con respaldo en activos reales.</li>
+  </ul>
+</section>
+
+<section id="marca">
+  <h2>2. Identidad de marca</h2>
+  <h3>Concepto del logotipo</h3>
+  <p>Fusión de tres elementos semánticos: <strong>pin de ubicación</strong> (hospitality), <strong>hoja estilizada</strong> (sostenibilidad) y <strong>nodos de conexión</strong> (IA y red tecnológica).</p>
+
+  <h3>Sistema cromático</h3>
+  <table>
+    <thead><tr><th>Nombre</th><th>Hex</th><th>Uso</th></tr></thead>
+    <tbody>
+      <tr><td>Bio Green</td><td>#1B4D3E</td><td>Primario · logos, headers</td></tr>
+      <tr><td>Bio Dark</td><td>#0F3328</td><td>Footer, contraste</td></tr>
+      <tr><td>Sync Teal</td><td>#00C9A7</td><td>Acentos · IA · nodos</td></tr>
+      <tr><td>Tierra Andina</td><td>#D4A373</td><td>Acento cálido · “1 árbol”</td></tr>
+      <tr><td>Bio Cream</td><td>#FAFAF7</td><td>Fondo principal</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Tipografía</h3>
+  <div class="grid2">
+    <div class="card"><h4>Montserrat · Principal / Headings</h4><ul><li>H1: 48px · Bold 700</li><li>H2: 36px · Bold 700</li><li>H3: 24px · SemiBold 600</li></ul></div>
+    <div class="card"><h4>Inter · Secundaria / Cuerpo y UI</h4><ul><li>Body: 16px · Regular 400</li><li>Button: 14px · Medium 500</li></ul></div>
+  </div>
+</section>
+
+<section id="libro">
+  <h2>3. Libro Maestro de Ecoturismo</h2>
+  <p>El Libro Maestro organiza la base de conocimiento del ecosistema: <strong>12 pestañas maestras</strong>, <strong>320 registros cada una</strong>, <strong>32 departamentos de Colombia</strong>, para un total de <strong>3,840 registros</strong>.</p>
+  <div class="note"><strong>Progreso reportado en Documento Maestro:</strong> 9 de 12 pestañas completas (2,880 registros, 75%). 3 pestañas pendientes correspondientes a fauna.</div>
+  <table>
+    <thead><tr><th>Pestaña</th><th>Descripción</th><th>Estado</th><th>Archivo fuente</th></tr></thead>
+    <tbody>
+      <tr><td>Hospedajes</td><td>Alojamientos eco-amigables con datos de contacto y WhatsApp</td><td class="pill-ok">Completa</td><td>Ecolodges_Colombia_320_Actividades.xlsx</td></tr>
+      <tr><td>Restaurantes</td><td>Propuestas gastronómicas saludables de la huerta a la mesa</td><td class="pill-ok">Completa</td><td>Restaurantes_EcoSaludables_Colombia_320.xlsx</td></tr>
+      <tr><td>Parques Naturales</td><td>Santuarios oficiales con protocolos de reserva y entrada</td><td class="pill-ok">Completa</td><td>Parques_Naturales_Colombia_Reservas_320.xlsx</td></tr>
+      <tr><td>Experiencias</td><td>Aventuras al aire libre segmentadas por temáticas</td><td class="pill-ok">Completa</td><td>Experiencias_Colombia_320_Actividades.xlsx</td></tr>
+      <tr><td>Tiendas & Mercados</td><td>Puntos locales de comercio justo y artesanías</td><td class="pill-ok">Completa</td><td>Tiendas_Mercados_Ecologicos_Colombia_320.xlsx</td></tr>
+      <tr><td>Ocio Nocturno</td><td>Establecimientos de esparcimiento nocturno seguro</td><td class="pill-ok">Completa</td><td>Ocio_Nocturno_Seguro_Colombia_320.xlsx</td></tr>
+      <tr><td>Cafés & Panaderías</td><td>Cafés de especialidad y panaderías artesanales</td><td class="pill-ok">Completa</td><td>Cafes_Panaderias_Cercanos_Colombia_320.xlsx</td></tr>
+      <tr><td>Flora</td><td>320 especies botánicas: orquídeas, palmas, frailejones</td><td class="pill-ok">Completa</td><td>Flora_Significativa_Colombia_320.xlsx</td></tr>
+      <tr><td>Mamíferos</td><td>320 especies: jaguares, osos de anteojos, delfines</td><td class="pill-pend">Pendiente</td><td>Mamiferos_Colombia_320.xlsx</td></tr>
+      <tr><td>Aves</td><td>320 especies: colibríes, tucanes, tángaras</td><td class="pill-pend">Pendiente</td><td>Aves_Colombia_320.xlsx</td></tr>
+      <tr><td>Reptiles</td><td>320 especies: iguanas, boas, caimanes</td><td class="pill-pend">Pendiente</td><td>Reptiles_Colombia_320.xlsx</td></tr>
+      <tr><td>Insectos</td><td>320 especies: mariposas, escarabajos, abejas</td><td class="pill-pend">Pendiente</td><td>Insectos_Colombia_320.xlsx</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="modelo" class="pb">
+  <h2>4. Modelo de negocio y arquitectura física</h2>
+  <h3>Arquitectura del ecosistema</h3>
+  <p>El modelo base contempla <strong>4 plots de 800 m²</strong> (lote completo 3,200 m²). Cada plot incluye un Biohostel principal y dos Microhostales.</p>
+  <table>
+    <thead><tr><th>Elemento</th><th>Descripción</th><th>Datos clave</th></tr></thead>
+    <tbody>
+      <tr><td>Biohostel (Casa Principal)</td><td>Centro de operaciones, administración y recursos compartidos.</td><td>Sistemas de captación de agua centralizados; paneles solares comunitarios (15 kW); huerta orgánica principal (500 m²); biodigestor central; áreas comunes (cocina, lavandería, recepción). ~400 m² construidos.</td></tr>
+      <tr><td>Microhostales (Unidades de alquiler)</td><td>Unidades independientes para alquiler a extranjeros, autosuficientes pero conectadas a recursos del Biohostel.</td><td>2 unidades por Biohostel (8 total en 4 plots); turismo de larga/media estancia; operación bajo propiedad fraccionada o fideicomiso; ingresos $1,200–1,800 USD/mes c/u; ~200 m² c/u.</td></tr>
+      <tr><td>Áreas comunes</td><td>Senderos, zonas verdes, huerta comunitaria, espacio de coworking, área de fogata.</td><td>~200 m² libres por lote.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Flujo de recursos y monetización</h3>
+  <div class="grid3">
+    <div class="card"><h4>Recursos naturales</h4><p>Agua de lluvia (50,000 L/año), energía solar (15 kW), alimentos orgánicos (huerta 500 m²), compostaje.</p></div>
+    <div class="card"><h4>Recursos monetarios</h4><p>Alquiler Microhostales ($2,400–3,600 USD/mes), plusvalía (8–12% anual), comisiones El Flecho (5–8%).</p></div>
+    <div class="card"><h4>Recursos de impacto</h4><p>1 reserva = 1 árbol, reducción CO₂ 48.5%, economía circular local, empleo comunitario.</p></div>
+  </div>
+
+  <h3>Modelo Terravista (demo en el sitio web)</h3>
+  <p>La sección interactiva <em>Biohostels · Terravista</em> modela 8 lotes (Arrayán, Boldo, Quillay, Litre, Peumo, Maitén, Olivillo, Tepa). Cada lote se divide en 4 secciones; cada sección tiene 1 Biohostel y 2 Microhostales. Los microhostales alimentan al Biohostel con agua, residuos y dinero. La demo muestra métricas de energía, agua, residuos, biogás y flujo monetario, con selección por lote/Biohostel/Microhostal y periodos Hoy/7 días/30 días.</p>
+  <div class="note"><strong>Nota:</strong> Terravista es una visualización/demo de datos simulados en el frontend (<span class="src">src/data/biohostels.js</span>) para comunicar el concepto operativo; no debe interpretarse como telemetría real de producción.</div>
+</section>
+
+<section id="iot">
+  <h2>5. Ecosistema IoT inteligente</h2>
+  <p>Cada Biohostel y Microhostal está equipado con sensores IoT que monitorean recursos naturales en tiempo real, con dos niveles de visualización: <strong>privado</strong> (propietario) y <strong>público</strong> (comunidad).</p>
+
+  <h3>Arquitectura en 3 capas</h3>
+  <table>
+    <thead><tr><th>Capa</th><th>Componentes</th></tr></thead>
+    <tbody>
+      <tr><td>Dispositivos</td><td>Sensores de energía (paneles solares); medidores de agua (lluvia + pozo); básculas de reciclaje inteligentes; cámaras HD con IA; sensores de clima interior; controladores de luces Zigbee.</td></tr>
+      <tr><td>Plataforma</td><td>Cloudflare Workers (Edge Computing); API REST segura; base de datos PostgreSQL; motor de reglas IoT; integración con Polygon blockchain; cifrado E2E AES-256.</td></tr>
+      <tr><td>Visualización</td><td>App móvil (iOS/Android); dashboard web privado; panel público comunitario; alertas push en tiempo real; reportes PDF automáticos; integración con BioCoin wallet.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Vista privada (propietario)</h3>
+  <ul>
+    <li>Consumo y generación de energía (kWh).</li>
+    <li>Agua captada, reciclada y consumida (litros).</li>
+    <li>Basura generada, reciclada y compostada (kg).</li>
+    <li>Control remoto de 8 puntos de iluminación.</li>
+    <li>4 cámaras HD con detección de movimiento.</li>
+    <li>Temperatura, humedad y CO₂ interior.</li>
+    <li>Saldo BioCoin y bonificaciones por reciclaje.</li>
+  </ul>
+
+  <h3>Vista pública (transparencia comunitaria)</h3>
+  <ul>
+    <li>Producción total de energía del ecosistema.</li>
+    <li>Agua reciclada comunitaria (litros/mes).</li>
+    <li>Tasa de reciclaje global (%).</li>
+    <li>Ingresos comunitarios mensuales.</li>
+    <li>Nuevos lotes financiados con ganancias.</li>
+    <li>Impuestos pagados (verificados DIAN).</li>
+    <li>Transacciones blockchain verificables.</li>
+  </ul>
+
+  <h3>Flujo operativo IoT</h3>
+  <table>
+    <thead><tr><th>Paso</th><th>Acción</th><th>Detalle</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Sensores capturan datos</td><td>Cada 5 minutos, sensores miden energía, agua, clima y movimiento.</td></tr>
+      <tr><td>2</td><td>Edge Computing procesa</td><td>Cloudflare Workers filtran y agregan datos en tiempo real.</td></tr>
+      <tr><td>3</td><td>Blockchain registra</td><td>Transacciones críticas se anotan en Polygon para transparencia.</td></tr>
+      <tr><td>4</td><td>App muestra resultados</td><td>Propietario ve datos privados; comunidad ve agregados.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="dashboard">
+  <h2>6. Dashboard IoT: vista privada y pública (demo)</h2>
+  <p>El documento/demo <span class="src">BioBlockchain.html</span> muestra una interfaz operativa de ejemplo (Plot 1 · Bag End · Guatapé, Antioquia).</p>
+
+  <h3>Ejemplo vista privada</h3>
+  <div class="grid2 avoid">
+    <div class="card"><h4>Estado general</h4><ul><li>Usuario: Miguel E. Rodriguez Martinez.</li><li>Saldo BioCoin: 2,847 BIO.</li><li>Eficiencia hoy: 94%.</li></ul></div>
+    <div class="card"><h4>Energía</h4><ul><li>Generada: 4.1 kWh.</li><li>Consumida: 3.2 kWh.</li><li>Excedente vendido a red: +0.9 kWh · +12 BIO.</li></ul></div>
+    <div class="card"><h4>Agua</h4><ul><li>Captada lluvia: 320 L.</li><li>Reciclada: 180 L.</li><li>Reserva en tanque: 2,450 L · 82%.</li></ul></div>
+    <div class="card"><h4>Residuos</h4><ul><li>Orgánico → Compost: 2.4 kg.</li><li>Reciclable: 1.8 kg.</li><li>No aprovechable: 0.3 kg.</li><li>Bonificación BioCoin por reciclaje: +28 BIO este mes.</li></ul></div>
+    <div class="card"><h4>Iluminación / Seguridad / Ambiente</h4><ul><li>8 puntos IoT, 5 activas (Sala 40%, Dormitorio apagada, Cocina 100%, Jardín sensor movimiento).</li><li>4 cámaras HD: Entrada, Jardín, Cocina, Micro 1; último movimiento hace 12 min; almacenamiento cloud 67%.</li><li>Temperatura 22°C, Humedad 68%, CO₂ 420 ppm, clima exterior Guatapé 18°C parcialmente nublado.</li></ul></div>
+    <div class="card"><h4>Alertas recientes</h4><ul><li>Sistema solar operando al 100% (hace 2 h).</li><li>Tanque de agua al 82% (hace 5 h).</li><li>Recolección de reciclaje programada mañana 8:00 AM · Ruta El Flecho · +15 BIO.</li></ul></div>
+  </div>
+
+  <h3>Ejemplo vista pública comunitaria</h3>
+  <div class="kpis">
+    <div class="kpi"><div class="v">4</div><div class="l">Biohostels activos</div><div class="h">100% operativos</div></div>
+    <div class="kpi"><div class="v">8</div><div class="l">Microhostales</div><div class="h">7/8 ocupados hoy</div></div>
+    <div class="kpi"><div class="v">47</div><div class="l">Inversionistas</div><div class="h">↑ 12 este mes</div></div>
+    <div class="kpi"><div class="v">1,284</div><div class="l">Árboles plantados</div><div class="h">1 reserva = 1 árbol</div></div>
+  </div>
+  <table>
+    <thead><tr><th>Métrica pública</th><th>Valor demo</th><th>Observación</th></tr></thead>
+    <tbody>
+      <tr><td>Energía generada (mes)</td><td>12,847 kWh</td><td>↑ 23% vs mes anterior</td></tr>
+      <tr><td>Agua reciclada (mes)</td><td>48,320 L</td><td>↑ 18% eficiencia</td></tr>
+      <tr><td>Residuos reciclados</td><td>892 kg</td><td>91% tasa de reciclaje</td></tr>
+      <tr><td>CO₂ compensado</td><td>8.4 ton</td><td>Equivalente 420 árboles</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Privacidad:</strong> los datos individuales de cada Biohostel se mantienen privados para sus propietarios. La vista pública muestra únicamente métricas agregadas y anonimizadas para transparencia comunitaria sin comprometer la privacidad.</div>
+</section>
+
+<section id="blockchain" class="pb">
+  <h2>7. Blockchain y transparencia</h2>
+  <p>La capa blockchain busca transparencia inmutable sobre transacciones comunitarias, verificables por cualquier inversionista. La documentación fuente menciona <strong>Polygon Network</strong> y auditoría por CertiK como referencia/meta de confianza.</p>
+
+  <h3>Pilares de transparencia</h3>
+  <div class="grid3">
+    <div class="card"><h4>Ingresos y dividendos</h4><p>Cada pago de alquiler, comisión de El Flecho y venta de energía excedente se registra en blockchain y se distribuye automáticamente vía smart contracts.</p></div>
+    <div class="card"><h4>Impuestos verificados</h4><p>Todos los pagos fiscales (ICA, predial, retención, IVA, renta) se publican con comprobante DIAN, generando confianza total en la comunidad inversionista.</p></div>
+    <div class="card"><h4>Reinversión en lotes</h4><p>El 40% de las ganancias se reinvierte automáticamente en nuevos Biohostels, con trazabilidad completa desde la decisión hasta la escrituración.</p></div>
+  </div>
+
+  <h3>Beneficios para el inversionista</h3>
+  <ul>
+    <li><strong>Transparencia total:</strong> cada peso que entra y sale del ecosistema es verificable en blockchain.</li>
+    <li><strong>Dividendos automáticos:</strong> smart contracts distribuyen ganancias trimestralmente directo a la wallet BioCoin del inversionista, sin intermediarios.</li>
+    <li><strong>Gobernanza DAO:</strong> 1 BioCoin = 1 voto. Los inversionistas deciden sobre nuevos Biohostels, proveedores de El Flecho y uso del fondo de reserva.</li>
+    <li><strong>Liquidez secundaria:</strong> las participaciones se pueden vender en mercado secundario (exchange descentralizado) cuando el inversionista lo necesite.</li>
+  </ul>
+
+  <h3>Ejemplos de transacciones (demo)</h3>
+  <table>
+    <thead><tr><th>Tipo</th><th>Detalle</th><th>Block</th><th>Estado / nota</th></tr></thead>
+    <tbody>
+      <tr><td>Distribución Dividendos Q4</td><td>47 inversionistas · 2,847 BIO c/u · 133,809 BIO · Gas: 0.002 MATIC</td><td>#847,293</td><td>Hace 2 horas</td></tr>
+      <tr><td>Pago Impuestos DIAN</td><td>Retención fuente · Noviembre 2026 · $892,000 COP</td><td>#847,291</td><td>Verified ✓</td></tr>
+      <tr><td>Inversión Lote #5 Salento</td><td>Compra terreno · 800 m² · $8,940,000 COP</td><td>#847,285</td><td>Smart Contract Executed</td></tr>
+      <tr><td>Quema de BioCoin (Deflación)</td><td>2% de transacciones del mes · 24,580 BIO</td><td>#847,280</td><td>Supply reducido</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="inversion">
+  <h2>8. Modelo de inversión</h2>
+  <p>El proyecto presenta dos rutas principales para invertir en bio-villas autosostenibles en Colombia: <strong>Propiedad Fraccionada</strong> y <strong>Fideicomiso Inmobiliario</strong>.</p>
+
+  <div class="grid2">
+    <div class="card soft avoid">
+      <h3>Opción A: Propiedad Fraccionada</h3>
+      <p class="muted">Recomendado para uso personal + inversión.</p>
+      <ul>
+        <li><strong>Inversión inicial:</strong> $80–120M COP por Biohostel completo (800 m²).</li>
+        <li><strong>Retorno mensual:</strong> $2,400–3,600 USD (alquiler de 2 Microhostales).</li>
+        <li><strong>Plusvalía anual:</strong> 8–12%.</li>
+        <li><strong>Payback:</strong> 3–4 años.</li>
+        <li><strong>Características:</strong> escritura pública individual; uso personal rotativo (6 semanas/año); márgenes 35–40% vs 10–15% tradicional; retorno rápido (6–12 meses).</li>
+        <li><strong>Riesgos/condiciones:</strong> liquidez limitada; costos compartidos de mantenimiento.</li>
+      </ul>
+    </div>
+    <div class="card soft avoid">
+      <h3>Opción B: Fideicomiso Inmobiliario</h3>
+      <p class="muted">Recomendado para inversionistas pasivos.</p>
+      <ul>
+        <li><strong>Inversión mínima:</strong> $5–10M COP (participaciones fraccionadas).</li>
+        <li><strong>Dividendos anuales:</strong> 10–13% efectivo anual proyectado.</li>
+        <li><strong>Liquidez:</strong> alta (venta en mercado secundario).</li>
+        <li><strong>Gestión:</strong> profesional por fiduciaria supervisada por SFC.</li>
+        <li><strong>Características:</strong> entrada baja; sin responsabilidad operativa; supervisión SFC; diversificación posible.</li>
+        <li><strong>Riesgos/condiciones:</strong> no hay propiedad directa; capital fiduciario: $3,417M COP.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Comparativo directo</h3>
+  <table>
+    <thead><tr><th>Aspecto</th><th>Propiedad Fraccionada</th><th>Fideicomiso Inmobiliario</th></tr></thead>
+    <tbody>
+      <tr><td>Naturaleza</td><td>Propiedad real registral</td><td>Derechos económicos</td></tr>
+      <tr><td>ROI principal</td><td>Plusvalía + renta</td><td>Dividendos periódicos</td></tr>
+      <tr><td>Liquidez</td><td>Baja (venta individual)</td><td>Alta (mercado secundario)</td></tr>
+      <tr><td>Uso personal</td><td>Sí (6 semanas/año)</td><td>No</td></tr>
+      <tr><td>Gestión</td><td>Copropietaria</td><td>Profesional externalizada</td></tr>
+      <tr><td>Regulación</td><td>Ley 675/2001 (PH)</td><td>SFC + Decreto 1357/2018</td></tr>
+    </tbody>
+  </table>
+  <div class="warnnote"><strong>Validación previa (Colombia):</strong> confirmar UAF municipal, licencia de subdivisión, POT, obligaciones de urbanización, licencia de construcción y viabilidad de autosuficiencia (agua/energía/saneamiento) antes de estructurar el vehículo de inversión.</div>
+</section>
+
+<section id="retornos" class="pb">
+  <h2>9. Retornos y proyecciones financieras</h2>
+  <p>Las proyecciones siguientes provienen de los documentos de inversión del proyecto (escenario de 4 Biohostels piloto). Deben tratarse como <strong>proyecciones/escenarios</strong>, no como promesa de rentabilidad.</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">$400M</div><div class="l">Inversión total</div><div class="h">COP</div></div>
+    <div class="kpi"><div class="v">$230M</div><div class="l">Ingresos Año 1</div><div class="h">COP</div></div>
+    <div class="kpi"><div class="v">$150M</div><div class="l">Utilidad neta A1</div><div class="h">COP</div></div>
+    <div class="kpi"><div class="v">$750M</div><div class="l">Valor Año 5</div><div class="h">COP</div></div>
+  </div>
+
+  <h3>Proyección de ingresos a 5 años (M COP)</h3>
+  <table>
+    <thead><tr><th>Periodo</th><th>Ingresos</th><th>Utilidad neta</th><th>Valor del proyecto</th></tr></thead>
+    <tbody>
+      <tr><td>Año 1</td><td>$230M</td><td>$150M</td><td>$450M</td></tr>
+      <tr><td>Año 2</td><td>$380M</td><td>$260M</td><td>$620M</td></tr>
+      <tr><td>Año 3</td><td>$580M</td><td>$420M</td><td>$850M</td></tr>
+      <tr><td>Año 4</td><td>$820M</td><td>$620M</td><td>$1.100M</td></tr>
+      <tr><td>Año 5</td><td>$1.200M</td><td>$950M</td><td>$1.500M</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Distribución de ingresos mensuales</h3>
+  <table>
+    <thead><tr><th>Destino</th><th>%</th></tr></thead>
+    <tbody>
+      <tr><td>Reinversión en lotes</td><td>40%</td></tr>
+      <tr><td>Dividendos inversionistas</td><td>35%</td></tr>
+      <tr><td>Impuestos y legal</td><td>15%</td></tr>
+      <tr><td>Mantenimiento</td><td>10%</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Ingresos comunitarios (ejemplo mes actual, demo)</h3>
+  <table>
+    <thead><tr><th>Fuente</th><th>Detalle</th><th>Monto</th></tr></thead>
+    <tbody>
+      <tr><td>Alquiler Microhostales</td><td>8 unidades · 7 ocupadas</td><td>$18,400,000 COP</td></tr>
+      <tr><td>Venta Energía Excedente</td><td>Red eléctrica local</td><td>$2,100,000 COP</td></tr>
+      <tr><td>Comisiones El Flecho</td><td>Marketplace proveedores · 5%</td><td>$1,850,000 COP</td></tr>
+      <tr><td><strong>TOTAL INGRESOS</strong></td><td></td><td><strong>$22,350,000 COP</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Expansión de lotes financiados (ejemplo)</h3>
+  <table>
+    <thead><tr><th>Lote</th><th>Ubicación</th><th>Estado</th><th>Progreso</th><th>Financiado con ganancias</th></tr></thead>
+    <tbody>
+      <tr><td>#5</td><td>Salento, Quindío</td><td>En proceso</td><td>65%</td><td>$8,940,000 COP</td></tr>
+      <tr><td>#6</td><td>Tayrona, Magdalena</td><td>Planificado</td><td>25%</td><td>$3,450,000 COP</td></tr>
+      <tr><td>#7</td><td>Mesa de los Santos</td><td>Aprobado</td><td>10%</td><td>$1,200,000 COP</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Impuestos pagados (transparencia, ejemplo)</h3>
+  <table>
+    <thead><tr><th>Concepto</th><th>Periodo</th><th>Monto</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td>Impuesto de Industria y Comercio</td><td>Q4 2026</td><td>$1,245,000</td><td>Pagado</td></tr>
+      <tr><td>Impuesto Predial Unificado</td><td>2026</td><td>$3,890,000</td><td>Pagado</td></tr>
+      <tr><td>Retención en la Fuente (alquileres)</td><td>Nov 2026</td><td>$892,000</td><td>Pagado</td></tr>
+      <tr><td>IVA Plataforma Digital (Biohostels)</td><td>Q4 2026</td><td>$567,000</td><td>Pendiente</td></tr>
+      <tr><td>Impuesto de Renta (BioCoin gains)</td><td>2026</td><td>$2,100,000</td><td>Pagado</td></tr>
+      <tr><td><strong>TOTAL PAGADO 2026</strong></td><td></td><td><strong>$8,694,000</strong></td><td><strong>100% Transparente</strong></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="flecho">
+  <h2>10. El Flecho: marketplace comunitario</h2>
+  <p><strong>El Flecho</strong> es el marketplace de proveedores locales del ecosistema Biohostels. Conecta huéspedes e inversionistas con la economía circular local.</p>
+
+  <h3>Estructura jerárquica de comunidad</h3>
+  <p>Biohostels (Plataforma Madre) → Departamentos (32) → Municipios/Pueblos → Veredas → Biohostels / El Flecho.</p>
+
+  <h3>Categorías de proveedores</h3>
+  <table>
+    <thead><tr><th>Categoría</th><th>Ejemplos</th></tr></thead>
+    <tbody>
+      <tr><td>Alimentación Local</td><td>Restaurantes, panaderías, productores agrícolas, cafés de especialidad.</td></tr>
+      <tr><td>Oficios y Servicios</td><td>Electricistas, plomeros, constructores, jardineros certificados.</td></tr>
+      <tr><td>Artesanías y Productos</td><td>Tejidos, cerámica, productos naturales, cosmética orgánica.</td></tr>
+      <tr><td>Experiencias</td><td>Guías locales, talleres, actividades culturales, turismo vivencial.</td></tr>
+      <tr><td>Transporte</td><td>Conductores locales, bicicletas, transporte comunitario.</td></tr>
+      <tr><td>Salud y Bienestar</td><td>Terapeutas, masajes, medicina tradicional, yoga.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Modelo de operación</h3>
+  <div class="grid2">
+    <div class="card"><h4>Para huésped / inversionista</h4><ul><li>Al reservar Microhostal, ve proveedores "El Flecho" cercanos.</li><li>Contrata servicios directamente (comida, experiencias, transporte).</li><li>Sistema de recomendaciones basado en ubicación.</li><li>Pagos integrados en BioCoin o fiat.</li></ul></div>
+    <div class="card"><h4>Para proveedor local</h4><ul><li>Registro y validación por vereda/municipio.</li><li>Sistema de reputación con reseñas de huéspedes.</li><li>Comisión baja (5–8%) vs 15–30% de plataformas tradicionales.</li><li>Certificación "Flecho Verificado" para proveedores confiables.</li></ul></div>
+  </div>
+</section>
+
+<section id="biocoin" class="pb">
+  <h2>11. BioCoin (BIO)</h2>
+  <p><strong>BioCoin (BIO)</strong> es la criptomoneda ecosistémica del proyecto, planteada como token ERC-20 en Polygon, con mecanismo deflacionario y utilidad dentro de Biohostels, Microhostales y El Flecho.</p>
+
+  <h3>Especificaciones técnicas</h3>
+  <table>
+    <thead><tr><th>Campo</th><th>Valor</th></tr></thead>
+    <tbody>
+      <tr><td>Blockchain</td><td>Polygon (Layer 2)</td></tr>
+      <tr><td>Estándar</td><td>ERC-20</td></tr>
+      <tr><td>Supply total</td><td>100,000,000 BIO</td></tr>
+      <tr><td>Supply circulante</td><td>10,000,000 BIO (10%)</td></tr>
+      <tr><td>Mecanismo</td><td>Deflacionario</td></tr>
+      <tr><td>Quema por transacción</td><td>2%</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Distribución del supply</h3>
+  <table>
+    <thead><tr><th>Categoría</th><th>%</th></tr></thead>
+    <tbody>
+      <tr><td>Respaldo Inmobiliario</td><td>40%</td></tr>
+      <tr><td>Comunidad & Airdrops</td><td>20%</td></tr>
+      <tr><td>Ecosistema El Flecho</td><td>15%</td></tr>
+      <tr><td>Equipo & Desarrollo</td><td>15%</td></tr>
+      <tr><td>Reserva de Estabilidad</td><td>10%</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Casos de uso</h3>
+  <div class="grid3">
+    <div class="card"><h4>Biohostels</h4><ul><li>Compra de fracciones con 5% descuento.</li><li>Pago obligatorio de administración.</li><li>Recepción de dividendos en BIO.</li><li>Venta de participación solo en BIO.</li></ul></div>
+    <div class="card"><h4>Microhostales</h4><ul><li>Pago de reservas en BIO o USD (1:1).</li><li>Pago de servicios (luz, agua, internet).</li><li>+10 BIO por reseña 5★.</li><li>1 BIO por cada $10 USD gastado.</li></ul></div>
+    <div class="card"><h4>El Flecho</h4><ul><li>3% cashback en BIO en restaurantes.</li><li>0% comisión vs 15% de tarjetas.</li><li>Pago instantáneo sin intermediarios.</li><li>Trueque BIO ↔ productos locales.</li></ul></div>
+  </div>
+
+  <h3>Smart contract base (referencia)</h3>
+  <div class="code">// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.19;
+
+import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+import "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol";
+
+contract BioCoin is ERC20, ERC20Burnable {
+    uint256 public constant MAX_SUPPLY = 100_000_000 * 10**18;
+    uint256 public burnRate = 2; // 2% por transacción
+    address public treasury;
+    address public daoGovernance;
+
+    constructor() ERC20("BioCoin", "BIO") {
+        treasury = msg.sender;
+        _mint(treasury, MAX_SUPPLY);
+    }
+
+    function _transfer(address from, address to, uint256 amount)
+        internal override
+    {
+        uint256 burnAmount = (amount * burnRate) / 100;
+        uint256 transferAmount = amount - burnAmount;
+        super._transfer(from, address(0), burnAmount);
+        super._transfer(from, to, transferAmount);
+    }
+}</div>
+  <div class="warnnote"><strong>Nota técnica/legal:</strong> contrato base de referencia del documento maestro. Antes de despliegue: auditoría de seguridad (CertiK o Hacken) y revisión legal. La estructura regulatoria debe evitar promesas de rentabilidad que puedan configurar captación no autorizada.</div>
+
+  <h3>KPIs BioCoin</h3>
+  <table>
+    <thead><tr><th>Indicador</th><th>Meta Año 1</th><th>Meta Año 3</th></tr></thead>
+    <tbody>
+      <tr><td>Holders de BioCoin</td><td>5,000</td><td>50,000</td></tr>
+      <tr><td>Transacciones/mes</td><td>10,000</td><td>500,000</td></tr>
+      <tr><td>BioCoin quemados</td><td>240,000</td><td>10,000,000</td></tr>
+      <tr><td>Biohostels con BioCoin</td><td>4</td><td>32</td></tr>
+      <tr><td>Proveedores El Flecho</td><td>100</td><td>3,200</td></tr>
+      <tr><td>Precio BioCoin (USD)</td><td>$0.05</td><td>$0.50+</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="bioquest" class="pb">
+  <h2>12. BioQuest: gamificación ecológica</h2>
+  <p><strong>BioQuest</strong> es un sistema de gamificación ecológica integrado en Biohostels que convierte la biodiversidad local de cada lote (800 m²) en una experiencia interactiva de descubrimiento, aprendizaje y recompensas. Los huéspedes, inversionistas y comunidad local pueden explorar, identificar y coleccionar especies nativas mientras contribuyen a la conservación y generan valor económico mediante BioCoin.</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">1,280</div><div class="l">Especies catalogadas</div><div class="h">Objetivo catálogo</div></div>
+    <div class="kpi"><div class="v">64</div><div class="l">Logros desbloqueables</div><div class="h">Gamificación</div></div>
+    <div class="kpi"><div class="v">500 BIO</div><div class="l">Recompensa máxima</div><div class="h">Especie legendaria</div></div>
+    <div class="kpi"><div class="v">32</div><div class="l">Departamentos activos</div><div class="h">Escala objetivo</div></div>
+  </div>
+
+  <h3>Mecánicas de juego</h3>
+  <div class="grid2">
+    <div class="card"><h4>Descubrimiento</h4><p>Explorar el Biohostel y alrededores para encontrar especies nativas. Escanear, fotografiar e identificar flora y fauna.</p></div>
+    <div class="card"><h4>Colección (BioDex)</h4><p>Cada especie descubierta se añade al BioDex personal. Completar colecciones por departamento, ecosistema o rareza desbloquea logros.</p></div>
+    <div class="card"><h4>Misiones</h4><p>Desafíos diarios, semanales y especiales: "Fotografía 5 orquídeas diferentes", "Identifica 3 aves endémicas", etc.</p></div>
+    <div class="card"><h4>Competencia</h4><p>Tablas de clasificación por Biohostel, vereda y departamento. Competencia entre huéspedes con recompensas exclusivas.</p></div>
+  </div>
+
+  <h3>Sistema de rareza</h3>
+  <table>
+    <thead><tr><th>Rareza</th><th>Descripción</th><th>Recompensa</th></tr></thead>
+    <tbody>
+      <tr><td>Común</td><td>Especies frecuentes en el área</td><td>5–10 BIO</td></tr>
+      <tr><td>Rara</td><td>Especies poco comunes o estacionales</td><td>20–50 BIO</td></tr>
+      <tr><td>Épica</td><td>Especies endémicas o en peligro</td><td>100–200 BIO</td></tr>
+      <tr><td>Legendaria</td><td>Especies icónicas o muy escasas</td><td>500+ BIO</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Categorías de biodiversidad</h3>
+  <table>
+    <thead><tr><th>Categoría</th><th>Especies</th><th>Ejemplos / nota</th></tr></thead>
+    <tbody>
+      <tr><td>Flora</td><td>320</td><td>Orquídeas nativas, palmas endémicas, frailejones de páramo, plantas medicinales. Ejemplo Plot 1 (Guatapé): 12 especies de orquídeas.</td></tr>
+      <tr><td>Aves</td><td>320</td><td>Colibríes endémicos, tucanes tropicales, tángaras coloridas, aves rapaces. Ejemplo Plot 2 (Salento): 8 especies de colibríes.</td></tr>
+      <tr><td>Mamíferos</td><td>320</td><td>Jaguares (cámaras trampa), osos de anteojos, delfines rosados, monos aulladores. Ejemplo Plot 3 (Tayrona): 5 especies de primates.</td></tr>
+      <tr><td>Insectos</td><td>320</td><td>Mariposas morpho, escarabajos rinoceronte, abejas polinizadoras, libélulas gigantes. Ejemplo Plot 4 (Nocaima): 15 especies de mariposas.</td></tr>
+      <tr><td>Reptiles</td><td>320</td><td>Iguanas verdes, boas constrictoras, caimanes de anteojos, geckos nocturnos, tortugas de río. Promedio 8–12 especies por Biohostel en 800 m². Ejemplo Plot 1: 6 especies.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Recompensas BioCoin en BioQuest</h3>
+  <div class="grid3">
+    <div class="card"><h4>Fotografía de especies</h4><ul><li>Común: 5 BIO</li><li>Rara: 20 BIO</li><li>Épica: 100 BIO</li><li>Legendaria: 500 BIO</li></ul></div>
+    <div class="card"><h4>Misiones completadas</h4><ul><li>Misión diaria: 10 BIO</li><li>Misión semanal: 50 BIO</li><li>Colección completa: 200 BIO</li><li>Logro especial: 100–1000 BIO</li></ul></div>
+    <div class="card"><h4>Bonificaciones especiales</h4><ul><li>Primera especie del día: +5 BIO</li><li>Racha de 7 días: +50 BIO</li><li>Compartir en redes: +10 BIO</li><li>Referir amigo: +100 BIO</li></ul></div>
+  </div>
+
+  <h3>Uso de BIO ganados</h3>
+  <ul>
+    <li><strong>Descuento en reservas:</strong> 5% de descuento por cada 100 BIO usados.</li>
+    <li><strong>El Flecho Marketplace:</strong> compra productos locales con BIO.</li>
+    <li><strong>Plantar árboles:</strong> 10 BIO = 1 árbol plantado en tu nombre.</li>
+    <li><strong>NFTs exclusivos:</strong> colecciona arte digital de especies raras.</li>
+  </ul>
+
+  <h3>Integración técnica BioQuest</h3>
+  <table>
+    <thead><tr><th>Componente</th><th>Detalle</th></tr></thead>
+    <tbody>
+      <tr><td>App Móvil BioQuest</td><td>Escaneo de especies con IA (computer vision); geolocalización precisa dentro del Biohostel; BioDex personal con filtros y búsqueda; notificaciones push de especies cercanas; integración con wallet BioCoin.</td></tr>
+      <tr><td>Blockchain Polygon</td><td>Smart contracts para distribución de BIO; NFTs de especies legendarias (ERC-721); registro inmutable de descubrimientos; tablas de clasificación descentralizadas; transacciones de bajo costo (&lt;$0.01).</td></tr>
+      <tr><td>IA de Identificación</td><td>Modelo entrenado con 1,280 especies colombianas; reconocimiento por foto, sonido o descripción; validación comunitaria (crowdsourcing); integración con iNaturalist y GBIF; actualización continua con nuevos avistamientos.</td></tr>
+      <tr><td>IoT Biodiversidad</td><td>Cámaras trampa para mamíferos nocturnos; sensores acústicos para aves e insectos; estaciones meteorológicas micro-climáticas; alertas automáticas de especies raras; datos abiertos para investigación científica.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Roadmap BioQuest</h3>
+  <table>
+    <thead><tr><th>Fase</th><th>Periodo</th><th>Hitos</th></tr></thead>
+    <tbody>
+      <tr><td>Piloto</td><td>Mes 1-2</td><td>Lanzamiento en 1 Biohostel piloto (Guatapé); catálogo inicial de 50 especies locales; app móvil básica con escaneo de fotos; sistema de recompensas en BIO (testnet); 100 usuarios beta testers.</td></tr>
+      <tr><td>Expansión</td><td>Mes 3-6</td><td>4 Biohostels activos con BioQuest; catálogo completo de 320 especies por categoría; IA de identificación avanzada; smart contracts en Polygon mainnet; NFTs de especies legendarias; 1,000 usuarios activos.</td></tr>
+      <tr><td>Gamificación avanzada</td><td>Mes 7-12</td><td>10 Biohostels con BioQuest; modo multijugador cooperativo; eventos especiales (migraciones, floraciones); integración con El Flecho (recompensas físicas); competencias inter-Biohostel; 5,000 usuarios activos.</td></tr>
+      <tr><td>Ecosistema completo</td><td>Año 2</td><td>32 Biohostels (1 por departamento); realidad aumentada para identificación; datos científicos ciudadanos abiertos; alianzas con universidades y ONGs; programa de conservación financiado por BIO; 50,000+ usuarios activos.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="legal">
+  <h2>13. Marco legal colombiano</h2>
+  <div class="warnnote"><strong>Advertencia:</strong> resumen informativo basado en documentos del proyecto; no constituye asesoría legal. Antes de ejecutar, validar con abogado especializado en cripto/inmobiliario en Colombia.</div>
+
+  <h3>Regulación inmobiliaria</h3>
+  <table>
+    <thead><tr><th>Norma</th><th>Implicación señalada en el proyecto</th></tr></thead>
+    <tbody>
+      <tr><td>Ley 160 de 1994 (UAF)</td><td>Unidad Agrícola Familiar: no se puede subdividir si los lotes resultantes son inferiores a la UAF del municipio (mínimo 4.4 hectáreas en zonas rurales, según documento).</td></tr>
+      <tr><td>Decreto 19/2012 y 1469/2010</td><td>Licencias de subdivisión, urbanización y construcción. Requiere planos topográficos y estudios técnicos.</td></tr>
+      <tr><td>Decreto 3600 de 2007</td><td>Suelo rural: máximo 30% de ocupación, prohibición de cercas sólidas, cesión de áreas para equipamientos.</td></tr>
+      <tr><td>Ley 675 de 2001</td><td>Propiedad Horizontal: estructura legal para Biohostels como fracciones privativas y áreas comunes.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Regulación financiera y crypto</h3>
+  <table>
+    <thead><tr><th>Norma</th><th>Implicación señalada en el proyecto</th></tr></thead>
+    <tbody>
+      <tr><td>Ley 2118 de 2021</td><td>Marco de activos virtuales: BioCoin se clasifica como "activo virtual", no como moneda de curso legal.</td></tr>
+      <tr><td>Circular Externa 007 de 2014 (SFC)</td><td>Prohíbe a entidades financieras operar con cripto, pero no a particulares.</td></tr>
+      <tr><td>Resolución 055 de 2022 (DIAN)</td><td>Ganancias en criptoactivos pagan impuesto de renta (10-39%).</td></tr>
+      <tr><td>Decreto 1357 de 2018</td><td>Crowdfunding inmobiliario: plataformas deben estar autorizadas y supervisadas por la SFC.</td></tr>
+      <tr><td>Ley 1581 de 2012</td><td>Protección de datos personales: consentimiento explícito para cruce de información con APIs externas.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Estructura legal recomendada (documento maestro)</h3>
+  <table>
+    <thead><tr><th>Entidad</th><th>Rol</th></tr></thead>
+    <tbody>
+      <tr><td>Biohostels S.A.S.</td><td>Sociedad por Acciones Simplificada en Colombia. Opera la plataforma y los Biohostels.</td></tr>
+      <tr><td>BioCoin Foundation</td><td>Fundación en Panamá o Suiza para emisión de tokens. Jurisdicción crypto-friendly.</td></tr>
+      <tr><td>Fiducia Biohostels</td><td>Fiduciaria colombiana que respalda cada BioCoin con activos reales (lotes + Microhostales).</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="roadmap" class="pb">
+  <h2>14. Roadmap y próximos pasos</h2>
+  <h3>Fases de implementación (Documento Maestro / Inversionistas)</h3>
+  <table>
+    <thead><tr><th>Fase</th><th>Periodo</th><th>Hitos</th></tr></thead>
+    <tbody>
+      <tr><td>01 · Fundación</td><td>Mes 1-3</td><td>Constituir BioCoin Foundation (jurisdicción crypto-friendly); desarrollar Smart Contract en Polygon; auditoría de seguridad (CertiK o Hacken); crear wallet oficial BioCoin (app móvil); validación legal de subdivisión en 800 m² (UAF municipal).</td></tr>
+      <tr><td>02 · Integración Interna</td><td>Mes 4-6</td><td>Primer Biohostel piloto acepta BioCoin; 20 proveedores de El Flecho integran pagos; sistema de staking activo (5-15% anual); airdrop a primeros 1,000 inversionistas; construcción de 4 Biohostels piloto.</td></tr>
+      <tr><td>03 · Expansión</td><td>Mes 7-12</td><td>Listado en exchange descentralizado (Uniswap/QuickSwap); 10 Biohostels operando con BioCoin; 200 proveedores en El Flecho; alianza con procesador de pagos cripto (BitPay/CoinGate) / lanzamiento BioQuest en pilotos según versión; registro SIC de marca "Biohostels".</td></tr>
+      <tr><td>04 · Madurez</td><td>Año 2</td><td>Listado en exchange centralizado (Binance/KuCoin); 32 Biohostels (1 por departamento); BioCoin aceptada en turismo ecológico internacional / BioQuest con IA, IoT biodiversidad y NFTs según versión; integración con Lightning Network (Bitcoin) para micropagos; certificación ISO 14001 (gestión ambiental).</td></tr>
+    </tbody>
+  </table>
+
+  <h3>KPIs de éxito</h3>
+  <table>
+    <thead><tr><th>Indicador</th><th>Meta Año 1</th><th>Meta Año 3</th></tr></thead>
+    <tbody>
+      <tr><td>Holders de BioCoin</td><td>5,000</td><td>50,000</td></tr>
+      <tr><td>Transacciones/mes</td><td>10,000</td><td>500,000</td></tr>
+      <tr><td>BioCoin quemados</td><td>240,000</td><td>10,000,000</td></tr>
+      <tr><td>Biohostels con BioCoin</td><td>4</td><td>32</td></tr>
+      <tr><td>Proveedores El Flecho</td><td>100</td><td>3,200</td></tr>
+      <tr><td>Precio BioCoin (USD)</td><td>$0.05</td><td>$0.50+</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Próximos pasos inmediatos (consolidados)</h3>
+  <ul>
+    <li>Validar estructura legal con abogado especializado en cripto en Colombia.</li>
+    <li>Seleccionar blockchain (recomendado en documentos: Polygon por costos y velocidad).</li>
+    <li>Contratar desarrollador Solidity para smart contract.</li>
+    <li>Diseñar wallet BioCoin (app móvil con UX simple).</li>
+    <li>Piloto con 1 Biohostel en zona turística (Guatapé, Salento o Tayrona).</li>
+    <li>Completar 3 pestañas faltantes del Libro Maestro (fauna).</li>
+    <li>Implementar BioQuest piloto: catálogo de especies, app móvil, recompensas BIO e IoT biodiversidad.</li>
+  </ul>
+
+  <h3>Próximos pasos para inversionistas</h3>
+  <ol>
+    <li>Agendar reunión de presentación (30 min).</li>
+    <li>Recibir documento legal completo y estructura fiduciaria.</li>
+    <li>Visitar Biohostel piloto en Guatapé, Salento o Tayrona.</li>
+    <li>Definir tipo de inversión (fraccionada o fideicomiso).</li>
+    <li>Firmar contrato y recibir wallet BioCoin con airdrop inicial.</li>
+  </ol>
+</section>
+
+<section id="realidad" class="pb">
+  <h2>15. Análisis interno de realidad, costos y riesgos</h2>
+  <p class="small muted">Fuente: <span class="src">biohostels_project/Realidad Proyecto Biohostels.docx</span>. Este apartado recoge un análisis interno crítico; es relevante para no omitir riesgos operativos, legales y financieros.</p>
+
+  <div class="dangernote"><strong>Tesis del análisis:</strong> la visión es de alto potencial, pero también de alta complejidad. Se advierte que intentar construir simultáneamente desarrolladora inmobiliaria, cadena hotelera, marketplace, fintech (BioCoin), red social gamificada y empresa de hardware IoT desde el Día 1 puede colapsar por capital y complejidad operativa.</div>
+
+  <h3>Realidad económica estimada (CapEx / retorno)</h3>
+  <table>
+    <thead><tr><th>Concepto</th><th>Estimación del documento</th></tr></thead>
+    <tbody>
+      <tr><td>Terrenos (4 Biohostels, 3,200 m²)</td><td>$400M – $800M COP</td></tr>
+      <tr><td>Construcción sostenible + IoT</td><td>$4,000M – $6,000M COP (aprox. $2M–$3M por m² construido con acabados eco-tech)</td></tr>
+      <tr><td>Desarrollo tecnológico (plataforma + app + blockchain)</td><td>$300M – $500M COP (equipo mínimo viable por 12 meses)</td></tr>
+      <tr><td>Legal, licencias y constitución</td><td>$100M COP</td></tr>
+      <tr><td><strong>Total inversión inicial estimada</strong></td><td><strong>$4,800M – $7,400M COP ($1.2M – $1.8M USD)</strong></td></tr>
+      <tr><td>Ingresos por alquiler (8 Microhostales)</td><td>60% ocupación a $150 USD/noche = ~$260,000 USD/año ($1,000M COP), estimación.</td></tr>
+      <tr><td>Comisiones El Flecho + BioCoin</td><td>Ingresos marginales los primeros 2 años.</td></tr>
+      <tr><td>Plusvalía del terreno</td><td>10–15% anual en zonas eco-turísticas de Colombia (estimación).</td></tr>
+      <tr><td>Payback realista (análisis)</td><td>7–10 años modelo tradicional hotelero; 4–6 años con valorización por tecnología y comunidad.</td></tr>
+    </tbody>
+  </table>
+  <div class="warnnote"><strong>Veredicto del análisis interno:</strong> viable, pero no como negocio de flujo de caja rápido; se plantea como negocio de construcción de activo y valorización a mediano plazo.</div>
+
+  <h3>5 obstáculos fatales y mitigaciones propuestas</h3>
+  <table>
+    <thead><tr><th>Obstáculo</th><th>Riesgo</th><th>Mitigación propuesta</th></tr></thead>
+    <tbody>
+      <tr><td>1. Trampa legal colombiana</td><td>UAF/POT pueden hacer ilegal subdividir 800 m² en suelo rural; cada Microhostal necesita RNT; prometer rendimientos con BioCoin puede implicar captación ilegal ante SFC.</td><td>No subdividir físicamente: SAS dueña de 3,200 m² y vender derechos fiduciarios/cuotas partes. Obtener RNT a nombre de la SAS como prestador de alojamiento múltiple. Estructurar BioCoin como Utility Token (Ley 2118/2021), sin promesa de rentabilidad fija; dividendos desde SAS inmobiliaria, no del token.</td></tr>
+      <tr><td>2. Sobrecarga tecnológica</td><td>Construir reservas IA, wallet crypto, marketplace, gamificación y red IoT al mismo tiempo.</td><td>Faseo: F1 reservas fiat/COP + 1 piloto; F2 IoT básico + El Flecho manual (WhatsApp); F3 BioCoin testnet + La Ronda.</td></tr>
+      <tr><td>3. Mantenimiento en zonas remotas</td><td>Fallas de sensores, paneles, biodigestores; difícil soporte en veredas.</td><td>Hardware IoT industrial (IP67), conectividad LoRaWAN/Starlink. Figura "Guardián Biohostel" local con salario base + bonos en BioCoin.</td></tr>
+      <tr><td>4. Huevo y gallina en El Flecho</td><td>Proveedores no se registran sin huéspedes; huéspedes no usan sin proveedores.</td><td>No app propia al inicio; WhatsApp Business API/chatbot. Onboarding manual puerta a puerta. QR físico "Paga con Biohostels y recibe 5% cashback". Subsidio cruzado con comisión inicial.</td></tr>
+      <tr><td>5. Liquidez y valor de BioCoin</td><td>Token sin utilidad real pierde valor; colapso si no hay circuito de uso.</td><td>Circuito cerrado inicial dentro del ecosistema. Quema de tokens al pagar en fiat. Fondo de reserva en fiducia; respaldo real (ej. $0.30 USD en activos por cada $1 USD de utilidad, según análisis).</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Roadmap de supervivencia propuesto (análisis interno)</h3>
+  <table>
+    <thead><tr><th>Año</th><th>Foco</th><th>Metas</th></tr></thead>
+    <tbody>
+      <tr><td>Año 1 · Validación del Activo Físico</td><td>Comprar terreno, construir Plot 1 (1 Biohostel + 2 Microhostales). Web de reservas sin blockchain (COP/USD). Constituir SAS, RNT, licencias, permiso/estructura fiduciaria.</td><td>2 Microhostales operativos y ocupados 50% del tiempo.</td></tr>
+      <tr><td>Año 2 · Integración del Ecosistema</td><td>Lanzar El Flecho con 20 proveedores locales reales. Instalar IoT real. App móvil con dashboard privado. BioCoin como puntos de lealtad en Polygon (sin valor mercado externo aún).</td><td>30% de transacciones del Biohostel por economía local.</td></tr>
+      <tr><td>Año 3 · Escalamiento y Tokenización</td><td>Construir Plots 2,3,4 con ganancias/reinversión. Lanzar La Ronda (gamificación 1,600 especies). Listar BioCoin en DEX (Uniswap/QuickSwap).</td><td>1,000 holders de BioCoin y 4 Biohostels operativos.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="repo">
+  <h2>16. Implementación en este repositorio</h2>
+  <p>Este repositorio (<span class="src">xlerion-website</span>) contiene la presencia web del proyecto Biohostels dentro del sitio de Xlerion. No es el backend operativo completo del ecosistema; incluye contenido, documentación y una demo interactiva.</p>
+  <table>
+    <thead><tr><th>Área</th><th>Archivo/ruta</th><th>Contenido</th></tr></thead>
+    <tbody>
+      <tr><td>Página de documentación</td><td><span class="src">src/pages/BiohostelsDocPage.jsx</span></td><td>Índice de 15 micro-secciones y 5 documentos descargables.</td></tr>
+      <tr><td>Secciones documentales</td><td><span class="src">src/sections/biohostels-docs/PartA.jsx..PartD.jsx, PartBioQuest.jsx, ui.jsx</span></td><td>Componentes de contenido: resumen, oportunidad, marca, libro maestro, modelo, IoT, dashboard, blockchain, inversión, retornos, El Flecho, BioCoin, legal, BioQuest, roadmap.</td></tr>
+      <tr><td>Demo interactiva Terravista</td><td><span class="src">src/sections/BiohostelsSection.jsx</span></td><td>Mapa/lotes, zoom a Biohostel/Microhostal, métricas energía/agua/residuos/biogás/dinero, periodos.</td></tr>
+      <tr><td>Datos simulados demo</td><td><span class="src">src/data/biohostels.js</span></td><td>Generación de datos mock para 8 lotes, 4 Biohostels por lote, 2 Microhostales por Biohostel.</td></tr>
+      <tr><td>Modelo de negocio interactivo</td><td><span class="src">src/sections/BiohostelsBusinessModelSection.jsx</span></td><td>Comparativa fraccionada vs fideicomiso y simulador ilustrativo.</td></tr>
+      <tr><td>Documentos fuente</td><td><span class="src">biohostels_project/</span>, <span class="src">public/documents/biohostels/</span></td><td>HTML/PDF/DOCX: Documento Maestro, IoT+Blockchain, Dashboard demo, BioQuest, Propiedad Fraccionada vs Fideicomiso, Realidad del proyecto.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="fuentes">
+  <h2>17. Fuentes</h2>
+  <ul>
+    <li><span class="src">biohostels_project/proyectoFinalBiohostels.html</span> — Documento Maestro del Proyecto.</li>
+    <li><span class="src">biohostels_project/BioBlockchainDocumento.html</span> — Documento para Inversionistas · IoT + Blockchain.</li>
+    <li><span class="src">biohostels_project/BioBlockchain.html</span> — Dashboard IoT & Blockchain (demo).</li>
+    <li><span class="src">biohostels_project/biogamification.html</span> — BioQuest · Gamificación Ecológica.</li>
+    <li><span class="src">biohostels_project/Propiedad-Fraccionada-vs-Fideicomiso.pdf</span> — Análisis comparativo de inversión (referenciado en la documentación del sitio).</li>
+    <li><span class="src">biohostels_project/Realidad Proyecto Biohostels.docx</span> — Análisis interno de realidad, costos y riesgos.</li>
+    <li><span class="src">src/pages/BiohostelsDocPage.jsx</span> — Página de documentación integrada en el sitio.</li>
+    <li><span class="src">src/sections/biohostels-docs/*.jsx</span> — Micro-secciones documentales renderizadas en React.</li>
+    <li><span class="src">src/sections/BiohostelsSection.jsx</span> y <span class="src">src/data/biohostels.js</span> — Demo Terravista.</li>
+    <li><span class="src">src/sections/BiohostelsBusinessModelSection.jsx</span> — Comparativa/simulador de modelo de negocio.</li>
+  </ul>
+  <div class="footer">Documento generado automáticamente a partir de los archivos del repositorio. Las cifras financieras y operativas marcadas como proyección/demo deben validarse antes de uso comercial, legal o de inversión.</div>
+</section>
+
+</body>
+</html>

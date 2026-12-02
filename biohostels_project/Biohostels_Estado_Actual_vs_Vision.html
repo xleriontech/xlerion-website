@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biohostels · Estado Actual vs Visión del Proyecto</title>
+<style>
+  @page { size: A4; margin: 18mm 14mm 18mm 14mm; }
+  :root { --green:#1B4D3E; --dark:#0F3328; --teal:#00C9A7; --accent:#D4A373; --text:#1f2937; --muted:#5f6b66; --line:#d7dfda; --soft:#f3f7f4; --ok:#166534; --warn:#92400e; --no:#991b1b; --mid:#1d4ed8; }
+  *{box-sizing:border-box} body{margin:0;font-family:"Segoe UI",Arial,sans-serif;color:var(--text);line-height:1.45;font-size:10.5pt}
+  h1,h2,h3{font-family:"Montserrat","Segoe UI",Arial,sans-serif;color:var(--dark);margin:0 0 .45em;line-height:1.2}
+  h1{font-size:26pt} h2{font-size:15pt;margin-top:1.1em;padding-top:.35em;border-top:2px solid var(--line);page-break-after:avoid} h3{font-size:11.5pt;margin-top:.9em;color:var(--green);page-break-after:avoid}
+  p{margin:0 0 .6em} ul{margin:.3em 0 .7em 1.2em;padding:0} li{margin:.2em 0}
+  table{width:100%;border-collapse:collapse;margin:.5em 0 .9em;font-size:9.3pt}
+  th,td{border:1px solid var(--line);padding:6px 7px;vertical-align:top;text-align:left}
+  th{background:#eaf3ef;color:var(--dark);font-weight:700}
+  tr:nth-child(even) td{background:#fbfdfc}
+  .cover{min-height:250mm;display:flex;flex-direction:column;justify-content:space-between;padding:18mm 0 8mm;page-break-after:always}
+  .brand{color:var(--green);font-weight:800;font-size:14pt} .subtitle{font-size:12.5pt;color:var(--muted);max-width:170mm}
+  .meta{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px;margin-top:20px;max-width:170mm}
+  .meta div{border-top:1px solid var(--line);padding-top:6px;font-size:9.5pt}.meta strong{display:block;color:var(--dark);font-size:8.5pt;text-transform:uppercase;letter-spacing:.08em}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:.8em 0 1em}
+  .kpi{border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:8px}.kpi .v{font-size:16pt;font-weight:800;color:var(--green);line-height:1.1}.kpi .l{font-size:8.5pt;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+  .tag{display:inline-block;padding:2px 7px;border-radius:999px;font-size:8pt;font-weight:700;margin:0 4px 4px 0}
+  .ok{background:#dcfce7;color:var(--ok)} .partial{background:#fef3c7;color:var(--warn)} .no{background:#fee2e2;color:var(--no)} .doc{background:#dbeafe;color:var(--mid)}
+  .note{border-left:4px solid var(--teal);background:#f0fbf8;padding:8px 10px;margin:.7em 0;font-size:9.5pt}
+  .warn{border-left:4px solid #f59e0b;background:#fff7ed;padding:8px 10px;margin:.7em 0;font-size:9.5pt}
+  .src{font-size:8.5pt;color:#4b5563;font-family:Consolas,"Courier New",monospace}
+  .footer{margin-top:18px;padding-top:8px;border-top:1px solid var(--line);font-size:8.5pt;color:var(--muted)}
+  .pb{page-break-before:always}
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div>
+    <div class="brand">Biohostels · Xlerion</div>
+    <p style="margin:4px 0 18px;color:var(--muted);font-size:10pt;">Documento de análisis comparativo</p>
+    <h1>Estado Actual vs. Visión del Proyecto</h1>
+    <p class="subtitle">Comparación entre lo que existe actualmente implementado en el repositorio <strong>xlerion-website</strong> y lo que describe el resumen completo generado del proyecto Biohostels (visión/documentación de producto y negocio).</p>
+    <div style="margin-top:14px;">
+      <span class="tag doc">Documento de referencia</span>
+      <span class="tag ok">Implementado en repo</span>
+      <span class="tag partial">Parcial / demo</span>
+      <span class="tag no">No implementado</span>
+    </div>
+    <div class="meta">
+      <div><strong>Proyecto evaluado</strong>Biohostels / Biohostels · Terravista</div>
+      <div><strong>Fecha</strong>2026-05-20</div>
+      <div><strong>Repositorio</strong>G:\Empresa\Software_Developments\xlerion-website</div>
+      <div><strong>Documento base de visión</strong>biohostels_project/Biohostels_Resumen_Completo.pdf</div>
+    </div>
+  </div>
+  <div class="footer">Este documento contrasta la presencia actual en el sitio web con la visión completa descrita en los documentos fuente de Biohostels. No asume que la ausencia en el repo signifique ausencia fuera del repo; solo reporta evidencia encontrada en este workspace.</div>
+</section>
+
+<section>
+  <h2>1. Resumen ejecutivo</h2>
+  <p>Hoy, Biohostels en este repositorio existe principalmente como <strong>contenido web, documentación y demo interactiva frontend</strong>. La visión descrita en el resumen completo abarca un ecosistema operativo real: activos físicos, IoT en campo, blockchain, BioCoin, marketplace, app móvil, gamificación, operación legal/financiera y escalamiento a 32 departamentos.</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">Web/Demo</div><div class="l">Estado actual en repo</div></div>
+    <div class="kpi"><div class="v">Ecosistema</div><div class="l">Visión en documento</div></div>
+    <div class="kpi"><div class="v">Mock</div><div class="l">Datos Terravista</div></div>
+    <div class="kpi"><div class="v">0</div><div class="l">Backends IoT/Blockchain reales detectados</div></div>
+  </div>
+
+  <div class="note"><strong>Conclusión corta:</strong> el repo comunica y prototipa la visión de Biohostels; no implementa todavía la operación real del ecosistema (sensores, pagos, contratos desplegados, marketplace transaccional, app BioQuest, gestión de reservas real, etc.).</div>
+</section>
+
+<section>
+  <h2>2. Matriz comparativa por área</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:16%">Área</th>
+        <th style="width:34%">Visión / lo descrito en el resumen completo</th>
+        <th style="width:34%">Lo que tenemos ahora en este proyecto</th>
+        <th style="width:16%">Estado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Presencia web</strong></td>
+        <td>Plataforma digital del ecosistema Biohostels, con experiencia pública y privada para usuarios/inversionistas.</td>
+        <td>Ruta y página de documentación en el sitio Xlerion: <span class="src">/proyectos/biohostels</span>, <span class="src">src/pages/BiohostelsDocPage.jsx</span>, enlace desde la sección Biohostels. Integrado en router (<span class="src">src/main.jsx</span>).</td>
+        <td><span class="tag partial">Parcial</span></td>
+      </tr>
+      <tr>
+        <td><strong>Documentación del proyecto</strong></td>
+        <td>Documento Maestro, documento para inversionistas, dashboard demo, BioQuest, comparativo fraccionada/fideicomiso, marco legal, roadmap, etc.</td>
+        <td>Existe documentación fuente en <span class="src">biohostels_project/</span> y copias públicas en <span class="src">public/documents/biohostels/</span>. La página React renderiza micro-secciones en <span class="src">src/sections/biohostels-docs/</span> y ofrece descargas.</td>
+        <td><span class="tag ok">Implementado</span></td>
+      </tr>
+      <tr>
+        <td><strong>Demo Terravista / visualización</strong></td>
+        <td>Operación inteligente con datos reales de energía, agua, residuos, biogás, dinero; control por lote/Biohostel/Microhostal.</td>
+        <td>Demo interactiva frontend en <span class="src">src/sections/BiohostelsSection.jsx</span> con datos simulados generados en <span class="src">src/data/biohostels.js</span>. Incluye mapa, zoom, selección de entidad, periodos y métricas.</td>
+        <td><span class="tag partial">Demo/mock</span></td>
+      </tr>
+      <tr>
+        <td><strong>Modelo de negocio interactivo</strong></td>
+        <td>Evaluación de inversión real con estructura legal/financiera validada.</td>
+        <td>Simulador ilustrativo en <span class="src">src/sections/BiohostelsBusinessModelSection.jsx</span>: compara propiedad fraccionada vs fideicomiso, con sliders y cálculos educativos. Incluye disclaimer de no asesoría financiera.</td>
+        <td><span class="tag partial">Demo/ilustrativo</span></td>
+      </tr>
+      <tr>
+        <td><strong>IoT físico y telemetría real</strong></td>
+        <td>Sensores de energía, agua, reciclaje, cámaras HD con IA, clima, Zigbee, edge computing, API REST segura, PostgreSQL, reglas IoT, alertas push reales.</td>
+        <td>No se detectan integraciones reales con sensores, brokers IoT, backend de telemetría, API de dispositivos ni base de datos operativa. La UI usa datos mock/locales.</td>
+        <td><span class="tag no">No implementado</span></td>
+      </tr>
+      <tr>
+        <td><strong>Dashboard privado real</strong></td>
+        <td>App móvil/web para propietario con acceso autenticado, control remoto de luces, cámaras, saldo BioCoin, reportes PDF automáticos.</td>
+        <td>Hay representación documental/demo de la vista privada. No hay autenticación de propietarios, control real de dispositivos, wallet real ni generación operativa de reportes conectada a datos vivos.</td>
+        <td><span class="tag no">No implementado</span></td>
+      </tr>
+      <tr>
+        <td><strong>Dashboard público comunitario real</strong></td>
+        <td>Métricas agregadas y anonimizadas en tiempo real de todos los Biohostels, con transparencia verificable.</td>
+        <td>Existe contenido/demo y visualización estática/interactiva simulada. No hay pipeline de agregación real desde múltiples Biohostels ni verificación en tiempo real.</td>
+        <td><span class="tag no">No implementado</span></td>
+      </tr>
+      <tr>
+        <td><strong>Blockchain / smart contracts</strong></td>
+        <td>Registro en Polygon, smart contracts para dividendos, quema, gobernanza DAO, trazabilidad de transacciones e impuestos; auditoría CertiK/Hacken.</td>
+        <td>Hay descripción y contrato Solidity de referencia en documentos/componentes. No se detectan contratos desplegados, integración web3, wallet conectada, backend de indexación blockchain ni auditoría aplicada en código del repo.</td>
+        <td><span class="tag partial">Documentado/referencia</span></td>
+      </tr>
+      <tr>
+        <td><strong>BioCoin</strong></td>
+        <td>Token ERC-20 operativo con supply, quema, distribución, wallet, airdrops, staking, exchanges, pagos y gobernanza.</td>
+        <td>BioCoin está documentado en la web y en los documentos fuente. No existe token operativo integrado al sitio, ni wallet, ni staking, ni pagos reales, ni exchange listing en el alcance del repo.</td>
+        <td><span class="tag partial">Documentado/conceptual</span></td>
+      </tr>
+      <tr>
+        <td><strong>El Flecho (marketplace)</strong></td>
+        <td>Marketplace transaccional con proveedores locales verificados, pagos BioCoin/fiat, reputación, comisiones, recomendaciones por ubicación.</td>
+        <td>Solo existe como contenido descriptivo en la documentación. No hay catálogo transaccional, registro de proveedores, flujo de pagos, reseñas ni backend de marketplace.</td>
+        <td><span class="tag no">No implementado</span></td>
+      </tr>
+      <tr>
+        <td><strong>BioQuest</strong></td>
+        <td>App de gamificación con IA de identificación, geolocalización, BioDex, misiones, recompensas BIO, NFTs, IoT biodiversidad, tablas de clasificación.</td>
+        <td>Existe documentación completa y sección React de BioQuest. No hay app móvil, modelo de IA desplegado, geolocalización operativa, contratos de recompensas en producción ni integración con sensores de biodiversidad.</td>
+        <td><span class="tag partial">Documentado/conceptual</span></td>
+      </tr>
+      <tr>
+        <td><strong>Reservas y operación hotelera</strong></td>
+        <td>Cero overbooking con verificación Booking/Airbnb/iCal antes de cobrar; operación de Microhostales/Biohostels.</td>
+        <td>No se detecta motor de reservas, integraciones OTA/iCal, PMS, pagos de reservas ni lógica de disponibilidad en tiempo real.</td>
+        <td><span class="tag no">No implementado</span></td>
+      </tr>
+      <tr>
+        <td><strong>Inversión real / legal / fiduciaria</strong></td>
+        <td>Propiedad fraccionada/fideicomiso con estructura legal, fiduciaria, cumplimiento SFC/DIAN/UAF/POT, contratos y operación financiera.</td>
+        <td>Hay contenido informativo y simulador ilustrativo. No hay flujo de onboarding de inversionistas, KYC, firma contractual, fiduciaria integrada ni operación legal en el repo.</td>
+        <td><span class="tag no">No implementado</span></td>
+      </tr>
+      <tr>
+        <td><strong>Activos físicos / piloto</strong></td>
+        <td>4 Biohostels piloto, lotes de 800 m², 8 Microhostales, expansión a 32 departamentos, infraestructura autosostenible.</td>
+        <td>No hay evidencia de operación física en el repo; solo planos conceptuales, proyecciones, demo y documentación.</td>
+        <td><span class="tag no">No implementado</span></td>
+      </tr>
+      <tr>
+        <td><strong>Prototipos previos</strong></td>
+        <td>Iteraciones previas para validar UX/UI y modelo de datos.</td>
+        <td>Existen prototipos <span class="src">biohostels_project/ejemplo1</span> y <span class="src">biohostels_project/ejemplo2</span> (Vite/TS), útiles como referencia de exploración.</td>
+        <td><span class="tag ok">Existe</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="pb">
+  <h2>3. Lo que ya tenemos (detalle)</h2>
+  <h3>Implementado en el sitio web</h3>
+  <ul>
+    <li><strong>Página de proyecto/documentación:</strong> <span class="src">src/pages/BiohostelsDocPage.jsx</span> con índice, anclas, descargas y micro-secciones.</li>
+    <li><strong>Contenido modular:</strong> <span class="src">src/sections/biohostels-docs/PartA.jsx</span> a <span class="src">PartD.jsx</span>, <span class="src">PartBioQuest.jsx</span>, <span class="src">ui.jsx</span>, <span class="src">icons.jsx</span>.</li>
+    <li><strong>Demo Terravista interactiva:</strong> <span class="src">src/sections/BiohostelsSection.jsx</span> + <span class="src">src/data/biohostels.js</span>. Simula 8 lotes, 4 Biohostels por lote, 2 Microhostales por Biohostel, métricas y periodos.</li>
+    <li><strong>Simulador de modelo de negocio:</strong> <span class="src">src/sections/BiohostelsBusinessModelSection.jsx</span>.</li>
+    <li><strong>Ruta:</strong> <span class="src">/proyectos/biohostels</span> registrada en <span class="src">src/main.jsx</span>.</li>
+    <li><strong>Documentos descargables:</strong> HTML/PDF en <span class="src">public/documents/biohostels/</span>.</li>
+    <li><strong>Fuentes y materiales:</strong> <span class="src">biohostels_project/</span> contiene documentos maestro, dashboard, BioQuest, PDF comparativo, DOCX de realidad y prototipos ejemplo1/ejemplo2.</li>
+  </ul>
+
+  <h3>No implementado (brecha principal frente a la visión)</h3>
+  <ul>
+    <li>Sin backend operativo de Biohostels (reservas, usuarios, propietarios, proveedores, pagos).</li>
+    <li>Sin integración IoT real (sensores, edge, telemetría, control de dispositivos).</li>
+    <li>Sin blockchain en producción (contratos desplegados, wallet, transacciones reales, DAO).</li>
+    <li>Sin BioCoin operativo (token vivo, staking, airdrop real, pagos).</li>
+    <li>Sin marketplace El Flecho transaccional.</li>
+    <li>Sin app BioQuest (móvil, IA de identificación, BioDex real, recompensas en cadena).</li>
+    <li>Sin procesos legales/financieros operativos integrados (fiducia, KYC, contratos, cumplimiento).</li>
+    <li>Sin evidencia de infraestructura física/pilotos operativos dentro del repo.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>4. Brecha resumida</h2>
+  <table>
+    <thead><tr><th>Capa</th><th>Estado actual</th><th>Visión objetivo</th><th>Brecha</th></tr></thead>
+    <tbody>
+      <tr><td>Comunicación</td><td>Fuerte: página, docs, demo, descargables.</td><td>Comunicación + producto operativo.</td><td>Baja en comunicación; alta en producto.</td></tr>
+      <tr><td>Frontend</td><td>Demo/mock funcional en web.</td><td>App/web con datos reales y cuentas.</td><td>Falta backend, auth, datos reales.</td></tr>
+      <tr><td>Datos</td><td>Simulados en JS.</td><td>Telemetría IoT real, agregación, auditoría.</td><td>Falta ingesta, almacenamiento, pipelines.</td></tr>
+      <tr><td>Web3</td><td>Concepto y contrato de referencia.</td><td>Token, contratos, wallet, DAO, auditoría.</td><td>Falta implementación y despliegue seguro.</td></tr>
+      <tr><td>Negocio/operación</td><td>Modelos y proyecciones documentadas.</td><td>Operación legal, financiera, hotelera y comunitaria.</td><td>Falta ejecución operativa y legal.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warn"><strong>Recomendación práctica:</strong> usar lo que ya existe en el repo como capa de comunicación/validación de visión, y planear el siguiente paso como MVP operativo acotado (por ejemplo: reservas + dashboard con datos reales de un piloto), antes de activar blockchain/BioCoin/gamificación completa.</div>
+</section>
+
+<section>
+  <h2>5. Fuentes revisadas</h2>
+  <ul>
+    <li><span class="src">biohostels_project/Biohostels_Resumen_Completo.pdf</span> — visión consolidada generada.</li>
+    <li><span class="src">src/pages/BiohostelsDocPage.jsx</span></li>
+    <li><span class="src">src/sections/BiohostelsSection.jsx</span></li>
+    <li><span class="src">src/data/biohostels.js</span></li>
+    <li><span class="src">src/sections/BiohostelsBusinessModelSection.jsx</span></li>
+    <li><span class="src">src/sections/biohostels-docs/*</span></li>
+    <li><span class="src">src/main.jsx</span></li>
+    <li><span class="src">biohostels_project/*</span> y <span class="src">public/documents/biohostels/*</span></li>
+  </ul>
+  <div class="footer">Generado a partir de evidencia del repositorio local. Para un estado "fuera del repo" (contratos legales firmados, pilotos físicos, infraestructura desplegada), habría que aportar evidencia adicional.</div>
+</section>
+
+</body>
+</html>

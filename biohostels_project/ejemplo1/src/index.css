@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", monospace;
+
+  --color-bark-950: #0b110d;
+  --color-bark-900: #0f1611;
+  --color-bark-850: #121b15;
+  --color-bark-800: #16211a;
+  --color-bark-700: #1e2c22;
+  --color-bark-600: #2a3d2f;
+  --color-bark-500: #3a5140;
+
+  --color-moss-300: #b9d3ac;
+  --color-moss-200: #d4e5c8;
+  --color-fern-400: #8fbf6a;
+  --color-fern-500: #6fae4e;
+
+  --color-cream-100: #eef4e8;
+  --color-cream-300: #cbd9c2;
+  --color-cream-500: #93a898;
+  --color-cream-700: #5f7265;
+
+  --color-volt-400: #f2b23e;
+  --color-volt-500: #e39d22;
+  --color-aqua-400: #4fc8dd;
+  --color-aqua-500: #2fb0c8;
+  --color-clay-400: #e0785a;
+  --color-clay-500: #cf6142;
+  --color-lime-gen: #a5cf62;
+  --color-lime-500: #8db84a;
+}
+
+html {
+  scrollbar-color: #2a3d2f #0b110d;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bark-950);
+  color: var(--color-cream-100);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #f2b23e;
+  color: #0b110d;
+}
+
+/* ---------- keyframes ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulseRing {
+  0% { transform: scale(0.55); opacity: 0.9; }
+  80% { transform: scale(1.5); opacity: 0; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+@keyframes dashFlow {
+  to { stroke-dashoffset: -28; }
+}
+@keyframes tickerMove {
+  to { transform: translateX(-50%); }
+}
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  0%, 100% { opacity: 0.25; transform: translateX(0); }
+  50% { opacity: 0.7; transform: translateX(9px); }
+}
+@keyframes blinkDot {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(165, 207, 98, 0.55); }
+  50% { opacity: 0.55; box-shadow: 0 0 0 5px rgba(165, 207, 98, 0); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* ---------- helpers ---------- */
+.anim-fade-up { animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseRing 2.2s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+.route-flow {
+  stroke-dasharray: 5 9;
+  animation: dashFlow 1.4s linear infinite;
+}
+.fan-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spinSlow 5s linear infinite;
+}
+.lake-shimmer { animation: shimmer 5s ease-in-out infinite; }
+.lake-shimmer-b { animation: shimmer 6.5s ease-in-out 1.2s infinite; }
+.live-dot { animation: blinkDot 2s ease-in-out infinite; }
+.bob { animation: bob 3.4s ease-in-out infinite; }
+
+.ticker-track {
+  width: max-content;
+  animation: tickerMove 42s linear infinite;
+}
+.ticker-mask:hover .ticker-track { animation-play-state: paused; }
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal.is-in { opacity: 1; transform: translateY(0); }
+
+.plot-rect { transition: fill-opacity 0.5s ease, stroke-width 0.2s ease, filter 0.2s ease; }
+.plot-group { cursor: pointer; outline: none; }
+.plot-group:focus-visible .plot-border { stroke: #eef4e8; stroke-width: 2.5; }
+
+.card-surface {
+  background: linear-gradient(180deg, rgba(24, 35, 27, 0.92), rgba(15, 22, 17, 0.96));
+  border: 1px solid rgba(58, 81, 64, 0.55);
+  box-shadow: 0 1px 0 rgba(238, 244, 232, 0.04) inset, 0 18px 40px -24px rgba(0, 0, 0, 0.7);
+}
+
+.chip-btn { transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+.chip-btn:hover { transform: translateY(-1px); }
+.chip-btn:active { transform: translateY(0); }
+
+.row-hover { transition: background-color 0.18s ease, transform 0.18s ease; }
+.row-hover:hover { transform: translateX(3px); }

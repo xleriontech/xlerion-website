@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "IBM Plex Sans", sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+  --color-bg0: #0b110d;
+  --color-bg1: #0f1712;
+  --color-panel: #121b15;
+  --color-panel2: #16211a;
+  --color-raise: #1c2a20;
+  --color-line: #263528;
+  --color-ink: #e9f0e4;
+  --color-mut: #94a795;
+  --color-faint: #5f7361;
+  --color-volt: #f0b545;
+  --color-aqua: #58c6e4;
+  --color-bio: #a9d651;
+  --color-ember: #e87255;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg0);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(240, 181, 69, 0.32);
+  color: #f4f8ef;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2c3d2f transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #2c3d2f;
+  border-radius: 8px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------- panel surfaces ------- */
+.panel {
+  background: linear-gradient(180deg, #141e17 0%, #101811 100%);
+  border: 1px solid rgba(64, 88, 68, 0.35);
+  border-radius: 12px;
+  box-shadow:
+    0 1px 0 rgba(233, 240, 228, 0.04) inset,
+    0 18px 40px -24px rgba(0, 0, 0, 0.7);
+}
+
+.panel-flat {
+  background: rgba(15, 23, 17, 0.72);
+  border: 1px solid rgba(64, 88, 68, 0.3);
+  border-radius: 10px;
+}
+
+/* ------- scroll reveal ------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.reveal-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s ease,
+    transform 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ------- animations ------- */
+@keyframes livePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(169, 214, 81, 0.55);
+  }
+  55% {
+    box-shadow: 0 0 0 7px rgba(169, 214, 81, 0);
+  }
+}
+.live-dot {
+  animation: livePulse 2s ease-out infinite;
+}
+
+@keyframes dashMove {
+  to {
+    stroke-dashoffset: -64;
+  }
+}
+.route-anim {
+  stroke-dasharray: 5 11;
+  animation: dashMove 2.4s linear infinite;
+}
+
+@keyframes selPulse {
+  0%,
+  100% {
+    stroke-opacity: 0.95;
+  }
+  50% {
+    stroke-opacity: 0.35;
+  }
+}
+.sel-ring {
+  animation: selPulse 1.9s ease-in-out infinite;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.detail-anim {
+  animation: fadeSlide 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.bar-grow {
+  transform-origin: left center;
+  animation: barGrow 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes tankGlow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+.tank-glow {
+  animation: tankGlow 2.6s ease-in-out infinite;
+}
+
+/* metric bar width transitions */
+.meter {
+  transition: width 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}

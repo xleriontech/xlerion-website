@@ -1,15 +1,39 @@
 import React from 'react';
-import { BIO, Bar, Bullets, Card, Chip, DocSection, Kpi, Note, Sub } from './ui';
+import { BIO, Bar, Bullets, Card, Chip, DataTable, DocSection, Field, Kpi, Note, Sub } from './ui';
 import { XI, XIBadge } from './icons';
 
 export function ResumenEjecutivo() {
   const pilares = [
-    { t: 'Sincronización Confiable', d: 'Cero overbooking. Transparencia total. Nuestra IA verifica disponibilidad en Booking, Airbnb e iCal antes de cobrar.', i: 'shield' },
+    { t: 'Sincronización Confiable', d: 'Cero overbooking. Transparencia total. La IA verifica disponibilidad en Booking, Airbnb e iCal antes de cobrar.', i: 'shield' },
     { t: 'Regeneración', d: '1 reserva = 1 árbol. Cada transacción genera impacto ambiental positivo medible y verificable.', i: 'leaf' },
     { t: 'Innovación Pragmática', d: 'Tecnología compleja (Edge Computing / IA) con una experiencia de usuario simple e intuitiva.', i: 'rocket' },
   ];
+  const arquitectura = [
+    ['Biohostel (Casa Principal)', '~400 m² construidos', 'Centro de operaciones: captación de agua, paneles solares (15 kW), huerta orgánica (500 m²), biodigestor, áreas comunes.'],
+    ['2 Microhostales por Biohostel', '~200 m² c/u', 'Unidades de alquiler para turismo de media/larga estancia. Ingresos estimados: $1.200–1.800 USD/mes por unidad.'],
+    ['Lote base', '800 m² por plot', '4 plots piloto (3.200 m² total). Áreas comunes: senderos, zonas verdes, coworking, fogata (~200 m² libres).'],
+    ['Modelo Terravista (demo)', '8 lotes · 4 secciones/lote', 'Cada sección: 1 Biohostel + 2 Microhostales. Los microhostales aportan agua, residuos y dinero al Biohostel.'],
+  ];
+  const ecosistema = [
+    ['IoT inteligente', 'Sensores de energía, agua, reciclaje, cámaras HD con IA, clima y luces Zigbee. Capa edge (Cloudflare Workers), API REST, PostgreSQL, reglas IoT y cifrado E2E AES-256. Vista privada por propietario y vista pública agregada/anonimizada.'],
+    ['Blockchain y transparencia', 'Registro en Polygon para transacciones críticas: dividendos, impuestos verificados DIAN, reinversión en lotes y quema de BioCoin. Gobernanza DAO (1 BIO = 1 voto) y liquidez secundaria.'],
+    ['El Flecho (Marketplace)', 'Marketplace local verificado por vereda/municipio: alimentación, oficios, artesanías, experiencias, transporte, salud/bienestar. Comisión baja (5–8%) y pagos BioCoin o fiat.'],
+    ['BioCoin (BIO)', 'Token ERC-20 en Polygon. Supply total 100.000.000 BIO, circulante inicial 10.000.000 (10%), quema 2% por transacción. Distribución: 40% respaldo inmobiliario, 20% comunidad/airdrops, 15% El Flecho, 15% equipo/desarrollo, 10% reserva de estabilidad.'],
+    ['BioQuest (Gamificación)', 'Gamificación ecológica: 1.280 especies catalogadas, rareza (común/rara/épica/legendaria), BioDex, misiones, recompensas BIO, NFTs de especies legendarias e IoT de biodiversidad.'],
+  ];
   return (
-    <DocSection id="resumen" cap="Capítulo 01" title="Resumen Ejecutivo" lead="Visión, misión y valores del ecosistema Biohostels. Documento Maestro consolidado · Noviembre 2026.">
+    <DocSection id="resumen" cap="Capítulo 01" title="Resumen Ejecutivo" lead="Biohostels es un ecosistema de ecoturismo regenerativo que integra alojamiento sostenible, inversión inmobiliaria, operación IoT, transparencia blockchain y economía local. Este resumen describe el proyecto, su modelo y sus componentes principales.">
+      <Sub iconName="xlerion" title="¿Qué es Biohostels?">
+        <Card>
+          <p className="text-sm text-gray-300 leading-relaxed">
+            <strong className="text-white">Biohostels</strong> es una plataforma integral de ecoturismo regenerativo en Colombia. Combina <strong className="text-white">inversión inmobiliaria fraccionada</strong> en lotes de 800 m², <strong className="text-white">gestión inteligente IoT</strong> de recursos naturales, <strong className="text-white">transparencia blockchain</strong>, un marketplace comunitario llamado <strong className="text-white">“El Flecho”</strong> y una criptomoneda ecosistémica (<strong className="text-white">BioCoin</strong>) con utilidad dentro del ecosistema.
+          </p>
+          <p className="text-sm text-gray-300 leading-relaxed mt-3">
+            Cada Biohostel (casa principal) contiene 2 Microhostales para alquiler, generando ingresos recurrentes mientras mantiene autosuficiencia energética, hídrica y alimentaria. La visión de largo plazo es escalar a <strong className="text-white">32 Biohostels</strong> (uno por departamento), con economía circular local y trazabilidad pública de la operación comunitaria.
+          </p>
+        </Card>
+      </Sub>
+
       <div className="grid sm:grid-cols-3 gap-4">
         {pilares.map((p) => (
           <Card key={p.t}>
@@ -19,6 +43,7 @@ export function ResumenEjecutivo() {
           </Card>
         ))}
       </div>
+
       <div className="grid md:grid-cols-2 gap-4">
         <Card tone="teal">
           <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#00C9A7]">Misión</div>
@@ -29,12 +54,62 @@ export function ResumenEjecutivo() {
           <p className="mt-2 text-sm text-gray-300 leading-relaxed">Ser la plataforma líder de ecoturismo regenerativo en Latinoamérica, integrando inversión inmobiliaria fraccionada, economía circular local y una criptomoneda ecosistémica (BioCoin) respaldada por activos reales.</p>
         </Card>
       </div>
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <Kpi value="32" label="Departamentos" />
-        <Kpi value="12" label="Pestañas Maestras" />
-        <Kpi value="3,840" label="Registros Totales" />
-        <Kpi value="4" label="Biohostels Piloto" />
-      </div>
+
+      <Sub iconName="building" title="Arquitectura física y modelo operativo">
+        <DataTable head={['Componente', 'Escala / dato', 'Detalle']} rows={arquitectura} />
+        <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <Field label="Agua lluvia" value="50.000 L/año" color={BIO.info} />
+          <Field label="Energía solar" value="15 kW" color={BIO.accent} />
+          <Field label="Huerta orgánica" value="500 m²" color={BIO.teal} />
+          <Field label="Impacto" value="1 reserva = 1 árbol" color={BIO.teal} />
+        </div>
+      </Sub>
+
+      <Sub iconName="tool" title="Componentes del ecosistema">
+        <div className="space-y-3">
+          {ecosistema.map(([t, d]) => (
+            <Card key={t} className="flex flex-col sm:flex-row sm:items-start gap-2">
+              <div className="sm:w-56 shrink-0"><h4 className="font-semibold text-white">{t}</h4></div>
+              <p className="text-sm text-gray-400 leading-relaxed">{d}</p>
+            </Card>
+          ))}
+        </div>
+      </Sub>
+
+      <Sub iconName="money" title="Modelo de inversión y proyección (referencia documental)">
+        <div className="grid md:grid-cols-2 gap-4 mb-4">
+          <Card tone="teal">
+            <h4 className="font-semibold text-white">Propiedad Fraccionada</h4>
+            <div className="mt-3"><Bullets items={['✓ Inversión: $80–120M COP por Biohostel (800 m²)', '✓ Retorno: $2.400–3.600 USD/mes por 2 Microhostales', '✓ Plusvalía: 8–12% anual · Payback: 3–4 años', '✓ Uso personal rotativo (6 semanas/año)']} /></div>
+          </Card>
+          <Card tone="accent">
+            <h4 className="font-semibold text-white">Fideicomiso Inmobiliario</h4>
+            <div className="mt-3"><Bullets items={['✓ Inversión mínima: $5–10M COP', '✓ Dividendos proyectados: 10–13% anual', '✓ Liquidez alta (mercado secundario)', '✓ Gestión profesional, supervisión SFC']} /></div>
+          </Card>
+        </div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <Kpi value="$400M" label="Inversión inicial" hint="COP · 4 Biohostels piloto" />
+          <Kpi value="37.5%" label="ROI Año 1" hint="Proyección" color={BIO.accent} />
+          <Kpi value="$750M" label="Valor Año 5" hint="COP · proyección" />
+          <Kpi value="10-13%" label="Dividendo anual" hint="Rango proyectado" color={BIO.accent} />
+        </div>
+        <div className="mt-3">
+          <Note title="Nota:">Las cifras financieras son proyecciones de los documentos fuente y no constituyen promesa de rentabilidad. Requieren validación legal, técnica y comercial antes de ejecutar inversión.</Note>
+        </div>
+      </Sub>
+
+      <Sub iconName="chart" title="Indicadores y alcance del proyecto">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <Kpi value="32" label="Departamentos" hint="Cobertura objetivo" />
+          <Kpi value="12" label="Pestañas Maestras" hint="Libro Maestro" />
+          <Kpi value="3,840" label="Registros Totales" hint="320 por pestaña" />
+          <Kpi value="4" label="Biohostels Piloto" hint="Fase inicial" />
+          <Kpi value="100M" label="BioCoin Supply" hint="ERC-20 Polygon" />
+          <Kpi value="1,280" label="Especies BioQuest" hint="Catálogo objetivo" />
+          <Kpi value="5-8%" label="Comisión El Flecho" hint="vs 15-30% tradicional" />
+          <Kpi value="NTC 6503" label="Sellos BIO" hint="Certificación ambiental" />
+        </div>
+      </Sub>
     </DocSection>
   );
 }
