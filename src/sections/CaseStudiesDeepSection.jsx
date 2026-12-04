@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AlertCircle, ArrowUpRight, Cpu, TrendingUp, Zap } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { SectionHeader } from '../components/ui';
+import { AutoTerms } from '../components/Term';
 
 const COPY = {
   es: {
@@ -272,14 +273,14 @@ export default function CaseStudiesDeepSection({ onOpenCase }) {
       </div>
 
       {cases.length === 0 ? (
-        <p className="font-mono text-sm text-gray-500">{c.empty}</p>
+        <p className="font-mono text-sm text-gray-500">{<AutoTerms text={c.empty} />}</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {cases.map((item, index) => (
             <article
               key={item.id}
               data-reveal
-              className={`stagger-${index + 1} group relative flex flex-col bg-white/[0.02] border border-white/10 rounded-2xl overflow-hidden backdrop-blur-sm card-hover`}
+              className={`stagger-${index + 1} group relative flex flex-col bg-white/[0.02] border border-white/[0.12] rounded-2xl overflow-hidden backdrop-blur-sm card-hover`}
             >
               <div className="relative h-48 overflow-hidden border-b border-white/[0.08]">
                 <img
@@ -289,10 +290,10 @@ export default function CaseStudiesDeepSection({ onOpenCase }) {
                   className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a12]/85 via-transparent to-transparent pointer-events-none" />
-                <span className="absolute top-3 left-3 px-3 py-1 rounded bg-black/70 border border-[#00e9fa]/20 font-mono text-[9px] uppercase tracking-[0.2em] text-[#00e9fa] backdrop-blur-sm">
+                <span className="absolute top-3 left-3 px-3 py-1 rounded bg-void/70 border border-[#00e9fa]/20 font-mono text-[9px] uppercase tracking-[0.2em] text-[#00e9fa] backdrop-blur-sm">
                   {item.industryLabel}
                 </span>
-                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2 py-1 rounded bg-black/70 border border-emerald-400/20 text-[10px] font-mono text-emerald-400 backdrop-blur-sm">
+                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2 py-1 rounded bg-void/70 border border-emerald-400/20 text-[10px] font-mono text-emerald-400 backdrop-blur-sm">
                   <Zap size={11} /> {item.roiTimeline}
                 </span>
               </div>
@@ -306,17 +307,17 @@ export default function CaseStudiesDeepSection({ onOpenCase }) {
                 </div>
                 <div className="mt-4 flex-1 flex flex-col">
                   <div className="h-[2px] w-10 bg-[#00e9fa] mb-4" />
-                  <h3 className="text-lg font-semibold mb-3">{item.title}</h3>
-                  <p className="text-gray-400 text-sm leading-relaxed flex-1">{item.tagline}</p>
+                  <h3 className="text-lg font-semibold mb-3">{<AutoTerms text={item.title} />}</h3>
+                  <p className="text-gray-400 text-sm leading-relaxed flex-1">{<AutoTerms text={item.tagline} />}</p>
                   <ul className="mt-4 space-y-2 text-[11px] text-gray-300">
                     {item.metrics.map((metric, i) => (
                       <li key={i} className="flex items-start gap-2">
                         <span className="mt-1 h-1.5 w-1.5 rounded-full bg-[#00e9fa]"></span>
-                        <span><strong>{metric.value}</strong> {metric.label}</span>
+                        <span><strong>{<AutoTerms text={metric.value} />}</strong> {metric.label}</span>
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-4 rounded-2xl border border-[#00e9fa]/15 bg-black/40 px-3 py-3 text-[10px] text-gray-300">
+                  <div className="mt-4 rounded-2xl border border-[#00e9fa]/15 bg-void/40 px-3 py-3 text-[10px] text-gray-300">
                     <p className="text-[9px] uppercase tracking-[0.2em] text-gray-500">Stack Tecnológico</p>
                     <p className="mt-2 text-white text-[11px]">{item.techStack.join(' • ')}</p>
                   </div>

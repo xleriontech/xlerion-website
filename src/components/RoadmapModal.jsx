@@ -68,7 +68,7 @@ export default function RoadmapModal({ serviceId, serviceName, subserviceId, par
     const renderSprint = (sprint, index) => {
         const lang = language === 'es' ? 'es' : 'en';
         return (
-            <div key={index} className="bg-black/40 border border-[#00e9fa]/30 rounded-lg p-4 hover:border-[#00e9fa] transition-all">
+            <div key={index} className="bg-void/40 border border-[#00e9fa]/30 rounded-lg p-4 hover:border-[#00e9fa] transition-all">
                 <div className="flex justify-between items-start mb-3">
                     <div>
                         <h4 className="text-lg font-bold text-[#00e9fa]">{sprint.name[lang]}</h4>
@@ -95,7 +95,7 @@ export default function RoadmapModal({ serviceId, serviceName, subserviceId, par
                         <p className="text-xs text-gray-500 uppercase font-semibold mb-2">{t('roadmap_roles')}</p>
                         <div className="flex flex-wrap gap-2">
                             {sprint.roles.map((role, i) => (
-                                <span key={i} className="text-xs bg-gray-800 text-gray-300 px-2 py-1 rounded">
+                                <span key={i} className="text-xs bg-graphite text-gray-300 px-2 py-1 rounded">
                                     {role}
                                 </span>
                             ))}
@@ -124,10 +124,10 @@ export default function RoadmapModal({ serviceId, serviceName, subserviceId, par
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-6">
-            <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} />
-            <div className="relative max-w-6xl w-full max-h-[90vh] overflow-auto bg-gradient-to-br from-black via-gray-900 to-black border-2 border-[#00e9fa] rounded-xl shadow-2xl">
+            <div className="absolute inset-0 bg-void/80 backdrop-blur-sm" onClick={onClose} />
+            <div className="relative max-w-6xl w-full max-h-[90vh] overflow-auto bg-gradient-to-br from-void via-coal to-void border-2 border-[#00e9fa] rounded-xl shadow-2xl">
                 {/* Header */}
-                <div className="sticky top-0 z-10 bg-black/90 backdrop-blur-md border-b border-[#00e9fa]/30 p-6">
+                <div className="sticky top-0 z-10 bg-void/90 backdrop-blur-md border-b border-[#00e9fa]/30 p-6">
                     <div className="flex items-start justify-between">
                         <div className="flex-1">
                             <h3 className="text-3xl font-bold text-[#00e9fa] mb-2">
@@ -138,7 +138,7 @@ export default function RoadmapModal({ serviceId, serviceName, subserviceId, par
                         <button
                             onClick={onClose}
                             className="ml-4 text-gray-400 hover:text-white text-2xl transition-colors"
-                            aria-label="Close"
+                            aria-label={lang === 'en' ? 'Close' : 'Cerrar'}
                         >
                             ✕
                         </button>
@@ -151,7 +151,7 @@ export default function RoadmapModal({ serviceId, serviceName, subserviceId, par
                             <select
                                 value={selectedSubservice}
                                 onChange={(e) => setSelectedSubservice(e.target.value)}
-                                className="w-full md:w-auto px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white focus:border-[#00e9fa] focus:outline-none"
+                                className="w-full md:w-auto px-4 py-2 bg-graphite border border-gray-700 rounded-lg text-white focus:border-[#00e9fa] focus:outline-none"
                             >
                                 {availableSubservices.map(sub => (
                                     <option key={sub.id} value={sub.id}>
@@ -182,26 +182,26 @@ export default function RoadmapModal({ serviceId, serviceName, subserviceId, par
                         <div className="space-y-6">
                             {/* Summary Stats */}
                             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                                <div className="bg-black/40 border border-gray-700 rounded-lg p-4 text-center">
+                                <div className="bg-void/40 border border-gray-700 rounded-lg p-4 text-center">
                                     <p className="text-3xl font-bold text-[#00e9fa]">{roadmapData.total_sprints}</p>
                                     <p className="text-sm text-gray-400">{t('roadmap_total_sprints')}</p>
                                 </div>
-                                <div className="bg-black/40 border border-gray-700 rounded-lg p-4 text-center">
+                                <div className="bg-void/40 border border-gray-700 rounded-lg p-4 text-center">
                                     <p className="text-3xl font-bold text-[#00e9fa]">{roadmapData.total_weeks}</p>
                                     <p className="text-sm text-gray-400">{t('roadmap_total_weeks')}</p>
                                 </div>
-                                <div className="bg-black/40 border border-gray-700 rounded-lg p-4 text-center">
+                                <div className="bg-void/40 border border-gray-700 rounded-lg p-4 text-center">
                                     <p className="text-3xl font-bold text-[#00e9fa]">{roadmapData.team.length}</p>
                                     <p className="text-sm text-gray-400">{t('roadmap_team_members')}</p>
                                 </div>
-                                <div className="bg-black/40 border border-gray-700 rounded-lg p-4 text-center">
+                                <div className="bg-void/40 border border-gray-700 rounded-lg p-4 text-center">
                                     <p className="text-3xl font-bold text-[#00e9fa]">{roadmapData.milestones.length}</p>
                                     <p className="text-sm text-gray-400">{t('roadmap_milestones')}</p>
                                 </div>
                             </div>
 
                             {/* Team composition */}
-                            <div className="bg-black/40 border border-gray-700 rounded-lg p-4">
+                            <div className="bg-void/40 border border-gray-700 rounded-lg p-4">
                                 <h4 className="text-lg font-bold text-[#00e9fa] mb-3">👥 {t('roadmap_recommended_team')}</h4>
                                 <div className="flex flex-wrap gap-2">
                                     {roadmapData.team.map((member, i) => (
@@ -241,7 +241,7 @@ export default function RoadmapModal({ serviceId, serviceName, subserviceId, par
 
                             {/* Calibration projects */}
                             {roadmapData.calibration_projects && roadmapData.calibration_projects.length > 0 && (
-                                <div className="bg-black/40 border border-gray-700 rounded-lg p-4">
+                                <div className="bg-void/40 border border-gray-700 rounded-lg p-4">
                                     <h4 className="text-lg font-bold text-[#00e9fa] mb-3">🎯 {t('roadmap_calibration_projects')}</h4>
                                     <ul className="list-disc list-inside text-sm text-gray-300 space-y-1">
                                         {roadmapData.calibration_projects.map((project, i) => (

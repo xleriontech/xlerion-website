@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { SectionHeader } from '../components/ui';
+import { AutoTerms } from '../components/Term';
 
 const COPY = {
   es: {
@@ -129,12 +130,12 @@ export default function TechStackSecuritySection({ onOpenPoC }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mt-12">
         {/* Columna 1: Arquitectura por Capas */}
-        <div data-reveal className="stagger-1 relative bg-white/[0.02] border border-white/10 rounded-2xl p-6 md:p-8 card-hover">
+        <div data-reveal className="stagger-1 relative bg-white/[0.02] border border-white/[0.12] rounded-2xl p-6 md:p-8 card-hover">
           <div className="flex items-center gap-3 mb-6">
             <span className="w-10 h-10 rounded-lg bg-[#00e9fa]/[0.06] border border-[#00e9fa]/20 flex items-center justify-center shrink-0">
               <Layers size={18} className="text-[#00e9fa]" />
             </span>
-            <h3 className="text-lg font-semibold text-white">{c.archTitle}</h3>
+            <h3 className="text-lg font-semibold text-white"><AutoTerms text={c.archTitle} /></h3>
           </div>
 
           <div className="space-y-4">
@@ -149,8 +150,8 @@ export default function TechStackSecuritySection({ onOpenPoC }) {
                     <Icon size={15} className="text-[#00e9fa]" />
                   </span>
                   <div>
-                    <span className="block text-sm font-semibold text-white">{item.title}</span>
-                    <span className="block text-xs text-gray-400 leading-relaxed mt-0.5">{item.desc}</span>
+                    <span className="block text-sm font-semibold text-white"><AutoTerms text={item.title} /></span>
+                    <span className="block text-xs text-gray-400 leading-relaxed mt-0.5"><AutoTerms text={item.desc} /></span>
                   </div>
                 </div>
               );
@@ -159,12 +160,12 @@ export default function TechStackSecuritySection({ onOpenPoC }) {
         </div>
 
         {/* Columna 2: Seguridad y Cumplimiento */}
-        <div data-reveal className="stagger-2 relative bg-white/[0.02] border border-white/10 rounded-2xl p-6 md:p-8 card-hover">
+        <div data-reveal className="stagger-2 relative bg-white/[0.02] border border-white/[0.12] rounded-2xl p-6 md:p-8 card-hover">
           <div className="flex items-center gap-3 mb-6">
             <span className="w-10 h-10 rounded-lg bg-[#00e9fa]/[0.06] border border-[#00e9fa]/20 flex items-center justify-center shrink-0">
               <ShieldCheck size={18} className="text-[#00e9fa]" />
             </span>
-            <h3 className="text-lg font-semibold text-white">{c.secTitle}</h3>
+            <h3 className="text-lg font-semibold text-white"><AutoTerms text={c.secTitle} /></h3>
           </div>
 
           <div className="space-y-4">
@@ -179,8 +180,8 @@ export default function TechStackSecuritySection({ onOpenPoC }) {
                     <Icon size={15} className="text-[#00e9fa]" />
                   </span>
                   <div>
-                    <span className="block text-sm font-semibold text-white">{item.title}</span>
-                    <span className="block text-xs text-gray-400 leading-relaxed mt-0.5">{item.desc}</span>
+                    <span className="block text-sm font-semibold text-white"><AutoTerms text={item.title} /></span>
+                    <span className="block text-xs text-gray-400 leading-relaxed mt-0.5"><AutoTerms text={item.desc} /></span>
                   </div>
                 </div>
               );

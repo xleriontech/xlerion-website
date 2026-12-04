@@ -115,7 +115,7 @@ export default function ThreeJSIntersectionPage() {
     }, []);
 
     return (
-        <div className="w-full h-screen overflow-hidden">
+        <div className="w-full h-svh overflow-hidden">
             <ThreeJSIntersection />
         </div>
     );

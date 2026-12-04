@@ -1,8 +1,10 @@
 import React from 'react';
+import { useLanguage } from '../../context/LanguageContext';
 import { BIO, Bar, Bullets, Card, Chip, DataTable, DocSection, Field, Kpi, Note, Step, Sub } from './ui';
 import { XI, XIBadge } from './icons';
 
 export function PlanMaestroWhy() {
+  const { lang } = useLanguage();
   const fallas = [
     ['Comisiones extractivas', 'Plataformas como Airbnb y Booking capturan entre el 15% y el 25% de comisión bruta sobre cada reserva, drenando el flujo de caja de los alojamientos rurales y urbanos independientes.'],
     ['Ausencia de verificación ecológica', 'Las OTAs tradicionales carecen de auditorías ambientales en campo. Etiquetan propiedades como "ecológicas" mediante simple autodeclaración, promoviendo el greenwashing sin comprobar estándares reales.'],
@@ -17,6 +19,7 @@ export function PlanMaestroWhy() {
   return (
     <DocSection id="pm-why" cap="Capítulo 16" title="Plan Maestro 5W · WHY (Por Qué)" lead="Propósito, diagnóstico y tesis de valor de BIOHOSTELS® S.A.S., según el Plan Maestro y Estructura 5W.">
       <Note title="Fuente:">BIOHOSTELS® S.A.S. - Plan Maestro y Estructura 5W (Documento Oficial de Planificación y Valoración Accionarial). Metodología Why, Who, Where, What, When &amp; How.</Note>
+      <Note title="Ajuste según Realidad Proyecto Biohostels.pdf (anexo):">El plan maestro conserva la visión; el diagnóstico CFA anexo ajusta ejecución: valuación realista $1,5M–$3M USD pre-money, ronda semilla $150k–$300k por 10%–15%, $0 caja actual, 80% plataforma Xlerion, terreno $120M COP ilíquido. Priorizar formalización, JV glamping para flujo de caja, B2B SaaS/Red Gold 10 y cumplimiento regulatorio (evitar captación no autorizada).</Note>
       <Sub iconName="alert" title="Fallas críticas del modelo tradicional de intermediación">
         <div className="grid md:grid-cols-2 gap-3">
           {fallas.map(([t, d]) => (
@@ -37,15 +40,16 @@ export function PlanMaestroWhy() {
 }
 
 export function PlanMaestroWho() {
+  const { lang } = useLanguage();
   const capTable = [
     ['Nazareth Luna', 'Idea, conceptualización, Master Plan y desarrollo de negocio', '$830.000.000', '25,0%'],
-    ['XLERION (Miguel Rodríguez)', 'Arquitectura de software, backend/frontend, RAG e ingeniería limpia', '$830.000.000', '25,0%'],
+    ['XLERION (Miguel Rodríguez & Juliette González Torres)', 'Arquitectura de software, backend/frontend, RAG, ingeniería limpia y estrategia de negocio', '$830.000.000', '25,0%'],
     ['Rodrigo Peláez (Rod Pel)', 'Aporte activo inmobiliario (Predio Tropical Biohostel Nocaima)', '$840.000.000', '25,0%'],
     ['Ángel Inversor', 'Inyección de capital líquido en efectivo ($225M predio + $400M trabajo)', '$625.000.000', '25,0%'],
   ];
   const equipo = [
     ['Nazareth Luna', 'Dirección Operativa y Master Plan', 'Líder conceptual y gestora de la tracción en campo a través del laboratorio vivo Tropical Biohostel Nocaima.'],
-    ['XLERION / Miguel Rodríguez', 'Dirección de Tecnología e Ingeniería', 'Creador de la infraestructura de datos relacional RAG (Libro Maestro), backend transaccional Wava/Bre-B y diseño de ingeniería de los 22 Sellos BIO.'],
+    ['XLERION / Miguel Rodríguez & Juliette González Torres', 'Dirección de Tecnología, Ingeniería y Estrategia', 'Infraestructura de datos relacional RAG (Libro Maestro), backend transaccional Wava/Bre-B, ingeniería limpia de la plataforma y estrategia de negocio.'],
     ['Rodrigo Peláez', 'Dirección de Expansión Inmobiliaria', 'Especialista en estructuración de activos turísticos sostenibles y desarrollo del predio fundador en Cundinamarca.'],
     ['Ángel Inversionista', 'Socio Semilla', 'Aporta los $625M COP líquidos para la adquisición del 50% del predio Nocaima ($225M) y los $400M COP necesarios para la ejecución del plan a 9 meses.'],
   ];
@@ -85,6 +89,7 @@ export function PlanMaestroWho() {
 }
 
 export function PlanMaestroWhere() {
+  const { lang } = useLanguage();
   const mapeo = [
     ['1.024 Biohostels Rurales', '32 hospedajes veredales de mínimo impacto por departamento.'],
     ['320 Hostales Urbanos Cool', '10 hospedajes de diseño y cultura sostenible por capital departamental.'],
@@ -131,6 +136,7 @@ export function PlanMaestroWhere() {
 }
 
 export function PlanMaestroWhat() {
+  const { lang } = useLanguage();
   const ejes = [
     ['Eje Ambiental', 'Soberanía fotovoltaica aislada, captura hídrica por gravedad, plantas PTAR microbiológicas (cero vertimiento crudo), política 5Rs y protección de polinizadores nativos.'],
     ['Eje Económico', 'Mínimo 80% de proveeduría de dotación veredal y 70% de contratación de personal local.'],
@@ -154,7 +160,7 @@ export function PlanMaestroWhat() {
         </Card>
       </Sub>
       <Sub iconName="shield" title="Los 22 Sellos BIO (Norma NTC 6503)">
-        <p className="text-sm text-gray-400 mb-4">Matriz rígida de certificación auditada por la ingeniería de Miguel Rodríguez bajo la Norma Técnica Colombiana NTC 6503.</p>
+        <p className="text-sm text-gray-400 mb-4">Matriz rígida de certificación auditada por la ingeniería de Miguel Rodríguez y el equipo Xlerion (Juliette González Torres, estrategia) bajo la Norma Técnica Colombiana NTC 6503.</p>
         <div className="grid md:grid-cols-3 gap-3">
           {ejes.map(([t, d]) => (
             <Card key={t}><h4 className="font-semibold text-white">{t}</h4><p className="mt-2 text-sm text-gray-400 leading-relaxed">{d}</p></Card>
@@ -191,6 +197,7 @@ export function PlanMaestroWhat() {
 }
 
 export function PlanMaestroWhen() {
+  const { lang } = useLanguage();
   const fases = [
     ['Fase 0 (Meses 1-9)', 'Lanzamiento Piloto Gold 64, App y Montaje Candelaria', 'Inyección Ángel: $625M COP ($400M ejec. 9 meses)', '$2.500M COP ($0,60 USD/acción)'],
     ['Fase 1 (Meses 9-12)', 'Compra Casa Candelaria ($2.400M COP) y 1er Biovillage', 'Venta 1% (25.000 acc. a 2.500 socios / $750k USD)', '$24.000.000 USD ($9.60 USD/acción)'],
@@ -219,6 +226,7 @@ export function PlanMaestroWhen() {
 }
 
 export function PlanMaestroHow() {
+  const { lang } = useLanguage();
   const presupuesto = [
     ['Compensación exclusividad XLERION ($50M) y Rod Pel ($50M) por 9 meses de lanzamiento', '$100.000.000', '25,0%'],
     ['Desarrollo e ingeniería de la 1ª unidad del proyecto Biovillage', '$50.000.000', '12,5%'],
@@ -266,9 +274,10 @@ export function PlanMaestroHow() {
 }
 
 export function EstructuraSocietariaGobernanza() {
+  const { lang } = useLanguage();
   const capTable = [
     ['Nazareth Luna', '25,0%', '750.000', 'Idea original, conceptualización, modelo de negocio, Master Plan y dirección del piloto operativo en Tropical Biohostel (Nocaima).'],
-    ['Miguel Rodríguez / XLERION', '25,0%', '750.000', 'Diseño, arquitectura de datos del Libro Maestro (8 bloques y >10.000 registros), software, integración fintech (Wava + Bre-B) y Smart Contracts.'],
+    ['Miguel Rodríguez & Juliette González Torres / XLERION', '25,0%', '750.000', 'Diseño, arquitectura de datos del Libro Maestro (8 bloques y >10.000 registros), software, integración fintech (Wava + Bre-B), Smart Contracts y estrategia de negocio.'],
     ['Rodrigo Peláez / PRAKTIKAL', '25,0%', '750.000', 'Fracción del predio en Nocaima junto con la gestión comercial y estructuración de alianzas de expansión.'],
     ['Ángel Inversionista', '25,0%', '750.000', 'Capital líquido fresco en efectivo ($225M–$250M COP para consolidar el 100% de la propiedad del predio en Nocaima y $400M–$500M COP en capital de trabajo a 9 meses).'],
   ];

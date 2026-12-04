@@ -322,7 +322,7 @@ export default function AIDetectionDemo() {
                         <select
                             value={model}
                             onChange={(e) => setModel(e.target.value)}
-                            className="w-full bg-black/50 border border-white/10 text-white px-3 py-2 rounded text-sm"
+                            className="w-full bg-void/50 border border-white/[0.12] text-white px-3 py-2 rounded text-sm"
                             disabled={isProcessing}
                         >
                             <option value="coffee-pest-v1">Coffee Pest Detector v1</option>
@@ -354,7 +354,7 @@ export default function AIDetectionDemo() {
                         <select
                             value={demoMode}
                             onChange={(e) => setDemoMode(e.target.value)}
-                            className="w-full bg-black/50 border border-white/10 text-white px-3 py-2 rounded text-sm"
+                            className="w-full bg-void/50 border border-white/[0.12] text-white px-3 py-2 rounded text-sm"
                             disabled={isProcessing}
                         >
                             <option value="remote">Inferencia Remota (xlerion.com)</option>
@@ -375,7 +375,7 @@ export default function AIDetectionDemo() {
                     <button
                         onClick={() => fileInputRef.current?.click()}
                         disabled={isProcessing}
-                        className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-white/5 hover:bg-white/10 border border-white/[0.12] text-white rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         <Upload size={18} />
                         <span className="font-mono text-sm">Subir Imagen</span>
@@ -384,7 +384,7 @@ export default function AIDetectionDemo() {
                     <button
                         onClick={handleUseSampleImage}
                         disabled={isProcessing}
-                        className="px-4 py-3 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-mono text-sm"
+                        className="px-4 py-3 bg-white/5 hover:bg-white/10 border border-white/[0.12] text-gray-300 rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-mono text-sm"
                     >
                         Usar Ejemplo
                     </button>
@@ -469,7 +469,7 @@ export default function AIDetectionDemo() {
                             max="35"
                             value={contextData.temperature}
                             onChange={(e) => setContextData({ ...contextData, temperature: parseFloat(e.target.value) })}
-                            className="w-full bg-black/50 border border-white/10 text-white px-3 py-2 rounded text-sm"
+                            className="w-full bg-void/50 border border-white/[0.12] text-white px-3 py-2 rounded text-sm"
                         />
                     </div>
                     <div>
@@ -480,7 +480,7 @@ export default function AIDetectionDemo() {
                             max="100"
                             value={contextData.humidity}
                             onChange={(e) => setContextData({ ...contextData, humidity: parseFloat(e.target.value) })}
-                            className="w-full bg-black/50 border border-white/10 text-white px-3 py-2 rounded text-sm"
+                            className="w-full bg-void/50 border border-white/[0.12] text-white px-3 py-2 rounded text-sm"
                         />
                     </div>
                     <div>
@@ -491,7 +491,7 @@ export default function AIDetectionDemo() {
                             max="2500"
                             value={contextData.altitude}
                             onChange={(e) => setContextData({ ...contextData, altitude: parseFloat(e.target.value) })}
-                            className="w-full bg-black/50 border border-white/10 text-white px-3 py-2 rounded text-sm"
+                            className="w-full bg-void/50 border border-white/[0.12] text-white px-3 py-2 rounded text-sm"
                         />
                     </div>
                     <div>
@@ -499,7 +499,7 @@ export default function AIDetectionDemo() {
                         <select
                             value={contextData.variety}
                             onChange={(e) => setContextData({ ...contextData, variety: e.target.value })}
-                            className="w-full bg-black/50 border border-white/10 text-white px-3 py-2 rounded text-sm"
+                            className="w-full bg-void/50 border border-white/[0.12] text-white px-3 py-2 rounded text-sm"
                         >
                             <option>Castillo</option>
                             <option>Geisha</option>
@@ -513,7 +513,7 @@ export default function AIDetectionDemo() {
                         <select
                             value={contextData.hemisphere}
                             onChange={(e) => setContextData({ ...contextData, hemisphere: e.target.value })}
-                            className="w-full bg-black/50 border border-white/10 text-white px-3 py-2 rounded text-sm"
+                            className="w-full bg-void/50 border border-white/[0.12] text-white px-3 py-2 rounded text-sm"
                         >
                             <option value="NORTHERN_HEMISPHERE">Northern</option>
                             <option value="SOUTHERN_HEMISPHERE">Southern</option>

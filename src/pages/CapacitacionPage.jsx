@@ -16,7 +16,7 @@ export default function CapacitacionPage() {
                     alt="Capacitación Banner"
                     className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black" />
+                <div className="absolute inset-0 bg-gradient-to-b from-void/70 via-void/50 to-void" />
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center px-8">
                         <Users className="text-[#00e9fa] mx-auto mb-4" size={64} />
@@ -35,7 +35,7 @@ export default function CapacitacionPage() {
                 </div>
 
                 <div className="grid md:grid-cols-3 gap-10 mb-16">
-                    <div className="p-8 border border-white/10 bg-white/5 rounded-sm">
+                    <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm">
                         <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3 flex items-center gap-2"><GraduationCap size={18} className="text-[#00e9fa]" /> {t('capacitacion_programs')}</h3>
                         <ul className="space-y-2 text-gray-400 text-sm leading-relaxed">
                             <li>{t('capacitacion_programs_1')}</li>
@@ -43,7 +43,7 @@ export default function CapacitacionPage() {
                             <li>{t('capacitacion_programs_3')}</li>
                         </ul>
                     </div>
-                    <div className="p-8 border border-white/10 bg-white/5 rounded-sm">
+                    <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm">
                         <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3 flex items-center gap-2"><ClipboardList size={18} className="text-[#00e9fa]" /> {t('capacitacion_materials')}</h3>
                         <ul className="space-y-2 text-gray-400 text-sm leading-relaxed">
                             <li>{t('capacitacion_materials_1')}</li>
@@ -51,7 +51,7 @@ export default function CapacitacionPage() {
                             <li>{t('capacitacion_materials_3')}</li>
                         </ul>
                     </div>
-                    <div className="p-8 border border-white/10 bg-white/5 rounded-sm">
+                    <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm">
                         <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3 flex items-center gap-2"><Mic size={18} className="text-[#00e9fa]" /> {t('capacitacion_modalities')}</h3>
                         <ul className="space-y-2 text-gray-400 text-sm leading-relaxed">
                             <li>{t('capacitacion_modalities_1')}</li>

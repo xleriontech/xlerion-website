@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls';
 import { X, Lock, Cpu, FileText, Scale, Globe, ShieldAlert, CheckCircle, Move, Bug, Video, Info, Brain, Circle } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 // Datos de ciudades e intersecciones (heredados del simulador 2D)
 const CITIES_DATA = {
@@ -113,6 +114,7 @@ const getSpawnParamsByLevel = (level) => {
 const _noop = (/* err */) => { /* intentionally empty */ };
 
 export default function ThreeJSIntersection() {
+  const { lang } = useLanguage();
     const mountRef = useRef(null);
     const sceneRef = useRef(null);
     const tickRef = useRef(0);
@@ -4522,22 +4524,22 @@ export default function ThreeJSIntersection() {
     }, []);
 
     return (
-        <div className="relative w-full h-screen bg-black">
+        <div className="relative w-full h-svh bg-void">
             {/* Canvas Three.js */}
             <div ref={mountRef} className="w-full h-full" />
 
             {/* Debug modal (centered) - toggled from top banner button */}
             {showDebugPanel && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center">
-                    <div className="absolute inset-0 bg-black/70" onClick={() => setShowDebugPanel(false)} />
-                    <div className="relative bg-black/95 text-xs text-cyan-100 p-4 rounded-lg border border-cyan-500/30 shadow-2xl w-2/5 max-w-3xl max-h-[75vh] overflow-y-auto">
+                    <div className="absolute inset-0 bg-void/70" onClick={() => setShowDebugPanel(false)} />
+                    <div className="relative bg-void/95 text-xs text-cyan-100 p-4 rounded-lg border border-cyan-500/30 shadow-2xl w-2/5 max-w-3xl max-h-[75vh] overflow-y-auto">
                         <div className="flex items-center justify-between mb-3">
                             <div className="text-sm font-bold text-cyan-300">Debug</div>
                             <button onClick={() => setShowDebugPanel(false)} className="text-cyan-200 hover:text-cyan-100 px-2 py-1">✕</button>
                         </div>
 
                         {/* Vehicle Counting Diagnostic */}
-                        <div className="mb-4 p-3 bg-black/50 border border-yellow-600/50 rounded text-[11px]">
+                        <div className="mb-4 p-3 bg-void/50 border border-yellow-600/50 rounded text-[11px]">
                             <div className="font-bold text-yellow-400 mb-2">📊 DIAGNÓSTICO DE CONTEO DE VEHÍCULOS:</div>
                             <div className="space-y-1 font-mono text-yellow-300">
                                 {['N', 'S', 'E', 'W'].map(dir => {
@@ -4571,17 +4573,17 @@ export default function ThreeJSIntersection() {
             {/* Test runner modal */}
             {showTestModal && (
                 <div className="fixed inset-0 z-[9999] flex items-center justify-center">
-                    <div className="absolute inset-0 bg-black/70" onClick={() => { if (!testRunning) setShowTestModal(false); }} />
-                    <div className="relative bg-black/95 text-sm text-cyan-100 p-6 rounded-lg border border-cyan-500/30 shadow-2xl w-[96%] max-w-[1400px] max-h-[92vh] overflow-y-auto">
+                    <div className="absolute inset-0 bg-void/70" onClick={() => { if (!testRunning) setShowTestModal(false); }} />
+                    <div className="relative bg-void/95 text-sm text-cyan-100 p-6 rounded-lg border border-cyan-500/30 shadow-2xl w-[96%] max-w-[1400px] max-h-[92vh] overflow-y-auto">
                         <div className="flex items-center justify-between mb-3">
                             <div className="text-sm font-bold text-cyan-300">Comparar modos - Pruebas automáticas</div>
                             <button onClick={() => { if (!testRunning) setShowTestModal(false); }} className="text-cyan-200 hover:text-cyan-100 px-2 py-1">✕</button>
                         </div>
                         <div className="mb-3">
                             <label className="text-[12px] text-cyan-300">Duración por modo (segundos)</label>
-                            <input type="number" min={5} max={300} value={testDurationSec} onChange={e => setTestDurationSec(Math.max(5, Math.min(300, Number(e.target.value) || 15)))} className="w-24 ml-2 bg-black/80 border border-cyan-600/30 rounded px-2 py-1 text-cyan-100" />
+                            <input type="number" min={5} max={300} value={testDurationSec} onChange={e => setTestDurationSec(Math.max(5, Math.min(300, Number(e.target.value) || 15)))} className="w-24 ml-2 bg-void/80 border border-cyan-600/30 rounded px-2 py-1 text-cyan-100" />
                             <label className="text-[12px] text-cyan-300 ml-4">Seed por dirección</label>
-                            <input type="number" min={0} max={20} value={testSeedCount} onChange={e => setTestSeedCount(Math.max(0, Math.min(20, Number(e.target.value) || 0)))} className="w-16 ml-2 bg-black/80 border border-cyan-600/30 rounded px-2 py-1 text-cyan-100" />
+                            <input type="number" min={0} max={20} value={testSeedCount} onChange={e => setTestSeedCount(Math.max(0, Math.min(20, Number(e.target.value) || 0)))} className="w-16 ml-2 bg-void/80 border border-cyan-600/30 rounded px-2 py-1 text-cyan-100" />
                         </div>
                         <div className="flex gap-2 items-center">
                             <button disabled={testRunning} onClick={async () => {
@@ -4623,7 +4625,7 @@ export default function ThreeJSIntersection() {
                                         <div className="text-amber-100/90 text-xs leading-relaxed mb-2">
                                             Esta fase establece condiciones iniciales equivalentes para ambos modos, generando tráfico extremo y permitiendo que el sistema se estabilice antes de medir. Esto garantiza que la comparación sea justa y no afectada por condiciones de arranque en frío.
                                         </div>
-                                        <div className="bg-black/40 border border-amber-600/30 rounded px-3 py-2 text-amber-200 text-xs">
+                                        <div className="bg-void/40 border border-amber-600/30 rounded px-3 py-2 text-amber-200 text-xs">
                                             <div className="font-semibold mb-1">Estado actual:</div>
                                             <div className="font-mono">{testInternalStatus.warmup}</div>
                                         </div>
@@ -4633,15 +4635,15 @@ export default function ThreeJSIntersection() {
                         )}
 
                         <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-2 text-[12px]">
-                            <div className="bg-black/70 border border-cyan-700/60 rounded px-3 py-2 text-cyan-100">
+                            <div className="bg-void/70 border border-cyan-700/60 rounded px-3 py-2 text-cyan-100">
                                 <div className="text-cyan-300 font-semibold mb-1">Warm-up</div>
                                 <div className="leading-tight break-words">{testInternalStatus?.warmup || '—'}</div>
                             </div>
-                            <div className="bg-black/70 border border-cyan-700/60 rounded px-3 py-2 text-cyan-100">
+                            <div className="bg-void/70 border border-cyan-700/60 rounded px-3 py-2 text-cyan-100">
                                 <div className="text-cyan-300 font-semibold mb-1">Modo</div>
                                 <div className="leading-tight break-words">{testInternalStatus?.mode || '—'}</div>
                             </div>
-                            <div className="bg-black/70 border border-cyan-700/60 rounded px-3 py-2 text-cyan-100">
+                            <div className="bg-void/70 border border-cyan-700/60 rounded px-3 py-2 text-cyan-100">
                                 <div className="text-cyan-300 font-semibold mb-1">Interno</div>
                                 <div className="leading-tight break-words">{testInternalStatus?.info || '—'}</div>
                             </div>
@@ -4649,7 +4651,7 @@ export default function ThreeJSIntersection() {
                         <div className="mt-3 max-h-80 overflow-y-auto font-mono text-[12px]">
                             {/* Live counters while test runs */}
                             {testRunning && testCurrentMode && (
-                                <div className="mb-2 px-3 py-2 rounded bg-black/70 border border-cyan-700 text-cyan-200">
+                                <div className="mb-2 px-3 py-2 rounded bg-void/70 border border-cyan-700 text-cyan-200">
                                     <div className="flex items-center justify-between text-xs text-cyan-300">
                                         <div>Ejecutando modo: <span className="font-bold text-cyan-100">{testCurrentMode}</span></div>
                                         <div className="font-mono">{testModeProgress}%</div>
@@ -4660,7 +4662,7 @@ export default function ThreeJSIntersection() {
                                 </div>
                             )}
                             {testRunning && (
-                                <div className="mb-2 px-3 py-2 rounded bg-black/70 border border-cyan-700 text-cyan-200">
+                                <div className="mb-2 px-3 py-2 rounded bg-void/70 border border-cyan-700 text-cyan-200">
                                     <div className="text-sm font-bold text-cyan-300 mb-2">📊 Vehículos que SALIERON durante la prueba (acumulado):</div>
                                     <div className="flex gap-6 text-sm">
                                         <div className="flex items-center gap-2">
@@ -4689,7 +4691,7 @@ export default function ThreeJSIntersection() {
                                         </div>
                                     </div>
 
-                                    <div className="mb-3 bg-black/50 border border-cyan-700/40 rounded px-3 py-2 text-xs text-cyan-200">
+                                    <div className="mb-3 bg-void/50 border border-cyan-700/40 rounded px-3 py-2 text-xs text-cyan-200">
                                         <div className="text-cyan-300 font-bold mb-2">📖 Interpretación de las métricas:</div>
                                         <ul className="space-y-1 ml-2">
                                             <li>📤 <strong>Total vehículos que SALIERON:</strong> Cuántos autos lograron cruzar la intersección completa (meta: MÁS ES MEJOR)</li>
@@ -4699,10 +4701,10 @@ export default function ThreeJSIntersection() {
                                     </div>
 
                                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-4" style={{ gridTemplateColumns: '70% 30%' }}>
-                                        <div className="bg-black/80 p-3 rounded text-sm text-cyan-200 relative z-0 overflow-hidden">
+                                        <div className="bg-void/80 p-3 rounded text-sm text-cyan-200 relative z-0 overflow-hidden">
                                             <canvas ref={comparisonCanvasRef} className="w-full" style={{ width: '100%', height: '420px', background: '#071014', display: 'block' }} />
                                         </div>
-                                        <div className="bg-black p-4 rounded text-sm text-cyan-200 overflow-x-auto relative z-10">
+                                        <div className="bg-void p-4 rounded text-sm text-cyan-200 overflow-x-auto relative z-10">
                                             <table className="w-full text-left border-separate" style={{ borderSpacing: '0 8px' }}>
                                                 <thead>
                                                     <tr className="border-b border-cyan-700/60">
@@ -4771,7 +4773,7 @@ export default function ThreeJSIntersection() {
                                                 return null;
                                             })()}
                                             <div className="mt-3 text-[12px] text-cyan-300 font-medium">Detalles de diagnóstico</div>
-                                            <div className="mt-2 bg-black/80 p-2 rounded text-xs text-cyan-200">
+                                            <div className="mt-2 bg-void/80 p-2 rounded text-xs text-cyan-200">
                                                 <div className="grid grid-cols-2 gap-2">
                                                     <div>
                                                         <div className="text-cyan-300 font-semibold">Clásico</div>
@@ -4801,7 +4803,7 @@ export default function ThreeJSIntersection() {
                                     </div>
 
                                     <div className="mb-2">Diagnóstico:</div>
-                                    <div className="bg-black/80 p-2 rounded text-[12px] text-cyan-200 space-y-2">
+                                    <div className="bg-void/80 p-2 rounded text-[12px] text-cyan-200 space-y-2">
                                         <div>
                                             <strong className="text-cyan-100">Recomendación:</strong>{' '}
                                             {testResults.winner === 'intelligent' ? (
@@ -4826,7 +4828,7 @@ export default function ThreeJSIntersection() {
 
                                     <details className="mt-2 text-[11px] text-cyan-200">
                                         <summary className="cursor-pointer text-cyan-300">Mostrar JSON bruto</summary>
-                                        <pre className="bg-black/80 p-2 rounded text-[11px] text-cyan-200 mt-2">{JSON.stringify(testResults, null, 2)}</pre>
+                                        <pre className="bg-void/80 p-2 rounded text-[11px] text-cyan-200 mt-2">{JSON.stringify(testResults, null, 2)}</pre>
                                     </details>
                                 </div>
                             ) : (
@@ -4838,7 +4840,7 @@ export default function ThreeJSIntersection() {
             )}
 
             {/* Banner con Logo Xlerion (izquierda) + botones (derecha) */}
-            <div className="absolute top-0 left-0 right-0 bg-black/70 backdrop-blur-md border-b border-cyan-500/30 px-4 py-3 flex items-center justify-between gap-4 shadow-lg shadow-cyan-500/10">
+            <div className="absolute top-0 left-0 right-0 bg-void/70 backdrop-blur-md border-b border-cyan-500/30 px-4 py-3 flex items-center justify-between gap-4 shadow-lg shadow-cyan-500/10">
                 {/* Logo a la izquierda */}
                 <img
                     src="/LogoX.svg"
@@ -4857,7 +4859,7 @@ export default function ThreeJSIntersection() {
                     </button>
                     <button
                         onClick={() => setShowAdvancedControls(prev => !prev)}
-                        className="px-3 py-2 rounded-md bg-black/40 border border-cyan-400/30 text-cyan-100 text-xs font-bold uppercase tracking-wide transition-all flex items-center gap-2"
+                        className="px-3 py-2 rounded-md bg-void/40 border border-cyan-400/30 text-cyan-100 text-xs font-bold uppercase tracking-wide transition-all flex items-center gap-2"
                         title="Documentación"
                     >
                         <FileText className="text-cyan-300" size={14} strokeWidth={1.5} />
@@ -4865,7 +4867,7 @@ export default function ThreeJSIntersection() {
                     </button>
                     <button
                         onClick={() => setShowDebugPanel(prev => !prev)}
-                        className="px-2 py-1 rounded-md bg-black/40 border border-cyan-400/30 text-cyan-100 text-[11px] font-bold uppercase tracking-wide transition-all flex items-center gap-2"
+                        className="px-2 py-1 rounded-md bg-void/40 border border-cyan-400/30 text-cyan-100 text-[11px] font-bold uppercase tracking-wide transition-all flex items-center gap-2"
                         title={showDebugPanel ? 'Ocultar panel Debug' : 'Mostrar panel Debug'}
                     >
                         <Bug className="text-cyan-300" size={14} strokeWidth={1.5} />
@@ -4879,7 +4881,7 @@ export default function ThreeJSIntersection() {
                                 actionsRef.current.toggleCinematic(newMode);
                             }
                         }}
-                        className={`px-2 py-1 rounded-md ${cinematicMode ? 'bg-purple-600/60 border-purple-400/50' : 'bg-black/40 border-cyan-400/30'} border text-cyan-100 text-[11px] font-bold uppercase tracking-wide transition-all flex items-center gap-2`}
+                        className={`px-2 py-1 rounded-md ${cinematicMode ? 'bg-purple-600/60 border-purple-400/50' : 'bg-void/40 border-cyan-400/30'} border text-cyan-100 text-[11px] font-bold uppercase tracking-wide transition-all flex items-center gap-2`}
                         title={cinematicMode ? 'Desactivar modo cinematográfico' : 'Activar tomas cinematográficas automáticas'}
                     >
                         <Video className="text-cyan-300" size={14} strokeWidth={1.5} />
@@ -4887,7 +4889,7 @@ export default function ThreeJSIntersection() {
                     </button>
                     <button
                         onClick={() => setShowTestModal(true)}
-                        className="px-2 py-1 rounded-md bg-black/40 border border-cyan-400/30 text-cyan-100 text-[11px] font-bold uppercase tracking-wide transition-all flex items-center gap-2"
+                        className="px-2 py-1 rounded-md bg-void/40 border border-cyan-400/30 text-cyan-100 text-[11px] font-bold uppercase tracking-wide transition-all flex items-center gap-2"
                         title="Comparar rendimiento entre modo clásico y GreenWave"
                     >
                         <span className="text-cyan-300">⚖</span>
@@ -4909,7 +4911,7 @@ export default function ThreeJSIntersection() {
             {/* Advanced controls panel (outside the 3D viewer) */}
             {
                 showAdvancedControls && (
-                    <div className="absolute left-1/2 transform -translate-x-1/2 bottom-6 bg-black/85 border border-cyan-600/30 rounded-lg p-4 shadow-xl z-40">
+                    <div className="absolute left-1/2 transform -translate-x-1/2 bottom-6 bg-void/85 border border-cyan-600/30 rounded-lg p-4 shadow-xl z-40">
                         <div className="flex flex-wrap gap-2">
                             <button onClick={() => setShowAlgorithmAuth(true)} className="px-3 py-2 rounded bg-cyan-900/40 border border-cyan-600 text-cyan-200 hover:bg-cyan-800/60 transition-colors flex items-center gap-2">
                                 <Cpu size={16} strokeWidth={1.5} />
@@ -4943,7 +4945,7 @@ export default function ThreeJSIntersection() {
 
                 {/* Contenido del panel */}
                 <div className="mr-4">
-                    <div className="w-96 bg-black/80 p-3 rounded-md border border-cyan-600/30 text-sm text-white shadow-2xl">
+                    <div className="w-96 bg-void/80 p-3 rounded-md border border-cyan-600/30 text-sm text-white shadow-2xl">
                         <div className="flex items-center justify-between mb-2">
                             <div className="text-xs uppercase text-cyan-200 font-bold">Panel de Eficiencia</div>
                             <div className="text-[11px] text-cyan-300">Comparativa: Clásico / GreenWave™</div>
@@ -4982,7 +4984,7 @@ export default function ThreeJSIntersection() {
             </div>
 
             {/* Panel de Control Lateral Derecho */}
-            <div className={`absolute top-20 right-4 ${showTestModal ? 'z-20' : 'z-30'} bg-gradient-to-b from-black/95 to-black/80 border-2 border-cyan-500/40 rounded-lg p-5 text-cyan-300 font-mono text-sm backdrop-blur-sm min-w-[280px] shadow-2xl shadow-cyan-500/20 flex flex-col max-h-[calc(100vh-6rem)] transition-all duration-300`}
+            <div className={`absolute top-20 right-4 ${showTestModal ? 'z-20' : 'z-30'} bg-gradient-to-b from-void/95 to-void/80 border-2 border-cyan-500/40 rounded-lg p-5 text-cyan-300 font-mono text-sm backdrop-blur-sm min-w-[280px] shadow-2xl shadow-cyan-500/20 flex flex-col max-h-[calc(100vh-6rem)] transition-all duration-300`}
                 onWheel={(e) => e.stopPropagation()}
             >
                 {/* Encabezado */}
@@ -5014,7 +5016,7 @@ export default function ThreeJSIntersection() {
                                 <select
                                     value={selectedCity}
                                     onChange={(e) => setSelectedCity(e.target.value)}
-                                    className="bg-black/40 border border-cyan-500/40 rounded px-2 py-1 text-xs text-cyan-100"
+                                    className="bg-void/40 border border-cyan-500/40 rounded px-2 py-1 text-xs text-cyan-100"
                                 >
                                     {Object.entries(CITIES_DATA).map(([key, data]) => (
                                         <option key={key} value={key}>{data.name}</option>
@@ -5027,7 +5029,7 @@ export default function ThreeJSIntersection() {
                                 <select
                                     value={selectedIntersection}
                                     onChange={(e) => setSelectedIntersection(e.target.value)}
-                                    className="bg-black/40 border border-cyan-500/40 rounded px-2 py-1 text-[11px] text-cyan-100 max-w-[170px]"
+                                    className="bg-void/40 border border-cyan-500/40 rounded px-2 py-1 text-[11px] text-cyan-100 max-w-[170px]"
                                 >
                                     {(CITIES_DATA[selectedCity]?.intersections || []).map(inter => (
                                         <option key={inter.id} value={inter.id}>{inter.name}</option>
@@ -5051,7 +5053,7 @@ export default function ThreeJSIntersection() {
                             </div>
 
                             {currentIntersection && (
-                                <div className="text-[11px] text-cyan-200 bg-black/30 border border-cyan-500/20 rounded p-2 space-y-2">
+                                <div className="text-[11px] text-cyan-200 bg-void/30 border border-cyan-500/20 rounded p-2 space-y-2">
                                     <div className="font-semibold text-cyan-100">{currentIntersection.name}</div>
                                     <div className="text-cyan-400/80">{currentIntersection.region}</div>
                                     <div className="text-amber-300/90">Nivel: {dynamicTrafficLevel}</div>
@@ -5065,7 +5067,7 @@ export default function ThreeJSIntersection() {
                                             </span>
                                             <span className="text-amber-300 font-mono text-[10px]">{currentGenerationIntensity.percentage}%</span>
                                         </div>
-                                        <div className="w-full bg-black/50 rounded-full h-1.5 mt-1 overflow-hidden border border-cyan-500/20">
+                                        <div className="w-full bg-void/50 rounded-full h-1.5 mt-1 overflow-hidden border border-cyan-500/20">
                                             <div
                                                 className={`h-full transition-all duration-300 ${currentGenerationIntensity.intensity === 'PICO' ? 'bg-red-500/70' :
                                                     currentGenerationIntensity.intensity === 'NORMAL' ? 'bg-yellow-500/70' :
@@ -5093,7 +5095,7 @@ export default function ThreeJSIntersection() {
                         {/* Estado por Dirección */}
                         <div className="mb-4">
                             <div className="text-[11px] text-cyan-500/70 uppercase tracking-wide mb-2 px-1">Estado por Dirección</div>
-                            <div className="grid grid-cols-4 gap-2">
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                                 {['N', 'S', 'E', 'W'].map(dir => {
                                     const isActive = (phase === 'NS' && (dir === 'N' || dir === 'S')) ||
                                         (phase === 'EW' && (dir === 'E' || dir === 'W'));
@@ -5180,7 +5182,7 @@ export default function ThreeJSIntersection() {
                                     if (total === 0) return null;
 
                                     return (
-                                        <div key={dir} className="text-[9px] text-purple-200 bg-black/30 rounded px-2 py-1">
+                                        <div key={dir} className="text-[9px] text-purple-200 bg-void/30 rounded px-2 py-1">
                                             <span className="text-purple-400 font-bold">{dir}:</span>
                                             <span className="text-blue-400 ml-1">🚙{cars}</span>
                                             <span className="text-amber-400 ml-1">🚌{buses}</span>
@@ -5212,7 +5214,7 @@ export default function ThreeJSIntersection() {
                                     if (inQueue === 0 && exitTriggered === 0 && released === 0) return null;
 
                                     return (
-                                        <div key={dir} className="text-[9px] text-purple-200 bg-black/30 rounded px-2 py-1 grid grid-cols-3 gap-1">
+                                        <div key={dir} className="text-[9px] text-purple-200 bg-void/30 rounded px-2 py-1 grid grid-cols-3 gap-1">
                                             <span className="text-purple-400 font-bold">{dir}:</span>
                                             <span className="text-yellow-400">Q:{inQueue}</span>
                                             <span className="text-green-400">R:{released}</span>
@@ -5247,7 +5249,7 @@ export default function ThreeJSIntersection() {
 
                 {/* Contenido del panel */}
                 <div className="ml-4">
-                    <div className="bg-gradient-to-b from-black/95 to-black/80 border-2 border-cyan-500/40 rounded-lg p-4 text-cyan-300 font-mono text-xs backdrop-blur-sm shadow-lg shadow-cyan-500/10">
+                    <div className="bg-gradient-to-b from-void/95 to-void/80 border-2 border-cyan-500/40 rounded-lg p-4 text-cyan-300 font-mono text-xs backdrop-blur-sm shadow-lg shadow-cyan-500/10">
                         <div className="font-bold mb-3 text-cyan-400 text-sm uppercase tracking-wide">Tipos de Vehículos</div>
                         <div className="space-y-2">
                             <div className="flex items-center gap-3">
@@ -5270,7 +5272,7 @@ export default function ThreeJSIntersection() {
             {/* Panel de Control de Tráfico (overlay disparado desde el banner) */}
             {
                 isTrafficPanelExpanded && (
-                    <div className="absolute top-16 left-4 bg-gradient-to-b from-black/95 to-black/80 border-2 border-cyan-500/40 rounded-lg p-4 text-cyan-300 font-mono text-xs backdrop-blur-sm shadow-lg shadow-cyan-500/10 w-72">
+                    <div className="absolute top-16 left-4 bg-gradient-to-b from-void/95 to-void/80 border-2 border-cyan-500/40 rounded-lg p-4 text-cyan-300 font-mono text-xs backdrop-blur-sm shadow-lg shadow-cyan-500/10 w-72">
                         {/* Encabezado */}
                         <div className="flex items-center justify-between mb-4 pb-3 border-b border-cyan-500/40">
                             <div className="text-sm font-bold text-cyan-400 tracking-wider">CONTROL DE TRÁFICO</div>
@@ -5290,7 +5292,7 @@ export default function ThreeJSIntersection() {
                                     onClick={() => setTrafficLightMode('classic')}
                                     className={`w-full px-3 py-2 rounded text-xs font-bold uppercase transition-all duration-200 ${trafficLightMode === 'classic'
                                         ? 'bg-yellow-600/50 border-2 border-yellow-500/70 text-yellow-200 shadow-lg shadow-yellow-500/30'
-                                        : 'bg-black/40 border border-cyan-500/30 text-cyan-300 hover:border-cyan-500/50'
+                                        : 'bg-void/40 border border-cyan-500/30 text-cyan-300 hover:border-cyan-500/50'
                                         }`}
                                     title="Semáforo clásico con tiempos fijos"
                                 >
@@ -5303,7 +5305,7 @@ export default function ThreeJSIntersection() {
                                     onClick={() => { setTrafficLightMode('intelligent'); resetGreenWaveRequestRef.current = true; }}
                                     className={`w-full px-3 py-2 rounded text-xs font-bold uppercase transition-all duration-200 ${trafficLightMode === 'intelligent'
                                         ? 'bg-emerald-600/50 border-2 border-emerald-500/70 text-emerald-200 shadow-lg shadow-emerald-500/30'
-                                        : 'bg-black/40 border border-cyan-500/30 text-cyan-300 hover:border-cyan-500/50'
+                                        : 'bg-void/40 border border-cyan-500/30 text-cyan-300 hover:border-cyan-500/50'
                                         }`}
                                     title="Modo Inteligente / GreenWave unificado"
                                 >
@@ -5335,7 +5337,7 @@ export default function ThreeJSIntersection() {
                         </div>
 
                         {/* Información del Modo */}
-                        <div className="bg-black/40 border border-cyan-500/20 rounded p-3 mb-4 text-[10px] text-cyan-200 leading-relaxed">
+                        <div className="bg-void/40 border border-cyan-500/20 rounded p-3 mb-4 text-[10px] text-cyan-200 leading-relaxed">
                             {trafficLightMode === 'classic' && (
                                 <div>
                                     <div className="font-bold text-cyan-400 mb-1">Semáforo Clásico</div>
@@ -5375,7 +5377,7 @@ export default function ThreeJSIntersection() {
                                 onClick={triggerAccident}
                                 className={`w-full px-3 py-3 rounded text-xs font-bold uppercase transition-all duration-200 ${accidentActive
                                     ? 'bg-red-600/60 border-2 border-red-500/80 text-red-100 shadow-lg shadow-red-500/40 animate-pulse'
-                                    : 'bg-black/40 border border-red-500/30 text-red-300 hover:border-red-500/60 hover:bg-red-900/20'
+                                    : 'bg-void/40 border border-red-500/30 text-red-300 hover:border-red-500/60 hover:bg-red-900/20'
                                     }`}
                                 disabled={accidentActive}
                                 title={accidentActive ? `🚨 ACCIDENTE ACTIVO en dirección ${accidentLocation}` : 'Generar un accidente aleatorio'}
@@ -5417,8 +5419,8 @@ export default function ThreeJSIntersection() {
 
                 {/* Contenido del panel */}
                 <div className="ml-4">
-                    <div className="bg-black/85 border border-cyan-600/30 rounded-lg p-4 shadow-xl space-y-3">
-                        <div className="bg-black/70 border border-cyan-500/30 rounded px-3 py-2 text-cyan-400/80 text-[11px] font-mono backdrop-blur-sm">
+                    <div className="bg-void/85 border border-cyan-600/30 rounded-lg p-4 shadow-xl space-y-3">
+                        <div className="bg-void/70 border border-cyan-500/30 rounded px-3 py-2 text-cyan-400/80 text-[11px] font-mono backdrop-blur-sm">
                             <div className="font-bold mb-1 flex items-center gap-2">
                                 <span className="text-cyan-400">⚙</span>
                                 CONTROLES:
@@ -5458,8 +5460,8 @@ export default function ThreeJSIntersection() {
             {/* Algorithm Authentication Modal */}
             {
                 showAlgorithmAuth && (
-                    <div className="fixed inset-0 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 z-[100]">
-                        <div className="bg-gray-900 border-2 border-cyan-600/50 rounded-lg max-w-md w-full">
+                    <div className="fixed inset-0 bg-void/90 backdrop-blur-sm flex items-center justify-center p-4 z-[100]">
+                        <div className="bg-coal border-2 border-cyan-600/50 rounded-lg max-w-md w-full">
                             <div className="p-6">
                                 <div className="flex items-center justify-between mb-6">
                                     <div className="flex items-center gap-3">
@@ -5475,7 +5477,7 @@ export default function ThreeJSIntersection() {
                                             setAlgorithmPassword('');
                                             setAlgorithmAuthError('');
                                         }}
-                                        className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-gray-800 rounded"
+                                        className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-graphite rounded"
                                     >
                                         <X size={24} />
                                     </button>
@@ -5493,8 +5495,8 @@ export default function ThreeJSIntersection() {
                                             type="password"
                                             value={algorithmPassword}
                                             onChange={(e) => { setAlgorithmPassword(e.target.value); setAlgorithmAuthError(''); }}
-                                            placeholder="Ingrese la contraseña"
-                                            className="w-full px-4 py-3 bg-gray-800/70 border border-indigo-600/40 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/50"
+                                            placeholder={lang === 'en' ? 'Enter password' : 'Ingrese la contraseña'}
+                                            className="w-full px-4 py-3 bg-graphite/70 border border-indigo-600/40 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/50"
                                             onKeyPress={(e) => { if (e.key === 'Enter' && algorithmPassword.length > 0) { document.querySelector('[data-algo-auth-submit]').click(); } }}
                                             autoFocus
                                         />
@@ -5534,8 +5536,8 @@ export default function ThreeJSIntersection() {
             {/* Technical Documentation Authentication Modal */}
             {
                 showTechDocAuth && (
-                    <div className="fixed inset-0 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 z-[100]">
-                        <div className="bg-gray-900 border-2 border-cyan-600/50 rounded-lg max-w-md w-full">
+                    <div className="fixed inset-0 bg-void/90 backdrop-blur-sm flex items-center justify-center p-4 z-[100]">
+                        <div className="bg-coal border-2 border-cyan-600/50 rounded-lg max-w-md w-full">
                             <div className="p-6">
                                 <div className="flex items-center justify-between mb-6">
                                     <div className="flex items-center gap-3">
@@ -5547,7 +5549,7 @@ export default function ThreeJSIntersection() {
                                     </div>
                                     <button
                                         onClick={() => { setShowTechDocAuth(false); setTechDocPassword(''); setTechDocAuthError(''); }}
-                                        className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-gray-800 rounded"
+                                        className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-graphite rounded"
                                     >
                                         <X size={24} />
                                     </button>
@@ -5565,8 +5567,8 @@ export default function ThreeJSIntersection() {
                                             type="password"
                                             value={techDocPassword}
                                             onChange={(e) => { setTechDocPassword(e.target.value); setTechDocAuthError(''); }}
-                                            placeholder="Ingrese la contraseña"
-                                            className="w-full px-4 py-3 bg-gray-800/70 border border-cyan-600/40 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/50"
+                                            placeholder={lang === 'en' ? 'Enter password' : 'Ingrese la contraseña'}
+                                            className="w-full px-4 py-3 bg-graphite/70 border border-cyan-600/40 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/50"
                                             onKeyPress={(e) => { if (e.key === 'Enter' && techDocPassword.length > 0) { document.querySelector('[data-auth-submit]').click(); } }}
                                             autoFocus
                                         />
@@ -5606,9 +5608,9 @@ export default function ThreeJSIntersection() {
             {/* Algorithm Modal - Simplified Version */}
             {
                 showAlgorithm && (
-                    <div className="fixed inset-0 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 z-[100]">
-                        <div className="bg-gray-900 border-2 border-cyan-600/50 rounded-lg max-w-5xl w-full max-h-[90vh] overflow-y-auto">
-                            <div className="sticky top-0 bg-gray-900 z-10 border-b border-cyan-600/30 p-6">
+                    <div className="fixed inset-0 bg-void/90 backdrop-blur-sm flex items-center justify-center p-4 z-[100]">
+                        <div className="bg-coal border-2 border-cyan-600/50 rounded-lg max-w-5xl w-full max-h-[90vh] overflow-y-auto">
+                            <div className="sticky top-0 bg-coal z-10 border-b border-cyan-600/30 p-6">
                                 <div className="flex justify-between items-center">
                                     <div className="flex items-center gap-3">
                                         <Cpu className="text-cyan-400" size={36} strokeWidth={1.5} />
@@ -5617,7 +5619,7 @@ export default function ThreeJSIntersection() {
                                             <p className="text-sm text-gray-400 mt-1">Sistema Inteligente de Gestión Adaptativa de Tráfico</p>
                                         </div>
                                     </div>
-                                    <button onClick={() => setShowAlgorithm(false)} className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-gray-800 rounded">
+                                    <button onClick={() => setShowAlgorithm(false)} className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-graphite rounded">
                                         <X size={24} />
                                     </button>
                                 </div>
@@ -5659,8 +5661,8 @@ export default function ThreeJSIntersection() {
                                 </section>
                                 <section>
                                     <h3 className="text-xl font-bold text-cyan-400 mb-4">4. PSEUDOCÓDIGO OPERATIVO</h3>
-                                    <div className="bg-gray-800/50 border border-cyan-600/20 rounded p-4">
-                                        <pre className="text-xs text-cyan-400 overflow-x-auto bg-gray-900/50 p-3 rounded whitespace-pre-wrap">
+                                    <div className="bg-graphite/50 border border-cyan-600/20 rounded p-4">
+                                        <pre className="text-xs text-cyan-400 overflow-x-auto bg-coal/50 p-3 rounded whitespace-pre-wrap">
                                             {`// Datos en memoria: waiting, servedDirections, greenStart, releasedCount
 const directions = ['N','S','E','W'];
 const sensed = directions.map(dir => ({
@@ -5711,7 +5713,7 @@ emitMetrics({ dir: target.dir, batch, wait: target.age, released: releasedCount[
                                 </section>
                                 <section>
                                     <h3 className="text-xl font-bold text-cyan-400 mb-4">6. COMPLEJIDAD Y SLA</h3>
-                                    <div className="bg-gray-800/40 border border-cyan-500/20 rounded p-4 text-sm text-gray-200 space-y-2">
+                                    <div className="bg-graphite/40 border border-cyan-500/20 rounded p-4 text-sm text-gray-200 space-y-2">
                                         <p>Tiempo por ciclo: O(1) sobre 4 direcciones; memoria O(direcciones + colas activas).</p>
                                         <p>Latencia objetivo &lt; 30 ms por decisión; disponibilidad &gt; 99.95% con HA activo/activo.</p>
                                         <p>Compatibilidad: NTCIP 1202/1211, SAE J2735 (SPaT/MAP), API REST/GraphQL para integración municipal.</p>
@@ -5729,9 +5731,9 @@ emitMetrics({ dir: target.dir, batch, wait: target.age, released: releasedCount[
             {/* Technical Documentation Modal - Simplified */}
             {
                 showTechnicalDoc && (
-                    <div className="fixed inset-0 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 z-[100]">
-                        <div className="bg-gray-900 border-2 border-cyan-600/50 rounded-lg max-w-6xl w-full max-h-[90vh] overflow-y-auto">
-                            <div className="sticky top-0 bg-gray-900 z-10 border-b border-cyan-600/30 p-6">
+                    <div className="fixed inset-0 bg-void/90 backdrop-blur-sm flex items-center justify-center p-4 z-[100]">
+                        <div className="bg-coal border-2 border-cyan-600/50 rounded-lg max-w-6xl w-full max-h-[90vh] overflow-y-auto">
+                            <div className="sticky top-0 bg-coal z-10 border-b border-cyan-600/30 p-6">
                                 <div className="flex justify-between items-center">
                                     <div className="flex items-center gap-3">
                                         <FileText className="text-cyan-400" size={36} strokeWidth={1.5} />
@@ -5740,7 +5742,7 @@ emitMetrics({ dir: target.dir, batch, wait: target.age, released: releasedCount[
                                             <p className="text-sm text-gray-400 mt-1">Xlerion GreenWave - Sistema Inteligente de Gestión de Tráfico</p>
                                         </div>
                                     </div>
-                                    <button onClick={() => setShowTechnicalDoc(false)} className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-gray-800 rounded">
+                                    <button onClick={() => setShowTechnicalDoc(false)} className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-graphite rounded">
                                         <X size={24} />
                                     </button>
                                 </div>
@@ -5763,7 +5765,7 @@ emitMetrics({ dir: target.dir, batch, wait: target.age, released: releasedCount[
                                 <section>
                                     <h3 className="text-xl font-bold text-cyan-400 mb-4">2. ARQUITECTURA DE REFERENCIA</h3>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-200">
-                                        <div className="bg-gray-800/60 border border-cyan-600/30 rounded p-4 space-y-2">
+                                        <div className="bg-graphite/60 border border-cyan-600/30 rounded p-4 space-y-2">
                                             <h5 className="font-bold text-cyan-300">Borde (Intersección)</h5>
                                             <ul className="list-disc list-inside space-y-1 text-xs">
                                                 <li>Controlador ATC/NTCIP 1202 + módulo IA en Jetson Orin/Intel NUC</li>
@@ -5772,7 +5774,7 @@ emitMetrics({ dir: target.dir, batch, wait: target.age, released: releasedCount[
                                                 <li>Fail-open a planes fijos si se pierde telemetría o reloj</li>
                                             </ul>
                                         </div>
-                                        <div className="bg-gray-800/60 border border-cyan-600/30 rounded p-4 space-y-2">
+                                        <div className="bg-graphite/60 border border-cyan-600/30 rounded p-4 space-y-2">
                                             <h5 className="font-bold text-cyan-300">Nube / Centro de Control</h5>
                                             <ul className="list-disc list-inside space-y-1 text-xs">
                                                 <li>Streaming: Apache Kafka/Redpanda + Kafka Connect para lakes (S3/ADLS)</li>
@@ -5794,7 +5796,7 @@ emitMetrics({ dir: target.dir, batch, wait: target.age, released: releasedCount[
                                 </section>
                                 <section>
                                     <h3 className="text-xl font-bold text-cyan-400 mb-4">4. APIS E INTEGRACIONES</h3>
-                                    <div className="bg-gray-800/50 border border-cyan-600/20 rounded p-4 text-xs text-gray-200 space-y-2">
+                                    <div className="bg-graphite/50 border border-cyan-600/20 rounded p-4 text-xs text-gray-200 space-y-2">
                                         <p><strong>Control:</strong> NTCIP 1202/1211, API REST/GraphQL para planes, prioridades y overrides; webhooks firmados (HMAC) para incidentes.</p>
                                         <p><strong>Tiempo real:</strong> MQTT topics <code className="text-cyan-300">{'xgw/{city}/{intersection}/spat'}</code> y <code className="text-cyan-300">{'/metrics'}</code> (QoS 1).</p>
                                         <p><strong>Datos abiertos:</strong> Feeds SPaT/MAP SAE J2735 y dashboard público opcional con datos anonimizados.</p>
@@ -5836,9 +5838,9 @@ emitMetrics({ dir: target.dir, batch, wait: target.age, released: releasedCount[
             {/* IP Protection / Copyright Modal */}
             {
                 showIPProtection && (
-                    <div className="fixed inset-0 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 z-[100]">
-                        <div className="bg-gray-900 border-2 border-cyan-600/50 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-                            <div className="sticky top-0 bg-gray-900 z-10 border-b border-cyan-600/30 p-6">
+                    <div className="fixed inset-0 bg-void/90 backdrop-blur-sm flex items-center justify-center p-4 z-[100]">
+                        <div className="bg-coal border-2 border-cyan-600/50 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                            <div className="sticky top-0 bg-coal z-10 border-b border-cyan-600/30 p-6">
                                 <div className="flex justify-between items-center">
                                     <div className="flex items-center gap-3">
                                         <Scale className="text-cyan-400" size={36} strokeWidth={1.5} />
@@ -5847,7 +5849,7 @@ emitMetrics({ dir: target.dir, batch, wait: target.age, released: releasedCount[
                                             <p className="text-sm text-gray-400 mt-1">XLERION GREENWAVE™ - Propiedad Intelectual Protegida</p>
                                         </div>
                                     </div>
-                                    <button onClick={() => setShowIPProtection(false)} className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-gray-800 rounded">
+                                    <button onClick={() => setShowIPProtection(false)} className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-graphite rounded">
                                         <X size={24} />
                                     </button>
                                 </div>
@@ -5898,7 +5900,7 @@ emitMetrics({ dir: target.dir, batch, wait: target.age, released: releasedCount[
                                         <h3 className="text-xl font-bold text-red-400">RESTRICCIONES Y SANCIONES</h3>
                                     </div>
                                     <div className="grid md:grid-cols-2 gap-4 text-xs">
-                                        <div className="bg-black/40 p-4 rounded border border-red-600/30 space-y-1">
+                                        <div className="bg-void/40 p-4 rounded border border-red-600/30 space-y-1">
                                             <p className="font-bold text-red-400">Restricciones</p>
                                             <ul className="list-disc list-inside space-y-1">
                                                 <li>Prohibida la reproducción, ingeniería inversa o derivación sin licencia.</li>
@@ -5906,7 +5908,7 @@ emitMetrics({ dir: target.dir, batch, wait: target.age, released: releasedCount[
                                                 <li>Acceso condicionado a NDA y licencia comercial.</li>
                                             </ul>
                                         </div>
-                                        <div className="bg-black/40 p-4 rounded border border-red-600/30 space-y-1">
+                                        <div className="bg-void/40 p-4 rounded border border-red-600/30 space-y-1">
                                             <p className="font-bold text-red-400">Sanciones</p>
                                             <ul className="list-disc list-inside space-y-1">
                                                 <li>Colombia: Art. 271 CP (4-8 años) y multas hasta 300 SMLMV.</li>
@@ -5922,7 +5924,7 @@ emitMetrics({ dir: target.dir, batch, wait: target.age, released: releasedCount[
                                         <h3 className="text-xl font-bold text-cyan-400">LICENCIAMIENTO</h3>
                                     </div>
                                     <p className="text-gray-300 text-sm mb-3">Para evaluar, licenciar o cotizar implementación municipal/privada:</p>
-                                    <div className="bg-black/40 p-4 rounded border border-cyan-600/20">
+                                    <div className="bg-void/40 p-4 rounded border border-cyan-600/20">
                                         <p className="font-mono text-cyan-400">
                                             <strong>XLERION</strong><br />
                                             <Globe size={14} className="inline mr-1" /> <a href="https://xlerion.com" target="_blank" rel="noopener" className="underline hover:text-cyan-300">www.xlerion.com</a><br />
@@ -5931,7 +5933,7 @@ emitMetrics({ dir: target.dir, batch, wait: target.age, released: releasedCount[
                                         </p>
                                     </div>
                                 </div>
-                                <div className="bg-gray-800/50 border border-gray-600/30 rounded-lg p-4">
+                                <div className="bg-graphite/50 border border-gray-600/30 rounded-lg p-4">
                                     <p className="text-xs text-gray-400 text-center font-mono">
                                         🔐 Digital Watermark: XLERION-GREENWAVE-{new Date().getFullYear()}-{Math.random().toString(36).substring(2, 10).toUpperCase()}<br />
                                         Timestamp: {new Date().toISOString()} | PCT/Patent Pending | SHA-256 Protected

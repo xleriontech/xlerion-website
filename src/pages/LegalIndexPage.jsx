@@ -52,7 +52,7 @@ export default function LegalIndexPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#050508] text-white px-6 py-16">
+    <div className="min-h-screen bg-[#050507] text-white px-6 py-16">
       <div className="max-w-4xl mx-auto">
         <p className="text-xs font-mono uppercase tracking-[0.25em] text-[#00e9fa] mb-3">Xlerion</p>
         <h1 className="text-3xl md:text-4xl font-semibold mb-3">{lang === 'es' ? 'Centro Legal' : 'Legal Center'}</h1>
@@ -60,7 +60,7 @@ export default function LegalIndexPage() {
 
         <div className="grid gap-4">
           {items.map((item) => {
-            const cls = "group rounded-xl border border-white/10 bg-white/[0.02] p-6 hover:border-[#00e9fa]/40 hover:bg-white/[0.04] transition-colors";
+            const cls = "group rounded-xl border border-white/[0.12] bg-white/[0.02] p-6 hover:border-[#00e9fa]/40 hover:bg-white/[0.04] transition-colors";
             const inner = (
               <div className="flex items-start justify-between gap-4">
                 <div>

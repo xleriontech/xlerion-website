@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
 import { SectionHeader } from '../components/ui';
 import { FadeUp } from '../components/TextReveal';
+import { AutoTerms } from '../components/Term';
 
 const SOLUTIONS_ES = [
   {
@@ -84,6 +85,7 @@ const SOLUTIONS_ES = [
       'Tomar decisiones con acompañamiento directo de los fundadores de Xlerion.',
     ],
     deliverables: 'Ruta legal, identidad corporativa, MVP/plataforma y plan de cumplimiento.',
+    tech: 'MVP, Cloud, SEO, analítica, cumplimiento ISO 27001 y Ley 1581.',
     phases: [
       { title: 'Estructuración Legal', detail: 'Constitución S.A.S., estatutos, Cámara de Comercio, RUT y marca ante la SIC.' },
       { title: 'Arquitectura de Identidad', detail: 'Naming, identidad visual, manual de marca y posicionamiento B2B.' },
@@ -109,6 +111,7 @@ const SOLUTIONS_EN = [
       'Train staff and simulate changes with no operational risk.',
     ],
     deliverables: 'Navigable 3D model, data/sensor connection, alert panel, and onboarding.',
+    tech: 'Three.js, WebGL, IoT, MQTT, WebSockets, REST API, real-time dashboard.',
     metrics: [
       { label: 'Data updates', value: 'Real time' },
       { label: '3D visualization', value: 'In browser' },
@@ -130,6 +133,7 @@ const SOLUTIONS_EN = [
       'Control access by role and see which document each answer came from.',
     ],
     deliverables: 'Private assistant, document ingestion, role permissions, and usage dashboard.',
+    tech: 'RAG, LLM, embeddings, PostgreSQL, secure API, RBAC, and source traceability.',
     metrics: [
       { label: 'Source-backed answers', value: 'Traceable' },
       { label: 'Search', value: 'Natural language' },
@@ -151,6 +155,7 @@ const SOLUTIONS_EN = [
       'Get reliable data for maintenance and operational decisions.',
     ],
     deliverables: 'Edge gateway, local buffering, secure sync, and status dashboard.',
+    tech: 'IoT, Edge Computing, MQTT, offline buffer, sync, TLS, and telemetry.',
     metrics: [
       { label: 'Continuity', value: 'No data loss' },
       { label: 'Connectivity', value: 'Intermittent OK' },
@@ -172,6 +177,7 @@ const SOLUTIONS_EN = [
       'Make decisions with direct guidance from Xlerion founders.',
     ],
     deliverables: 'Legal roadmap, corporate identity, MVP/platform, and compliance plan.',
+    tech: 'MVP, Cloud, SEO, analytics, ISO 27001 and Law 1581 compliance.',
     phases: [
       { title: 'Legal Structuring', detail: 'S.A.S. incorporation, bylaws, Chamber of Commerce, RUT, trademark before SIC.' },
       { title: 'Identity Architecture', detail: 'Naming, visual identity, brand manual, and B2B positioning.' },
@@ -215,7 +221,7 @@ export default function SolucionesSection() {
             <FadeUp key={sol.id} delay={index * 0.08}>
               <motion.div
                 whileHover={{ y: -6, transition: { duration: 0.35 } }}
-                className="group relative h-full flex flex-col bg-white/[0.02] border border-white/10 rounded-2xl p-7 md:p-8 hover:border-[#00e9fa]/35 hover:bg-white/[0.03] transition-colors duration-400"
+                className="group relative h-full flex flex-col bg-white/[0.02] border border-white/[0.12] rounded-2xl p-7 md:p-8 hover:border-[#00e9fa]/35 hover:bg-white/[0.03] transition-colors duration-400"
               >
               <div className="flex items-center justify-between mb-6">
                 <div className="w-10 h-10 rounded-lg bg-[#00e9fa]/[0.06] border border-[#00e9fa]/20 flex items-center justify-center shrink-0">
@@ -228,12 +234,12 @@ export default function SolucionesSection() {
 
               <h3 className="text-lg font-semibold text-white mb-1">{sol.title}</h3>
               {sol.subtitle && <p className="text-xs font-mono uppercase tracking-[0.15em] text-[#00e9fa]/80 mb-3">{sol.subtitle}</p>}
-              <p className="text-sm text-gray-300 leading-relaxed mb-4">{sol.desc}</p>
+              <p className="text-sm text-gray-300 leading-relaxed mb-4"><AutoTerms text={sol.desc} /></p>
 
               {sol.idealFor && (
                 <div className="mb-4 rounded-md bg-white/[0.03] border border-white/[0.06] p-3">
                   <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-[#00e9fa] block mb-1">{lang === 'es' ? 'Ideal para' : 'Ideal for'}</span>
-                  <p className="text-xs text-gray-400 leading-relaxed">{sol.idealFor}</p>
+                  <p className="text-xs text-gray-400 leading-relaxed"><AutoTerms text={sol.idealFor} /></p>
                 </div>
               )}
 
@@ -244,7 +250,7 @@ export default function SolucionesSection() {
                     {sol.benefits.map((b) => (
                       <li key={b} className="flex gap-2 text-xs text-gray-400 leading-relaxed">
                         <span className="text-[#00e9fa] mt-0.5">•</span>
-                        <span>{b}</span>
+                        <span><AutoTerms text={b} /></span>
                       </li>
                     ))}
                   </ul>
@@ -260,7 +266,7 @@ export default function SolucionesSection() {
                         <span className="text-[10px] font-mono text-[#00e9fa]">0{i + 1}</span>
                         <span className="text-sm text-white font-medium">{p.title}</span>
                       </div>
-                      <p className="text-xs text-gray-400 leading-relaxed">{p.detail}</p>
+                      <p className="text-xs text-gray-400 leading-relaxed"><AutoTerms text={p.detail} /></p>
                     </div>
                   ))}
                 </div>
@@ -269,18 +275,24 @@ export default function SolucionesSection() {
                   <h4 className="font-mono text-[10px] uppercase tracking-[0.2em] text-gray-500 mb-2">{lang === 'es' ? 'En resumen' : 'At a glance'}</h4>
                   {sol.metrics?.map((m) => (
                     <div key={m.label} className="flex justify-between items-center gap-3 py-1.5 border-b border-white/[0.05] last:border-0">
-                      <span className="text-xs text-gray-400">{m.label}</span>
-                      <span className="text-xs font-semibold text-[#00e9fa] font-mono text-right">{m.value}</span>
+                      <span className="text-xs text-gray-400"><AutoTerms text={m.label} /></span>
+                      <span className="text-xs font-semibold text-[#00e9fa] font-mono text-right"><AutoTerms text={m.value} /></span>
                     </div>
                   ))}
                 </div>
               )}
 
-              <div className="pt-5 border-t border-white/10 mt-auto">
+              <div className="pt-5 border-t border-white/[0.12] mt-auto">
+                {sol.tech && (
+                  <div className="mb-4">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-[#00e9fa] block mb-1">{lang === 'es' ? 'Tecnologías' : 'Technologies'}</span>
+                    <p className="text-xs text-gray-400 leading-relaxed"><AutoTerms text={sol.tech} /></p>
+                  </div>
+                )}
                 {sol.deliverables && (
                   <div className="mb-4">
                     <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-[#00e9fa] block mb-1">{lang === 'es' ? 'Entregables' : 'Deliverables'}</span>
-                    <p className="text-xs text-gray-400 leading-relaxed">{sol.deliverables}</p>
+                    <p className="text-xs text-gray-400 leading-relaxed"><AutoTerms text={sol.deliverables} /></p>
                   </div>
                 )}
                 {sol.timeline && (
@@ -296,7 +308,7 @@ export default function SolucionesSection() {
 
       {/* División Xlerion Game Studio */}
       <FadeUp delay={0.1}>
-      <div className="mt-6 lg:mt-8 relative bg-white/[0.02] border border-white/10 rounded-2xl p-7 md:p-8 hover:border-[#00e9fa]/30 transition-colors duration-300">
+      <div className="mt-6 lg:mt-8 relative bg-white/[0.02] border border-white/[0.12] rounded-2xl p-7 md:p-8 hover:border-[#00e9fa]/30 transition-colors duration-300">
         <div className="flex flex-col lg:flex-row lg:items-start gap-6 lg:gap-10">
           <div className="flex-1">
             <div className="flex items-center gap-3 mb-4">
@@ -316,7 +328,7 @@ export default function SolucionesSection() {
                 : 'Our serious games and simulators division: training for operators in mining, manufacturing and industrial safety (OSH) with no real-world risk, built on the same digital-twin technology, plus interactive 3D experiences that showcase our engine capabilities.'}
             </p>
             <Link
-              to="/corporativo#game-studio"
+              to="/game-studio"
               className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#00e9fa] hover:text-white transition-colors"
             >
               {lang === 'es' ? 'Ver el pipeline y el modelo de negocio →' : 'See the pipeline and business model →'}

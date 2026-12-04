@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { SectionHeader } from '../components/ui';
+import { AutoTerms } from '../components/Term';
 
 const SECTORS_ES = ['Minería', 'Manufactura', 'Smart Cities', 'Energía', 'Otro'];
 const SECTORS_EN = ['Mining', 'Manufacturing', 'Smart Cities', 'Energy', 'Other'];
@@ -33,7 +34,7 @@ const INITIAL_FORM = {
 };
 
 const INPUT_CLASS =
-  'w-full bg-[#050508] border border-white/10 rounded-md px-4 py-3 text-white placeholder-gray-500 focus:border-[#00e9fa] outline-none transition-colors';
+  'w-full bg-[#050507] border border-white/[0.12] rounded-md px-4 py-3 text-white placeholder-gray-500 focus:border-[#00e9fa] outline-none transition-colors';
 
 const LABEL_CLASS = 'block text-xs font-mono uppercase tracking-[0.15em] text-gray-400 mb-2';
 
@@ -149,6 +150,26 @@ export default function ContactPoCSection() {
     if (timerRef.current) clearTimeout(timerRef.current);
   }, []);
 
+  useEffect(() => {
+    const applyPrefill = (detail) => {
+      if (!detail) return;
+      const sectorOptions = lang === 'en' ? SECTORS_EN : SECTORS_ES;
+      const matchedSector = matchOption(sectorOptions, detail.sector);
+      setFormData((prev) => ({
+        ...prev,
+        sector: matchedSector || prev.sector,
+        challenge: detail.challenge ? String(detail.challenge) : prev.challenge,
+      }));
+    };
+    const handler = (e) => applyPrefill(e.detail);
+    window.addEventListener('xlerion:poc-prefill', handler);
+    if (window.__xlerion_poc_prefill) {
+      applyPrefill(window.__xlerion_poc_prefill);
+      window.__xlerion_poc_prefill = null;
+    }
+    return () => window.removeEventListener('xlerion:poc-prefill', handler);
+  }, [lang]);
+
   const setField = (field) => (e) => {
     const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
     setErrorMessage('');
@@ -212,7 +233,7 @@ export default function ContactPoCSection() {
       className="relative py-24 md:py-32 lg:py-36 px-6 md:px-10 lg:px-14 max-w-[90rem] mx-auto overflow-hidden"
     >
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[420px] bg-[#00e9fa]/[0.04] rounded-full blur-3xl pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(700px,100%)] h-[420px] bg-[#00e9fa]/[0.04] rounded-full blur-3xl pointer-events-none"
         aria-hidden="true"
       />
 
@@ -224,9 +245,9 @@ export default function ContactPoCSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-start">
           {/* Left column: response commitment */}
           <div data-reveal className="stagger-1 space-y-6">
-            <div className="relative bg-[#0a0a12]/80 border border-[#00e9fa]/20 border-l-4 border-l-[#00e9fa] rounded-lg p-6 md:p-8 backdrop-blur-sm glow-on-hover">
-              <h3 className="text-white text-lg font-semibold mb-2">{c.commitmentTitle}</h3>
-              <p className="text-gray-400 text-sm leading-relaxed mb-6">{c.commitmentDesc}</p>
+            <div className="relative bg-[#0a0a0b]/80 border border-[#00e9fa]/20 border-l-4 border-l-[#00e9fa] rounded-lg p-6 md:p-8 backdrop-blur-sm glow-on-hover">
+              <h3 className="text-white text-lg font-semibold mb-2">{<AutoTerms text={c.commitmentTitle} />}</h3>
+              <p className="text-gray-400 text-sm leading-relaxed mb-6">{<AutoTerms text={c.commitmentDesc} />}</p>
 
               <div className="space-y-3">
                 {contactRows.map(({ icon: Icon, label, value, accent }, index) => (
@@ -247,21 +268,21 @@ export default function ContactPoCSection() {
                 ))}
 
                 <div className="flex items-start gap-3 pt-3 border-t border-white/[0.08]">
-                  <div className="w-8 h-8 rounded-md bg-[#050508] border border-white/[0.08] flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-md bg-[#050507] border border-white/[0.08] flex items-center justify-center shrink-0">
                     <ShieldCheck size={16} className="text-[#00e9fa]" />
                   </div>
                   <div>
                     <span className="block text-[10px] font-mono uppercase tracking-[0.2em] text-gray-500">
                       {c.ndaLabel}
                     </span>
-                    <span className="text-gray-400 text-sm leading-relaxed">{c.ndaValue}</span>
+                    <span className="text-gray-400 text-sm leading-relaxed">{<AutoTerms text={c.ndaValue} />}</span>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Data protection notice */}
-            <div className="bg-[#050508] border border-white/[0.08] rounded-lg p-4 flex items-start gap-3">
+            <div className="bg-[#050507] border border-white/[0.08] rounded-lg p-4 flex items-start gap-3">
               <ShieldCheck size={16} className="text-[#00e9fa] shrink-0 mt-0.5" />
               <span className="text-[11px] font-mono text-gray-400 leading-relaxed">
                 {c.legalNotice}
@@ -272,24 +293,24 @@ export default function ContactPoCSection() {
           {/* Right column: evaluation form */}
           <div data-reveal className="stagger-2">
             {isSuccess ? (
-              <div className="relative bg-white/[0.02] border border-white/10 rounded-2xl p-6 md:p-8 backdrop-blur-sm glow-on-hover">
+              <div className="relative bg-white/[0.02] border border-white/[0.12] rounded-2xl p-6 md:p-8 backdrop-blur-sm glow-on-hover">
                 <div className="text-center">
                   <div className="w-12 h-12 rounded-full bg-[#00e9fa]/20 flex items-center justify-center mx-auto mb-4">
                     <Check size={24} className="text-[#00e9fa]" />
                   </div>
-                  <h3 className="text-white text-lg font-semibold mb-2">{c.successTitle}</h3>
+                  <h3 className="text-white text-lg font-semibold mb-2">{<AutoTerms text={c.successTitle} />}</h3>
                   <p className="text-gray-400 text-sm mb-4">{c.successThanks} <span className="text-white font-mono">#{ticketId}</span></p>
-                  <p className="text-sm text-[#00e9fa] mb-6">{c.successArchitect}</p>
+                  <p className="text-sm text-[#00e9fa] mb-6">{<AutoTerms text={c.successArchitect} />}</p>
                   <button type="button" onClick={handleNewQuery} className="xl-btn-secondary text-xs">
                     Nueva consulta
                   </button>
                 </div>
               </div>
             ) : (
-              <div className="relative bg-white/[0.02] border border-white/10 rounded-2xl p-6 md:p-8 backdrop-blur-sm glow-on-hover">
+              <div className="relative bg-white/[0.02] border border-white/[0.12] rounded-2xl p-6 md:p-8 backdrop-blur-sm glow-on-hover">
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="border-b border-white/[0.08] pb-4">
-                    <h3 className="text-white text-lg font-semibold">{c.formTitle}</h3>
+                    <h3 className="text-white text-lg font-semibold">{<AutoTerms text={c.formTitle} />}</h3>
                     <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-gray-500 mt-1">
                       {c.formSubtitle}
                     </p>

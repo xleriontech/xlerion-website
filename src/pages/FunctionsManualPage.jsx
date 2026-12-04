@@ -20,7 +20,7 @@ function Sub({ children }) {
 }
 
 function Card({ children }) {
-  return <div className="rounded-lg border border-white/[0.08] bg-[#0a0a12]/80 p-5 md:p-6">{children}</div>;
+  return <div className="rounded-lg border border-white/[0.08] bg-[#0a0a0b]/80 p-5 md:p-6">{children}</div>;
 }
 
 function DocTable({ head, rows }) {
@@ -79,7 +79,7 @@ export default function FunctionsManualPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#050508] text-white px-6 py-16">
+    <div className="min-h-screen bg-[#050507] text-white px-6 py-16">
       <div className="max-w-6xl mx-auto">
         <p className="text-xs font-mono uppercase tracking-[0.25em] text-[#00e9fa] mb-3">Xlerion · {lang === 'es' ? 'Documento operativo' : 'Operational document'}</p>
         <h1 className="text-3xl md:text-5xl font-semibold mb-4">{lang === 'es' ? 'Manual de Funciones y Servicios Operativos' : 'Functions and Operational Services Manual'}</h1>
@@ -98,7 +98,7 @@ export default function FunctionsManualPage() {
 
         <div className="grid lg:grid-cols-[260px_minmax(0,1fr)] gap-10">
           <aside className="lg:sticky lg:top-24 self-start">
-            <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
+            <div className="rounded-xl border border-white/[0.12] bg-white/[0.02] p-4">
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#00e9fa] mb-3">{lang === 'es' ? 'Contenido' : 'Contents'}</p>
               <nav className="space-y-1">
                 {toc.map(([href, label]) => (
@@ -299,7 +299,7 @@ export default function FunctionsManualPage() {
               />
             </Section>
 
-            <div className="mt-10 pt-6 border-t border-white/10 flex flex-wrap gap-4 text-sm">
+            <div className="mt-10 pt-6 border-t border-white/[0.12] flex flex-wrap gap-4 text-sm">
               <Link to="/legal" className="text-gray-400 hover:text-[#00e9fa] transition-colors">← {lang === 'es' ? 'Centro Legal' : 'Legal Center'}</Link>
               <Link to="/" className="text-gray-400 hover:text-[#00e9fa] transition-colors">{lang === 'es' ? 'Inicio' : 'Home'}</Link>
             </div>

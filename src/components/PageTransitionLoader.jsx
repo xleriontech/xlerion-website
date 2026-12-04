@@ -2,7 +2,7 @@ import React from 'react';
 
 export default function PageTransitionLoader() {
     return (
-        <div className="fixed inset-0 z-[9999] bg-gradient-to-br from-gray-900 via-black to-gray-900 flex flex-col items-center justify-center">
+        <div className="fixed inset-0 z-[9999] bg-gradient-to-br from-coal via-void to-coal flex flex-col items-center justify-center">
             {/* Logo */}
             <div className="mb-12 text-center">
                 <div className="relative flex flex-col items-center">
@@ -23,7 +23,7 @@ export default function PageTransitionLoader() {
             {/* Barra de progreso animada */}
             <div className="w-48 md:w-64 relative">
                 <div className="h-1.5 bg-white/10 rounded-full overflow-hidden backdrop-blur-sm">
-                    <div className="h-full bg-gradient-to-r from-blue-500 via-white to-black relative animate-pulse">
+                    <div className="h-full bg-gradient-to-r from-blue-500 via-white to-void relative animate-pulse">
                         {/* Efecto de shimmer infinito */}
                         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer"></div>
                     </div>

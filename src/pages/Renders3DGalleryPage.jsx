@@ -80,7 +80,7 @@ export default function Renders3DGalleryPage() {
 
     return (
         <Layout>
-            <div className="min-h-screen bg-black text-white py-16 px-4">
+            <div className="min-h-screen bg-void text-white py-16 px-4">
                 <div className="container mx-auto max-w-6xl">
                     {/* Header */}
                     <div className="mb-12 text-center">
@@ -99,7 +99,7 @@ export default function Renders3DGalleryPage() {
                                 <div
                                     key={render.id}
                                     onClick={() => openLightbox(index)}
-                                    className={`group relative h-80 overflow-hidden rounded-lg cursor-pointer transition-transform duration-300 hover:scale-105 ${render.bgColor === 'black' ? 'bg-black' : 'bg-white'}`}
+                                    className={`group relative h-80 overflow-hidden rounded-lg cursor-pointer transition-transform duration-300 hover:scale-105 ${render.bgColor === 'black' ? 'bg-void' : 'bg-white'}`}
                                 >
                                     <img
                                         src={render.image}
@@ -112,7 +112,7 @@ export default function Renders3DGalleryPage() {
                                     />
 
                                     {/* Simple overlay with title only */}
-                                    <div className="absolute inset-0 bg-black/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <div className="absolute inset-0 bg-void/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                                         <h3 className="text-white font-bold text-xl text-center px-4">{render.title}</h3>
                                     </div>
                                 </div>
@@ -128,7 +128,7 @@ export default function Renders3DGalleryPage() {
                 {/* Lightbox */}
                 {selectedIndex !== null && displayRenders.length > 0 && (
                     <div
-                        className="fixed inset-0 bg-black/95 z-50 flex items-center justify-center p-4"
+                        className="fixed inset-0 bg-void/95 z-50 flex items-center justify-center p-4"
                         onClick={closeLightbox}
                     >
                         {/* Close Button */}
@@ -137,9 +137,9 @@ export default function Renders3DGalleryPage() {
                                 e.stopPropagation();
                                 closeLightbox();
                             }}
-                            className="absolute top-6 right-6 bg-black/80 text-white hover:bg-[#00e9fa] hover:text-black transition-colors rounded-full p-2"
+                            className="absolute top-6 right-6 bg-void/80 text-white hover:bg-[#00e9fa] hover:text-black transition-colors rounded-full p-2"
                             style={{ zIndex: 9999 }}
-                            aria-label="Cerrar"
+                            aria-label={lang === 'en' ? 'Close' : 'Cerrar'}
                             type="button"
                         >
                             <X size={32} />
@@ -147,7 +147,7 @@ export default function Renders3DGalleryPage() {
 
                         {/* Image Container - Click stops propagation */}
                         <div
-                            className={`relative flex items-center justify-center ${displayRenders[selectedIndex].bgColor === 'black' ? 'bg-black' : 'bg-white'}`}
+                            className={`relative flex items-center justify-center ${displayRenders[selectedIndex].bgColor === 'black' ? 'bg-void' : 'bg-white'}`}
                             onClick={(e) => e.stopPropagation()}
                             style={{ width: '95vw', height: '95vh' }}
                         >
@@ -168,7 +168,7 @@ export default function Renders3DGalleryPage() {
                                     prevImage();
                                 }}
                                 className="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:text-[#00e9fa] transition-colors z-52"
-                                aria-label="Anterior"
+                                aria-label={lang === 'en' ? 'Previous' : 'Anterior'}
                                 type="button"
                             >
                                 <ChevronLeft size={48} />
@@ -180,7 +180,7 @@ export default function Renders3DGalleryPage() {
                                     nextImage();
                                 }}
                                 className="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:text-[#00e9fa] transition-colors z-52"
-                                aria-label="Siguiente"
+                                aria-label={lang === 'en' ? 'Next' : 'Siguiente'}
                                 type="button"
                             >
                                 <ChevronRight size={48} />
@@ -192,7 +192,7 @@ export default function Renders3DGalleryPage() {
                             </div>
 
                             {/* Filter Controls - Top Right */}
-                            <div className="absolute top-20 right-4 bg-black/80 rounded-lg p-4 space-y-3 pointer-events-auto" style={{ zIndex: 9998, width: '200px' }}>
+                            <div className="absolute top-20 right-4 bg-void/80 rounded-lg p-4 space-y-3 pointer-events-auto" style={{ zIndex: 9998, width: '200px' }}>
                                 <div className="text-xs text-[#00e9fa] font-bold mb-3">Filtros</div>
 
                                 <div>
@@ -252,7 +252,7 @@ export default function Renders3DGalleryPage() {
                             </div>
 
                             {/* Metadata Info Panel - Full Width Bottom */}
-                            <div className="absolute bottom-0 left-0 right-0 bg-black/90 text-white px-8 py-6 pointer-events-none" style={{ zIndex: 10 }}>
+                            <div className="absolute bottom-0 left-0 right-0 bg-void/90 text-white px-8 py-6 pointer-events-none" style={{ zIndex: 10 }}>
                                 <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
                                     {/* Left side: Title and description */}
                                     <div className="flex-1">

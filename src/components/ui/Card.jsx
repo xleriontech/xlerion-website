@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export function Card({ children, variant = 'default', className = '' }) {
   const variants = {
-    default: 'bg-[#0a0a12]/80 border border-white/[0.08] hover:border-[#00e9fa]/30',
+    default: 'bg-[#0a0a0b]/80 border border-white/[0.08] hover:border-[#00e9fa]/30',
     primary: 'bg-[#00e9fa]/[0.04] border border-[#00e9fa]/20 hover:border-[#00e9fa]/40',
     ghost: 'bg-transparent border border-transparent hover:bg-white/[0.03]',
   }
@@ -49,7 +49,7 @@ export function CardBody({ children, className = '' }) {
 
 export function LinkCard({ title, icon: Icon, children, to, href, variant = 'default', className = '' }) {
   const variants = {
-    default: 'bg-[#0a0a12]/80 border border-white/[0.08] hover:border-[#00e9fa]/30',
+    default: 'bg-[#0a0a0b]/80 border border-white/[0.08] hover:border-[#00e9fa]/30',
     primary: 'bg-[#00e9fa]/[0.04] border border-[#00e9fa]/20 hover:border-[#00e9fa]/40',
   }
 

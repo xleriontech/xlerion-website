@@ -45,6 +45,8 @@ const GLYPHS = {
   signal: <><path d="M4 18v-2M8 18v-5M12 18V8M16 18V5M20 18V3" /></>,
   spark: <><path d="M12 2l1.5 5L18 8.5l-4.5 1.5L12 15l-1.5-5L6 8.5 10.5 7z" /><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" /></>,
   xlerion: <><path d="M12 3C8.5 3 6 5.5 6 9c0 3.5 3 7.5 6 10 3-2.5 6-6.5 6-10 0-3.5-2.5-6-6-6z" /><path d="M12 6v7M12 9l-2-1.5M12 11l2-1.5" /><circle cx="10" cy="7.5" r=".8" fill="currentColor" stroke="none" /><circle cx="14" cy="9.5" r=".8" fill="currentColor" stroke="none" /><circle cx="12" cy="6" r=".8" fill="currentColor" stroke="none" /></>,
+  handshake: <><path d="M20 12l-2 2-3-3-2 2 3 3-2 2-4-4-2 2-4-4 4-4 2 2 2-2 4 4 2-2z" /><path d="M7 12l2-2M15 8l2 2" /></>,
+  gauge: <><path d="M12 14a2 2 0 100 4 2 2 0 000-4z" /><path d="M20 15a8 8 0 10-16 0" /><path d="M12 14l3-4" /><path d="M6 15h1M17 15h1M12 7v1" /></>,
 };
 
 export function XI({ name, size = 18, className = '', color }) {

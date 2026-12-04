@@ -1,8 +1,10 @@
 import React from 'react';
+import { useLanguage } from '../../context/LanguageContext';
 import { BIO, Bar, Bullets, Card, Chip, DataTable, DocSection, Field, Kpi, Note, Step, Sub } from './ui';
 import { XIBadge } from './icons';
 
 export function BioCoin() {
+  const { lang } = useLanguage();
   const dist = [
     ['Respaldo Inmobiliario', 40, BIO.green],
     ['Comunidad & Airdrops', 20, BIO.teal],
@@ -59,6 +61,7 @@ contract BioCoin is ERC20, ERC20Burnable {
 }
 
 export function MarcoLegal() {
+  const { lang } = useLanguage();
   const inmobiliario = [['Ley 160 de 1994 (UAF)', 'Unidad Agrícola Familiar: no se puede subdividir si los lotes resultantes son inferiores a la UAF del municipio (mínimo 4.4 hectáreas en zonas rurales).'], ['Decreto 19/2012 y 1469/2010', 'Licencias de subdivisión, urbanización y construcción. Requiere planos topográficos y estudios técnicos.'], ['Decreto 3600 de 2007', 'Suelo rural: máximo 30% de ocupación, prohibición de cercas sólidas, cesión de áreas para equipamientos.'], ['Ley 675 de 2001', 'Propiedad Horizontal: estructura legal para Biohostels como fracciones privativas y áreas comunes.']];
   const financiero = [['Ley 2118 de 2021', 'Marco de activos virtuales: BioCoin se clasifica como "activo virtual", no como moneda de curso legal.'], ['Circular Externa 007 de 2014 (SFC)', 'Prohíbe a entidades financieras operar con cripto, pero no a particulares.'], ['Resolución 055 de 2022 (DIAN)', 'Ganancias en criptoactivos pagan impuesto de renta (10-39%).'], ['Decreto 1357 de 2018', 'Crowdfunding inmobiliario: plataformas deben estar autorizadas y supervisadas por la SFC.'], ['Ley 1581 de 2012', 'Protección de datos personales: consentimiento explícito para cruce de información con APIs externas.']];
   const estructura = [['shield', 'Biohostels S.A.S.', 'Sociedad por Acciones Simplificada en Colombia. Opera la plataforma y los Biohostels.', BIO.teal], ['globe', 'BioCoin Foundation', 'Fundación en Panamá o Suiza para emisión de tokens. Jurisdicción crypto-friendly.', BIO.info], ['building', 'Fiducia Biohostels', 'Fiduciaria colombiana que respalda cada BioCoin con activos reales (lotes + Microhostales).', BIO.accent]];
@@ -77,6 +80,7 @@ export function MarcoLegal() {
 }
 
 export function Roadmap() {
+  const { lang } = useLanguage();
   const fases = [
     { n: '01', t: 'Fase Fundación', m: 'Mes 1-3', c: BIO.teal, items: ['✓ Constituir BioCoin Foundation (jurisdicción crypto-friendly)', '✓ Desarrollar Smart Contract en Polygon', '✓ Auditoría de seguridad (CertiK o Hacken)', '✓ Crear wallet oficial BioCoin (app móvil)', '✓ Validación legal de subdivisión en 800 m² (UAF municipal)'] },
     { n: '02', t: 'Fase Integración Interna', m: 'Mes 4-6', c: BIO.info, items: ['✓ Primer Biohostel piloto acepta BioCoin', '✓ 20 proveedores de El Flecho integran pagos', '✓ Sistema de staking activo (5-15% anual)', '✓ Airdrop a primeros 1.000 inversionistas', '✓ Construcción de 4 Biohostels piloto'] },

@@ -55,7 +55,7 @@ export default function IdentityHubPage() {
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-            <div className="bg-[#0a0a12]/80 border border-white/[0.08] border-t-2 border-t-[#00e9fa] rounded-lg p-6 backdrop-blur-sm">
+            <div className="bg-[#0a0a0b]/80 border border-white/[0.08] border-t-2 border-t-[#00e9fa] rounded-lg p-6 backdrop-blur-sm">
               <h3 className="text-[#00e9fa] font-mono text-xs uppercase tracking-[0.2em] mb-3">Misión</h3>
               <p className="text-gray-400 text-sm leading-relaxed">
                 {lang === 'es'
@@ -63,7 +63,7 @@ export default function IdentityHubPage() {
                   : 'We transform complex industrial data into 3D visual intelligence, real-time AI platforms and gamified interactive experiences, providing Colombian and Latin American companies with world-class technological solutions that anticipate failures, optimize processes, accelerate operational decision-making and transform corporate learning through simulators and serious games, with robust, secure architectures aligned with the highest international standards of quality and regulatory compliance.'}
               </p>
             </div>
-            <div className="bg-[#0a0a12]/80 border border-white/[0.08] border-t-2 border-t-white/40 rounded-lg p-6 backdrop-blur-sm">
+            <div className="bg-[#0a0a0b]/80 border border-white/[0.08] border-t-2 border-t-white/40 rounded-lg p-6 backdrop-blur-sm">
               <h3 className="text-white font-mono text-xs uppercase tracking-[0.2em] mb-3">Visión</h3>
               <p className="text-gray-400 text-sm leading-relaxed">
                 {lang === 'es'
@@ -96,7 +96,7 @@ export default function IdentityHubPage() {
                   { t: 'Protected Intellectual Property', d: 'Clear assignment agreements, works registered with the DNDA and respect for original authorship.' },
                 ]
             ).map((v) => (
-              <div key={v.t} className="bg-[#0a0a12]/80 border border-white/[0.08] border-l-2 border-l-[#00e9fa] rounded-lg p-5 backdrop-blur-sm">
+              <div key={v.t} className="bg-[#0a0a0b]/80 border border-white/[0.08] border-l-2 border-l-[#00e9fa] rounded-lg p-5 backdrop-blur-sm">
                 <h4 className="text-white text-sm font-semibold mb-2">{v.t}</h4>
                 <p className="text-gray-400 text-xs leading-relaxed">{v.d}</p>
               </div>
@@ -154,7 +154,7 @@ export default function IdentityHubPage() {
             <span className="text-[#00e9fa] font-mono text-sm">03</span>
             {lang === 'es' ? 'Información Legal' : 'Legal Information'}
           </h2>
-          <div className="bg-[#0a0a12]/80 border border-white/[0.08] rounded-lg p-6 md:p-8 backdrop-blur-sm">
+          <div className="bg-[#0a0a0b]/80 border border-white/[0.08] rounded-lg p-6 md:p-8 backdrop-blur-sm">
             <dl className="space-y-4 text-sm">
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 py-3 border-b border-white/[0.05]">
                 <dt className="text-gray-500 text-[10px] uppercase font-mono tracking-widest">
@@ -216,7 +216,7 @@ export default function IdentityHubPage() {
             <span className="text-[#00e9fa] font-mono text-sm">04</span>
             {lang === 'es' ? 'Protección de Datos' : 'Data Protection'}
           </h2>
-          <div className="bg-[#0a0a12]/80 border border-white/[0.08] rounded-lg p-6 md:p-8 backdrop-blur-sm">
+          <div className="bg-[#0a0a0b]/80 border border-white/[0.08] rounded-lg p-6 md:p-8 backdrop-blur-sm">
             <p className="text-gray-400 leading-relaxed mb-4">
               {lang === 'es'
                 ? 'Xlerion cumple con la Ley Estatutaria 1581 de 2012 y el Decreto 1377 de 2013 para el tratamiento de datos personales en Colombia. Garantizamos el ejercicio de los derechos ARCO (Acceso, Rectificación, Cancelación y Oposición) y la anonimización de registros sensibles.'

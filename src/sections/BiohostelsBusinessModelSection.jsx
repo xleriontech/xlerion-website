@@ -84,7 +84,7 @@ export default function BiohostelsBusinessModelSection() {
   }, [model, investment, years, occupancy, nightRate, appreciation, dividendYield]);
 
   return (
-    <section id="modelo-negocio-biohostels" className="py-20 px-6 md:px-8 max-w-7xl mx-auto w-full border-t border-white/[0.06]">
+    <section id="modelo-negocio-biohostels" className="py-24 md:py-32 lg:py-36 px-6 md:px-8 max-w-7xl mx-auto w-full border-t border-white/[0.06]">
       <div className="mb-10">
         <p className="text-[#00e9fa] font-mono text-[11px] uppercase tracking-[0.3em] mb-3">// modelo_de_negocio</p>
         <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white">Biohostels: Propiedad Fraccionada vs. Fideicomiso</h2>
@@ -94,7 +94,7 @@ export default function BiohostelsBusinessModelSection() {
       </div>
 
       <div className="grid lg:grid-cols-[1fr_360px] gap-5 mb-6">
-        <div className="min-w-0 rounded-xl border border-white/[0.08] bg-[#0a0a12]/80 p-5">
+        <div className="min-w-0 rounded-xl border border-white/[0.08] bg-[#0a0a0b]/80 p-5">
           <div className="flex flex-wrap gap-2 mb-5">
             {Object.values(MODELS).map((m) => (
               <button key={m.id} onClick={() => setModel(m.id)} className={`px-4 py-2 rounded-md text-sm font-medium border transition-colors ${model === m.id ? 'text-black border-transparent' : 'text-gray-400 border-white/[0.1] hover:text-white'}`} style={model === m.id ? { background: m.color } : undefined}>
@@ -149,7 +149,7 @@ export default function BiohostelsBusinessModelSection() {
           </div>
         </div>
 
-        <div className="min-w-0 rounded-xl border border-white/[0.08] bg-[#0a0a12]/80 p-5">
+        <div className="min-w-0 rounded-xl border border-white/[0.08] bg-[#0a0a0b]/80 p-5">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#00e9fa] mb-4">Simulador ilustrativo</p>
           <div className="space-y-4">
             <label className="block text-sm">

@@ -1,8 +1,10 @@
 import React from 'react';
+import { useLanguage } from '../../context/LanguageContext';
 import { BIO, Bar, Bullets, Card, Chip, DataTable, DocSection, Field, Kpi, Note, Sub } from './ui';
 import { XIBadge } from './icons';
 
 export function ModeloInversion() {
+  const { lang } = useLanguage();
   const estructura = [
     ['building', '1 Biohostel', 'Casa principal con recursos compartidos: paneles solares, captación de agua, huerta orgánica, biodigestor', '~400 m² construidos'],
     ['home', '2 Microhostales', 'Unidades independientes para alquiler a extranjeros, autosuficientes pero conectadas a recursos del Biohostel', '~200 m² c/u'],
@@ -47,6 +49,7 @@ export function ModeloInversion() {
 }
 
 export function RetornosProyecciones() {
+  const { lang } = useLanguage();
   const proyeccion = [['Año 1', '$230M', '$150M', '$450M'], ['Año 2', '$380M', '$260M', '$620M'], ['Año 3', '$580M', '$420M', '$850M'], ['Año 4', '$820M', '$620M', '$1.100M'], ['Año 5', '$1.200M', '$950M', '$1.500M']];
   const lotes = [
     ['EN PROCESO', BIO.teal, '#5', 'Salento, Quindío', '800 m² · 2 Microhostales planificados', 65, '$8.940.000 COP'],
@@ -63,7 +66,7 @@ export function RetornosProyecciones() {
   return (
     <DocSection id="retornos" cap="Capítulo 10" title="Retornos y Proyecciones Financieras" lead="Proyección financiera basada en 4 Biohostels piloto, con distribución transparente de ingresos, reinversión en nuevos lotes e impuestos verificados.">
       <Sub iconName="chart" title="Proyección Financiera (4 Biohostels Piloto)">
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3"><Kpi label="Inversión Total" value="$400M" hint="COP" /><Kpi label="Ingresos Año 1" value="$230M" hint="COP" /><Kpi label="Utilidad Neta A1" value="$150M" hint="COP" /><Kpi label="ROI Año 1" value="37.5%" color={BIO.accent} /><Kpi label="Valor Año 5" value="$750M" hint="COP" /></div>
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3"><Kpi label="Terreno + tech" value="$120M+80%" hint="COP · plataforma" /><Kpi label="Caja actual" value="$0" hint="Etapa semilla" color={BIO.danger} /><Kpi label="Ronda semilla" value="$150k–$300k" hint="USD · 10%-15%" /><Kpi label="Valuación pre-money" value="$1.5M–$3M" hint="USD · realista" color={BIO.accent} /><Kpi label="Valor Año 5" value="$750M" hint="COP" /></div>
       </Sub>
       <Sub iconName="chart" title="Proyección de Ingresos a 5 Años" hint="M COP">
         <DataTable head={['Periodo', 'Ingresos', 'Utilidad Neta', 'Valor del Proyecto']} rows={proyeccion} />
@@ -98,6 +101,7 @@ export function RetornosProyecciones() {
 }
 
 export function ElFlecho() {
+  const { lang } = useLanguage();
   const cats = [
     ['cafe', 'Alimentación Local', 'Restaurantes, panaderías, productores agrícolas, cafés de especialidad'],
     ['tool', 'Oficios y Servicios', 'Electricistas, plomeros, constructores, jardineros certificados'],

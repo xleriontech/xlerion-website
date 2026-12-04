@@ -7,24 +7,25 @@ const ContactForm = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    message: ''
+    message: '',
+    consent: false
   });
   const [loading, setLoading] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
   const [isSuccess, setIsSuccess] = useState(false);
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
+    const { name, value, type, checked } = e.target;
     setFormData(prev => ({
       ...prev,
-      [name]: value
+      [name]: type === 'checkbox' ? checked : value
     }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!formData.name || !formData.email || !formData.message) {
+    if (!formData.name || !formData.email || !formData.message || !formData.consent) {
       setStatusMessage(t('contact_form_error_fields'));
       setTimeout(() => setStatusMessage(''), 3000);
       return;
@@ -33,7 +34,7 @@ const ContactForm = () => {
     setLoading(true);
     setStatusMessage('');
 
-    const apiUrl = '/api/contact';
+    const apiUrl = '/api/contact.php';
 
     try {
       const response = await fetch(apiUrl, {
@@ -44,14 +45,15 @@ const ContactForm = () => {
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
-          message: formData.message
+          message: formData.message,
+          consent: formData.consent
         })
       });
 
       if (response.ok) {
         setIsSuccess(true);
         setStatusMessage(t('contact_form_success'));
-        setFormData({ name: '', email: '', message: '' });
+        setFormData({ name: '', email: '', message: '', consent: false });
         setTimeout(() => setStatusMessage(''), 5000);
       } else {
         setIsSuccess(false);
@@ -102,6 +104,30 @@ const ContactForm = () => {
           className="xl-input resize-none"
           required
         />
+
+        <div className="flex items-start gap-3">
+          <input
+            id="contact-consent"
+            type="checkbox"
+            name="consent"
+            required
+            checked={formData.consent}
+            onChange={handleChange}
+            className="mt-0.5 accent-[#00e9fa]"
+          />
+          <label htmlFor="contact-consent" className="text-[11px] font-mono text-gray-400 leading-relaxed cursor-pointer">
+            {t('contact_form_consent_prefix')}
+            <a
+              href="/legal/privacidad"
+              target="_blank"
+              rel="noopener"
+              className="text-[#00e9fa] underline underline-offset-2"
+            >
+              {t('contact_form_consent_link')}
+            </a>
+            {t('contact_form_consent_suffix')}
+          </label>
+        </div>
 
         <button
           type="submit"

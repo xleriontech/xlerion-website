@@ -154,14 +154,16 @@ function applyBeaconState(beacons, selectedId, alarmActive) {
 /**
  * DigitalTwinViewer3D
  * Visor WebGL (three) de una turbina/reactor industrial procedural, con HUD SCADA,
- * modos de vista, telemetría simulada y sensores seleccionables. Sin props.
+ * modos de vista, telemetría simulada y sensores seleccionables.
+ * `active` pausa/reanuda el loop WebGL y la telemetría (tabs del hero).
  */
-export function DigitalTwinViewer3D() {
+export function DigitalTwinViewer3D({ active = true }) {
   const { lang } = useLanguage();
   const c = COPY[lang] || COPY.es;
 
   const mountRef = useRef(null);
   const apiRef = useRef(null);
+  const loopRef = useRef(null);
 
   const [viewMode, setViewMode] = useState(DEFAULT_MODE);
   const [alarm, setAlarm] = useState(DEFAULT_ALARM);
@@ -177,6 +179,7 @@ export function DigitalTwinViewer3D() {
 
   /* ---------- Telemetría simulada (~1.2s) ---------- */
   useEffect(() => {
+    if (!active) return undefined;
     const interval = setInterval(() => {
       setTelemetry((prev) => ({
         rpm: Math.floor(3400 + Math.random() * 40),
@@ -189,7 +192,7 @@ export function DigitalTwinViewer3D() {
     }, 1200);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [active]);
 
   /* ---------- Escena WebGL (se construye una sola vez) ---------- */
   useEffect(() => {
@@ -372,9 +375,10 @@ export function DigitalTwinViewer3D() {
     };
     window.addEventListener('resize', handleResize);
 
-    /* ---------- Bucle de animación ---------- */
+    /* ---------- Bucle de animación (start/stop vía loopRef) ---------- */
     const clock = new THREE.Clock();
     let animationId = 0;
+    let running = false;
 
     const animate = () => {
       animationId = requestAnimationFrame(animate);
@@ -397,11 +401,23 @@ export function DigitalTwinViewer3D() {
       renderer.render(scene, camera);
     };
 
-    animate();
+    const startLoop = () => {
+      if (running) return;
+      running = true;
+      animationId = requestAnimationFrame(animate);
+    };
+    const stopLoop = () => {
+      running = false;
+      cancelAnimationFrame(animationId);
+    };
+
+    loopRef.current = { start: startLoop, stop: stopLoop };
+    startLoop();
 
     /* ---------- Limpieza ---------- */
     return () => {
-      cancelAnimationFrame(animationId);
+      stopLoop();
+      loopRef.current = null;
       window.removeEventListener('resize', handleResize);
       dom.removeEventListener('pointerdown', handlePointerDown);
       window.removeEventListener('pointermove', handlePointerMove);
@@ -424,6 +440,13 @@ export function DigitalTwinViewer3D() {
       apiRef.current = null;
     };
   }, []);
+
+  /* ---------- Pausa/reanudación del loop según visibilidad del tab ---------- */
+  useEffect(() => {
+    if (!loopRef.current) return;
+    if (active) loopRef.current.start();
+    else loopRef.current.stop();
+  }, [active]);
 
   /* ---------- Cambio de modo de vista / alarma ---------- */
   useEffect(() => {
@@ -471,9 +494,9 @@ export function DigitalTwinViewer3D() {
   ];
 
   return (
-    <div className="relative bg-[#050508] border border-[#00e9fa]/20 rounded-lg overflow-hidden">
+    <div className="relative bg-[#050507] border border-[#00e9fa]/20 rounded-lg overflow-hidden">
       {/* HUD superior tipo consola */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-2.5 border-b border-white/[0.08] bg-black/50 font-mono text-[10px] sm:text-[11px]">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-2.5 border-b border-white/[0.08] bg-void/50 font-mono text-[10px] sm:text-[11px]">
         <div className="flex items-center gap-2 min-w-0">
           <span className="relative flex h-2 w-2 shrink-0">
             <span
@@ -514,7 +537,7 @@ export function DigitalTwinViewer3D() {
         <div ref={mountRef} className="w-full h-full" style={{ touchAction: 'none' }} />
 
         {/* Pista de interacción */}
-        <div className="pointer-events-none absolute top-3 left-3 px-2 py-1 rounded border border-white/[0.08] bg-black/40 text-[10px] font-mono text-gray-500">
+        <div className="pointer-events-none absolute top-3 left-3 px-2 py-1 rounded border border-white/[0.08] bg-void/40 text-[10px] font-mono text-gray-500">
           {c.hud.hint}
         </div>
 
@@ -527,7 +550,7 @@ export function DigitalTwinViewer3D() {
         )}
 
         {/* Tarjeta inspectora del sensor activo */}
-        <div className="pointer-events-none absolute top-3 right-3 w-[180px] sm:w-[200px] rounded border border-[#00e9fa]/20 bg-[#0a0a12]/80 backdrop-blur-sm p-3 font-mono">
+        <div className="pointer-events-none absolute top-3 right-3 w-[180px] sm:w-[200px] rounded border border-[#00e9fa]/20 bg-[#0a0a0b]/80 backdrop-blur-sm p-3 font-mono">
           <div className="flex items-center justify-between gap-2 text-[9px] uppercase tracking-[0.2em] text-[#00e9fa]/80">
             <span className="flex items-center gap-1 truncate">
               <Gauge className="w-3 h-3" />
@@ -567,7 +590,7 @@ export function DigitalTwinViewer3D() {
                 className={`inline-flex items-center gap-1.5 px-2 py-1 rounded border text-[10px] font-mono transition-all ${
                   selected
                     ? 'bg-[#00e9fa]/20 border-[#00e9fa]/60 text-white shadow-[0_0_12px_rgba(0,233,250,0.25)]'
-                    : 'bg-black/60 border-white/[0.08] text-gray-400 hover:text-white hover:border-[#00e9fa]/30'
+                    : 'bg-void/60 border-white/[0.08] text-gray-400 hover:text-white hover:border-[#00e9fa]/30'
                 }`}
               >
                 <span className={`inline-block h-1.5 w-1.5 rounded-full ${DOT_STYLES[status]}`} />
@@ -579,7 +602,7 @@ export function DigitalTwinViewer3D() {
       </div>
 
       {/* Barra inferior: alarma + ticker de telemetría */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-3 sm:px-4 py-2.5 border-t border-white/[0.08] bg-black/50 font-mono text-[10px]">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-3 sm:px-4 py-2.5 border-t border-white/[0.08] bg-void/50 font-mono text-[10px]">
         <button
           type="button"
           onClick={() => setAlarm((prev) => !prev)}

@@ -29,7 +29,7 @@ export const PanelaIAPage = function PanelaIAPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-indigo-900 via-black to-gray-900 text-white p-6">
+    <div className="min-h-screen bg-gradient-to-b from-indigo-900 via-void to-coal text-white p-6">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <header className="mb-8 text-center">
@@ -42,14 +42,14 @@ export const PanelaIAPage = function PanelaIAPage() {
         </header>
 
         {/* Chat Messages */}
-        <div className="space-y-4 max-h-[80vh] overflow-y-auto p-4 bg-gray-900/50 rounded-lg mb-6">
+        <div className="space-y-4 max-h-[80vh] overflow-y-auto p-4 bg-coal/50 rounded-lg mb-6">
           {messages.map((msg, i) => (
             <div
               key={i}
               className={`${
                 msg.role === 'user'
                   ? 'bg-indigo-600/80 rounded-blg p-4 rounded-t'
-                  : 'bg-gray-800/80 rounded-blg p-4 rounded-t'
+                  : 'bg-graphite/80 rounded-blg p-4 rounded-t'
               }`}
             >
               <p className="whitespace-pre-wrap">{msg.content}</p>
@@ -57,7 +57,7 @@ export const PanelaIAPage = function PanelaIAPage() {
           ))}
 
           {isLoading && (
-            <div className="bg-gray-800/80 rounded-blg p-4 rounded-t">
+            <div className="bg-graphite/80 rounded-blg p-4 rounded-t">
               <p className="text-xs text-gray-400">PanelaIA está pensando...</p>
             </div>
           )}
@@ -67,8 +67,8 @@ export const PanelaIAPage = function PanelaIAPage() {
         <div className="flex gap-3">
           <input
             type="text"
-            placeholder="Escribe tu consulta técnica sobre 3D, IoT, trazabilidad, fondo de pensión..."
-            className="flex-1 bg-gray-800/50 border rounded-l-lg border-white/[0.1] px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            placeholder={lang === 'en' ? 'Write your technical question about 3D, IoT, traceability, pension fund...' : 'Escribe tu consulta técnica sobre 3D, IoT, trazabilidad, fondo de pensión...'}
+            className="flex-1 bg-graphite/50 border rounded-l-lg border-white/[0.1] px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
             value=""
             onChange={(e) => {}}
             onKeyDown={(e) => e.key === 'Enter' && handleSend(e.target.value)}

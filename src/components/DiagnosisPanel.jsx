@@ -73,7 +73,7 @@ export default function DiagnosisPanel({ detections = [], contextData = {} }) {
 
                 {/* Severity Score Bar */}
                 {analysis.overallSeverityScore !== undefined && (
-                    <div className="w-full bg-black/30 rounded-full h-3 overflow-hidden">
+                    <div className="w-full bg-void/30 rounded-full h-3 overflow-hidden">
                         <div
                             className={`h-full transition-all duration-500 ${analysis.overallSeverityScore > 0.65
                                 ? 'bg-red-500'
@@ -191,7 +191,7 @@ export default function DiagnosisPanel({ detections = [], contextData = {} }) {
 
                             {/* Expandable Details */}
                             {expandedPest === detection.id && (
-                                <div className="p-4 space-y-4 bg-black/30">
+                                <div className="p-4 space-y-4 bg-void/30">
                                     {/* Explanation */}
                                     <div className="border-l-2 border-cyan-500 pl-3">
                                         <p className="text-xs text-gray-300 leading-relaxed whitespace-pre-wrap">
@@ -337,7 +337,7 @@ function TreatmentButton({ treatment, onClick }) {
  */
 function TreatmentDetailModal({ treatment, onClose }) {
     return (
-        <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-void/70 flex items-center justify-center z-50 p-4">
             <div className="bg-slate-800 rounded-lg max-w-2xl w-full max-h-96 overflow-y-auto border border-cyan-500/50 p-6">
                 <div className="flex justify-between items-start mb-4">
                     <h5 className="text-xl font-bold text-cyan-400">{treatment.name}</h5>

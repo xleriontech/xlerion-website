@@ -2,181 +2,108 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Linkedin, Github } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { RollText } from './BrandUI';
 
 export default function Footer({ navTo }) {
   const { lang, t } = useLanguage();
-  const go = (id) => {
-    if (navTo) navTo(id);
-  };
+  const go = (id) => { if (navTo) navTo(id); };
 
-  const navItems = [
-    { key: 'footer_access_home', id: 'home' },
-    { key: 'footer_access_soluciones', id: 'soluciones' },
-    { key: 'footer_access_tecnologia', id: 'arquitectura' },
-    { key: 'footer_access_impacto', id: 'impacto' },
-    { key: 'footer_access_fundador', id: 'liderazgo' },
-    { key: 'footer_access_contacto', id: 'contacto' },
+  const cols = [
+    {
+      title: lang === 'en' ? 'Navigation' : 'Navegación',
+      links: [
+        { label: t('footer_access_home'), action: () => go('home') },
+        { label: t('footer_access_soluciones'), action: () => go('soluciones') },
+        { label: t('footer_access_tecnologia'), action: () => go('arquitectura') },
+        { label: t('footer_access_impacto'), action: () => go('impacto') },
+        { label: t('footer_access_fundador'), action: () => go('liderazgo') },
+        { label: t('footer_access_contacto'), action: () => go('contacto') },
+      ],
+    },
+    {
+      title: lang === 'en' ? 'Company' : 'Empresa',
+      links: [
+        { label: lang === 'es' ? 'Información corporativa' : 'Corporate information', to: '/corporativo' },
+        { label: lang === 'es' ? 'Manual de funciones' : 'Functions manual', to: '/legal/manual-de-funciones' },
+        { label: lang === 'es' ? 'Manual de imagen' : 'Brand manual', href: '/manual-de-imagen.html' },
+        { label: lang === 'es' ? 'Creador de contenido' : 'Content creator', href: '/xlerion-content-creator.html' },
+      ],
+    },
+    {
+      title: lang === 'en' ? 'Legal' : 'Legal',
+      links: [
+        { label: t('footer_legal_privacy'), href: '/legal/privacidad' },
+        { label: t('footer_legal_terms'), href: '/legal/terminos' },
+        { label: lang === 'es' ? 'Contratos' : 'Contracts', href: '/legal/contratos' },
+        { label: lang === 'es' ? 'Centro Legal' : 'Legal Center', to: '/legal' },
+      ],
+    },
   ];
 
-  return (
-    <footer className="bg-[#050508] pt-20 pb-10 border-t border-white/[0.05]">
-      <div className="max-w-7xl mx-auto px-6 md:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 md:gap-12 mb-16">
-          {/* Brand */}
-          <div className="space-y-5">
-            <div className="flex items-center gap-3">
-              <img src="/LogoX.svg" alt="XLERION Logo" className="h-11 object-contain" />
-              <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#00e9fa]">
-                XLERION
-              </span>
-            </div>
-            <p className="text-xs text-gray-400 font-mono uppercase tracking-[0.2em]">
-              {lang === 'es' ? 'Arquitecturas DeepTech a medida y soluciones empaquetadas de validación rápida.' : 'Tailored DeepTech architectures and packaged rapid-validation solutions.'}
-            </p>
-          </div>
+  const LinkItem = ({ l }) => {
+    const cls = "group text-left text-[15px] text-white/70 transition-colors hover:text-white";
+    const inner = <RollText hoverClass="text-[#00e9fa]">{l.label}</RollText>;
+    if (l.to) return <Link to={l.to} className={cls}>{inner}</Link>;
+    if (l.href) return <a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel={l.href.startsWith('http') ? 'noopener noreferrer' : undefined} className={cls}>{inner}</a>;
+    return <button onClick={l.action} className={cls}>{inner}</button>;
+  };
 
-          {/* Contact */}
-          <div className="space-y-5">
-            <h4 className="text-[#00e9fa] font-mono text-xs uppercase tracking-[0.2em] font-semibold">
-              {t('footer_contact')}
-            </h4>
-            <div className="space-y-3 text-sm font-sans">
-              <a
-                href={`mailto:${t('contact_email') || 'contacto@xlerion.com.co'}`}
-                className="flex items-center gap-3 text-white font-mono uppercase tracking-widest hover:text-[#00e9fa] transition-colors"
-              >
+  return (
+    <footer className="surface-void relative overflow-hidden border-t border-[var(--rule)] bg-[var(--canvas)]">
+      <div className="shell pt-20 md:pt-28">
+        <div className="grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/45">{lang === 'en' ? 'Back to top' : 'Volver arriba'}</p>
+            <button
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="group mt-4 flex items-center gap-5 text-left text-[clamp(2rem,1.4rem+2vw,3.4rem)] font-medium leading-none tracking-[-0.045em]"
+            >
+              <span>
+                {lang === 'en' ? 'Back to ' : 'Volver a la '}
+                <em className="font-serif font-normal italic tracking-[-0.01em] pr-1 text-[#00e9fa]">{lang === 'en' ? 'origin' : 'ignición'}</em>
+              </span>
+              <span className="grid size-14 shrink-0 place-items-center rounded-full border border-white/[0.12] transition-all duration-500 group-hover:-translate-y-1 group-hover:border-[#00e9fa] group-hover:bg-[#00e9fa] group-hover:text-[#0c0c0e]">
+                <svg className="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8"><path strokeLinecap="round" strokeLinejoin="round" d="M12 19V5M6 11l6-6 6 6" /></svg>
+              </span>
+            </button>
+
+            <div className="mt-10 space-y-3 text-sm text-white/60">
+              <a href={`mailto:${t('contact_email') || 'contacto@xlerion.com.co'}`} className="flex items-center gap-3 hover:text-[#00e9fa] transition-colors">
                 <Mail size={16} className="text-[#00e9fa]" /> contacto@xlerion.com.co
               </a>
-              <div className="flex items-center gap-3 text-gray-400 font-mono text-[11px] uppercase tracking-widest">
-                <MapPin size={14} className="text-[#00e9fa]/50" />
+              <div className="flex items-center gap-3">
+                <MapPin size={16} className="text-[#00e9fa]/70" />
                 <span>Bogotá / Nocaima, Cundinamarca, Colombia</span>
               </div>
             </div>
-          </div>
 
-          {/* Links */}
-          <div className="space-y-5">
-            <h4 className="text-[#00e9fa] font-mono text-xs uppercase tracking-[0.2em] font-semibold">
-              {t('footer_access')}
-            </h4>
-            <ul className="space-y-3 text-[10px] font-mono text-gray-500 uppercase tracking-widest list-none p-0 m-0">
-              {navItems.map((item) => (
-                <li key={item.id}>
-                  <button
-                    onClick={() => go(item.id)}
-                    className="hover:text-[#00e9fa] transition-colors text-left p-0 bg-transparent border-none cursor-pointer"
-                  >
-                    {t(item.key)}
-                  </button>
-                </li>
-              ))}
-              <li>
-                <Link
-                  to="/corporativo"
-                  className="hover:text-[#00e9fa] transition-colors text-left p-0 bg-transparent border-none cursor-pointer"
-                >
-                  {lang === 'es' ? 'Información corporativa' : 'Corporate information'}
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="/legal/privacidad"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#00e9fa] transition-colors text-left p-0 bg-transparent border-none cursor-pointer"
-                >
-                  {t('footer_legal_privacy')}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/legal/terminos"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#00e9fa] transition-colors text-left p-0 bg-transparent border-none cursor-pointer"
-                >
-                  {t('footer_legal_terms')}
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Tarjetas digitales */}
-          <div className="space-y-5">
-            <h4 className="text-[#00e9fa] font-mono text-xs uppercase tracking-[0.2em] font-semibold">
-              {t('footer_cards')}
-            </h4>
-            <ul className="space-y-3 text-[10px] font-mono text-gray-500 uppercase tracking-widest list-none p-0 m-0">
-              <li>
-                <a
-                  href="/cards/tarjeta-miguel.html"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#00e9fa] transition-colors"
-                >
-                  Miguel E. Rodríguez
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/cards/tarjeta-juliette.html"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#00e9fa] transition-colors"
-                >
-                  Juliette González
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/cards/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#00e9fa] transition-colors"
-                >
-                  {t('nav_tarjetas')} →
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Social */}
-          <div className="space-y-5">
-            <h4 className="text-[#00e9fa] font-mono text-xs uppercase tracking-[0.2em] font-semibold">
-              {t('footer_networks')}
-            </h4>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href="https://linkedin.com/in/miguelrodriguez-dataviz"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/[0.02] border border-white/[0.08] hover:border-[#00e9fa]/40 hover:bg-[#00e9fa]/5 transition-all duration-300 text-[11px] font-mono uppercase tracking-widest text-gray-400"
-              >
-                <Linkedin size={14} className="text-[#00e9fa]" />
-                <span>LinkedIn</span>
-              </a>
-              <a
-                href="https://github.com/miguelxlerion"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/[0.02] border border-white/[0.08] hover:border-[#00e9fa]/40 hover:bg-[#00e9fa]/5 transition-all duration-300 text-[11px] font-mono uppercase tracking-widest text-gray-400"
-              >
-                <Github size={14} className="text-[#00e9fa]" />
-                <span>GitHub</span>
-              </a>
+            <div className="mt-8 flex flex-wrap gap-2">
+              <a href="https://www.linkedin.com/company/xlerion" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="grid size-11 place-items-center rounded-full border border-white/[0.12] transition-colors hover:border-[#00e9fa] hover:text-[#00e9fa]"><Linkedin size={16} /></a>
+              <a href="https://github.com/xlerion" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="grid size-11 place-items-center rounded-full border border-white/[0.12] transition-colors hover:border-[#00e9fa] hover:text-[#00e9fa]"><Github size={16} /></a>
             </div>
           </div>
+
+          <nav className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7 lg:col-start-6" aria-label={lang === 'en' ? 'Footer' : 'Pie de página'}>
+            {cols.map((c) => (
+              <div key={c.title}>
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/45">{c.title}</p>
+                <ul className="mt-4 space-y-2.5">
+                  {c.links.map((l) => <li key={l.label}><LinkItem l={l} /></li>)}
+                </ul>
+              </div>
+            ))}
+          </nav>
         </div>
 
-        {/* Bottom */}
-        <div className="pt-8 border-t border-white/[0.05] flex flex-col gap-3 text-[9px] font-mono text-gray-600 tracking-[0.3em] uppercase text-center md:text-left">
-          <div>
-            {t('footer_rights')}
+        <div className="mt-16 flex flex-col items-start justify-between gap-6 border-t border-white/[0.12] py-8 text-sm text-white/45 md:flex-row md:items-center">
+          <div className="flex items-center gap-3">
+            <img src="/LogoX_mark.svg" alt="" aria-hidden="true" className="h-7 w-auto object-contain" />
+            <span className="font-sans text-sm font-bold tracking-[0.22em] text-white/80 uppercase">Xlerion</span>
+            <span className="text-white/25">·</span>
+            <span>{lang === 'es' ? 'DeepTech Industrial' : 'DeepTech Industrial'}</span>
           </div>
-          <p className="max-w-4xl m-0 leading-relaxed tracking-[0.12em]">
-            {lang === 'es'
-              ? 'XLERION S.A.S. (NIT 817.201.64) · Cundinamarca, Colombia · Empresa inscrita en el Banco de Postulación de Empresas de la Industria Digital del MinTIC (documento público GDO-TIC-FM-025 V 9, 19/08/2025).'
-              : 'XLERION S.A.S. (NIT 817.201.64) · Cundinamarca, Colombia · Registered in the MinTIC Digital Industry Companies Application Bank (public document GDO-TIC-FM-025 V 9, 08/19/2025).'}
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em]">
+            © {new Date().getFullYear()} Xlerion · NIT 817.201.64 · Cundinamarca, Colombia
           </p>
         </div>
       </div>

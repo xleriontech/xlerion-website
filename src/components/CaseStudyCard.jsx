@@ -52,7 +52,7 @@ export default function CaseStudyCard({ caseStudy }) {
 
         {/* Metrics */}
         {t.metrics && (
-          <div className="grid grid-cols-3 gap-3 mb-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
             {t.metrics.map((metric, i) => (
               <div key={i} className="text-center p-2 bg-dark/50 rounded-lg">
                 <div className="text-primary font-bold text-lg">{metric.value}</div>

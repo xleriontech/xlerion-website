@@ -63,7 +63,7 @@ export default function NotFoundPage() {
           </div>
 
           {/* Direct module links */}
-          <div className="mt-16 pt-8 border-t border-white/10">
+          <div className="mt-16 pt-8 border-t border-white/[0.12]">
             <p className="text-gray-500 font-mono text-xs uppercase tracking-widest mb-4">
               // {isEn ? 'Direct Access' : 'Accesos Directos'}
             </p>

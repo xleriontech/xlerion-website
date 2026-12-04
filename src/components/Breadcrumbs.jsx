@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Breadcrumbs({ items = [] }) {
+  const { lang } = useLanguage();
     return (
-        <nav className="text-sm text-gray-400 mb-4" aria-label="breadcrumb">
+        <nav className="text-sm text-gray-400 mb-4" aria-label={lang === 'en' ? 'Breadcrumb' : 'Ruta de navegación'}>
             <ol className="flex items-center gap-2">
                 <li>
                     <Link to="/" className="hover:underline text-gray-300">Inicio</Link>

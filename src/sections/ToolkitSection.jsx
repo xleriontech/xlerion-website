@@ -2,6 +2,7 @@ import React from 'react';
 import { Shield, BarChart2, Zap, Code2, FileText, Cpu, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { SectionHeader } from '../components/ui';
+import { AutoTerms } from '../components/Term';
 
 const COPY = {
   es: {
@@ -106,13 +107,13 @@ export default function ToolkitSection({ onOpenPoC }) {
             <article
               key={module.title}
               data-reveal
-              className={`stagger-${index + 1} bg-white/[0.02] border border-white/10 rounded-2xl p-6 md:p-8 card-hover glow-on-hover transition-all duration-300`}
+              className={`stagger-${index + 1} bg-white/[0.02] border border-white/[0.12] rounded-2xl p-6 md:p-8 card-hover glow-on-hover transition-all duration-300`}
             >
               <div className="w-12 h-12 rounded-lg bg-[#00e9fa]/10 border border-[#00e9fa]/30 flex items-center justify-center mb-4">
                 <Icon size={24} className="text-[#00e9fa]" />
               </div>
-              <h3 className="text-xl font-semibold text-white mb-3">{module.title}</h3>
-              <p className="text-gray-400 leading-relaxed">{module.description}</p>
+              <h3 className="text-xl font-semibold text-white mb-3">{<AutoTerms text={module.title} />}</h3>
+              <p className="text-gray-400 leading-relaxed">{<AutoTerms text={module.description} />}</p>
             </article>
           );
         })}

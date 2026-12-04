@@ -16,7 +16,7 @@ export default function DiagLogPerfPage() {
                     alt="Diagnóstico, Logging y Performance Banner"
                     className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black" />
+                <div className="absolute inset-0 bg-gradient-to-b from-void/70 via-void/50 to-void" />
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center px-8">
                         <Activity className="text-[#00e9fa] mx-auto mb-4" size={64} />
@@ -31,7 +31,7 @@ export default function DiagLogPerfPage() {
                 </header>
 
                 <div className="grid md:grid-cols-3 gap-10 mb-16">
-                    <div className="p-8 border border-white/10 bg-white/5 rounded-sm">
+                    <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm">
                         <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3 flex items-center gap-2"><Terminal size={18} className="text-[#00e9fa]" /> {t('diag_logging')}</h3>
                         <ul className="space-y-2 text-gray-400 text-sm leading-relaxed">
                             <li>{t('diag_logging_1')}</li>
@@ -39,7 +39,7 @@ export default function DiagLogPerfPage() {
                             <li>{t('diag_logging_3')}</li>
                         </ul>
                     </div>
-                    <div className="p-8 border border-white/10 bg-white/5 rounded-sm">
+                    <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm">
                         <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3 flex items-center gap-2"><Gauge size={18} className="text-[#00e9fa]" /> {t('diag_performance')}</h3>
                         <ul className="space-y-2 text-gray-400 text-sm leading-relaxed">
                             <li>{t('diag_performance_1')}</li>
@@ -47,7 +47,7 @@ export default function DiagLogPerfPage() {
                             <li>{t('diag_performance_3')}</li>
                         </ul>
                     </div>
-                    <div className="p-8 border border-white/10 bg-white/5 rounded-sm">
+                    <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm">
                         <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3 flex items-center gap-2"><Bell size={18} className="text-[#00e9fa]" /> {t('diag_alerts')}</h3>
                         <ul className="space-y-2 text-gray-400 text-sm leading-relaxed">
                             <li>{t('diag_alerts_1')}</li>

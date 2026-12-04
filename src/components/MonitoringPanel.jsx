@@ -85,9 +85,9 @@ function ComparisonReport({ data }) {
                 Comparación de Periodo
             </h4>
 
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {/* Severity Trend */}
-                <div className="bg-black/30 p-3 rounded">
+                <div className="bg-void/30 p-3 rounded">
                     <p className="text-xs text-gray-400 mb-2">Severidad General</p>
                     <div className="flex items-center gap-2">
                         <div className={`text-2xl ${severityImprovement ? 'text-green-400' : 'text-red-400'}`}>
@@ -103,7 +103,7 @@ function ComparisonReport({ data }) {
                 </div>
 
                 {/* Detection Change */}
-                <div className="bg-black/30 p-3 rounded">
+                <div className="bg-void/30 p-3 rounded">
                     <p className="text-xs text-gray-400 mb-2">Detecciones</p>
                     <div className="flex items-center gap-2">
                         <div className={`text-2xl ${data.detectionTrend.change < 0 ? 'text-green-400' : 'text-red-400'}`}>
@@ -121,7 +121,7 @@ function ComparisonReport({ data }) {
                 </div>
 
                 {/* Treatment Effectiveness */}
-                <div className="bg-black/30 p-3 rounded">
+                <div className="bg-void/30 p-3 rounded">
                     <p className="text-xs text-gray-400 mb-2">Efectividad</p>
                     <div className="flex items-center gap-2">
                         <div className={`text-2xl ${effectivenessGood ? 'text-green-400' : 'text-yellow-400'}`}>
@@ -255,7 +255,7 @@ function PestTrendChart({ analyses }) {
                     const moderate = severities.filter(s => s === 'MODERADA').length;
 
                     return (
-                        <div key={pestName} className="bg-black/30 p-2 rounded">
+                        <div key={pestName} className="bg-void/30 p-2 rounded">
                             <div className="flex items-center justify-between mb-1">
                                 <p className="text-xs font-semibold text-cyan-300">{pestName}</p>
                                 <p className="text-xs text-gray-400">{count} detecciones</p>
@@ -319,7 +319,7 @@ function FieldStatistics({ analysis }) {
 
             <div className="grid grid-cols-2 gap-3">
                 {stats.map((stat, idx) => (
-                    <div key={idx} className="bg-black/30 p-3 rounded">
+                    <div key={idx} className="bg-void/30 p-3 rounded">
                         <p className="text-xs text-gray-400 mb-1">{stat.label}</p>
                         <p className="text-lg font-bold text-cyan-400">{stat.icon} {stat.value}</p>
                         <p className="text-xs text-gray-500 mt-1">{stat.detail}</p>

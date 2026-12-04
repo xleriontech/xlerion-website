@@ -62,7 +62,7 @@ export default function DocsStructPage() {
                     alt="Documentación Estructurada Banner"
                     className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black" />
+                <div className="absolute inset-0 bg-gradient-to-b from-void/70 via-void/50 to-void" />
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center px-8">
                         <BookOpen className="text-[#00e9fa] mx-auto mb-4" size={64} />
@@ -98,7 +98,7 @@ export default function DocsStructPage() {
                         <p className="text-gray-300 mb-8 leading-relaxed">{t('docs_struct_summary_desc')}</p>
 
                         {/* Métricas Clave */}
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 py-6 border-y border-white/10">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 py-6 border-y border-white/[0.12]">
                             <div className="text-center">
                                 <div className="text-3xl font-black text-[#00e9fa] mb-1">6</div>
                                 <p className="text-gray-400 text-xs uppercase tracking-widest">{t('docs_struct_summary_modules')}</p>
@@ -119,7 +119,7 @@ export default function DocsStructPage() {
 
                         {/* Dimensiones Clave */}
                         <div className="grid md:grid-cols-3 gap-6">
-                            <div className="flex gap-3 p-4 bg-white/5 rounded-lg border border-white/10">
+                            <div className="flex gap-3 p-4 bg-white/5 rounded-lg border border-white/[0.12]">
                                 <Code2 size={20} className="text-[#00e9fa] flex-shrink-0 mt-1" />
                                 <div>
                                     <h4 className="text-white font-semibold mb-2">{t('docs_struct_summary_scope')}</h4>
@@ -132,7 +132,7 @@ export default function DocsStructPage() {
                                 </div>
                             </div>
 
-                            <div className="flex gap-3 p-4 bg-white/5 rounded-lg border border-white/10">
+                            <div className="flex gap-3 p-4 bg-white/5 rounded-lg border border-white/[0.12]">
                                 <Zap size={20} className="text-[#00e9fa] flex-shrink-0 mt-1" />
                                 <div>
                                     <h4 className="text-white font-semibold mb-2">{t('docs_struct_summary_objectives')}</h4>
@@ -145,7 +145,7 @@ export default function DocsStructPage() {
                                 </div>
                             </div>
 
-                            <div className="flex gap-3 p-4 bg-white/5 rounded-lg border border-white/10">
+                            <div className="flex gap-3 p-4 bg-white/5 rounded-lg border border-white/[0.12]">
                                 <Lock size={20} className="text-[#00e9fa] flex-shrink-0 mt-1" />
                                 <div>
                                     <h4 className="text-white font-semibold mb-2">{t('docs_struct_summary_governance')}</h4>
@@ -168,7 +168,7 @@ export default function DocsStructPage() {
                     </h2>
                     <div className="grid md:grid-cols-3 gap-8">
                         {pillars.map((pillar, idx) => (
-                            <div key={idx} className="p-8 border border-white/10 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                            <div key={idx} className="p-8 border border-white/[0.12] bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
                                 <div className="text-[#00e9fa] mb-4">{pillar.icon}</div>
                                 <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3">{pillar.title}</h3>
                                 <p className="text-gray-400 text-sm leading-relaxed">{pillar.desc}</p>
@@ -187,7 +187,7 @@ export default function DocsStructPage() {
                             <div
                                 key={idx}
                                 onClick={() => setSelectedModule(idx)}
-                                className={`p-6 rounded-lg border border-white/10 bg-gradient-to-br ${mod.color} bg-opacity-10 hover:bg-gradient-to-br hover:from-black hover:to-black hover:bg-opacity-100 transition-all cursor-pointer group`}
+                                className={`p-6 rounded-lg border border-white/[0.12] bg-gradient-to-br ${mod.color} bg-opacity-10 hover:bg-gradient-to-br hover:from-void hover:to-void hover:bg-opacity-100 transition-all cursor-pointer group`}
                             >
                                 <div className="flex items-start justify-between mb-3">
                                     <div className="flex-1">
@@ -212,7 +212,7 @@ export default function DocsStructPage() {
                                 onClick={() => setActivePhase(idx)}
                                 className={activePhase === idx
                                     ? 'p-4 rounded-lg border-2 transition-all text-left border-[#00e9fa] bg-[#00e9fa]/10'
-                                    : 'p-4 rounded-lg border-2 transition-all text-left border-white/10 bg-white/5 hover:border-white/20'}
+                                    : 'p-4 rounded-lg border-2 transition-all text-left border-white/[0.12] bg-white/5 hover:border-white/20'}
                             >
                                 <div className="flex items-center gap-3 mb-2">
                                     <div className={`${activePhase === idx ? 'text-[#00e9fa]' : 'text-gray-400'}`}>{phase.icon}</div>
@@ -249,7 +249,7 @@ export default function DocsStructPage() {
                         <span className="text-[#00e9fa]">{t('docs_struct_operations')}</span>
                     </h2>
                     <div className="grid md:grid-cols-3 gap-10">
-                        <div className="p-8 border border-white/10 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                        <div className="p-8 border border-white/[0.12] bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
                             <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
                                 <FileText size={18} className="text-[#00e9fa]" /> {t('docs_struct_content')}
                             </h3>
@@ -259,7 +259,7 @@ export default function DocsStructPage() {
                                 <li className="flex gap-2"><span className="text-[#00e9fa]">•</span> {t('docs_struct_content_3')}</li>
                             </ul>
                         </div>
-                        <div className="p-8 border border-white/10 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                        <div className="p-8 border border-white/[0.12] bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
                             <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
                                 <Share2 size={18} className="text-[#00e9fa]" /> {t('docs_struct_transfer')}
                             </h3>
@@ -269,7 +269,7 @@ export default function DocsStructPage() {
                                 <li className="flex gap-2"><span className="text-[#00e9fa]">•</span> {t('docs_struct_transfer_3')}</li>
                             </ul>
                         </div>
-                        <div className="p-8 border border-white/10 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                        <div className="p-8 border border-white/[0.12] bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
                             <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
                                 <ShieldCheck size={18} className="text-[#00e9fa]" /> {t('docs_struct_reliability')}
                             </h3>

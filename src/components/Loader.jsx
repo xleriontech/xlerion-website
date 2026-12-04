@@ -1,14 +1,25 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
-const BOOT_LINES = [
-  { at: 8, text: 'Iniciando núcleo visual...' },
-  { at: 24, text: 'Montando escena 3D...' },
-  { at: 42, text: 'Conectando módulos interactivos...' },
-  { at: 62, text: 'Sincronizando interfaz...' },
-  { at: 82, text: 'Preparando experiencia...' },
-];
+const BOOT_LINES = {
+  es: [
+    { at: 8, text: 'Iniciando núcleo visual...' },
+    { at: 24, text: 'Montando escena 3D...' },
+    { at: 42, text: 'Conectando módulos interactivos...' },
+    { at: 62, text: 'Sincronizando interfaz...' },
+    { at: 82, text: 'Preparando experiencia...' },
+  ],
+  en: [
+    { at: 8, text: 'Starting visual core...' },
+    { at: 24, text: 'Mounting 3D scene...' },
+    { at: 42, text: 'Connecting interactive modules...' },
+    { at: 62, text: 'Syncing interface...' },
+    { at: 82, text: 'Preparing experience...' },
+  ],
+};
 
 export default function Loader({ onComplete }) {
+  const { lang } = useLanguage();
   const [progress, setProgress] = useState(0);
   const [canSkip, setCanSkip] = useState(false);
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
@@ -21,22 +32,37 @@ export default function Loader({ onComplete }) {
   }, [onComplete]);
 
   useEffect(() => {
-    const skipTimer = setTimeout(() => setCanSkip(true), 900);
-    const duration = 2400;
-    const steps = 96;
-    const increment = 100 / steps;
-    let current = 0;
-    const interval = setInterval(() => {
-      current += increment;
-      if (current >= 100) {
+    const skipTimer = setTimeout(() => setCanSkip(true), 700);
+    const minMs = 600;
+    const maxMs = 2600;
+    const started = performance.now();
+    let finished = false;
+    let raf = 0;
+
+    const isReady = () => document.readyState === 'complete';
+
+    const tick = () => {
+      if (finished) return;
+      const elapsed = performance.now() - started;
+      const ready = isReady();
+      // progress: fast to 70, then wait for ready, cap at maxMs
+      let target = ready ? 100 : Math.min(90, (elapsed / maxMs) * 100);
+      if (elapsed < minMs) target = Math.min(target, (elapsed / minMs) * 70);
+      setProgress((p) => (target > p ? target : p));
+      const done = (ready && elapsed >= minMs) || elapsed >= maxMs;
+      if (done) {
+        finished = true;
         setProgress(100);
-        clearInterval(interval);
-        setTimeout(finish, 320);
-      } else {
-        setProgress(current);
+        setTimeout(finish, 220);
+        return;
       }
-    }, duration / steps);
-    return () => { clearTimeout(skipTimer); clearInterval(interval); };
+      raf = window.requestAnimationFrame(tick);
+    };
+
+    raf = window.requestAnimationFrame(tick);
+    const onLoad = () => { /* tick picks it up */ };
+    window.addEventListener('load', onLoad, { once: true });
+    return () => { finished = true; clearTimeout(skipTimer); window.cancelAnimationFrame(raf); window.removeEventListener('load', onLoad); };
   }, [finish]);
 
   useEffect(() => {
@@ -53,11 +79,12 @@ export default function Loader({ onComplete }) {
 
   const pct = Math.round(progress);
   const reveal = Math.max(0, Math.min(100, progress));
-  const activeLines = BOOT_LINES.filter((l) => pct >= l.at);
+  const lines = BOOT_LINES[lang] || BOOT_LINES.es;
+  const activeLines = lines.filter((l) => pct >= l.at);
   const phase = pct >= 85 ? 3 : pct >= 50 ? 2 : pct >= 15 ? 1 : 0;
 
   return (
-    <div className="fixed inset-0 z-[9999] overflow-hidden bg-[#050508] text-white select-none">
+    <div className="fixed inset-0 z-[9999] overflow-hidden bg-[#050507] text-white select-none">
       <div
         className="absolute inset-0 transition-opacity duration-300"
         style={{
@@ -153,14 +180,14 @@ export default function Loader({ onComplete }) {
 
             <div className="mt-8 text-center lg:text-left">
               <p className="font-mono text-[11px] uppercase tracking-[0.34em] text-[#00e9fa]/85">Xlerion System Boot</p>
-              <h1 className="mt-3 text-3xl md:text-5xl font-semibold tracking-[-0.04em] text-white">Construyendo experiencia</h1>
+              <h1 className="mt-3 text-3xl md:text-5xl font-semibold tracking-[-0.04em] text-white">{lang === 'en' ? 'Building experience' : 'Construyendo experiencia'}</h1>
             </div>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="border border-white/10 bg-white/[0.02] backdrop-blur-sm rounded-2xl p-5 md:p-6">
+            <div className="border border-white/[0.12] bg-white/[0.02] backdrop-blur-sm rounded-2xl p-5 md:p-6">
               <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-gray-400 mb-5">
-                <span>Ensamblaje</span>
+                <span>{lang === 'en' ? 'Assembly' : 'Ensamblaje'}</span>
                 <span className="text-[#00e9fa] tabular-nums">{String(pct).padStart(3, '0')}%</span>
               </div>
 
@@ -169,7 +196,7 @@ export default function Loader({ onComplete }) {
               </div>
 
               <div className="mt-6 space-y-3 font-mono text-[11px] md:text-xs">
-                {BOOT_LINES.map((line) => {
+                {lines.map((line) => {
                   const on = pct >= line.at;
                   const active = pct >= line.at && pct < line.at + 18;
                   return (
@@ -182,7 +209,7 @@ export default function Loader({ onComplete }) {
                 })}
               </div>
 
-              <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+              <div className="mt-6 pt-4 border-t border-white/[0.12] flex items-center justify-between">
                 <div className="flex gap-2">
                   {[0, 1, 2].map((i) => (
                     <span key={i} className="w-1.5 h-1.5 rounded-full transition-all duration-300" style={{ background: phase > i ? '#00e9fa' : 'rgba(0,233,250,0.2)', boxShadow: phase > i ? '0 0 8px #00e9fa' : 'none' }} />
@@ -202,7 +229,7 @@ export default function Loader({ onComplete }) {
           onClick={finish}
           className="absolute bottom-6 right-6 md:bottom-10 md:right-10 px-5 py-2.5 border border-[#00e9fa]/35 text-[#00e9fa] font-mono text-[11px] uppercase tracking-[0.2em] rounded-full bg-[#00e9fa]/[0.04] hover:bg-[#00e9fa]/[0.1] hover:border-[#00e9fa]/60 transition-colors"
         >
-          Saltar
+          {lang === 'en' ? 'Skip' : 'Saltar'}
         </button>
       )}
     </div>

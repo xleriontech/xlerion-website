@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Boxes, Rocket, Cpu, Sparkles, Globe, Bot, Cuboid, Search, Play } from 'lucide-react';
+import { Boxes, Rocket, Cpu, Sparkles, Globe, Bot, Cuboid, Search, Play, Lock, ArrowRight } from 'lucide-react';
 import Layout from '../components/Layout';
 import { useAnalytics } from '../hooks/useAnalytics';
+import { useLanguage } from '../context/LanguageContext';
 
 const whyXlerion = [
     {
@@ -84,8 +85,8 @@ function ShowcaseSection({
     withParallax = false,
     showTopBar = false,
 }) {
-    const frameClass = 'max-w-7xl mx-auto border border-[#00e9fa]/35 bg-black/40 backdrop-blur-[1px] rounded-sm overflow-hidden';
-    const cardClass = 'border border-[#00e9fa]/30 bg-black/45 rounded-sm p-5 hover:border-[#00e9fa]/65 transition-colors';
+    const frameClass = 'max-w-7xl mx-auto border border-[#00e9fa]/35 bg-void/40 backdrop-blur-[1px] rounded-sm overflow-hidden';
+    const cardClass = 'border border-[#00e9fa]/30 bg-void/45 rounded-sm p-5 hover:border-[#00e9fa]/65 transition-colors';
 
     return (
         <section id={id} className="relative py-16 px-6 border-t border-[#00e9fa]/20 overflow-hidden">
@@ -102,7 +103,7 @@ function ShowcaseSection({
                             transform: 'scale(1.06)',
                         }}
                     />
-                    <div className="absolute inset-0 z-[1] bg-black/40" />
+                    <div className="absolute inset-0 z-[1] bg-void/40" />
                 </>
             )}
 
@@ -144,7 +145,7 @@ function ShowcaseSection({
                                 <button className={`${cardClass} relative text-left`}>
                                     <img src="/images/soluciones-parallax.jpg" alt="Preview proyecto" className="h-20 w-full object-cover opacity-85" />
                                     <span className="absolute inset-0 flex items-center justify-center">
-                                        <span className="rounded-full border border-[#00e9fa] p-2 bg-black/70">
+                                        <span className="rounded-full border border-[#00e9fa] p-2 bg-void/70">
                                             <Play size={14} className="text-[#00e9fa]" />
                                         </span>
                                     </span>
@@ -159,7 +160,7 @@ function ShowcaseSection({
                         )}
                     </div>
 
-                    <aside className="border-l border-[#00e9fa]/20 bg-black/55 p-8 flex flex-col justify-between">
+                    <aside className="border-l border-[#00e9fa]/20 bg-void/55 p-8 flex flex-col justify-between">
                         <div>
                             <p className="text-5xl text-[#00e9fa] font-light">{String(index).padStart(2, '0')}</p>
                             <h3 className="text-2xl font-semibold mt-6 leading-tight">{rightTitle}</h3>
@@ -179,13 +180,26 @@ function ShowcaseSection({
 }
 
 export default function Home() {
+  const { lang } = useLanguage();
     useAnalytics('Home Comercial', 'page');
 
-    const tileClass = 'border border-[#00e9fa]/30 bg-black/45 rounded-sm p-5 hover:border-[#00e9fa]/65 transition-colors';
+    const tileClass = 'border border-[#00e9fa]/30 bg-void/45 rounded-sm p-5 hover:border-[#00e9fa]/65 transition-colors';
+    const [bioKey, setBioKey] = useState('');
+    const [bioUnlocked, setBioUnlocked] = useState(false);
+    const [bioError, setBioError] = useState('');
+    const unlockBiohostels = (e) => {
+        e.preventDefault();
+        if (bioKey.trim() === '81720164') {
+            setBioUnlocked(true);
+            setBioError('');
+        } else {
+            setBioError('Clave incorrecta.');
+        }
+    };
 
     return (
         <Layout>
-            <div className="bg-black text-white">
+            <div className="bg-void text-white">
                 <ShowcaseSection
                     id="identidad"
                     index={1}
@@ -276,7 +290,7 @@ export default function Home() {
                     ctaTo="/portfolio"
                     ctaText="Portafolio"
                 >
-                    <div className="grid md:grid-cols-3 gap-5">
+                    <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-5">
                         {projects.map(project => (
                             <article key={project.name} className={tileClass}>
                                 <h3 className="text-xl font-semibold">{project.name}</h3>
@@ -290,6 +304,40 @@ export default function Home() {
                                 </Link>
                             </article>
                         ))}
+                        <article className={tileClass}>
+                            <div className="flex items-center gap-2 mb-2">
+                                <Lock size={16} className="text-[#00C9A7]" />
+                                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#00C9A7]">Acceso restringido</span>
+                            </div>
+                            <h3 className="text-xl font-semibold">Biohostels · Terravista</h3>
+                            <p className="text-[#00e9fa] text-sm mt-2">Documentación completa · IoT · Blockchain</p>
+                            <p className="text-gray-300 mt-3 mb-4">Micro-secciones del proyecto, 10 negocios/nichos, modelo de inversión, BioCoin, marco legal y documentos descargables.</p>
+                            {!bioUnlocked ? (
+                                <form onSubmit={unlockBiohostels} className="space-y-2">
+                                    <label htmlFor="biohome-key" className="block text-[11px] font-mono uppercase tracking-wider text-gray-500">Clave de acceso</label>
+                                    <div className="flex gap-2">
+                                        <input
+                                            id="biohome-key"
+                                            type="password"
+                                            value={bioKey}
+                                            onChange={(e) => setBioKey(e.target.value)}
+                                            className="min-w-0 flex-1 rounded-sm border border-white/15 bg-void/40 px-3 py-2 text-sm text-white placeholder:text-gray-600 focus:outline-none focus:border-[#00e9fa]/60"
+                                            placeholder={lang === 'en' ? 'Enter password' : 'Ingresar clave'}
+                                            autoComplete="off"
+                                        />
+                                        <button type="submit" className="shrink-0 rounded-sm border border-[#00C9A7]/60 text-[#00C9A7] px-3 py-2 text-sm hover:bg-[#00C9A7] hover:text-black transition-colors">Entrar</button>
+                                    </div>
+                                    {bioError && <p className="text-xs text-red-400">{bioError}</p>}
+                                </form>
+                            ) : (
+                                <Link
+                                    to="/proyectos/biohostels"
+                                    className="inline-flex items-center gap-2 rounded-sm border border-[#00C9A7]/60 text-[#00C9A7] px-4 py-2 hover:bg-[#00C9A7] hover:text-black transition-colors"
+                                >
+                                    Abrir documentación <ArrowRight size={14} />
+                                </Link>
+                            )}
+                        </article>
                     </div>
                 </ShowcaseSection>
 
@@ -333,12 +381,12 @@ export default function Home() {
                     id="fundador"
                     index={8}
                     label="Equipo"
-                    title="Fundador"
-                    description="Miguel Rodríguez Martínez lidera Xlerion con enfoque full stack y diseño interactivo."
-                    rightTitle="Dirección técnica"
-                    rightText="Visión de producto con ejecución práctica end-to-end."
+                    title="Fundadores"
+                    description="Miguel Rodríguez Martínez (Lead Technical Architect) y Juliette González Torres (Co-Founder & Business Strategy) lideran Xlerion combinando ejecución técnica y visión de negocio."
+                    rightTitle="Liderazgo técnico y de negocio"
+                    rightText="Arquitectura, producto y estrategia comercial para llevar PoCs a producción."
                     ctaTo="/fundador"
-                    ctaText="Ver perfil"
+                    ctaText="Ver equipo"
                 />
 
                 <ShowcaseSection

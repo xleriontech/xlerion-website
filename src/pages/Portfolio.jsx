@@ -47,7 +47,7 @@ export default function Portfolio() {
 
     return (
         <Layout>
-            <div className="bg-black text-white pt-24">
+            <div className="bg-void text-white pt-24">
                 <section className="max-w-7xl mx-auto px-6 py-12">
                     <p className="text-[#00e9fa] uppercase tracking-[0.2em] text-xs mb-3">Portafolio</p>
                     <h1 className="text-4xl md:text-5xl font-semibold mb-4">Casos de estudio técnicos con foco comercial</h1>
@@ -58,7 +58,7 @@ export default function Portfolio() {
 
                 <section className="max-w-7xl mx-auto px-6 pb-16 grid md:grid-cols-2 gap-6">
                     {projects.map(project => (
-                        <article key={project.title} className="rounded-2xl border border-white/10 p-6 bg-black/50">
+                        <article key={project.title} className="rounded-2xl border border-white/[0.12] p-6 bg-void/50">
                             <h2 className="text-2xl font-semibold">{project.title}</h2>
                             <p className="text-sm text-[#00e9fa] mt-1">Tipo: {project.type}</p>
                             <p className="text-gray-300 mt-4">{project.problem}</p>

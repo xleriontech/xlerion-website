@@ -2,6 +2,7 @@ import React from 'react';
 import { ExternalLink, FileCheck2 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { SectionHeader } from '../components/ui';
+import { AutoTerms } from '../components/Term';
 
 // Documento oficial publicado por el MinTIC el 19 de agosto de 2025.
 const DOC_URL = 'https://www.mintic.gov.co/portal/715/articles-403137_recurso_3.pdf';
@@ -48,20 +49,20 @@ export default function InstitutionalSection() {
 
       <div
         data-reveal
-        className="stagger-1 bg-white/[0.02] border border-white/10 rounded-2xl p-6 md:p-10"
+        className="stagger-1 bg-white/[0.02] border border-white/[0.12] rounded-2xl p-6 md:p-10"
       >
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 lg:items-start">
           <div className="flex-1 space-y-5">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00e9fa]/[0.06] border border-[#00e9fa]/20 font-mono text-[10px] uppercase tracking-[0.15em] text-[#00e9fa]">
               <FileCheck2 size={13} aria-hidden="true" />
-              <span>{c.badge}</span>
+              <span>{<AutoTerms text={c.badge} />}</span>
             </div>
 
             <h3 className="text-xl md:text-2xl font-semibold text-white leading-snug">
               {c.heading}
             </h3>
 
-            <p className="text-sm text-gray-400 leading-relaxed">{c.body}</p>
+            <p className="text-sm text-gray-400 leading-relaxed">{<AutoTerms text={c.body} />}</p>
 
             <p className="text-[11px] font-mono uppercase tracking-[0.12em] text-gray-500 border-l-2 border-[#00e9fa]/40 pl-3 leading-relaxed">
               {c.note}

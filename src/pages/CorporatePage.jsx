@@ -77,7 +77,7 @@ function Chapter({ children }) {
 
 function Art({ n, title, children }) {
   return (
-    <article className="corp-box bg-[#0a0a12]/80 border border-white/[0.08] rounded-lg p-5 md:p-7 mb-4">
+    <article className="corp-box bg-[#0a0a0b]/80 border border-white/[0.08] rounded-lg p-5 md:p-7 mb-4">
       <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#00e9fa] mb-4">
         Artículo {n}. {title}
       </p>
@@ -166,7 +166,7 @@ const VALORES = [
 
 const ORGANIGRAMA = [
   ['CEO & Lead Technical Architect', 'Miguel E. Rodríguez Martinez', 'Dirección estratégica, arquitectura técnica, desarrollo de producto, representación legal'],
-  ['Co-Founder & Business Strategy', 'Juliette González', 'Estrategia comercial, sourcing, alianzas, viabilidad financiera'],
+  ['Co-Founder & Business Strategy', 'Juliette González Torres', 'Estrategia comercial, sourcing, alianzas, viabilidad financiera'],
   ['Desarrolladores Full-Stack', 'Por definir', 'Desarrollo de frontend (React, Three.js) y backend (Python, FastAPI)'],
   ['Ingeniero de IA/ML', 'Por definir', 'Desarrollo de modelos RAG, embeddings, fine-tuning de LLMs'],
   ['Ingeniero DevOps/Cloud', 'Por definir', 'Infraestructura, despliegues, CI/CD, monitoreo'],
@@ -319,7 +319,7 @@ export default function CorporatePage() {
         </p>
 
         {/* Ficha de portada */}
-        <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-0 mt-8 bg-[#0a0a12]/80 border border-white/[0.08] rounded-lg p-5 md:p-7">
+        <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-0 mt-8 bg-[#0a0a0b]/80 border border-white/[0.08] rounded-lg p-5 md:p-7">
           {COVER.map((row) => (
             <div key={row.es} className="py-3 border-b border-white/[0.05] last:border-b-0 sm:[&:nth-last-child(-n+1)]:border-b-0">
               <dt className="text-gray-500 text-[10px] uppercase font-mono tracking-widest mb-1">
@@ -361,13 +361,13 @@ export default function CorporatePage() {
         </div>
 
         {/* Tabla de contenido */}
-        <nav aria-label="toc" className="corp-no-print mb-14 bg-[#0a0a12]/80 border border-white/[0.08] rounded-lg p-5 md:p-7">
+        <nav aria-label={lang === 'en' ? 'Table of contents' : 'Tabla de contenidos'} className="corp-no-print mb-14 bg-[#0a0a0b]/80 border border-white/[0.08] rounded-lg p-5 md:p-7">
           <h2 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#00e9fa] mb-4">
             {c.tocTitle}
           </h2>
           <ol className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
             {TOC.map((s) => (
-              <li key={s.id} className="border-b border-dotted border-white/10 last:border-b-0">
+              <li key={s.id} className="border-b border-dotted border-white/[0.12] last:border-b-0">
                 <a
                   href={`#${s.id}`}
                   className="flex items-baseline gap-3 py-2.5 text-sm text-gray-300 hover:text-[#00e9fa] transition-colors"
@@ -383,13 +383,13 @@ export default function CorporatePage() {
         {/* ===== I. IDENTIDAD CORPORATIVA ===== */}
         <DocSection id="identidad" num="I" title="Identidad Corporativa">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
-            <div className="corp-box bg-[#0a0a12]/80 border-t-2 border-t-[#00e9fa] border border-white/[0.08] rounded-lg p-6">
+            <div className="corp-box bg-[#0a0a0b]/80 border-t-2 border-t-[#00e9fa] border border-white/[0.08] rounded-lg p-6">
               <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-[#00e9fa] mb-4">Misión</h3>
               <p className="text-sm leading-relaxed text-gray-400">
                 Transformar datos industriales complejos en inteligencia visual 3D, plataformas de IA en tiempo real y experiencias interactivas gamificadas, proporcionando a las empresas colombianas y latinoamericanas soluciones tecnológicas de clase mundial que anticipen fallas, optimicen procesos, aceleren la toma de decisiones operativas y transformen el aprendizaje corporativo mediante simuladores y videojuegos serios, con arquitecturas robustas, seguras y alineadas con los más altos estándares internacionales de calidad y cumplimiento normativo.
               </p>
             </div>
-            <div className="corp-box bg-[#0a0a12]/80 border-t-2 border-t-white/40 border border-white/[0.08] rounded-lg p-6">
+            <div className="corp-box bg-[#0a0a0b]/80 border-t-2 border-t-white/40 border border-white/[0.08] rounded-lg p-6">
               <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-white mb-4">Visión</h3>
               <p className="text-sm leading-relaxed text-gray-400">
                 Para 2030, ser la empresa líder en Colombia y referente en Latinoamérica en el desarrollo de soluciones DeepTech industriales y videojuegos serios (Serious Games), reconocida por nuestra capacidad de implementar gemelos digitales 3D, sistemas de IA generativa controlada, redes IoT resilientes y simuladores de entrenamiento gamificados en sectores críticos como minería, manufactura, smart cities y educación corporativa, con presencia en al menos 5 países de la región y un portafolio de 50+ clientes empresariales activos.
@@ -402,7 +402,7 @@ export default function CorporatePage() {
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
             {VALORES.map((v) => (
-              <div key={v.t} className="corp-box bg-[#0a0a12]/80 border-l-2 border-l-[#00e9fa] border border-white/[0.08] rounded-lg p-5">
+              <div key={v.t} className="corp-box bg-[#0a0a0b]/80 border-l-2 border-l-[#00e9fa] border border-white/[0.08] rounded-lg p-5">
                 <h4 className="text-white text-sm font-semibold mb-2">{v.t}</h4>
                 <p className="text-xs leading-relaxed text-gray-400">{v.d}</p>
               </div>
@@ -658,7 +658,7 @@ export default function CorporatePage() {
           </h3>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {PERFILES.map((p) => (
-              <div key={p.role} className="corp-box bg-[#0a0a12]/80 border border-white/[0.08] rounded-lg p-5 md:p-6">
+              <div key={p.role} className="corp-box bg-[#0a0a0b]/80 border border-white/[0.08] rounded-lg p-5 md:p-6">
                 <h4 className="text-white font-semibold text-sm mb-4 pb-3 border-b border-white/[0.08]">
                   {p.role}
                 </h4>
@@ -873,7 +873,7 @@ export default function CorporatePage() {
               { t: 'IA RAG → NPCs Inteligentes', d: 'La tecnología RAG que usan para manuales corporativos puede adaptarse para crear NPCs (personajes no jugables) en simuladores de entrenamiento que respondan preguntas de los operarios en lenguaje natural durante la simulación.' },
               { t: 'IoT Resiliente → Telemetría en Juego', d: 'Los datos reales de sensores IoT pueden alimentar el entorno del videojuego en tiempo real, creando un "Simulador Híbrido" donde el juego reacciona a las condiciones reales de la planta.' },
             ].map((card) => (
-              <div key={card.t} className="corp-box bg-[#0a0a12]/80 border-l-2 border-l-[#00e9fa] border border-white/[0.08] rounded-lg p-5">
+              <div key={card.t} className="corp-box bg-[#0a0a0b]/80 border-l-2 border-l-[#00e9fa] border border-white/[0.08] rounded-lg p-5">
                 <h4 className="text-white text-sm font-semibold mb-2">{card.t}</h4>
                 <p className="text-xs leading-relaxed text-gray-400">{card.d}</p>
               </div>
@@ -916,7 +916,7 @@ export default function CorporatePage() {
               { f: 'Fase 3: QA y Pulido (2-4 semanas)', items: ['Pruebas de bugs, usabilidad y rendimiento.', 'Balanceo de juego y optimización.', 'Pruebas con usuarios reales (beta cerrada).'] },
               { f: 'Fase 4: Lanzamiento y Post-Lanzamiento', items: ['Registro ante la DNDA.', 'Publicación en plataformas (Steam, itch.io, web, app stores) o entrega a cliente B2B.', 'Marketing y comunicación (trailers, screenshots, press kit).', 'Soporte técnico y actualizaciones.', 'Medición de KPIs (retención, engagement, ROI para B2B).'] },
             ].map((phase) => (
-              <div key={phase.f} className="corp-box bg-[#0a0a12]/80 border border-white/[0.08] rounded-lg p-5">
+              <div key={phase.f} className="corp-box bg-[#0a0a0b]/80 border border-white/[0.08] rounded-lg p-5">
                 <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#00e9fa] mb-3">{phase.f}</p>
                 <ul className="list-disc pl-5 space-y-1.5 text-xs leading-relaxed text-gray-400 marker:text-[#00e9fa]">
                   {phase.items.map((it, i) => <li key={i}>{it}</li>)}
@@ -951,7 +951,7 @@ export default function CorporatePage() {
 
         {/* ===== CIERRE ===== */}
         <section className="scroll-mt-24 corp-no-print">
-          <div className="corp-box bg-[#0a0a12]/80 border border-[#00e9fa]/25 rounded-lg p-6 md:p-8 mb-6">
+          <div className="corp-box bg-[#0a0a0b]/80 border border-[#00e9fa]/25 rounded-lg p-6 md:p-8 mb-6">
             <h2 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#00e9fa] mb-4">
               {c.contactTitle}
             </h2>

@@ -12,7 +12,7 @@ export default function HUDPanel({ isProcessing, hasResults, telemetryData }) {
     const colorClasses = {
         green: 'text-green-400 border-green-500/50 bg-green-900/10',
         yellow: 'text-yellow-400 border-yellow-500/50 bg-yellow-900/10',
-        gray: 'text-gray-400 border-gray-500/50 bg-gray-900/10',
+        gray: 'text-gray-400 border-gray-500/50 bg-coal/10',
     };
 
     const getStatusText = () => {
@@ -78,7 +78,7 @@ export default function HUDPanel({ isProcessing, hasResults, telemetryData }) {
             {/* Progress Bar */}
             {isProcessing && (
                 <div className="mt-4">
-                    <div className="h-1 bg-black/50 rounded-full overflow-hidden">
+                    <div className="h-1 bg-void/50 rounded-full overflow-hidden">
                         <div className="h-full bg-yellow-400 animate-pulse" style={{ width: '60%' }}></div>
                     </div>
                 </div>

@@ -17,7 +17,7 @@ export default function IoTIntegrationPage() {
                     alt="IoT Integration Banner"
                     className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black" />
+                <div className="absolute inset-0 bg-gradient-to-b from-void/70 via-void/50 to-void" />
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center px-8">
                         <Box className="text-[#00e9fa] mx-auto mb-4" size={64} />
@@ -39,22 +39,22 @@ export default function IoTIntegrationPage() {
                         <span className="text-[#00e9fa]">//</span> {t('iot_integration_features_title')}
                     </h2>
                     <div className="grid md:grid-cols-2 gap-8">
-                        <div className="p-8 border border-white/10 bg-white/5 rounded-sm">
+                        <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm">
                             <Radio size={24} className="text-[#00e9fa] mb-3" />
                             <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3">{t('iot_integration_feature_1_title')}</h3>
                             <p className="text-gray-400 text-sm leading-relaxed">{t('iot_integration_feature_1_desc')}</p>
                         </div>
-                        <div className="p-8 border border-white/10 bg-white/5 rounded-sm">
+                        <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm">
                             <Wifi size={24} className="text-[#00e9fa] mb-3" />
                             <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3">{t('iot_integration_feature_2_title')}</h3>
                             <p className="text-gray-400 text-sm leading-relaxed">{t('iot_integration_feature_2_desc')}</p>
                         </div>
-                        <div className="p-8 border border-white/10 bg-white/5 rounded-sm">
+                        <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm">
                             <Activity size={24} className="text-[#00e9fa] mb-3" />
                             <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3">{t('iot_integration_feature_3_title')}</h3>
                             <p className="text-gray-400 text-sm leading-relaxed">{t('iot_integration_feature_3_desc')}</p>
                         </div>
-                        <div className="p-8 border border-white/10 bg-white/5 rounded-sm">
+                        <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm">
                             <Box size={24} className="text-[#00e9fa] mb-3" />
                             <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3">{t('iot_integration_feature_4_title')}</h3>
                             <p className="text-gray-400 text-sm leading-relaxed">{t('iot_integration_feature_4_desc')}</p>

@@ -23,7 +23,7 @@ export default function GuiasInstalacionPage() {
                     alt="Guías Banner"
                     className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black" />
+                <div className="absolute inset-0 bg-gradient-to-b from-void/70 via-void/50 to-void" />
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center px-8">
                         <Shield className="text-[#00e9fa] mx-auto mb-4" size={64} />
@@ -38,7 +38,7 @@ export default function GuiasInstalacionPage() {
                 </header>
 
                 <div className="grid md:grid-cols-2 gap-10 mb-16">
-                    <div className="p-8 border border-white/10 bg-white/5 rounded-sm">
+                    <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm">
                         <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3 flex items-center gap-2"><Download size={18} className="text-[#00e9fa]" /> {t('guias_environments')}</h3>
                         <ul className="space-y-2 text-gray-400 text-sm leading-relaxed">
                             <li>{t('guias_environments_1')}</li>
@@ -46,7 +46,7 @@ export default function GuiasInstalacionPage() {
                             <li>{t('guias_environments_3')}</li>
                         </ul>
                     </div>
-                    <div className="p-8 border border-white/10 bg-white/5 rounded-sm">
+                    <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm">
                         <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3 flex items-center gap-2"><CheckCircle2 size={18} className="text-[#00e9fa]" /> {t('guias_validation')}</h3>
                         <ul className="space-y-2 text-gray-400 text-sm leading-relaxed">
                             <li>{t('guias_validation_1')}</li>
@@ -56,7 +56,7 @@ export default function GuiasInstalacionPage() {
                     </div>
                 </div>
 
-                <div className="p-8 border border-white/10 bg-white/5 rounded-sm">
+                <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm">
                     <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-4">{t('guias_coverage')}</h3>
                     <p className="text-gray-400 text-sm leading-relaxed">{t('guias_coverage_desc')}</p>
                 </div>
@@ -69,7 +69,7 @@ export default function GuiasInstalacionPage() {
                             <div className="text-gray-400 italic">{t('guias_no_data') || 'No hay guías disponibles.'}</div>
                         )}
                         {guias.map(g => (
-                            <a key={g.id} href={g.enlace} target="_blank" rel="noopener noreferrer" className="block p-6 border border-white/10 bg-white/5 rounded-sm hover:border-[#00e9fa]/60 transition">
+                            <a key={g.id} href={g.enlace} target="_blank" rel="noopener noreferrer" className="block p-6 border border-white/[0.12] bg-white/5 rounded-sm hover:border-[#00e9fa]/60 transition">
                                 <div className="flex items-center gap-3 mb-2">
                                     <Download className="text-[#00e9fa]" size={20} />
                                     <span className="font-mono text-white font-bold text-lg">{g.titulo}</span>

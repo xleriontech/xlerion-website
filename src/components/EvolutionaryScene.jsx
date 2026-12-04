@@ -498,7 +498,7 @@ const EvolutionaryScene = () => {
                 }}
             />
             {/* Overlay gradient oscuro con opacidad 50% y blur */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/50 to-black/50 pointer-events-none backdrop-blur-sm" />
+            <div className="absolute inset-0 bg-gradient-to-b from-void/50 via-void/50 to-void/50 pointer-events-none backdrop-blur-sm" />
             {/* Canvas de Three.js con blur leve */}
             <div ref={containerRef} className="absolute inset-0 pointer-events-auto" style={{ filter: 'blur(2px)' }} />
             

@@ -514,13 +514,13 @@ export default function ContractsPage() {
 
   if (!authed) {
     return (
-      <div className="min-h-screen bg-[#050508] text-white flex items-center justify-center px-6">
-        <div className="w-full max-w-md rounded-2xl border border-white/10 bg-white/[0.03] p-8">
+      <div className="min-h-screen bg-[#050507] text-white flex items-center justify-center px-6">
+        <div className="w-full max-w-md rounded-2xl border border-white/[0.12] bg-white/[0.03] p-8">
           <p className="text-xs font-mono uppercase tracking-[0.25em] text-[#00e9fa] mb-3">Xlerion / Legal</p>
           <h1 className="text-2xl font-semibold mb-2">{lang === 'es' ? 'Contratos y Plantillas' : 'Contracts & Templates'}</h1>
           <p className="text-sm text-gray-400 mb-6">{lang === 'es' ? 'Esta sección contiene plantillas internas. Ingresa la clave de acceso para continuar.' : 'This section contains internal templates. Enter the access key to continue.'}</p>
           <label className="block text-sm text-gray-300 mb-2" htmlFor="contract-key">{lang === 'es' ? 'Clave de acceso' : 'Access key'}</label>
-          <input id="contract-key" type="password" value={keyInput} onChange={(e) => setKeyInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && tryAccess()} className="w-full rounded-lg border border-white/15 bg-black/30 px-4 py-3 text-white focus:border-[#00e9fa] focus:outline-none" />
+          <input id="contract-key" type="password" value={keyInput} onChange={(e) => setKeyInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && tryAccess()} className="w-full rounded-lg border border-white/15 bg-void/30 px-4 py-3 text-white focus:border-[#00e9fa] focus:outline-none" />
           {keyError && <p className="mt-2 text-sm text-red-400">{lang === 'es' ? 'Clave incorrecta.' : 'Incorrect key.'}</p>}
           <button onClick={tryAccess} className="mt-5 w-full rounded-lg bg-[#00e9fa] px-4 py-3 font-semibold text-black hover:bg-[#00d4e3] transition-colors">{lang === 'es' ? 'Ingresar' : 'Enter'}</button>
         </div>
@@ -529,7 +529,7 @@ export default function ContractsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#050508] text-white">
+    <div className="min-h-screen bg-[#050507] text-white">
       <div className="max-w-6xl mx-auto px-4 md:px-8 py-8 md:py-12">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between mb-8">
           <div>
@@ -552,7 +552,7 @@ export default function ContractsPage() {
           ))}
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 md:p-8 shadow-2xl">
+        <div className="rounded-2xl border border-white/[0.12] bg-white/[0.02] p-4 md:p-8 shadow-2xl">
           <div className="mb-4 text-xs text-gray-500 font-mono uppercase tracking-wider">Vista previa editable — campos [ ] son editables</div>
           <div className="whitespace-pre-wrap font-mono text-[13px] leading-7 text-gray-200 overflow-x-auto">
             {renderTemplate(content, values, onChangeField)}

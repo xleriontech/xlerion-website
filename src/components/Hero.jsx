@@ -8,7 +8,7 @@ export default function Hero({ onNavigate }) {
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Fondo con gradiente sutil */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black via-secondary/20 to-black" />
+      <div className="absolute inset-0 bg-gradient-to-b from-void via-secondary/20 to-void" />
 
       {/* Contenido */}
       <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">

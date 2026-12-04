@@ -1313,8 +1313,8 @@ export default function RadioNocaimaPageFixed() {
                 {/* Payment Modal */}
                 {
                     paymentFlow && (
-                        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-                            <div className="bg-dark-bg border border-white/10 rounded-lg max-w-md w-full p-8 max-h-[90vh] overflow-y-auto">
+                        <div className="fixed inset-0 bg-void/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+                            <div className="bg-dark-bg border border-white/[0.12] rounded-lg max-w-md w-full p-8 max-h-[90vh] overflow-y-auto">
                                 {paymentFlow === 'donor-info' && (
                                     <>
                                         <h2 className="text-[#00e9fa] font-mono text-lg uppercase tracking-wider mb-2">
@@ -1445,7 +1445,7 @@ export default function RadioNocaimaPageFixed() {
                                                 {t('radio_nocaima_payment_complete') || 'Pago Completado'}
                                             </h2>
                                         </div>
-                                        <div className="bg-white/5 border border-white/10 rounded-sm p-4 space-y-3 text-sm mb-6">
+                                        <div className="bg-white/5 border border-white/[0.12] rounded-sm p-4 space-y-3 text-sm mb-6">
                                             <p className="text-gray-400">
                                                 <span className="block text-xs font-mono uppercase tracking-wider text-gray-500 mb-1">
                                                     {t('radio_nocaima_payment_transaction') || 'Número de Transacción'}

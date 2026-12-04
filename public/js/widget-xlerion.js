@@ -1,9 +1,13 @@
 /*
  * Asistente Xlerion — widget embebible (vanilla JS, sin dependencias).
  *
- * Siempre visible. Si /api/chat?health=1 responde { enabled: true } el chat
- * funciona contra el proxy; si no, el panel muestra el protocolo de respaldo
- * con contacto directo y la informacion basica de servicios.
+ * Siempre visible. Si /api/chat-proxy.php?health=1 responde { enabled: true }
+ * el chat funciona contra el proxy; si no, el panel muestra el protocolo de
+ * respaldo con contacto directo y la informacion basica de servicios.
+ *
+ * Se llama al archivo PHP directo, no a /api/chat: la regla de reescritura
+ * del .htaccess no se aplica en todos los servidores (LiteSpeed del hosting
+ * devuelve 404 a las rutas /api/<sin extension>) y el proxy es el endpoint.
  *
  * Privacidad (Ley 1581 de 2012 / Decreto 1377 de 2013): el usuario acepta el
  * aviso antes de la primera consulta; el proxy no guarda el texto, solo un
@@ -12,7 +16,7 @@
 (function () {
   'use strict';
 
-  var ENDPOINT = '/api/chat';
+  var ENDPOINT = '/api/chat-proxy.php';
   var CONSENT_VERSION = '2026-11';
   var CONSENT_KEY = 'xlerion_chat_consent';
   var PRIVACY_URL = '/legal/privacidad';

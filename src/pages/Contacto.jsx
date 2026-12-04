@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Layout from '../components/Layout';
 import { useAnalytics } from '../hooks/useAnalytics';
+import { useLanguage } from '../context/LanguageContext';
 
 const projectTypeOptions = [
     'Landing page',
@@ -21,6 +22,7 @@ const budgetOptions = [
 ];
 
 export default function Contacto() {
+  const { lang } = useLanguage();
     useAnalytics('Contacto Cotización', 'page');
     const [searchParams] = useSearchParams();
 
@@ -94,7 +96,7 @@ export default function Contacto() {
 
     return (
         <Layout>
-            <div className="bg-black text-white pt-24">
+            <div className="bg-void text-white pt-24">
                 <section className="max-w-7xl mx-auto px-6 py-12 grid lg:grid-cols-2 gap-10">
                     <aside className="order-1 lg:order-none">
                         <p className="text-[#00e9fa] uppercase tracking-[0.2em] text-xs mb-3">Cotización</p>
@@ -112,7 +114,7 @@ export default function Contacto() {
                         </div>
                     </aside>
 
-                    <form onSubmit={onSubmit} className="border border-white/10 rounded-2xl p-6 bg-black/60 space-y-4">
+                    <form onSubmit={onSubmit} className="border border-white/[0.12] rounded-2xl p-6 bg-void/60 space-y-4">
                         <div>
                             <label className="block text-sm mb-2">Nombre completo *</label>
                             <input
@@ -120,7 +122,7 @@ export default function Contacto() {
                                 value={form.name}
                                 onChange={onChange}
                                 required
-                                className="w-full rounded-lg bg-black border border-white/20 px-4 py-3 focus:border-[#00e9fa] outline-none"
+                                className="w-full rounded-lg bg-void border border-white/20 px-4 py-3 focus:border-[#00e9fa] outline-none"
                             />
                         </div>
 
@@ -132,7 +134,7 @@ export default function Contacto() {
                                 value={form.email}
                                 onChange={onChange}
                                 required
-                                className="w-full rounded-lg bg-black border border-white/20 px-4 py-3 focus:border-[#00e9fa] outline-none"
+                                className="w-full rounded-lg bg-void border border-white/20 px-4 py-3 focus:border-[#00e9fa] outline-none"
                             />
                         </div>
 
@@ -142,7 +144,7 @@ export default function Contacto() {
                                 name="projectType"
                                 value={form.projectType}
                                 onChange={onChange}
-                                className="w-full rounded-lg bg-black border border-white/20 px-4 py-3 focus:border-[#00e9fa] outline-none"
+                                className="w-full rounded-lg bg-void border border-white/20 px-4 py-3 focus:border-[#00e9fa] outline-none"
                             >
                                 <option value="">Selecciona una opción</option>
                                 {projectTypeOptions.map(option => (
@@ -159,7 +161,7 @@ export default function Contacto() {
                                 name="budget"
                                 value={form.budget}
                                 onChange={onChange}
-                                className="w-full rounded-lg bg-black border border-white/20 px-4 py-3 focus:border-[#00e9fa] outline-none"
+                                className="w-full rounded-lg bg-void border border-white/20 px-4 py-3 focus:border-[#00e9fa] outline-none"
                             >
                                 <option value="">Selecciona un rango</option>
                                 {budgetOptions.map(option => (
@@ -178,8 +180,8 @@ export default function Contacto() {
                                 onChange={onChange}
                                 rows={6}
                                 required
-                                placeholder="Cuéntame brevemente qué necesitas..."
-                                className="w-full rounded-lg bg-black border border-white/20 px-4 py-3 focus:border-[#00e9fa] outline-none"
+                                placeholder={lang === 'en' ? 'Briefly tell me what you need...' : 'Cuéntame brevemente qué necesitas...'}
+                                className="w-full rounded-lg bg-void border border-white/20 px-4 py-3 focus:border-[#00e9fa] outline-none"
                             />
                         </div>
 

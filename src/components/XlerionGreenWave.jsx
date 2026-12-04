@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef, useMemo, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom';
 
 export default function XlerionGreenWave() {
+  const { lang } = useLanguage();
     const navigate = useNavigate();
     useEffect(() => { navigate('/demo/greenwave-3d'); }, [navigate]);
     return null;
@@ -953,7 +954,7 @@ export default function XlerionGreenWave() {
     ];
 
     return (
-        <div className="min-h-screen bg-black p-4 md:p-8">
+        <div className="min-h-screen bg-void p-4 md:p-8">
             <div className="max-w-7xl mx-auto">
                 {/* Header */}
                 <div className="text-center mb-8">
@@ -968,7 +969,7 @@ export default function XlerionGreenWave() {
                     {/* Main visualization */}
                     <div className="lg:col-span-2 space-y-6">
                         {/* City & Intersection selector */}
-                        <div className="bg-gray-900/50 border border-primary/30 rounded-lg p-4">
+                        <div className="bg-coal/50 border border-primary/30 rounded-lg p-4">
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
                                     <label className="text-xs text-cyan-300/60 mb-2 flex items-center gap-1">
@@ -977,7 +978,7 @@ export default function XlerionGreenWave() {
                                     <select
                                         value={selectedCity}
                                         onChange={(e) => setSelectedCity(e.target.value)}
-                                        className="w-full bg-black border border-primary/30 text-primary px-3 py-2 rounded text-sm"
+                                        className="w-full bg-void border border-primary/30 text-primary px-3 py-2 rounded text-sm"
                                     >
                                         {Object.entries(CITIES_DATA).map(([key, data]) => (
                                             <option key={key} value={key}>{data.name}</option>
@@ -991,7 +992,7 @@ export default function XlerionGreenWave() {
                                     <select
                                         value={selectedIntersection}
                                         onChange={(e) => setSelectedIntersection(e.target.value)}
-                                        className="w-full bg-black border border-primary/30 text-primary px-3 py-2 rounded text-sm"
+                                        className="w-full bg-void border border-primary/30 text-primary px-3 py-2 rounded text-sm"
                                     >
                                         {cityData?.intersections?.map(int => (
                                             <option key={int.id} value={int.id}>{int.name}</option>
@@ -1002,7 +1003,7 @@ export default function XlerionGreenWave() {
                         </div>
 
                         {/* Intersection visualization */}
-                        <div className="bg-gray-900/50 border border-primary/30 rounded-lg p-6">
+                        <div className="bg-coal/50 border border-primary/30 rounded-lg p-6">
                             <div className="flex justify-between items-center mb-4">
                                 <h2 className="text-cyan-300 text-sm font-mono">INTERSECCIÓN 4 VÍAS - DOBLE CARRIL</h2>
                                 <div className={`px-3 py-1 rounded text-xs font-bold ${cityData?.intersections?.find(i => i.id === selectedIntersection)?.traffic_level === 'Extremo' ? 'bg-red-900/30 text-red-400 border border-red-600/50' :
@@ -1013,7 +1014,7 @@ export default function XlerionGreenWave() {
                                 </div>
                             </div>
 
-                            <svg viewBox="0 0 200 200" className="w-full bg-black/50 rounded border border-primary/20 mb-4" style={{ minHeight: '400px' }}>
+                            <svg viewBox="0 0 200 200" className="w-full bg-void/50 rounded border border-primary/20 mb-4" style={{ minHeight: '400px' }}>
                                 {/* ====== CALLES CON DOBLE CARRIL (ENTRADA/SALIDA) ====== */}
 
                                 {/* CALLE NORTE-SUR (vertical) */}
@@ -1315,18 +1316,18 @@ export default function XlerionGreenWave() {
 
                         {/* Mode & Speed */}
                         <div className="grid grid-cols-2 gap-3">
-                            <div className="bg-gray-900/50 border border-primary/20 rounded p-3">
+                            <div className="bg-coal/50 border border-primary/20 rounded p-3">
                                 <label className="text-xs text-cyan-300/60 block mb-2">Modo <span className="text-amber-400/60">📈 Datos acumulan para comparar</span></label>
                                 <select
                                     value={mode}
                                     onChange={(e) => setMode(e.target.value)}
-                                    className="w-full bg-black border border-primary/30 text-primary px-2 py-1 rounded text-sm"
+                                    className="w-full bg-void border border-primary/30 text-primary px-2 py-1 rounded text-sm"
                                 >
                                     <option value="intelligent">{t('greenwave_mode_intelligent')}</option>
                                     <option value="traditional">{t('greenwave_mode_traditional')}</option>
                                 </select>
                             </div>
-                            <div className="bg-gray-900/50 border border-primary/20 rounded p-3">
+                            <div className="bg-coal/50 border border-primary/20 rounded p-3">
                                 <label className="text-xs text-cyan-300/60 block mb-2">Velocidad: {speed.toFixed(1)}x</label>
                                 <input type="range" min="0.5" max="3" step="0.5" value={speed} onChange={(e) => setSpeed(parseFloat(e.target.value))} className="w-full" />
                             </div>
@@ -1334,7 +1335,7 @@ export default function XlerionGreenWave() {
 
                         {/* Hour of day */}
                         <div className="grid grid-cols-1 gap-3">
-                            <div className="bg-gray-900/50 border border-primary/20 rounded p-3">
+                            <div className="bg-coal/50 border border-primary/20 rounded p-3">
                                 <label className="text-xs text-cyan-300/60 block mb-1">{t('greenwave_hour_label')}: {String(selectedHour).padStart(2, '0')}:00</label>
                                 <div className="text-[10px] text-cyan-300/40 mb-2">{t('greenwave_hour_hint')}</div>
                                 <input type="range" min="0" max="23" step="1" value={selectedHour} onChange={(e) => setSelectedHour(parseInt(e.target.value))} className="w-full" />
@@ -1344,7 +1345,7 @@ export default function XlerionGreenWave() {
 
                     {/* Right sidebar - Dashboard */}
                     <div className="lg:col-span-1">
-                        <div className="bg-gray-900/50 border border-primary/30 rounded-lg p-6 space-y-4 sticky top-4 max-h-[calc(100vh-100px)] overflow-y-auto">
+                        <div className="bg-coal/50 border border-primary/30 rounded-lg p-6 space-y-4 sticky top-4 max-h-[calc(100vh-100px)] overflow-y-auto">
                             <div className="text-center pb-4 border-b border-primary/20">
                                 <div className="text-xs text-cyan-300/60 mb-1">✦ XLERION GREENWAVE</div>
                                 <div className="text-xs text-cyan-300/80">{t('greenwave_tagline')}</div>
@@ -1391,7 +1392,7 @@ export default function XlerionGreenWave() {
                             </div>
 
                             {/* Vehicles waiting */}
-                            <div className="bg-gray-800/50 border border-gray-700 rounded p-3">
+                            <div className="bg-graphite/50 border border-gray-700 rounded p-3">
                                 <div className="text-xs text-gray-400 mb-2 font-bold">Detectados por vía</div>
                                 <div className="space-y-1 text-sm">
                                     <div className="flex justify-between"><span className="text-cyan-300">Norte:</span> <span className="font-mono">{waiting.N}</span></div>
@@ -1405,7 +1406,7 @@ export default function XlerionGreenWave() {
                             </div>
 
                             {/* Released stats */}
-                            <div className="bg-gray-800/50 border border-gray-700 rounded p-3">
+                            <div className="bg-graphite/50 border border-gray-700 rounded p-3">
                                 <div className="text-xs text-gray-400 mb-2 font-bold">{t('greenwave_released')}</div>
                                 <div className="text-2xl font-bold text-primary">{stats[mode].released}</div>
                                 <div className="text-xs text-gray-500 mt-2 space-y-1">
@@ -1520,8 +1521,8 @@ export default function XlerionGreenWave() {
 
             {/* Narrative Modal */}
             {showNarrative && (
-                <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-                    <div className="bg-gray-900 border border-primary/50 rounded-lg max-w-2xl w-full p-8 max-h-[90vh] overflow-y-auto">
+                <div className="fixed inset-0 bg-void/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+                    <div className="bg-coal border border-primary/50 rounded-lg max-w-2xl w-full p-8 max-h-[90vh] overflow-y-auto">
                         <div className="flex justify-between items-start mb-6">
                             <div>
                                 <h2 className="text-2xl font-bold text-primary mb-2">{narrativeContent[narrativeStep]?.title}</h2>
@@ -1532,7 +1533,7 @@ export default function XlerionGreenWave() {
 
                         <p className="text-gray-300 mb-8 leading-relaxed">{narrativeContent[narrativeStep]?.desc}</p>
 
-                        <div className="bg-black/50 border border-primary/20 rounded p-4 mb-6 h-32 flex items-center justify-center">
+                        <div className="bg-void/50 border border-primary/20 rounded p-4 mb-6 h-32 flex items-center justify-center">
                             <div className="text-center text-cyan-300/60 text-sm">
                                 {narrativeStep === 0 && '🎥 Cámaras detectando vehículos por carril...'}
                                 {narrativeStep === 1 && '📊 Evaluando volumen en cada dirección...'}
@@ -1556,8 +1557,8 @@ export default function XlerionGreenWave() {
 
             {/* Comparison Modal */}
             {showComparison && (
-                <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-                    <div className="bg-gray-900 border border-secondary/50 rounded-lg max-w-4xl w-full p-8 max-h-[90vh] overflow-y-auto">
+                <div className="fixed inset-0 bg-void/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+                    <div className="bg-coal border border-secondary/50 rounded-lg max-w-4xl w-full p-8 max-h-[90vh] overflow-y-auto">
                         <div className="flex justify-between items-center mb-6">
                             <div className="flex items-center gap-2">
                                 <BarChart3 size={24} className="text-secondary" />
@@ -1566,8 +1567,8 @@ export default function XlerionGreenWave() {
                             <button onClick={() => setShowComparison(false)} className="text-gray-400 hover:text-secondary"><X size={20} /></button>
                         </div>
 
-                        <div className="bg-black/50 border border-secondary/20 rounded-lg overflow-hidden mb-6">
-                            <div className="grid grid-cols-3 gap-0">
+                        <div className="bg-void/50 border border-secondary/20 rounded-lg overflow-hidden mb-6">
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-0">
                                 <div className="bg-secondary/10 border-r border-secondary/20 border-b border-secondary/20 p-4">
                                     <div className="text-xs text-secondary/60 font-bold mb-4">CRITERIO</div>
                                     <div className="space-y-3 text-sm font-mono text-gray-300">
@@ -1619,14 +1620,14 @@ export default function XlerionGreenWave() {
 
             {/* Efficiency Chart Modal */}
             {showChart && (
-                <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-                    <div className="bg-gray-900 border border-amber-600/50 rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto p-8">
-                        <div className="flex justify-between items-center mb-6 sticky top-0 bg-gray-900 pb-4 z-10">
+                <div className="fixed inset-0 bg-void/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+                    <div className="bg-coal border border-amber-600/50 rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto p-8">
+                        <div className="flex justify-between items-center mb-6 sticky top-0 bg-coal pb-4 z-10">
                             <h2 className="text-2xl font-bold text-amber-400">Gráfico de Eficiencia</h2>
                             <button onClick={() => setShowChart(false)} className="text-gray-400 hover:text-amber-400"><X size={20} /></button>
                         </div>
 
-                        <div className="bg-black/50 border border-amber-600/20 rounded p-6 mb-6 space-y-6">
+                        <div className="bg-void/50 border border-amber-600/20 rounded p-6 mb-6 space-y-6">
                             {/* Comparación de Totales */}
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="bg-green-900/20 border border-green-600/30 rounded p-4">
@@ -1776,7 +1777,7 @@ export default function XlerionGreenWave() {
                                 <h3 className="text-sm font-bold text-amber-400">📊 Historial de Liberación por Ciclo</h3>
 
                                 {(flowHistory.intelligent.length === 0 && flowHistory.traditional.length === 0) ? (
-                                    <div className="h-40 bg-black/30 rounded border border-amber-900/30 flex items-center justify-center">
+                                    <div className="h-40 bg-void/30 rounded border border-amber-900/30 flex items-center justify-center">
                                         <div className="text-center text-gray-400">
                                             <div className="text-sm mb-2">Sin datos aún</div>
                                             <div className="text-xs">Ejecuta la simulación para ver el historial comparativo</div>
@@ -1784,13 +1785,13 @@ export default function XlerionGreenWave() {
                                     </div>
                                 ) : (
                                     <>
-                                        <div className="bg-black/40 p-2 rounded text-xs text-gray-400 border border-amber-900/20">
+                                        <div className="bg-void/40 p-2 rounded text-xs text-gray-400 border border-amber-900/20">
                                             <div className="flex justify-between">
                                                 <span>GreenWave: {flowHistory.intelligent.length} ciclos | Total: {flowHistory.intelligent.reduce((a, b) => a + b, 0)} veh</span>
                                                 <span>Tradicional: {flowHistory.traditional.length} ciclos | Total: {flowHistory.traditional.reduce((a, b) => a + b, 0)} veh</span>
                                             </div>
                                         </div>
-                                        <div className="flex items-end justify-start gap-1 h-40 bg-black/30 p-3 rounded border border-amber-900/30 overflow-x-auto">
+                                        <div className="flex items-end justify-start gap-1 h-40 bg-void/30 p-3 rounded border border-amber-900/30 overflow-x-auto">
                                             {Array.from({ length: Math.max(flowHistory.intelligent.length, flowHistory.traditional.length, 1) }).map((_, i) => {
                                                 const intVal = flowHistory.intelligent[i] || 0;
                                                 const tradVal = flowHistory.traditional[i] || 0;
@@ -1843,8 +1844,8 @@ export default function XlerionGreenWave() {
 
             {/* Algorithm Authentication Modal */}
             {showAlgorithmAuth && (
-                <div className="fixed inset-0 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-                    <div className="bg-gray-900 border-2 border-indigo-600/50 rounded-lg max-w-md w-full">
+                <div className="fixed inset-0 bg-void/90 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+                    <div className="bg-coal border-2 border-indigo-600/50 rounded-lg max-w-md w-full">
                         <div className="p-6">
                             <div className="flex items-center justify-between mb-6">
                                 <div className="flex items-center gap-3">
@@ -1860,7 +1861,7 @@ export default function XlerionGreenWave() {
                                         setAlgorithmPassword('');
                                         setAlgorithmAuthError('');
                                     }}
-                                    className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-gray-800 rounded"
+                                    className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-graphite rounded"
                                 >
                                     <X size={24} />
                                 </button>
@@ -1887,8 +1888,8 @@ export default function XlerionGreenWave() {
                                             setAlgorithmPassword(e.target.value);
                                             setAlgorithmAuthError('');
                                         }}
-                                        placeholder="Ingrese la contraseña"
-                                        className="w-full px-4 py-3 bg-gray-800/70 border border-indigo-600/40 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/50 transition-all"
+                                        placeholder={lang === 'en' ? 'Enter password' : 'Ingrese la contraseña'}
+                                        className="w-full px-4 py-3 bg-graphite/70 border border-indigo-600/40 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/50 transition-all"
                                         onKeyPress={(e) => {
                                             if (e.key === 'Enter' && algorithmPassword.length > 0) {
                                                 document.querySelector('[data-algo-auth-submit]').click();
@@ -1941,8 +1942,8 @@ export default function XlerionGreenWave() {
 
             {/* Technical Documentation Authentication Modal */}
             {showTechDocAuth && (
-                <div className="fixed inset-0 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-                    <div className="bg-gray-900 border-2 border-blue-600/50 rounded-lg max-w-md w-full">
+                <div className="fixed inset-0 bg-void/90 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+                    <div className="bg-coal border-2 border-blue-600/50 rounded-lg max-w-md w-full">
                         <div className="p-6">
                             <div className="flex items-center justify-between mb-6">
                                 <div className="flex items-center gap-3">
@@ -1958,7 +1959,7 @@ export default function XlerionGreenWave() {
                                         setTechDocPassword('');
                                         setTechDocAuthError('');
                                     }}
-                                    className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-gray-800 rounded"
+                                    className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-graphite rounded"
                                 >
                                     <X size={24} />
                                 </button>
@@ -1985,8 +1986,8 @@ export default function XlerionGreenWave() {
                                             setTechDocPassword(e.target.value);
                                             setTechDocAuthError('');
                                         }}
-                                        placeholder="Ingrese la contraseña"
-                                        className="w-full px-4 py-3 bg-gray-800/70 border border-blue-600/40 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/50 transition-all"
+                                        placeholder={lang === 'en' ? 'Enter password' : 'Ingrese la contraseña'}
+                                        className="w-full px-4 py-3 bg-graphite/70 border border-blue-600/40 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/50 transition-all"
                                         onKeyPress={(e) => {
                                             if (e.key === 'Enter' && techDocPassword.length > 0) {
                                                 document.querySelector('[data-auth-submit]').click();
@@ -2039,10 +2040,10 @@ export default function XlerionGreenWave() {
 
             {/* Technical Documentation Modal */}
             {showTechnicalDoc && (
-                <div className="fixed inset-0 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-                    <div className="bg-gray-900 border-2 border-blue-600/50 rounded-lg max-w-6xl w-full max-h-[90vh] overflow-y-auto">
+                <div className="fixed inset-0 bg-void/90 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+                    <div className="bg-coal border-2 border-blue-600/50 rounded-lg max-w-6xl w-full max-h-[90vh] overflow-y-auto">
                         {/* Sticky Header */}
-                        <div className="sticky top-0 bg-gray-900 z-10 border-b border-blue-600/30 p-6">
+                        <div className="sticky top-0 bg-coal z-10 border-b border-blue-600/30 p-6">
                             <div className="flex justify-between items-center">
                                 <div>
                                     <h2 className="text-2xl font-bold text-blue-400">Documento Técnico Industrial</h2>
@@ -2055,7 +2056,7 @@ export default function XlerionGreenWave() {
                                         setPdfError('');
                                         setShowPdfSuccess(false);
                                     }}
-                                    className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-gray-800 rounded"
+                                    className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-graphite rounded"
                                 >
                                     <X size={24} />
                                 </button>
@@ -2107,7 +2108,7 @@ export default function XlerionGreenWave() {
 
                                 <h4 className="text-lg font-semibold text-blue-300 mb-4">2.1 Capa de Presentación (Frontend)</h4>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                                    <div className="bg-gray-800/50 border border-blue-600/20 rounded-lg p-4">
+                                    <div className="bg-graphite/50 border border-blue-600/20 rounded-lg p-4">
                                         <div className="flex items-start gap-3">
                                             <div className="text-3xl">⚛️</div>
                                             <div className="flex-1">
@@ -2121,7 +2122,7 @@ export default function XlerionGreenWave() {
                                         </div>
                                     </div>
 
-                                    <div className="bg-gray-800/50 border border-blue-600/20 rounded-lg p-4">
+                                    <div className="bg-graphite/50 border border-blue-600/20 rounded-lg p-4">
                                         <div className="flex items-start gap-3">
                                             <div className="text-3xl">⚡</div>
                                             <div className="flex-1">
@@ -2135,7 +2136,7 @@ export default function XlerionGreenWave() {
                                         </div>
                                     </div>
 
-                                    <div className="bg-gray-800/50 border border-blue-600/20 rounded-lg p-4">
+                                    <div className="bg-graphite/50 border border-blue-600/20 rounded-lg p-4">
                                         <div className="flex items-start gap-3">
                                             <div className="text-3xl">🎨</div>
                                             <div className="flex-1">
@@ -2149,7 +2150,7 @@ export default function XlerionGreenWave() {
                                         </div>
                                     </div>
 
-                                    <div className="bg-gray-800/50 border border-blue-600/20 rounded-lg p-4">
+                                    <div className="bg-graphite/50 border border-blue-600/20 rounded-lg p-4">
                                         <div className="flex items-start gap-3">
                                             <div className="text-3xl">📊</div>
                                             <div className="flex-1">
@@ -2166,7 +2167,7 @@ export default function XlerionGreenWave() {
 
                                 <h4 className="text-lg font-semibold text-blue-300 mb-4">2.2 Algoritmos Propietarios</h4>
                                 <div className="space-y-4">
-                                    <div className="bg-gray-800/50 border border-blue-600/20 rounded-lg p-4">
+                                    <div className="bg-graphite/50 border border-blue-600/20 rounded-lg p-4">
                                         <h5 className="font-bold text-white mb-3">
                                             Motor de Decisión Inteligente
                                         </h5>
@@ -2174,7 +2175,7 @@ export default function XlerionGreenWave() {
                                             <div>
                                                 <strong className="text-blue-400">Algoritmo de Rotación Justa:</strong>
                                                 <ul className="list-disc list-inside ml-4 mt-2 space-y-1">
-                                                    <li>Array <code className="bg-gray-900 px-2 py-1 rounded text-cyan-400">servedDirections[]</code> con seguimiento de direcciones atendidas</li>
+                                                    <li>Array <code className="bg-coal px-2 py-1 rounded text-cyan-400">servedDirections[]</code> con seguimiento de direcciones atendidas</li>
                                                     <li>Límite duro de <strong className="text-yellow-400">50 vehículos</strong> por fase para prevenir monopolización</li>
                                                     <li>Reset automático de ronda cuando todas las direcciones fueron servidas</li>
                                                     <li>Filtrado dinámico con complejidad <strong className="text-green-400">O(n)</strong> donde n=4</li>
@@ -2186,7 +2187,7 @@ export default function XlerionGreenWave() {
                                         </div>
                                     </div>
 
-                                    <div className="bg-gray-800/50 border border-blue-600/20 rounded-lg p-4">
+                                    <div className="bg-graphite/50 border border-blue-600/20 rounded-lg p-4">
                                         <h5 className="font-bold text-white mb-3">
                                             Sistema de Métricas Temporales
                                         </h5>
@@ -2194,17 +2195,17 @@ export default function XlerionGreenWave() {
                                             <div>
                                                 <strong className="text-blue-400">Variables de Estado Críticas:</strong>
                                                 <ul className="list-disc list-inside ml-4 mt-2 space-y-1">
-                                                    <li><code className="bg-gray-900 px-2 py-1 rounded text-cyan-400">totalWaitTime</code>: Acumulador de ticks de espera (1 tick = 50ms)</li>
-                                                    <li><code className="bg-gray-900 px-2 py-1 rounded text-cyan-400">wastedGreenTime</code>: Ticks con luz verde sin tráfico</li>
-                                                    <li><code className="bg-gray-900 px-2 py-1 rounded text-cyan-400">totalGreenTime</code>: Ticks totales de semáforo verde</li>
-                                                    <li><code className="bg-gray-900 px-2 py-1 rounded text-cyan-400">waitingVehicles[dir][]</code>: Arrays con timestamp por vehículo</li>
+                                                    <li><code className="bg-coal px-2 py-1 rounded text-cyan-400">totalWaitTime</code>: Acumulador de ticks de espera (1 tick = 50ms)</li>
+                                                    <li><code className="bg-coal px-2 py-1 rounded text-cyan-400">wastedGreenTime</code>: Ticks con luz verde sin tráfico</li>
+                                                    <li><code className="bg-coal px-2 py-1 rounded text-cyan-400">totalGreenTime</code>: Ticks totales de semáforo verde</li>
+                                                    <li><code className="bg-coal px-2 py-1 rounded text-cyan-400">waitingVehicles[dir][]</code>: Arrays con timestamp por vehículo</li>
                                                 </ul>
                                             </div>
                                             <div>
                                                 <strong className="text-blue-400">Fórmulas de Eficiencia:</strong>
                                                 <ul className="list-disc list-inside ml-4 mt-2 space-y-1">
-                                                    <li>Espera promedio: <code className="bg-gray-900 px-2 py-1 rounded text-orange-400">(totalWaitTime / released / 20) + 's'</code></li>
-                                                    <li>Uso efectivo: <code className="bg-gray-900 px-2 py-1 rounded text-green-400">((1 - wastedGreenTime / totalGreenTime) * 100) + '%'</code></li>
+                                                    <li>Espera promedio: <code className="bg-coal px-2 py-1 rounded text-orange-400">(totalWaitTime / released / 20) + 's'</code></li>
+                                                    <li>Uso efectivo: <code className="bg-coal px-2 py-1 rounded text-green-400">((1 - wastedGreenTime / totalGreenTime) * 100) + '%'</code></li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -2321,17 +2322,17 @@ export default function XlerionGreenWave() {
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                                    <div className="bg-gray-800/50 border border-blue-600/20 rounded p-3">
+                                    <div className="bg-graphite/50 border border-blue-600/20 rounded p-3">
                                         <strong className="text-blue-400">📜 Licenciamiento:</strong>
                                         <p className="text-gray-400 mt-1">Disponible para gobiernos municipales y empresas de movilidad.
                                             Contacto: contacto@xlerion.com.co</p>
                                     </div>
-                                    <div className="bg-gray-800/50 border border-blue-600/20 rounded p-3">
+                                    <div className="bg-graphite/50 border border-blue-600/20 rounded p-3">
                                         <strong className="text-blue-400">🔒 Privacidad:</strong>
                                         <p className="text-gray-400 mt-1">Cumplimiento Ley 1581/2012 (Habeas Data) y GDPR.
                                             Datos de tráfico anonimizados sin PII.</p>
                                     </div>
-                                    <div className="bg-gray-800/50 border border-blue-600/20 rounded p-3">
+                                    <div className="bg-graphite/50 border border-blue-600/20 rounded p-3">
                                         <strong className="text-blue-400">⚖️ Open Source:</strong>
                                         <p className="text-gray-400 mt-1">Componentes React bajo MIT.
                                             Algoritmos propietarios bajo licencia comercial.</p>
@@ -2345,7 +2346,7 @@ export default function XlerionGreenWave() {
                                     Descargar Documento PDF
                                 </h3>
 
-                                <div className="bg-gray-800/70 border border-blue-600/30 rounded-lg p-6">
+                                <div className="bg-graphite/70 border border-blue-600/30 rounded-lg p-6">
                                     <div className="mb-4">
                                         <p className="text-sm text-gray-300 mb-4">
                                             Este documento técnico contiene información <strong className="text-yellow-400">CONFIDENCIAL</strong> de Xlerion.
@@ -2369,8 +2370,8 @@ export default function XlerionGreenWave() {
                                                     setPdfPassword(e.target.value);
                                                     setPdfError('');
                                                 }}
-                                                placeholder="Ingrese la clave proporcionada por XLERION"
-                                                className="w-full px-4 py-3 bg-gray-900/70 border border-blue-600/40 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/50 transition-all"
+                                                placeholder={lang === 'en' ? 'Enter the key provided by XLERION' : 'Ingrese la clave proporcionada por XLERION'}
+                                                className="w-full px-4 py-3 bg-coal/70 border border-blue-600/40 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/50 transition-all"
                                                 onKeyPress={(e) => {
                                                     if (e.key === 'Enter' && pdfPassword.length > 0) {
                                                         document.querySelector('button[data-pdf-download]').click();
@@ -2687,9 +2688,9 @@ Este documento contiene información confidencial y propietaria.
 
             {/* Intellectual Property Protection Modal */}
             {showIPProtection && (
-                <div className="fixed inset-0 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-                    <div className="bg-gray-900 border-2 border-purple-600/50 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto p-8">
-                        <div className="flex justify-between items-center mb-6 sticky top-0 bg-gray-900 pb-4 z-10">
+                <div className="fixed inset-0 bg-void/90 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+                    <div className="bg-coal border-2 border-purple-600/50 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto p-8">
+                        <div className="flex justify-between items-center mb-6 sticky top-0 bg-coal pb-4 z-10">
                             <div className="flex items-center gap-3">
                                 <div className="text-4xl">🛡️</div>
                                 <div>
@@ -2727,7 +2728,7 @@ Este documento contiene información confidencial y propietaria.
                                     <p className="font-bold text-blue-300">
                                         Solicitud de Patente de Invención en Trámite
                                     </p>
-                                    <div className="bg-black/30 p-4 rounded border border-blue-600/20">
+                                    <div className="bg-void/30 p-4 rounded border border-blue-600/20">
                                         <p className="font-mono text-xs mb-3 text-blue-300">REIVINDICACIONES TÉCNICAS:</p>
                                         <ul className="space-y-2 text-xs">
                                             <li>✓ <strong>Algoritmo adaptativo de priorización dinámica</strong> que identifica calles congestionadas en tiempo real y asigna fases de semáforo según demanda instantánea</li>
@@ -2800,7 +2801,7 @@ Este documento contiene información confidencial y propietaria.
                                 <div className="space-y-3 text-gray-300 text-sm">
                                     <p className="font-bold text-red-300">Las violaciones a esta protección están sujetas a:</p>
                                     <div className="grid md:grid-cols-2 gap-4">
-                                        <div className="bg-black/40 p-4 rounded border border-red-600/30">
+                                        <div className="bg-void/40 p-4 rounded border border-red-600/30">
                                             <p className="font-bold text-red-400 mb-2">SANCIONES CIVILES:</p>
                                             <ul className="list-disc list-inside space-y-1 text-xs">
                                                 <li>Indemnización por daños y perjuicios</li>
@@ -2809,7 +2810,7 @@ Este documento contiene información confidencial y propietaria.
                                                 <li>Medidas cautelares (suspensión de uso)</li>
                                             </ul>
                                         </div>
-                                        <div className="bg-black/40 p-4 rounded border border-red-600/30">
+                                        <div className="bg-void/40 p-4 rounded border border-red-600/30">
                                             <p className="font-bold text-red-400 mb-2">SANCIONES PENALES:</p>
                                             <ul className="list-disc list-inside space-y-1 text-xs">
                                                 <li>Artículo 271 CP: Prisión 4-8 años + multa</li>
@@ -2829,7 +2830,7 @@ Este documento contiene información confidencial y propietaria.
                                 <h3 className="text-xl font-bold text-green-400 mb-4">✅ LICENCIAMIENTO AUTORIZADO</h3>
                                 <div className="space-y-3 text-gray-300 text-sm">
                                     <p>Para implementar XLERION GREENWAVE™ en su ciudad o proyecto, contacte a:</p>
-                                    <div className="bg-black/40 p-4 rounded border border-green-600/20">
+                                    <div className="bg-void/40 p-4 rounded border border-green-600/20">
                                         <p className="font-mono text-green-400">
                                             <strong>XLERION</strong><br />
                                             🌐 Web: <a href="https://xlerion.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-green-300">www.xlerion.com</a><br />
@@ -2845,7 +2846,7 @@ Este documento contiene información confidencial y propietaria.
                             </div>
 
                             {/* Digital Watermark */}
-                            <div className="bg-gray-800/50 border border-gray-600/30 rounded-lg p-4 mt-6">
+                            <div className="bg-graphite/50 border border-gray-600/30 rounded-lg p-4 mt-6">
                                 <p className="text-xs text-gray-400 text-center font-mono">
                                     🔐 Digital Watermark: XLERION-GREENWAVE-{new Date().getFullYear()}-{Math.random().toString(36).substring(2, 10).toUpperCase()}<br />
                                     Este sistema contiene marcas digitales para identificación de origen y trazabilidad de uso no autorizado.<br />
@@ -2866,10 +2867,10 @@ Este documento contiene información confidencial y propietaria.
 
             {/* Algorithm Modal */}
             {showAlgorithm && (
-                <div className="fixed inset-0 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-                    <div className="bg-gray-900 border-2 border-indigo-600/50 rounded-lg max-w-5xl w-full max-h-[90vh] overflow-y-auto">
+                <div className="fixed inset-0 bg-void/90 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+                    <div className="bg-coal border-2 border-indigo-600/50 rounded-lg max-w-5xl w-full max-h-[90vh] overflow-y-auto">
                         {/* Sticky Header */}
-                        <div className="sticky top-0 bg-gray-900 z-10 border-b border-indigo-600/30 p-6">
+                        <div className="sticky top-0 bg-coal z-10 border-b border-indigo-600/30 p-6">
                             <div className="flex justify-between items-center">
                                 <div className="flex items-center gap-3">
                                     <span className="text-4xl">💡</span>
@@ -2880,7 +2881,7 @@ Este documento contiene información confidencial y propietaria.
                                 </div>
                                 <button
                                     onClick={() => setShowAlgorithm(false)}
-                                    className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-gray-800 rounded"
+                                    className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-graphite rounded"
                                 >
                                     <X size={24} />
                                 </button>
@@ -2919,8 +2920,8 @@ Este documento contiene información confidencial y propietaria.
 
                                 <div className="space-y-4">
                                     <h4 className="text-lg font-semibold text-indigo-300">2.1 Selección de Dirección Prioritaria</h4>
-                                    <div className="bg-gray-800/50 border border-indigo-600/20 rounded p-4">
-                                        <pre className="text-xs text-cyan-400 overflow-x-auto bg-gray-900/50 p-3 rounded">
+                                    <div className="bg-graphite/50 border border-indigo-600/20 rounded p-4">
+                                        <pre className="text-xs text-cyan-400 overflow-x-auto bg-coal/50 p-3 rounded">
                                             {`// Paso 1: Obtener direcciones disponibles
 const directions = [
   { dir: 'N', count: waiting.N },
@@ -2953,8 +2954,8 @@ const mostCongested = availableDirections[0];`}
 
                                 <div className="space-y-4 mt-6">
                                     <h4 className="text-lg font-semibold text-indigo-300">2.2 Cuota de Liberación (Anti-Monopolización)</h4>
-                                    <div className="bg-gray-800/50 border border-indigo-600/20 rounded p-4">
-                                        <pre className="text-xs text-cyan-400 overflow-x-auto bg-gray-900/50 p-3 rounded">
+                                    <div className="bg-graphite/50 border border-indigo-600/20 rounded p-4">
+                                        <pre className="text-xs text-cyan-400 overflow-x-auto bg-coal/50 p-3 rounded">
                                             {`// Implementar límite máximo de 50 vehículos por fase
 sim.targetToRelease = Math.min(50, mostCongested.count);
 
@@ -2981,8 +2982,8 @@ sim.servedDirections.push(mostCongested.dir);`}
 
                                 <div className="space-y-4 mt-6">
                                     <h4 className="text-lg font-semibold text-indigo-300">2.3 Cálculo de Métricas Temporales</h4>
-                                    <div className="bg-gray-800/50 border border-indigo-600/20 rounded p-4">
-                                        <pre className="text-xs text-cyan-400 overflow-x-auto bg-gray-900/50 p-3 rounded">
+                                    <div className="bg-graphite/50 border border-indigo-600/20 rounded p-4">
+                                        <pre className="text-xs text-cyan-400 overflow-x-auto bg-coal/50 p-3 rounded">
                                             {`// MÉTRICA 1: Tiempo Total de Espera (en ticks)
 const releasedVehicles = sim.waitingVehicles[dir].slice(0, toRelease);
 const totalWait = releasedVehicles.reduce(
@@ -3012,8 +3013,8 @@ const effectiveGreenUsage = ((1 - wastedGreenTime / totalGreenTime) * 100).toFix
                             <section>
                                 <h3 className="text-xl font-bold text-indigo-400 mb-4 border-b border-indigo-600/20 pb-2">3. ESTRUCTURA DE DATOS DEL SIMULADOR</h3>
 
-                                <div className="bg-gray-800/50 border border-indigo-600/20 rounded p-4">
-                                    <pre className="text-xs text-green-400 overflow-x-auto bg-gray-900/50 p-3 rounded">
+                                <div className="bg-graphite/50 border border-indigo-600/20 rounded p-4">
+                                    <pre className="text-xs text-green-400 overflow-x-auto bg-coal/50 p-3 rounded">
                                         {`const simulationRef = useRef({
   // Control de fase actual
   lastPhase: 'NS',              // 'NS' (Norte-Sur) o 'EO' (Este-Oeste)
@@ -3124,8 +3125,8 @@ const effectiveGreenUsage = ((1 - wastedGreenTime / totalGreenTime) * 100).toFix
                             <section>
                                 <h3 className="text-xl font-bold text-indigo-400 mb-4 border-b border-indigo-600/20 pb-2">6. PSEUDOCÓDIGO - LOOP PRINCIPAL</h3>
 
-                                <div className="bg-gray-800/50 border border-indigo-600/20 rounded p-4">
-                                    <pre className="text-xs text-yellow-400 overflow-x-auto bg-gray-900/50 p-3 rounded">
+                                <div className="bg-graphite/50 border border-indigo-600/20 rounded p-4">
+                                    <pre className="text-xs text-yellow-400 overflow-x-auto bg-coal/50 p-3 rounded">
                                         {`while (simulation.isRunning) {
   // Cada 50ms (tick = 1/20 segundo)
   
@@ -3258,6 +3259,7 @@ Distribución no autorizada constituye violación de derechos de autor.
 
 import random
 import statistics
+import { useLanguage } from '../context/LanguageContext';
 from dataclasses import dataclass, field
 from typing import List, Dict
 from enum import Enum
@@ -3865,8 +3867,8 @@ Fecha: ${new Date().toISOString().split('T')[0]}
                                         <p className="mb-2">
                                             <strong>Archivos a descargar:</strong>
                                         </p>
-                                        <code className="bg-gray-800 px-2 py-1 rounded text-cyan-400 block mb-1">greenwave_algorithm_YYYY-MM-DD.py</code>
-                                        <code className="bg-gray-800 px-2 py-1 rounded text-cyan-400 block mb-2">README_INSTALACION_YYYY-MM-DD.txt</code>
+                                        <code className="bg-graphite px-2 py-1 rounded text-cyan-400 block mb-1">greenwave_algorithm_YYYY-MM-DD.py</code>
+                                        <code className="bg-graphite px-2 py-1 rounded text-cyan-400 block mb-2">README_INSTALACION_YYYY-MM-DD.txt</code>
                                         <span className="text-gray-600">
                                             1️⃣ Descarga la Guía primero | 2️⃣ Sigue las instrucciones | 3️⃣ Ejecuta el script
                                         </span>
@@ -3887,8 +3889,8 @@ Fecha: ${new Date().toISOString().split('T')[0]}
 
             {/* Terms Glossary Modal */}
             {showTermsModal && (
-                <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-                    <div className="bg-gray-900 border border-indigo-600/50 rounded-lg max-w-3xl w-full p-8 max-h-[90vh] overflow-y-auto">
+                <div className="fixed inset-0 bg-void/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+                    <div className="bg-coal border border-indigo-600/50 rounded-lg max-w-3xl w-full p-8 max-h-[90vh] overflow-y-auto">
                         <div className="flex justify-between items-start mb-6">
                             <div>
                                 <h2 className="text-2xl font-bold text-indigo-300 mb-2">📖 Glosario de Términos</h2>
@@ -3901,7 +3903,7 @@ Fecha: ${new Date().toISOString().split('T')[0]}
 
                         <div className="space-y-4">
                             {/* Ciclos */}
-                            <div className="bg-black/40 border border-indigo-600/30 rounded-lg p-4">
+                            <div className="bg-void/40 border border-indigo-600/30 rounded-lg p-4">
                                 <h3 className="text-lg font-bold text-[#00e9fa] mb-2">Ciclos</h3>
                                 <p className="text-gray-300 text-sm">
                                     Número de veces que el sistema ha liberado vehículos. Cada ciclo representa una operación de apertura de semáforo para permitir el paso de un grupo de vehículos.
@@ -3909,7 +3911,7 @@ Fecha: ${new Date().toISOString().split('T')[0]}
                             </div>
 
                             {/* Liberados */}
-                            <div className="bg-black/40 border border-indigo-600/30 rounded-lg p-4">
+                            <div className="bg-void/40 border border-indigo-600/30 rounded-lg p-4">
                                 <h3 className="text-lg font-bold text-[#00e9fa] mb-2">Vehículos Liberados</h3>
                                 <p className="text-gray-300 text-sm">
                                     Total de vehículos que han salido de la cola de espera y han comenzado a cruzar la intersección. Este número incluye todos los vehículos que recibieron luz verde.
@@ -3917,7 +3919,7 @@ Fecha: ${new Date().toISOString().split('T')[0]}
                             </div>
 
                             {/* Completados */}
-                            <div className="bg-black/40 border border-green-600/30 rounded-lg p-4">
+                            <div className="bg-void/40 border border-green-600/30 rounded-lg p-4">
                                 <h3 className="text-lg font-bold text-green-400 mb-2">✓ Vehículos Completados</h3>
                                 <p className="text-gray-300 text-sm">
                                     Número de vehículos que cruzaron exitosamente la intersección sin incidentes. Solo se cuentan vehículos que completaron el recorrido sin colisiones.
@@ -3925,7 +3927,7 @@ Fecha: ${new Date().toISOString().split('T')[0]}
                             </div>
 
                             {/* Liberados por Ciclo */}
-                            <div className="bg-black/40 border border-indigo-600/30 rounded-lg p-4">
+                            <div className="bg-void/40 border border-indigo-600/30 rounded-lg p-4">
                                 <h3 className="text-lg font-bold text-[#00e9fa] mb-2">Prom veh/ciclo (Liberados por Ciclo)</h3>
                                 <p className="text-gray-300 text-sm">
                                     Promedio de vehículos liberados en cada ciclo. Se calcula dividiendo el total de vehículos liberados entre el número de ciclos. Un valor más alto indica mayor throughput del sistema.
@@ -3936,7 +3938,7 @@ Fecha: ${new Date().toISOString().split('T')[0]}
                             </div>
 
                             {/* Indicador de Eficiencia */}
-                            <div className="bg-black/40 border border-green-600/30 rounded-lg p-4">
+                            <div className="bg-void/40 border border-green-600/30 rounded-lg p-4">
                                 <h3 className="text-lg font-bold text-green-400 mb-2">Indicador de Eficiencia (%)</h3>
                                 <p className="text-gray-300 text-sm mb-2">
                                     Compara el rendimiento del modo inteligente versus el tradicional. Un valor positivo indica que el modo inteligente está procesando más vehículos por ciclo que el tradicional.
@@ -3947,7 +3949,7 @@ Fecha: ${new Date().toISOString().split('T')[0]}
                             </div>
 
                             {/* Colisiones */}
-                            <div className="bg-black/40 border border-red-600/30 rounded-lg p-4">
+                            <div className="bg-void/40 border border-red-600/30 rounded-lg p-4">
                                 <h3 className="text-lg font-bold text-red-400 mb-2">⚠️ Colisiones Detectadas</h3>
                                 <p className="text-gray-300 text-sm mb-2">
                                     Número de veces que dos vehículos de direcciones perpendiculares (N-S vs E-W) se encontraron en la intersección al mismo tiempo, indicando falta de sincronización semafórica.
@@ -3958,7 +3960,7 @@ Fecha: ${new Date().toISOString().split('T')[0]}
                             </div>
 
                             {/* Probabilidad de Accidente */}
-                            <div className="bg-black/40 border border-orange-600/30 rounded-lg p-4">
+                            <div className="bg-void/40 border border-orange-600/30 rounded-lg p-4">
                                 <h3 className="text-lg font-bold text-orange-400 mb-2">📊 Probabilidad de Accidente (%)</h3>
                                 <p className="text-gray-300 text-sm mb-2">
                                     Porcentaje de vehículos liberados que experimentaron colisiones. Se calcula para cada modo y se compara para mostrar la mejora del sistema inteligente.
@@ -3970,7 +3972,7 @@ Fecha: ${new Date().toISOString().split('T')[0]}
                             </div>
 
                             {/* Modo Inteligente */}
-                            <div className="bg-black/40 border border-cyan-600/30 rounded-lg p-4">
+                            <div className="bg-void/40 border border-cyan-600/30 rounded-lg p-4">
                                 <h3 className="text-lg font-bold text-[#00e9fa] mb-2">Modo Inteligente (Adaptativo)</h3>
                                 <p className="text-gray-300 text-sm">
                                     Sistema que analiza en tiempo real el tráfico en cada dirección y ajusta dinámicamente los semáforos para priorizar las vías con mayor congestión. Libera vehículos en direcciones opuestas simultáneamente (N+S o E+W).
@@ -3978,7 +3980,7 @@ Fecha: ${new Date().toISOString().split('T')[0]}
                             </div>
 
                             {/* Modo Tradicional */}
-                            <div className="bg-black/40 border border-gray-600/30 rounded-lg p-4">
+                            <div className="bg-void/40 border border-gray-600/30 rounded-lg p-4">
                                 <h3 className="text-lg font-bold text-gray-300 mb-2">Modo Tradicional (Fijo)</h3>
                                 <p className="text-gray-300 text-sm">
                                     Sistema con ciclos de tiempo fijo que alterna entre fases NS y EO cada 3 segundos, sin considerar el tráfico real. Puede desperdiciar tiempo verde cuando no hay vehículos esperando.
@@ -3986,7 +3988,7 @@ Fecha: ${new Date().toISOString().split('T')[0]}
                             </div>
 
                             {/* Fase Activa */}
-                            <div className="bg-black/40 border border-indigo-600/30 rounded-lg p-4">
+                            <div className="bg-void/40 border border-indigo-600/30 rounded-lg p-4">
                                 <h3 className="text-lg font-bold text-[#00e9fa] mb-2">Fase Activa (NS / EO)</h3>
                                 <p className="text-gray-300 text-sm">
                                     Indica qué direcciones tienen luz verde actualmente:

@@ -102,19 +102,19 @@ export default function PrivacyModal({ isOpen, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
+      className="fixed inset-0 z-[100] bg-void/80 backdrop-blur-md flex items-center justify-center p-4"
       onClick={onClose}
       role="presentation"
     >
       <div
-        className="relative bg-[#0a0a12] border border-[#00e9fa]/20 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+        className="relative bg-[#0a0a0b] border border-[#00e9fa]/20 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
         aria-label={c.title}
       >
         {/* Header */}
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-white/[0.08] bg-[#0a0a12]/95 backdrop-blur-md p-6 md:p-8">
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-white/[0.08] bg-[#0a0a0b]/95 backdrop-blur-md p-6 md:p-8">
           <div className="flex items-start gap-3">
             <div className="w-10 h-10 rounded-md bg-[#00e9fa]/10 border border-[#00e9fa]/30 flex items-center justify-center shrink-0">
               <ShieldCheck size={20} className="text-[#00e9fa]" />
@@ -130,7 +130,7 @@ export default function PrivacyModal({ isOpen, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={lang === 'en' ? 'Close' : 'Cerrar'}
             className="p-2 rounded-md text-gray-400 hover:text-white hover:bg-white/[0.05] transition-colors shrink-0"
           >
             <X size={20} />
@@ -171,7 +171,7 @@ export default function PrivacyModal({ isOpen, onClose }) {
         </div>
 
         {/* Footer */}
-        <div className="sticky bottom-0 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/[0.08] bg-[#0a0a12]/95 backdrop-blur-md p-6 md:p-8">
+        <div className="sticky bottom-0 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/[0.08] bg-[#0a0a0b]/95 backdrop-blur-md p-6 md:p-8">
           <span className="font-mono text-[11px] text-gray-500 flex items-center gap-2">
             <CheckCircle2 size={14} className="text-[#00e9fa]" />
             {c.vigencia}

@@ -1,8 +1,10 @@
 import React from 'react';
+import { useLanguage } from '../../context/LanguageContext';
 import { BIO, Bar, Bullets, Card, Chip, DataTable, DocSection, Field, Kpi, Note, Step, Sub } from './ui';
 import { XI, XIBadge } from './icons';
 
 export function BioQuest() {
+  const { lang } = useLanguage();
   const rarezas = [
     { name: 'COMÚN', icon: 'leaf', desc: 'Especies frecuentes en el área', reward: '5-10 BIO', color: '#9CA3AF' },
     { name: 'RARA', icon: 'spark', desc: 'Especies poco comunes o estacionales', reward: '20-50 BIO', color: '#3B82F6' },
@@ -129,7 +131,7 @@ export function BioQuest() {
           <div className="flex items-center gap-2 mb-4 text-[#00C9A7]"><XI name="coin" size={20} /><h4 className="font-semibold text-white">¿Qué puedes hacer con tus BIO?</h4></div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {[['building', 'Descuento en Reservas', '5% de descuento por cada 100 BIO usados'], ['box', 'El Flecho Marketplace', 'Compra productos locales con BIO'], ['tree', 'Plantar Árboles', '10 BIO = 1 árbol plantado en tu nombre'], ['star', 'NFTs Exclusivos', 'Colecciona arte digital de especies raras']].map(([i, t, d]) => (
-              <div key={t} className="rounded-xl border border-white/[0.08] bg-black/20 p-4"><div className="mb-2 text-[#00C9A7]"><XI name={i} size={24} /></div><div className="font-semibold text-white text-sm">{t}</div><div className="text-xs text-gray-400 mt-1">{d}</div></div>
+              <div key={t} className="rounded-xl border border-white/[0.08] bg-void/20 p-4"><div className="mb-2 text-[#00C9A7]"><XI name={i} size={24} /></div><div className="font-semibold text-white text-sm">{t}</div><div className="text-xs text-gray-400 mt-1">{d}</div></div>
             ))}
           </div>
         </Card>

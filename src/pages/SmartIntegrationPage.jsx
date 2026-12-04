@@ -18,7 +18,7 @@ export default function SmartIntegrationPage() {
                     alt="Smart Integration Banner"
                     className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black" />
+                <div className="absolute inset-0 bg-gradient-to-b from-void/70 via-void/50 to-void" />
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center px-8">
                         <Zap className="text-[#00e9fa] mx-auto mb-4" size={64} />
@@ -40,32 +40,32 @@ export default function SmartIntegrationPage() {
                         <span className="text-[#00e9fa]">//</span> {t('smart_integration_tech_section')}
                     </h2>
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        <Link to="/proyectos/smart-integration/ai" className="p-8 border border-white/10 bg-white/5 rounded-sm hover:bg-white/10 hover:border-[#00e9fa]/50 transition-all cursor-pointer">
+                        <Link to="/proyectos/smart-integration/ai" className="p-8 border border-white/[0.12] bg-white/5 rounded-sm hover:bg-white/10 hover:border-[#00e9fa]/50 transition-all cursor-pointer">
                             <Brain size={24} className="text-[#00e9fa] mb-3" />
                             <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3">{t('smart_integration_ai_title')}</h3>
                             <p className="text-gray-400 text-sm leading-relaxed">{t('smart_integration_ai_desc')}</p>
                         </Link>
-                        <Link to="/proyectos/smart-integration/blockchain" className="p-8 border border-white/10 bg-white/5 rounded-sm hover:bg-white/10 hover:border-[#00e9fa]/50 transition-all cursor-pointer">
+                        <Link to="/proyectos/smart-integration/blockchain" className="p-8 border border-white/[0.12] bg-white/5 rounded-sm hover:bg-white/10 hover:border-[#00e9fa]/50 transition-all cursor-pointer">
                             <Lock size={24} className="text-[#00e9fa] mb-3" />
                             <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3">{t('smart_integration_blockchain_title')}</h3>
                             <p className="text-gray-400 text-sm leading-relaxed">{t('smart_integration_blockchain_desc')}</p>
                         </Link>
-                        <Link to="/proyectos/smart-integration/iot" className="p-8 border border-white/10 bg-white/5 rounded-sm hover:bg-white/10 hover:border-[#00e9fa]/50 transition-all cursor-pointer">
+                        <Link to="/proyectos/smart-integration/iot" className="p-8 border border-white/[0.12] bg-white/5 rounded-sm hover:bg-white/10 hover:border-[#00e9fa]/50 transition-all cursor-pointer">
                             <Box size={24} className="text-[#00e9fa] mb-3" />
                             <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3">{t('smart_integration_iot_title')}</h3>
                             <p className="text-gray-400 text-sm leading-relaxed">{t('smart_integration_iot_desc')}</p>
                         </Link>
-                        <Link to="/proyectos/smart-integration/analytics" className="p-8 border border-white/10 bg-white/5 rounded-sm hover:bg-white/10 hover:border-[#00e9fa]/50 transition-all cursor-pointer">
+                        <Link to="/proyectos/smart-integration/analytics" className="p-8 border border-white/[0.12] bg-white/5 rounded-sm hover:bg-white/10 hover:border-[#00e9fa]/50 transition-all cursor-pointer">
                             <BarChart3 size={24} className="text-[#00e9fa] mb-3" />
                             <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3">{t('smart_integration_analytics_title')}</h3>
                             <p className="text-gray-400 text-sm leading-relaxed">{t('smart_integration_analytics_desc')}</p>
                         </Link>
-                        <Link to="/proyectos/smart-integration/api" className="p-8 border border-white/10 bg-white/5 rounded-sm hover:bg-white/10 hover:border-[#00e9fa]/50 transition-all cursor-pointer">
+                        <Link to="/proyectos/smart-integration/api" className="p-8 border border-white/[0.12] bg-white/5 rounded-sm hover:bg-white/10 hover:border-[#00e9fa]/50 transition-all cursor-pointer">
                             <GitBranch size={24} className="text-[#00e9fa] mb-3" />
                             <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3">{t('smart_integration_api_title')}</h3>
                             <p className="text-gray-400 text-sm leading-relaxed">{t('smart_integration_api_desc')}</p>
                         </Link>
-                        <Link to="/proyectos/smart-integration/simulation" className="p-8 border border-white/10 bg-white/5 rounded-sm hover:bg-white/10 hover:border-[#00e9fa]/50 transition-all cursor-pointer">
+                        <Link to="/proyectos/smart-integration/simulation" className="p-8 border border-white/[0.12] bg-white/5 rounded-sm hover:bg-white/10 hover:border-[#00e9fa]/50 transition-all cursor-pointer">
                             <Zap size={24} className="text-[#00e9fa] mb-3" />
                             <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3">{t('smart_integration_simulation_title')}</h3>
                             <p className="text-gray-400 text-sm leading-relaxed">{t('smart_integration_simulation_desc')}</p>
@@ -79,7 +79,7 @@ export default function SmartIntegrationPage() {
                         <span className="text-[#00e9fa]">//</span> {t('smart_integration_features_section')}
                     </h2>
                     <div className="grid md:grid-cols-2 gap-10">
-                        <div className="p-8 border border-white/10 bg-white/5 rounded-sm">
+                        <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm">
                             <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
                                 <span className="text-[#00e9fa]">→</span> {t('smart_integration_modularity_title')}
                             </h3>
@@ -89,7 +89,7 @@ export default function SmartIntegrationPage() {
                                 <li>• {t('smart_integration_modularity_3')}</li>
                             </ul>
                         </div>
-                        <div className="p-8 border border-white/10 bg-white/5 rounded-sm">
+                        <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm">
                             <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
                                 <span className="text-[#00e9fa]">→</span> {t('smart_integration_integration_title')}
                             </h3>
@@ -99,7 +99,7 @@ export default function SmartIntegrationPage() {
                                 <li>• {t('smart_integration_integration_3')}</li>
                             </ul>
                         </div>
-                        <div className="p-8 border border-white/10 bg-white/5 rounded-sm">
+                        <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm">
                             <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
                                 <span className="text-[#00e9fa]">→</span> {t('smart_integration_scalability_title')}
                             </h3>
@@ -109,7 +109,7 @@ export default function SmartIntegrationPage() {
                                 <li>• {t('smart_integration_scalability_3')}</li>
                             </ul>
                         </div>
-                        <div className="p-8 border border-white/10 bg-white/5 rounded-sm">
+                        <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm">
                             <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
                                 <span className="text-[#00e9fa]">→</span> {t('smart_integration_security_title')}
                             </h3>
@@ -148,7 +148,7 @@ export default function SmartIntegrationPage() {
                 </section>
 
                 {/* Call to Action */}
-                <section className="text-center py-16 px-8 border border-white/10 bg-gradient-to-r from-white/5 to-white/0 rounded-sm">
+                <section className="text-center py-16 px-8 border border-white/[0.12] bg-gradient-to-r from-white/5 to-white/0 rounded-sm">
                     <h2 className="text-3xl font-bold text-white mb-4">{t('smart_integration_cta_title')}</h2>
                     <p className="text-gray-400 mb-8 max-w-2xl mx-auto">{t('smart_integration_cta_desc')}</p>
                     <a href="/contacto" className="inline-block px-8 py-3 bg-[#00e9fa] text-black font-mono font-bold rounded hover:bg-white transition-all duration-300">

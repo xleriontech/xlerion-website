@@ -74,13 +74,13 @@ function RenderMermaidDocument({ content }) {
             {renderedContent.map((part, idx) => (
                 <div key={idx}>
                     {part.type === 'text' ? (
-                        <div className="bg-black/50 border border-white/10 rounded-lg p-6 overflow-x-auto">
+                        <div className="bg-void/50 border border-white/[0.12] rounded-lg p-6 overflow-x-auto">
                             <pre className="text-xs text-gray-300 font-mono whitespace-pre-wrap break-words">
                                 {part.content}
                             </pre>
                         </div>
                     ) : (
-                        <div className="bg-black/50 border border-[#00e9fa]/30 rounded-lg p-6 overflow-x-auto flex justify-center">
+                        <div className="bg-void/50 border border-[#00e9fa]/30 rounded-lg p-6 overflow-x-auto flex justify-center">
                             <div
                                 className="mermaid-svg-container"
                                 dangerouslySetInnerHTML={{ __html: part.content }}
@@ -840,10 +840,10 @@ git push origin v2.1.0
     };
 
     return (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="bg-gradient-to-br from-gray-900 to-black border border-[#00e9fa]/30 rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+        <div className="fixed inset-0 bg-void/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+            <div className="bg-gradient-to-br from-coal to-void border border-[#00e9fa]/30 rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
                 {/* Header */}
-                <div className="sticky top-0 p-8 border-b border-[#00e9fa]/20 bg-gradient-to-r from-black via-gray-900 to-black flex justify-between items-start gap-4">
+                <div className="sticky top-0 p-8 border-b border-[#00e9fa]/20 bg-gradient-to-r from-void via-coal to-void flex justify-between items-start gap-4">
                     <div className="flex-1">
                         <div className="text-[#00e9fa] mb-3">{current.icon}</div>
                         <h2 className="text-3xl font-black text-white mb-2">{current.fullTitle}</h2>
@@ -858,7 +858,7 @@ git push origin v2.1.0
                 </div>
 
                 {/* Tabs */}
-                <div className="flex border-b border-white/10 bg-black/50 sticky top-24 z-40">
+                <div className="flex border-b border-white/[0.12] bg-void/50 sticky top-24 z-40">
                     <button
                         onClick={() => setViewFormat('overview')}
                         className={`flex-1 px-6 py-4 font-semibold transition-colors border-b-2 ${viewFormat === 'overview'
@@ -892,7 +892,7 @@ git push origin v2.1.0
                                 </h3>
                                 <div className="grid md:grid-cols-2 gap-4">
                                     {current.sections.map((section, idx) => (
-                                        <div key={idx} className="p-4 bg-white/5 border border-white/10 rounded-lg hover:bg-white/10 transition-colors">
+                                        <div key={idx} className="p-4 bg-white/5 border border-white/[0.12] rounded-lg hover:bg-white/10 transition-colors">
                                             <h4 className="text-[#00e9fa] font-semibold mb-2">{section.title}</h4>
                                             <p className="text-gray-400 text-sm">{section.content}</p>
                                         </div>
@@ -926,7 +926,7 @@ git push origin v2.1.0
                             {moduleIndex === 1 ? (
                                 <RenderMermaidDocument content={current.sampleDoc} />
                             ) : (
-                                <div className="bg-black/50 border border-white/10 rounded-lg p-6 overflow-x-auto">
+                                <div className="bg-void/50 border border-white/[0.12] rounded-lg p-6 overflow-x-auto">
                                     <pre className="text-xs text-gray-300 font-mono whitespace-pre-wrap break-words">
                                         {current.sampleDoc}
                                     </pre>
@@ -940,7 +940,7 @@ git push origin v2.1.0
                 </div>
 
                 {/* Footer Actions */}
-                <div className="sticky bottom-0 p-6 border-t border-[#00e9fa]/20 bg-gradient-to-t from-black via-gray-900 to-transparent flex gap-4 justify-end">
+                <div className="sticky bottom-0 p-6 border-t border-[#00e9fa]/20 bg-gradient-to-t from-void via-coal to-transparent flex gap-4 justify-end">
                     <button
                         onClick={() => handleDownload('pdf')}
                         className="px-6 py-3 bg-gradient-to-r from-[#00e9fa] to-[#00c8d5] text-black font-semibold rounded-lg hover:from-[#00d4e0] hover:to-[#00b8ca] transition-all flex items-center gap-2 shadow-lg"
@@ -957,7 +957,7 @@ git push origin v2.1.0
                     </button>
                     <button
                         onClick={onClose}
-                        className="px-6 py-3 bg-white/5 text-gray-400 font-semibold rounded-lg hover:bg-white/10 hover:text-white transition-colors border border-white/10"
+                        className="px-6 py-3 bg-white/5 text-gray-400 font-semibold rounded-lg hover:bg-white/10 hover:text-white transition-colors border border-white/[0.12]"
                     >
                         Cerrar
                     </button>

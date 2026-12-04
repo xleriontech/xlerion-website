@@ -234,7 +234,7 @@ export default function PublicidadPage() {
 
     return (
         <Layout>
-            <div className="min-h-screen bg-black text-white">
+            <div className="min-h-screen bg-void text-white">
                 <section className="pt-32 pb-16 px-4 md:px-8 max-w-7xl mx-auto">
                     <div className="space-y-6">
                         <p className="text-sm uppercase tracking-[0.3em] text-[#00e9fa]">
@@ -259,7 +259,7 @@ export default function PublicidadPage() {
                                 {t('publicidad_profile_desc')}
                             </p>
                         </div>
-                        <div className="bg-gray-900/60 border border-[#00e9fa]/20 rounded-lg p-6">
+                        <div className="bg-coal/60 border border-[#00e9fa]/20 rounded-lg p-6">
                             <p className="text-gray-300 leading-relaxed">
                                 {t('publicidad_profile_highlight')}
                             </p>
@@ -267,14 +267,14 @@ export default function PublicidadPage() {
                     </div>
                 </section>
 
-                <section className="relative py-20 px-4 md:px-8 bg-gradient-to-b from-black to-gray-900 overflow-hidden">
+                <section className="relative py-20 px-4 md:px-8 bg-gradient-to-b from-void to-coal overflow-hidden">
                     <div
                         className="pointer-events-none absolute inset-0 bg-center bg-cover opacity-25"
                         style={{ backgroundImage: `url(${servicesParallax})`, backgroundAttachment: 'fixed' }}
                         aria-hidden="true"
                     />
-                    <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-black via-black/70 to-transparent" />
-                    <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-black via-black/70 to-transparent" />
+                    <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-void via-void/70 to-transparent" />
+                    <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-void via-void/70 to-transparent" />
                     <div className="relative z-10 max-w-7xl mx-auto">
                         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-10">
                             <h2 className="text-4xl font-bold">
@@ -285,7 +285,7 @@ export default function PublicidadPage() {
                                     type="button"
                                     onClick={() => scrollServices(-1)}
                                     className="w-10 h-10 rounded-full border border-[#00e9fa]/30 text-[#00e9fa] hover:bg-[#00e9fa]/10 transition-colors"
-                                    aria-label="Previous service"
+                                    aria-label={lang === 'en' ? 'Previous service' : 'Servicio anterior'}
                                 >
                                     <ChevronLeft className="w-5 h-5 mx-auto" />
                                 </button>
@@ -293,7 +293,7 @@ export default function PublicidadPage() {
                                     type="button"
                                     onClick={() => scrollServices(1)}
                                     className="w-10 h-10 rounded-full border border-[#00e9fa]/30 text-[#00e9fa] hover:bg-[#00e9fa]/10 transition-colors"
-                                    aria-label="Next service"
+                                    aria-label={lang === 'en' ? 'Next service' : 'Servicio siguiente'}
                                 >
                                     <ChevronRight className="w-5 h-5 mx-auto" />
                                 </button>
@@ -312,7 +312,7 @@ export default function PublicidadPage() {
                                     return (
                                         <div key={idx} className="min-w-full snap-center flex justify-center px-4">
                                             <article
-                                                className="w-[240px] sm:w-[270px] md:w-[300px] lg:w-[320px] snap-center bg-gradient-to-br from-[#0b1018] via-[#0a0f16] to-black border border-[#00e9fa]/20 rounded-[28px] p-5 shadow-[0_18px_40px_rgba(0,0,0,0.45)] hover:border-[#00e9fa]/60 transition-all aspect-[9/16] flex flex-col cursor-pointer"
+                                                className="w-[240px] sm:w-[270px] md:w-[300px] lg:w-[320px] snap-center bg-gradient-to-br from-[#0b1018] via-[#0a0f16] to-void border border-[#00e9fa]/20 rounded-[28px] p-5 shadow-[0_18px_40px_rgba(0,0,0,0.45)] hover:border-[#00e9fa]/60 transition-all aspect-[9/16] flex flex-col cursor-pointer"
                                                 role="button"
                                                 tabIndex={0}
                                                 onClick={() => setActiveService(idx)}
@@ -350,7 +350,7 @@ export default function PublicidadPage() {
                                                             </li>
                                                         ))}
                                                     </ul>
-                                                    <div className="mt-4 rounded-2xl border border-[#00e9fa]/15 bg-black/40 px-3 py-3 text-[10px] text-gray-300">
+                                                    <div className="mt-4 rounded-2xl border border-[#00e9fa]/15 bg-void/40 px-3 py-3 text-[10px] text-gray-300">
                                                         <p className="text-[9px] uppercase tracking-[0.25em] text-gray-500">
                                                             {t('publicidad_market_card_label')}
                                                         </p>
@@ -432,15 +432,15 @@ export default function PublicidadPage() {
                         </div>
                     </div>
                     {activeService !== null && (
-                        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4">
+                        <div className="fixed inset-0 z-50 flex items-center justify-center bg-void/80 px-4">
                             <button
                                 type="button"
                                 className="absolute inset-0 cursor-default"
-                                aria-label="Close service detail"
+                                aria-label={lang === 'en' ? 'Close service detail' : 'Cerrar detalle del servicio'}
                                 onClick={() => setActiveService(null)}
                             />
                             <div className="relative z-10 max-w-md w-full">
-                                <article className="w-full bg-gradient-to-br from-[#0b1018] via-[#0a0f16] to-black border border-[#00e9fa]/40 rounded-[32px] p-6 shadow-[0_28px_60px_rgba(0,0,0,0.55)] aspect-[9/16] flex flex-col scale-100">
+                                <article className="w-full bg-gradient-to-br from-[#0b1018] via-[#0a0f16] to-void border border-[#00e9fa]/40 rounded-[32px] p-6 shadow-[0_28px_60px_rgba(0,0,0,0.55)] aspect-[9/16] flex flex-col scale-100">
                                     <div
                                         className="h-36 w-full rounded-2xl border border-[#00e9fa]/20 bg-cover bg-center mb-5"
                                         style={{ backgroundImage: `url(${services[activeService].image})` }}
@@ -473,7 +473,7 @@ export default function PublicidadPage() {
                                                 </li>
                                             ))}
                                         </ul>
-                                        <div className="mt-4 rounded-2xl border border-[#00e9fa]/15 bg-black/40 px-4 py-3 text-[11px] text-gray-300">
+                                        <div className="mt-4 rounded-2xl border border-[#00e9fa]/15 bg-void/40 px-4 py-3 text-[11px] text-gray-300">
                                             <p className="text-[9px] uppercase tracking-[0.25em] text-gray-500">
                                                 {t('publicidad_market_card_label')}
                                             </p>
@@ -594,7 +594,7 @@ export default function PublicidadPage() {
                                     type="button"
                                     onClick={() => setShowLocalCurrency((prev) => !prev)}
                                     disabled={!fxRates}
-                                    className="inline-flex items-center gap-2 rounded-full border border-[#00e9fa]/30 px-3 py-2 text-[10px] uppercase tracking-[0.25em] text-[#00e9fa] transition-colors hover:bg-[#00e9fa]/10 disabled:cursor-not-allowed disabled:border-white/10 disabled:text-white/40"
+                                    className="inline-flex items-center gap-2 rounded-full border border-[#00e9fa]/30 px-3 py-2 text-[10px] uppercase tracking-[0.25em] text-[#00e9fa] transition-colors hover:bg-[#00e9fa]/10 disabled:cursor-not-allowed disabled:border-white/[0.12] disabled:text-white/40"
                                 >
                                     {showLocalCurrency ? t('publicidad_market_fx_usd') : t('publicidad_market_fx_local')}
                                     <span className="text-white/70">{showLocalCurrency ? currencyCode : localCurrency}</span>
@@ -613,7 +613,7 @@ export default function PublicidadPage() {
                             </div>
                         </div>
                         <div className="grid md:grid-cols-3 gap-6">
-                            <div className="bg-gray-900/60 border border-[#00e9fa]/20 rounded-lg p-6">
+                            <div className="bg-coal/60 border border-[#00e9fa]/20 rounded-lg p-6">
                                 <h3 className="text-xl font-semibold mb-2">{t('publicidad_market_small_title')}</h3>
                                 <p className="text-gray-400 mb-4">{t('publicidad_market_small_desc')}</p>
                                 <p className="text-white font-semibold">
@@ -623,7 +623,7 @@ export default function PublicidadPage() {
                                     {t('publicidad_market_project_label')} {formatRange(marketCountry?.tiers?.small)}
                                 </p>
                             </div>
-                            <div className="bg-gray-900/60 border border-[#00e9fa]/40 rounded-lg p-6">
+                            <div className="bg-coal/60 border border-[#00e9fa]/40 rounded-lg p-6">
                                 <h3 className="text-xl font-semibold mb-2">{t('publicidad_market_medium_title')}</h3>
                                 <p className="text-gray-400 mb-4">{t('publicidad_market_medium_desc')}</p>
                                 <p className="text-white font-semibold">
@@ -633,7 +633,7 @@ export default function PublicidadPage() {
                                     {t('publicidad_market_project_label')} {formatRange(marketCountry?.tiers?.medium)}
                                 </p>
                             </div>
-                            <div className="bg-gray-900/60 border border-[#00e9fa]/20 rounded-lg p-6">
+                            <div className="bg-coal/60 border border-[#00e9fa]/20 rounded-lg p-6">
                                 <h3 className="text-xl font-semibold mb-2">{t('publicidad_market_large_title')}</h3>
                                 <p className="text-gray-400 mb-4">{t('publicidad_market_large_desc')}</p>
                                 <p className="text-white font-semibold">
@@ -647,7 +647,7 @@ export default function PublicidadPage() {
                     </div>
                 </section>
 
-                <section className="py-20 px-4 md:px-8 bg-gradient-to-t from-gray-900 to-black">
+                <section className="py-20 px-4 md:px-8 bg-gradient-to-t from-coal to-void">
                     <div className="max-w-7xl mx-auto">
                         <div className="text-center space-y-4 mb-12">
                             <h2 className="text-4xl font-bold">{t('publicidad_plans_title')}</h2>
@@ -655,7 +655,7 @@ export default function PublicidadPage() {
                         </div>
                         <div className="grid lg:grid-cols-3 gap-8">
                             {['startup', 'business', 'enterprise'].map((tier) => (
-                                <div key={tier} className="border border-[#00e9fa]/20 rounded-lg p-6 bg-black/60">
+                                <div key={tier} className="border border-[#00e9fa]/20 rounded-lg p-6 bg-void/60">
                                     <h3 className="text-2xl font-semibold mb-2">{t(`publicidad_plan_${tier}_title`)}</h3>
                                     <p className="text-[#00e9fa] text-3xl font-bold mb-4">{t(`publicidad_plan_${tier}_price`)}</p>
                                     <ul className="space-y-3 text-gray-300">
@@ -669,7 +669,7 @@ export default function PublicidadPage() {
                     </div>
                 </section>
 
-                <section className="py-20 px-4 md:px-8 bg-black">
+                <section className="py-20 px-4 md:px-8 bg-void">
                     <div className="max-w-7xl mx-auto space-y-8">
                         <h2 className="text-3xl font-bold text-[#00e9fa]">{t('publicidad_impact_title')}</h2>
                         <div className="grid md:grid-cols-3 gap-6">
@@ -683,7 +683,7 @@ export default function PublicidadPage() {
                     </div>
                 </section>
 
-                <section className="py-20 px-4 md:px-8 bg-gradient-to-b from-black to-gray-900">
+                <section className="py-20 px-4 md:px-8 bg-gradient-to-b from-void to-coal">
                     <div className="max-w-7xl mx-auto grid lg:grid-cols-[0.9fr_1.1fr] gap-10">
                         <div className="space-y-6">
                             <h2 className="text-3xl font-bold text-[#00e9fa]">{t('publicidad_contact_title')}</h2>
@@ -693,7 +693,7 @@ export default function PublicidadPage() {
                                 <p><span className="text-white font-semibold">{t('publicidad_contact_social_label')}</span> {t('publicidad_contact_social_value')}</p>
                             </div>
                         </div>
-                        <div className="bg-black/60 border border-[#00e9fa]/20 rounded-lg p-6">
+                        <div className="bg-void/60 border border-[#00e9fa]/20 rounded-lg p-6">
                             <ContactForm />
                         </div>
                     </div>

@@ -7,9 +7,9 @@ ni bases vectoriales (swap al 99,35 %, límites CloudLinux, sin Docker,
 Imunify360 bloquea `exec`).
 
 ```
-widget-xlerion.js → POST /api/chat → chat-proxy.php → gateway externo → LLM
-                                         │
-                                         └─ MariaDB (hashes de auditoría)
+widget-xlerion.js → POST /api/chat-proxy.php → chat-proxy.php → gateway externo → LLM
+                                                   │
+                                                   └─ MariaDB (hashes de auditoría)
 ```
 
 ## Archivos
@@ -23,10 +23,15 @@ widget-xlerion.js → POST /api/chat → chat-proxy.php → gateway externo → 
 | `docs/rag/system-prompt.txt` | `/home/USUARIO/xlerion-secrets/ai.php.prompt` |
 | `scripts/chat-retention.php` | `/home/USUARIO/scripts/chat-retention.php` |
 
-El widget se inyecta desde `index.html` y **siempre se monta**. Consulta
-`GET /api/chat?health=1`: si responde `{"enabled":true}` habilita el chat;
-si la config está incompleta, `enabled` es `false` o el proxy falla, muestra
-el protocolo de respaldo (contacto directo, FAQ y aviso de privacidad).
+El widget se inyecta desde `index.html` y **siempre se monta**. Llama a
+`GET /api/chat-proxy.php?health=1`: si responde `{"enabled":true}` habilita el
+chat; si la config está incompleta, `enabled` es `false` o el proxy falla,
+muestra el protocolo de respaldo (contacto directo, FAQ y aviso de privacidad).
+
+El widget usa la ruta directa al `.php` y no `/api/chat`. La regla
+`RewriteRule ^api/chat/?$ /api/chat-proxy.php` del `.htaccess` se mantiene como
+alias, pero el LiteSpeed del hosting devuelve 404 a las rutas `/api/<sin
+extensión>`, así que la ruta limpia no es fiable.
 
 ## Proveedores
 
@@ -82,16 +87,17 @@ canónica. Las fuentes solo se aceptan si el host es `xlerion.com.co` o
 7. **Retención:** cPanel → *Cron Jobs*, diario 03:00:
    `php /home/USUARIO/scripts/chat-retention.php /home/USUARIO/xlerion-secrets/ai.php`
 8. **Imunify360:** el proxy no usa `exec`, `eval` ni payloads base64. Mantener
-   cuerpos < 8 KB y cURL con TLS verificado. Si el WAF bloquea `/api/chat`,
-   pedir a soporte una excepción para esa ruta; no desactivar el WAF.
+   cuerpos < 8 KB y cURL con TLS verificado. Si el WAF bloquea
+   `/api/chat-proxy.php`, pedir a soporte una excepción para esa ruta; no
+   desactivar el WAF.
 
 ## Prueba
 
 ```bash
-curl -s "https://xlerion.com.co/api/chat?health=1"
+curl -s "https://xlerion.com.co/api/chat-proxy.php?health=1"
 # {"enabled":true}
 
-curl -s https://xlerion.com.co/api/chat \
+curl -s https://xlerion.com.co/api/chat-proxy.php \
   -H 'Content-Type: application/json' \
   -H 'Origin: https://xlerion.com.co' \
   -d '{"question":"¿Qué es un gemelo digital?","consent":true,"consent_version":"2026-11"}'

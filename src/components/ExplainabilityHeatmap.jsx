@@ -265,7 +265,7 @@ export default function ExplainabilityHeatmap({ imageUrl, predictions = [], isVi
                 </div>
 
                 {/* Heatmap Type Selector */}
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     {['gradcam', 'bbox', 'attention'].map((type) => (
                         <button
                             key={type}
@@ -298,14 +298,14 @@ export default function ExplainabilityHeatmap({ imageUrl, predictions = [], isVi
             </div>
 
             {/* Canvas Heatmap */}
-            <div className="relative bg-black/50 rounded-lg border border-cyan-500/20 overflow-hidden">
+            <div className="relative bg-void/50 rounded-lg border border-cyan-500/20 overflow-hidden">
                 <canvas
                     ref={canvasRef}
                     className="w-full h-auto block"
                     style={{ maxHeight: '500px' }}
                 />
                 {predictions.length === 0 && (
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/40">
+                    <div className="absolute inset-0 flex items-center justify-center bg-void/40">
                         <p className="text-gray-500 text-sm">Sin detecciones para visualizar</p>
                     </div>
                 )}
@@ -315,7 +315,7 @@ export default function ExplainabilityHeatmap({ imageUrl, predictions = [], isVi
             {showLegend && (
                 <div className="bg-slate-800/50 p-3 rounded border border-cyan-500/20">
                     <p className="text-xs font-semibold text-cyan-400 mb-2">📊 Escala de Atención:</p>
-                    <div className="grid grid-cols-4 gap-2 text-xs">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                         <div className="flex items-center gap-2">
                             <div className="w-4 h-4 bg-red-600 rounded"></div>
                             <span className="text-gray-400">Alta</span>

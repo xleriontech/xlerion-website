@@ -57,8 +57,8 @@ const COPY = {
       { week: 'Semana 3', title: 'WebSockets & buffer Edge', desc: 'Telemetría en vivo y tolerancia a fallos.' },
       { week: 'Semana 4', title: 'Auditoría & ROI', desc: 'Latencia, métricas e informe ejecutivo.' },
     ],
-    signatureName: 'Miguel E. Rodríguez',
-    signatureRole: 'Fundador & Lead Technical Architect',
+    signatureName: 'Miguel E. Rodríguez · Juliette González Torres',
+    signatureRole: 'Fundador & Lead Technical Architect · Co-Founder & Business Strategy',
     signatureCompany: 'Xlerion S.A.S.',
     isoNote: 'Documento emitido bajo estándares ISO 27001',
     close: 'Cerrar',
@@ -105,8 +105,8 @@ const COPY = {
       { week: 'Week 3', title: 'WebSockets & Edge buffer', desc: 'Live telemetry and fault tolerance.' },
       { week: 'Week 4', title: 'Audit & ROI', desc: 'Latency, metrics and executive report.' },
     ],
-    signatureName: 'Miguel E. Rodríguez',
-    signatureRole: 'Founder & Lead Technical Architect',
+    signatureName: 'Miguel E. Rodríguez · Juliette González Torres',
+    signatureRole: 'Founder & Lead Technical Architect · Co-Founder & Business Strategy',
     signatureCompany: 'Xlerion S.A.S.',
     isoNote: 'Document issued under ISO 27001 standards',
     close: 'Close',
@@ -140,12 +140,12 @@ export default function ExecutiveBriefModal({ isOpen, onClose, onOpenPoC }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
+      className="fixed inset-0 z-[100] bg-void/80 backdrop-blur-md flex items-center justify-center p-4"
       onClick={onClose}
       role="presentation"
     >
       <div
-        className="relative bg-[#0a0a12] border border-[#00e9fa]/20 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto executive-brief-modal"
+        className="relative bg-[#0a0a0b] border border-[#00e9fa]/20 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto executive-brief-modal"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
@@ -178,7 +178,7 @@ export default function ExecutiveBriefModal({ isOpen, onClose, onOpenPoC }) {
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close"
+              aria-label={lang === 'en' ? 'Close' : 'Cerrar'}
               className="p-2 rounded-md text-gray-400 hover:text-white hover:bg-white/[0.05] transition-colors"
             >
               <X size={20} />
@@ -193,7 +193,7 @@ export default function ExecutiveBriefModal({ isOpen, onClose, onOpenPoC }) {
             {c.kpis.map((kpi) => (
               <div
                 key={kpi.label}
-                className="bg-[#050508] border border-white/[0.08] rounded-lg p-4 executive-brief-kpi kpi-card"
+                className="bg-[#050507] border border-white/[0.08] rounded-lg p-4 executive-brief-kpi kpi-card"
               >
                 <span className="block font-mono text-xl font-bold text-[#00e9fa] kpi-value">
                   {kpi.value}
@@ -218,7 +218,7 @@ export default function ExecutiveBriefModal({ isOpen, onClose, onOpenPoC }) {
                 return (
                   <div
                     key={layer.name}
-                    className="relative bg-[#050508] border border-[#00e9fa]/20 rounded-lg p-4 topology-card layer-card"
+                    className="relative bg-[#050507] border border-[#00e9fa]/20 rounded-lg p-4 topology-card layer-card"
                   >
                     <div className="flex items-center justify-between mb-3">
                       <Icon size={18} className="text-[#00e9fa] layer-icon" />
@@ -251,7 +251,7 @@ export default function ExecutiveBriefModal({ isOpen, onClose, onOpenPoC }) {
               {c.weeks.map((week) => (
                 <div
                   key={week.week}
-                  className="bg-[#050508] border border-white/[0.08] rounded-lg p-4 roadmap-week"
+                  className="bg-[#050507] border border-white/[0.08] rounded-lg p-4 roadmap-week"
                 >
                   <span className="block font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-[#00e9fa] roadmap-week-label">
                     {week.week}
@@ -266,7 +266,7 @@ export default function ExecutiveBriefModal({ isOpen, onClose, onOpenPoC }) {
           </div>
 
           {/* Founder signature */}
-          <div className="flex items-center gap-4 bg-[#050508] border border-white/[0.08] rounded-lg p-4 signature-block">
+          <div className="flex items-center gap-4 bg-[#050507] border border-white/[0.08] rounded-lg p-4 signature-block">
             <div className="w-10 h-10 rounded-md bg-[#00e9fa]/10 border border-[#00e9fa]/30 flex items-center justify-center shrink-0">
               <PenLine size={18} className="text-[#00e9fa]" />
             </div>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { XI } from './icons';
+import { AutoTerms } from '../../components/Term';
 
 /** Paleta oficial del ecosistema Biohostels (Documento Maestro · Capítulo 02). */
 export const BIO = {
@@ -25,7 +26,7 @@ export function DocSection({ id, cap, title, lead, children }) {
       </div>
       <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white">{title}</h2>
       {lead && (
-        <p className="text-gray-400 text-sm md:text-base leading-relaxed mt-4 max-w-3xl">{lead}</p>
+        <p className="text-gray-400 text-sm md:text-base leading-relaxed mt-4 max-w-3xl">{typeof lead === "string" ? <AutoTerms text={lead} /> : lead}</p>
       )}
       <div className="mt-8 space-y-8">{children}</div>
     </section>
@@ -38,8 +39,8 @@ export function Sub({ icon, iconName, title, hint, children }) {
     <div>
       <div className="flex flex-wrap items-center gap-2">
         {iconName ? <span className="text-[#00e9fa]"><XI name={iconName} size={18} /></span> : icon ? <span aria-hidden="true">{icon}</span> : null}
-        <h3 className="text-lg md:text-xl font-semibold text-white">{title}</h3>
-        {hint && <span className="text-xs font-mono text-gray-500">{hint}</span>}
+        <h3 className="text-lg md:text-xl font-semibold text-white">{typeof title === "string" ? <AutoTerms text={title} /> : title}</h3>
+        {hint && <span className="text-xs font-mono text-gray-500">{typeof hint === "string" ? <AutoTerms text={hint} /> : hint}</span>}
       </div>
       {children && <div className="mt-4">{children}</div>}
     </div>
@@ -51,7 +52,7 @@ export function Card({ children, className = '', tone = 'default' }) {
     default: 'border-white/[0.08] bg-white/[0.02]',
     teal: 'border-[#00C9A7]/30 bg-[#00C9A7]/[0.05]',
     accent: 'border-[#D4A373]/30 bg-[#D4A373]/[0.05]',
-    dark: 'border-white/[0.06] bg-black/30',
+    dark: 'border-white/[0.06] bg-void/30',
   };
   return <div className={`rounded-xl border p-4 md:p-5 ${tones[tone]} ${className}`}>{children}</div>;
 }
@@ -60,12 +61,12 @@ export function Card({ children, className = '', tone = 'default' }) {
 export function Kpi({ value, unit, label, hint, color = BIO.teal }) {
   return (
     <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4">
-      <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-gray-500">{label}</div>
+      <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-gray-500">{typeof label === "string" ? <AutoTerms text={label} /> : label}</div>
       <div className="mt-1.5 text-2xl md:text-3xl font-bold text-white" style={{ color }}>
         {value}
         {unit && <span className="text-sm font-normal text-gray-500 ml-1">{unit}</span>}
       </div>
-      {hint && <div className="mt-1 text-xs text-gray-500">{hint}</div>}
+      {hint && <div className="mt-1 text-xs text-gray-500">{typeof hint === "string" ? <AutoTerms text={hint} /> : hint}</div>}
     </div>
   );
 }
@@ -93,7 +94,7 @@ export function Bullets({ items, cols = 1 }) {
             {color ? (
               <span className="mt-0.5 font-mono shrink-0" style={{ color }}>{mark}</span>
             ) : null}
-            <span>{color ? text : it}</span>
+            <span>{typeof (color ? text : it) === "string" ? <AutoTerms text={color ? text : it} /> : (color ? text : it)}</span>
           </li>
         );
       })}
@@ -102,7 +103,7 @@ export function Bullets({ items, cols = 1 }) {
 }
 
 /** Tabla con scroll horizontal propio (nunca ensancha la página). */
-export function DataTable({ head, rows, foot }) {
+export function DataTable({ head = [], rows = [], foot }) {
   return (
     <div className="min-w-0 overflow-x-auto rounded-xl border border-white/[0.08]">
       <table className="w-full min-w-[560px] text-sm border-collapse">
@@ -126,7 +127,7 @@ export function DataTable({ head, rows, foot }) {
                   key={ci}
                   className={`p-3 border-b border-white/[0.05] ${ci === 0 ? 'text-left text-white' : 'text-right text-gray-300'}`}
                 >
-                  {c}
+                  {typeof c === 'string' ? <AutoTerms text={c} /> : c}
                 </td>
               ))}
             </tr>
@@ -156,7 +157,7 @@ export function Bar({ label, pct, color = BIO.teal, right }) {
   return (
     <div>
       <div className="flex justify-between items-baseline text-xs mb-1.5">
-        <span className="text-gray-400">{label}</span>
+        <span className="text-gray-400">{typeof label === "string" ? <AutoTerms text={label} /> : label}</span>
         <span className="font-mono font-semibold text-white">{right ?? `${pct}%`}</span>
       </div>
       <div className="h-2 w-full rounded-full bg-white/[0.06] overflow-hidden">
@@ -182,8 +183,8 @@ export function Step({ n, title, meta, items, color = BIO.teal }) {
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline gap-2">
-            <h4 className="font-semibold text-white">{title}</h4>
-            {meta && <span className="text-xs font-mono text-gray-500">{meta}</span>}
+            <h4 className="font-semibold text-white">{typeof title === "string" ? <AutoTerms text={title} /> : title}</h4>
+            {meta && <span className="text-xs font-mono text-gray-500">{typeof meta === "string" ? <AutoTerms text={meta} /> : meta}</span>}
           </div>
           {items && <div className="mt-3"><Bullets items={items} /></div>}
         </div>
@@ -199,7 +200,7 @@ export function Chip({ children, color = BIO.teal }) {
       className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium"
       style={{ background: color + '1f', color, border: `1px solid ${color}44` }}
     >
-      {children}
+      {typeof children === 'string' ? <AutoTerms text={children} /> : children}
     </span>
   );
 }
@@ -209,7 +210,7 @@ export function Note({ children, title }) {
   return (
     <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 text-sm text-gray-400 leading-relaxed">
       {title && <strong className="text-[#00e9fa]">{title} </strong>}
-      {children}
+      {typeof children === "string" ? <AutoTerms text={children} /> : children}
     </div>
   );
 }
@@ -217,9 +218,9 @@ export function Note({ children, title }) {
 /** Par clave/valor de ficha técnica. */
 export function Field({ label, value, color }) {
   return (
-    <div className="rounded-lg border border-white/[0.06] bg-black/25 p-3">
-      <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-gray-500">{label}</div>
-      <div className="mt-1 text-sm font-semibold" style={{ color: color || '#fff' }}>{value}</div>
+    <div className="rounded-lg border border-white/[0.06] bg-void/25 p-3">
+      <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-gray-500">{typeof label === "string" ? <AutoTerms text={label} /> : label}</div>
+      <div className="mt-1 text-sm font-semibold" style={{ color: color || '#fff' }}>{typeof value === "string" ? <AutoTerms text={value} /> : value}</div>
     </div>
   );
 }

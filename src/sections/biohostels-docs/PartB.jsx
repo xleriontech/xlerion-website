@@ -1,8 +1,10 @@
 import React from 'react';
+import { useLanguage } from '../../context/LanguageContext';
 import { BIO, Bar, Bullets, Card, Chip, DocSection, Field, Kpi, Note, Sub } from './ui';
 import { XI, XIBadge } from './icons';
 
 export function EcosistemaIoT() {
+  const { lang } = useLanguage();
   const capas = [
     { icon: 'camera', t: 'Capa Dispositivos', items: ['• Sensores de energía (paneles solares)', '• Medidores de agua (lluvia + pozo)', '• Básculas de reciclaje inteligentes', '• Cámaras HD con IA', '• Sensores de clima interior', '• Controladores de luces Zigbee'] },
     { icon: 'globe', t: 'Capa Plataforma', items: ['• Cloudflare Workers (Edge Computing)', '• API REST segura', '• Base de datos PostgreSQL', '• Motor de reglas IoT', '• Integración con Polygon blockchain', '• Cifrado E2E AES-256'] },
@@ -56,6 +58,7 @@ export function EcosistemaIoT() {
 }
 
 export function DashboardIoT() {
+  const { lang } = useLanguage();
   const privada = [
     { icon: 'energy', t: 'Energía', badge: 'Auto-suficiente', b: BIO.teal, main: '3.2 kWh hoy', rows: [['Generada', '4.1 kWh'], ['Consumida', '3.2 kWh'], ['Excedente vendido a red', '+0.9 kWh · +12 BIO']] },
     { icon: 'water', t: 'Agua', badge: 'Reciclaje activo', b: BIO.info, main: '487 litros hoy', rows: [['Captada lluvia', '320 L'], ['Reciclada', '180 L'], ['Reserva en tanque', '2.450 L · 82%']] },
@@ -80,7 +83,7 @@ export function DashboardIoT() {
       <Sub iconName="lock" title="Mi Biohostel (Privado)" hint="Ejemplo: Plot 1 · Bag End · Guatapé">
         <Card className="mb-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div><div className="font-semibold text-white">Miguel E. Rodriguez Martinez</div><div className="text-xs text-gray-500">Biohostel Plot 1 · Bag End · Guatapé, Antioquia</div></div>
+            <div><div className="font-semibold text-white">Miguel E. Rodriguez Martinez &amp; Juliette González Torres</div><div className="text-xs text-gray-500">Biohostel Plot 1 · Bag End · Guatapé, Antioquia</div></div>
             <div className="flex gap-4 text-sm">
               <div><div className="text-[10px] text-gray-500 font-mono">SALDO BIOCOIN</div><div className="font-bold" style={{ color: BIO.teal }}>2.847 BIO</div></div>
               <div><div className="text-[10px] text-gray-500 font-mono">EFICIENCIA HOY</div><div className="font-bold text-white">94%</div></div>
@@ -134,6 +137,7 @@ export function DashboardIoT() {
 }
 
 export function BlockchainTransparencia() {
+  const { lang } = useLanguage();
   const pilares = [
     ['money', 'Ingresos y Dividendos', 'Cada pago de alquiler, comisión de El Flecho y venta de energía excedente se registra en blockchain y se distribuye automáticamente vía smart contracts.'],
     ['shield', 'Impuestos Verificados', 'Todos los pagos fiscales (ICA, predial, retención, IVA, renta) se publican con comprobante DIAN, generando confianza total en la comunidad inversionista.'],
@@ -162,7 +166,7 @@ export function BlockchainTransparencia() {
       <Sub iconName="chain" title="Ejemplo de Transacciones en Blockchain">
         <div className="space-y-3">
           {txs.map(([n, t, sub, block, ago, hash]) => (
-            <div key={n} className="rounded-xl border border-[#00C9A7]/25 bg-black/30 p-4">
+            <div key={n} className="rounded-xl border border-[#00C9A7]/25 bg-void/30 p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex items-start gap-3">
                   <span className="w-8 h-8 rounded-lg grid place-items-center font-mono text-sm font-bold shrink-0" style={{ background: BIO.teal + '22', color: BIO.teal }}>{n}</span>

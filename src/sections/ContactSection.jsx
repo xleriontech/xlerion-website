@@ -19,7 +19,7 @@ export default function ContactSection() {
         </div>
 
         <div className="space-y-6">
-          <div data-reveal className="stagger-2 bg-[#0a0a12]/80 border border-[#00e9fa]/20 p-6 md:p-8 rounded-lg border-l-4 border-l-[#00e9fa] backdrop-blur-sm glow-on-hover">
+          <div data-reveal className="stagger-2 bg-[#0a0a0b]/80 border border-[#00e9fa]/20 p-6 md:p-8 rounded-lg border-l-4 border-l-[#00e9fa] backdrop-blur-sm glow-on-hover">
             <h3 className="text-[#00e9fa] font-mono text-xs mb-6 uppercase tracking-[0.2em]">
               {'// '}{t('contact_channels_title')}
             </h3>
@@ -28,7 +28,7 @@ export default function ContactSection() {
                 href="https://wa.me/573208605600"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between px-4 py-3 border border-[#00e9fa]/40 bg-black/40 hover:border-[#00e9fa] hover:bg-[#00e9fa]/5 transition-all duration-300 rounded-lg group"
+                className="flex items-center justify-between px-4 py-3 border border-[#00e9fa]/40 bg-void/40 hover:border-[#00e9fa] hover:bg-[#00e9fa]/5 transition-all duration-300 rounded-lg group"
               >
                 <span className="flex items-center gap-3 text-white">
                   <MessageCircle size={18} className="text-[#00e9fa] group-hover:scale-110 transition-transform duration-300" />
@@ -57,7 +57,7 @@ export default function ContactSection() {
             </div>
           </div>
 
-          <div data-reveal className="stagger-3 bg-[#0a0a12]/80 border border-white/[0.08] p-6 md:p-8 rounded-lg backdrop-blur-sm glow-on-hover">
+          <div data-reveal className="stagger-3 bg-[#0a0a0b]/80 border border-white/[0.08] p-6 md:p-8 rounded-lg backdrop-blur-sm glow-on-hover">
             <h3 className="text-[#00e9fa] font-mono text-xs uppercase tracking-[0.2em] mb-4">
               {'// '}{t('contact_social_title')}
             </h3>

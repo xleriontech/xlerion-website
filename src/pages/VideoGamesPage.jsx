@@ -18,7 +18,7 @@ export default function VideoGamesPage() {
                     alt="Video Games Banner"
                     className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black" />
+                <div className="absolute inset-0 bg-gradient-to-b from-void/70 via-void/50 to-void" />
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center px-8">
                         <Gamepad2 className="text-[#00e9fa] mx-auto mb-4" size={64} />
@@ -41,7 +41,7 @@ export default function VideoGamesPage() {
                     </h2>
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                         {/* Project Card 1: Cyberpunk Assault */}
-                        <div className="p-8 border border-white/10 bg-white/5 rounded-sm hover:bg-white/10 hover:border-[#00e9fa]/50 transition-all">
+                        <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm hover:bg-white/10 hover:border-[#00e9fa]/50 transition-all">
                             <div className="h-40 bg-gradient-to-br from-[#00e9fa]/20 to-purple-500/20 rounded-sm mb-4 flex items-center justify-center">
                                 <Gamepad2 size={48} className="text-[#00e9fa] opacity-50" />
                             </div>
@@ -55,7 +55,7 @@ export default function VideoGamesPage() {
                         </div>
 
                         {/* Project Card 2: Neural Escape */}
-                        <div className="p-8 border border-white/10 bg-white/5 rounded-sm hover:bg-white/10 hover:border-[#00e9fa]/50 transition-all">
+                        <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm hover:bg-white/10 hover:border-[#00e9fa]/50 transition-all">
                             <div className="h-40 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 rounded-sm mb-4 flex items-center justify-center">
                                 <Zap size={48} className="text-[#00e9fa] opacity-50" />
                             </div>
@@ -69,7 +69,7 @@ export default function VideoGamesPage() {
                         </div>
 
                         {/* Project Card 3: Modular Blocks */}
-                        <div className="p-8 border border-white/10 bg-white/5 rounded-sm hover:bg-white/10 hover:border-[#00e9fa]/50 transition-all">
+                        <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm hover:bg-white/10 hover:border-[#00e9fa]/50 transition-all">
                             <div className="h-40 bg-gradient-to-br from-green-500/20 to-emerald-500/20 rounded-sm mb-4 flex items-center justify-center">
                                 <Boxes size={48} className="text-[#00e9fa] opacity-50" />
                             </div>

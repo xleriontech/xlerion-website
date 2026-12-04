@@ -75,7 +75,7 @@ export default function App() {
   const goToContact = useCallback(() => scrollToSection('contacto'), []);
 
   return (
-    <div className="relative bg-black text-white selection:bg-[#00e9fa] selection:text-black min-h-screen overflow-x-hidden font-sans">
+    <div className="relative bg-void text-white selection:bg-[#00e9fa] selection:text-black min-h-screen overflow-x-hidden font-sans">
       <TechCursor />
       <ParticlesBackground />
       <ScrollProgress />

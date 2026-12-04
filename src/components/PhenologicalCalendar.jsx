@@ -32,7 +32,7 @@ export default function PhenologicalCalendar({ hemisphere = 'NORTHERN_HEMISPHERE
             8: 'from-red-800 to-red-700 border-red-400',
             9: 'from-purple-900 to-purple-800 border-purple-500'
         };
-        return colors[stageCode] || 'from-gray-900 to-gray-800 border-gray-500';
+        return colors[stageCode] || 'from-coal to-gray-800 border-gray-500';
     };
 
     const getRiskLevel = (stage) => {
@@ -67,7 +67,7 @@ export default function PhenologicalCalendar({ hemisphere = 'NORTHERN_HEMISPHERE
                 </h3>
 
                 {/* Month Grid */}
-                <div className="grid grid-cols-6 md:grid-cols-12 gap-2 mb-6">
+                <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-12 gap-2 mb-6">
                     {monthsOrder.map((month) => (
                         <button
                             key={month}
@@ -142,14 +142,14 @@ export default function PhenologicalCalendar({ hemisphere = 'NORTHERN_HEMISPHERE
 
                     <div className="space-y-3">
                         {/* Crop Type */}
-                        <div className="bg-black/30 p-3 rounded">
+                        <div className="bg-void/30 p-3 rounded">
                             <p className="text-xs text-gray-400 mb-1">Tipo de Cosecha</p>
                             <p className="text-sm font-semibold text-cyan-300">{monthRecs.cropType}</p>
                         </div>
 
                         {/* Monitoring */}
                         {monthRecs.monitoring.length > 0 && (
-                            <div className="bg-black/30 p-3 rounded border-l-2 border-blue-500">
+                            <div className="bg-void/30 p-3 rounded border-l-2 border-blue-500">
                                 <p className="text-xs font-semibold text-blue-400 mb-2">🔍 Monitoreo</p>
                                 <ul className="space-y-1">
                                     {monthRecs.monitoring.map((item, idx) => (
@@ -161,7 +161,7 @@ export default function PhenologicalCalendar({ hemisphere = 'NORTHERN_HEMISPHERE
 
                         {/* Interventions */}
                         {monthRecs.interventions.length > 0 && (
-                            <div className="bg-black/30 p-3 rounded border-l-2 border-green-500">
+                            <div className="bg-void/30 p-3 rounded border-l-2 border-green-500">
                                 <p className="text-xs font-semibold text-green-400 mb-2">🌱 Intervenciones</p>
                                 <ul className="space-y-1">
                                     {monthRecs.interventions.map((item, idx) => (
@@ -206,7 +206,7 @@ export default function PhenologicalCalendar({ hemisphere = 'NORTHERN_HEMISPHERE
                                 }}
                                 className={`w-full text-left p-3 rounded border-l-4 transition-all ${activeMonth === month
                                         ? `gradient-to-r ${stageColor(stage.code)} border-l-cyan-400`
-                                        : 'bg-black/20 border-l-gray-600 hover:bg-black/40'
+                                        : 'bg-void/20 border-l-gray-600 hover:bg-void/40'
                                     }`}
                             >
                                 <div className="flex items-center justify-between">
@@ -268,7 +268,7 @@ export default function PhenologicalCalendar({ hemisphere = 'NORTHERN_HEMISPHERE
                     })}
                 </div>
 
-                <div className="mt-4 grid grid-cols-5 gap-2 text-xs">
+                <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 text-xs">
                     <div className="flex items-center gap-2">
                         <div className="w-3 h-3 bg-green-500 rounded"></div>
                         <span className="text-gray-400">Bajo</span>

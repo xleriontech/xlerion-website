@@ -64,14 +64,14 @@ export default function HeroWithDemos({ onOpenPoC }) {
   };
 
   return (
-    <section id="home" className="relative min-h-[100svh] overflow-hidden bg-black" data-reveal>
+    <section id="home" className="relative min-h-[100svh] overflow-hidden bg-void" data-reveal>
       <div className="absolute inset-0 z-0 pointer-events-none">
         <Suspense fallback={null}>
           <HeroScene />
         </Suspense>
       </div>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_65%_55%_at_50%_45%,transparent_25%,rgba(0,0,0,0.62)_100%)]" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 z-[1] bg-gradient-to-t from-black/90 via-black/35 to-transparent" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 z-[1] bg-gradient-to-t from-void/90 via-void/35 to-transparent" />
 
       <div className="relative z-10 flex min-h-[100svh] flex-col justify-between px-6 md:px-10 lg:px-14 pt-28 md:pt-32 pb-8 md:pb-10 max-w-[100rem] mx-auto">
         <motion.div
@@ -137,7 +137,7 @@ export default function HeroWithDemos({ onOpenPoC }) {
         </div>
 
         <motion.div
-          className="pt-6 border-t border-white/10 flex flex-wrap gap-x-8 gap-y-3"
+          className="pt-6 border-t border-white/[0.12] flex flex-wrap gap-x-8 gap-y-3"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 1.05 }}

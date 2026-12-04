@@ -34,7 +34,7 @@ export default function SectionLoader({ onComplete }) {
   const phase = pct >= 80 ? 2 : pct >= 35 ? 1 : 0;
 
   return (
-    <div className="fixed inset-0 z-[99998] bg-[#050508]/95 backdrop-blur-sm flex items-center justify-center overflow-hidden">
+    <div className="fixed inset-0 z-[99998] bg-[#050507]/95 backdrop-blur-sm flex items-center justify-center overflow-hidden">
       <div
         className="absolute inset-0 pointer-events-none"
         style={{

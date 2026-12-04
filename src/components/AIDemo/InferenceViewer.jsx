@@ -142,14 +142,14 @@ export default function InferenceViewer({ imageUrl, predictions = [], explainDat
     return (
         <div className="bg-[#1a1a1a] border border-[#00e9fa]/30 rounded-lg overflow-hidden">
             {/* Controls Bar */}
-            <div className="border-b border-white/10 p-4 flex items-center justify-between">
+            <div className="border-b border-white/[0.12] p-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                     <span className="text-xs font-mono text-gray-400">Zonas de riesgo resaltadas</span>
                 </div>
 
                 <button
                     onClick={handleFullscreen}
-                    className="px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 rounded transition-colors"
+                    className="px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/[0.12] text-gray-300 rounded transition-colors"
                     disabled={!imageLoaded}
                 >
                     <Maximize2 size={16} />
@@ -157,9 +157,9 @@ export default function InferenceViewer({ imageUrl, predictions = [], explainDat
             </div>
 
             {/* Canvas Viewer */}
-            <div className="relative bg-black flex items-center justify-center min-h-[400px] max-h-[600px] overflow-auto">
+            <div className="relative bg-void flex items-center justify-center min-h-[400px] max-h-[600px] overflow-auto">
                 {isProcessing && (
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/50 z-10">
+                    <div className="absolute inset-0 flex items-center justify-center bg-void/50 z-10">
                         <div className="text-center">
                             <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-[#00e9fa] border-t-transparent"></div>
                             <p className="mt-4 text-[#00e9fa] font-mono text-sm">Procesando imagen...</p>
@@ -177,7 +177,7 @@ export default function InferenceViewer({ imageUrl, predictions = [], explainDat
             {/* Detection Info */}
             {/* Detailed Detection Results */}
             {predictions.length > 0 && !isProcessing && (
-                <div className="border-t border-white/10 p-6 bg-black">
+                <div className="border-t border-white/[0.12] p-6 bg-void">
                     <h3 className="text-lg font-bold text-[#00e9fa] mb-6">Plagas Detectadas</h3>
                     <div className="grid grid-cols-1 gap-4">
                         {predictions.map((pred, index) => (
@@ -207,7 +207,7 @@ export default function InferenceViewer({ imageUrl, predictions = [], explainDat
                                         </div>
                                     </div>
                                 </div>
-                                <div className="bg-black/50 rounded p-3 mb-3">
+                                <div className="bg-void/50 rounded p-3 mb-3">
                                     <p className="text-gray-300 text-sm leading-relaxed">
                                         <span className="font-mono text-[#00ff88]">💡 Recomendación: </span>
                                         {getRecommendation(pred.class)}

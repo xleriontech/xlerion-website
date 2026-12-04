@@ -51,7 +51,7 @@ export default function EfficiencyPanel({ inferenceResult, telemetryData }) {
             </div>
 
             {/* Detailed Comparison Table */}
-            <div className="bg-black/50 border border-white/10 rounded-lg overflow-hidden">
+            <div className="bg-void/50 border border-white/[0.12] rounded-lg overflow-hidden">
                 <table className="w-full">
                     <thead className="bg-white/5">
                         <tr className="text-left text-xs font-mono text-gray-400">
@@ -110,7 +110,7 @@ export default function EfficiencyPanel({ inferenceResult, telemetryData }) {
                             Telemetría en tiempo real
                         </span>
                     </div>
-                    <div className="grid grid-cols-3 gap-4 text-xs font-mono">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono">
                         <div>
                             <span className="text-gray-400">Queue Size:</span>
                             <span className="text-white ml-2">{telemetryData.queueSize || 0}</span>
@@ -138,7 +138,7 @@ function MetricCard({ icon, label, aiValue, manualValue, improvement, color }) {
     };
 
     return (
-        <div className="p-4 bg-white/5 border border-white/10 rounded-lg">
+        <div className="p-4 bg-white/5 border border-white/[0.12] rounded-lg">
             <div className="flex items-center gap-2 mb-3 text-gray-400">
                 {icon}
                 <span className="text-xs font-mono">{label}</span>
@@ -157,7 +157,7 @@ function MetricCard({ icon, label, aiValue, manualValue, improvement, color }) {
 
 function ComparisonRow({ metric, aiValue, manualValue, improvement, positive }) {
     return (
-        <tr className="border-t border-white/10">
+        <tr className="border-t border-white/[0.12]">
             <td className="p-3 text-gray-300 font-mono">{metric}</td>
             <td className="p-3 text-[#00e9fa] font-mono">{aiValue}</td>
             <td className="p-3 text-gray-500 font-mono">{manualValue}</td>

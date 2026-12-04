@@ -171,7 +171,7 @@ function valid_email(string $email): bool
  * HTML del correo. Todo campo del usuario pasa por htmlspecialchars,
  * incluido el que se envía a Resend: es contenido no confiable.
  */
-function build_email_html(array $d, string $ticketId): string
+function build_email_html(array $d, string $ticketId, bool $isPoc): string
 {
     $e = function (string $value): string {
         return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -187,7 +187,9 @@ function build_email_html(array $d, string $ticketId): string
         'Interés' => $d['interest'],
     ];
 
-    $html = '<h2>Nueva solicitud de Prueba de Concepto</h2>';
+    $html = $isPoc
+        ? '<h2>Nueva solicitud de Prueba de Concepto</h2>'
+        : '<h2>Nuevo mensaje de contacto</h2>';
     foreach ($rows as $label => $value) {
         if ($value === '') {
             continue;
@@ -320,9 +322,13 @@ if (!rate_limit_allowed($config, $ip)) {
     respond(['success' => false, 'error' => 'Demasiadas solicitudes, intente más tarde'], 429);
 }
 
-$ticketId = 'POC-XLERION-' . random_int(1000, 9999);
-$subject  = single_line('Nueva solicitud PoC: ' . $ticketId . ' - ' . $data['company']);
-$html     = build_email_html($data, $ticketId);
+$ticketId = ($isPoc ? 'POC-XLERION-' : 'MSG-XLERION-') . random_int(1000, 9999);
+$subject  = single_line(
+    ($isPoc ? 'Nueva solicitud PoC: ' : 'Nuevo mensaje de contacto: ')
+    . $ticketId
+    . ($data['company'] !== '' ? ' - ' . $data['company'] : '')
+);
+$html     = build_email_html($data, $ticketId, $isPoc);
 
 $logLine = implode(' | ', [
     'Ticket: ' . $ticketId,
@@ -357,5 +363,7 @@ if ($config['email_to'] !== '') {
 respond([
     'success'  => true,
     'ticketId' => $ticketId,
-    'message'  => 'Solicitud registrada. Le contactaremos en < 24h hábiles.',
+    'message'  => $isPoc
+        ? 'Solicitud registrada. Le contactaremos en < 24h hábiles.'
+        : 'Mensaje registrado. Le responderemos a la brevedad.',
 ], 200);

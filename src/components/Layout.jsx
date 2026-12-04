@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import Footer from './Footer';
 import { useLanguage } from '../context/LanguageContext';
 import SiteNav from './SiteNav';
+import useScrollAnimation from '../hooks/useScrollAnimation';
 // Note: randomized reveal hook is intentionally not imported here to avoid
 // applying curriculum behavior site-wide. Keep the hook available for
 // opt-in use in individual pages/components.
@@ -58,7 +59,8 @@ export default function Layout({
         };
     }, [mobileMenuOpen]);
 
-    // randomized reveal intentionally not enabled here
+    // Global game-studio-style reveal animations for Layout pages
+    useScrollAnimation({ enabled: true, selector: '[data-reveal], section' });
 
     const navTo = (id) => {
         setMobileMenuOpen(false); // Cerrar menú móvil al navegar
@@ -103,11 +105,9 @@ export default function Layout({
     }, []);
 
     return (
-        <div className="min-h-screen bg-black text-white flex flex-col">
+        <div className="min-h-screen bg-[#0a0a0b] text-[#f3f3ee] flex flex-col surface-void selection:bg-[#00e9fa] selection:text-[#0c0c0e]">
             <SiteNav onNavReady={handleNavReady} variant={navVariant} onLogoClick={onLogoClick} />
-
-            {/* Contenido */}
-            <main className="flex-1">{children}</main>
+            <main id="main" className="flex-1">{children}</main>
             {showFooter && <Footer navTo={navToFn} />}
         </div>
     );

@@ -93,11 +93,11 @@ export const XlerionRightsNotice = () => {
                             Opciones de Licencia
                         </h4>
                         <div className="grid md:grid-cols-2 gap-2 ml-8">
-                            <div className="bg-black/50 border border-[#00e9fa]/20 rounded p-2">
+                            <div className="bg-void/50 border border-[#00e9fa]/20 rounded p-2">
                                 <p className="font-mono text-[#00e9fa] text-xs font-bold">GRATIS</p>
                                 <p className="text-xs text-gray-300">Educación, aprendizaje, demostraciones</p>
                             </div>
-                            <div className="bg-black/50 border border-[#00e9fa]/20 rounded p-2">
+                            <div className="bg-void/50 border border-[#00e9fa]/20 rounded p-2">
                                 <p className="font-mono text-[#00e9fa] text-xs font-bold">COMERCIAL</p>
                                 <p className="text-xs text-gray-300">$5K-100K/año según uso</p>
                             </div>
@@ -156,7 +156,7 @@ export const XlerionRightsNotice = () => {
  */
 export const XlerionCopyright = () => {
     return (
-        <div className="bg-black/50 border-t border-[#00e9fa]/20 py-4 px-6">
+        <div className="bg-void/50 border-t border-[#00e9fa]/20 py-4 px-6">
             <p className="text-xs text-gray-400 text-center">
                 © 2026 <span className="text-[#00e9fa] font-bold">Xlerion SAS</span> -
                 Todos los derechos reservados |

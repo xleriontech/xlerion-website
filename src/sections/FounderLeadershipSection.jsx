@@ -19,6 +19,7 @@ import {
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { SectionHeader } from '../components/ui';
+import { AutoTerms } from '../components/Term';
 import { FOUNDER_SECTION, FOUNDERS } from '../data/founders';
 
 /**
@@ -90,7 +91,7 @@ function FounderCard({ founder, locale, revealDelay }) {
   return (
     <article
       data-reveal
-      className={`stagger-${revealDelay + 2} relative bg-white/[0.02] border border-white/10 rounded-2xl p-6 md:p-8 card-hover flex flex-col`}
+      className={`stagger-${revealDelay + 2} relative bg-white/[0.02] border border-white/[0.12] rounded-2xl p-6 md:p-8 card-hover flex flex-col`}
     >
       {/* Estado del fundador */}
       <div className="flex items-start justify-between gap-4 mb-6">

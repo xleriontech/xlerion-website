@@ -1087,7 +1087,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                     alt="Cotización Banner"
                     className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black" />
+                <div className="absolute inset-0 bg-gradient-to-b from-void/70 via-void/50 to-void" />
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center px-4 sm:px-8">
                         <DollarSign className="text-[#00e9fa] mx-auto mb-3 sm:mb-4 w-12 h-12 sm:w-16 sm:h-16" />
@@ -1146,7 +1146,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                             key={service.id}
                                             className={`p-4 sm:p-6 rounded-lg border-2 transition-all duration-300 ${selectedService === service.id
                                                 ? 'border-[#00e9fa] bg-[#00e9fa]/10 shadow-lg shadow-[#00e9fa]/20'
-                                                : 'border-gray-700 hover:border-[#00e9fa]/50 bg-black/40'
+                                                : 'border-gray-700 hover:border-[#00e9fa]/50 bg-void/40'
                                                 }`}
                                         >
                                             <div className="flex items-start gap-3 sm:gap-4">
@@ -1235,7 +1235,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                 </div>
 
                                 {!sellerUnlocked ? (
-                                    <form onSubmit={handleSellerUnlock} className="bg-black/60 border border-gray-700 rounded-lg p-4 sm:p-6">
+                                    <form onSubmit={handleSellerUnlock} className="bg-void/60 border border-gray-700 rounded-lg p-4 sm:p-6">
                                         <label className="block text-xs sm:text-sm font-semibold text-gray-300 mb-2 uppercase tracking-wide">
                                             {t('quote_vendor_password_label')}
                                         </label>
@@ -1244,7 +1244,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                                 type="password"
                                                 value={sellerPassword}
                                                 onChange={(e) => setSellerPassword(e.target.value)}
-                                                className="flex-1 px-4 py-3 bg-black/40 border border-gray-600 rounded-md text-white placeholder-gray-500 focus:border-[#00e9fa] focus:outline-none transition-colors"
+                                                className="flex-1 px-4 py-3 bg-void/40 border border-gray-600 rounded-md text-white placeholder-gray-500 focus:border-[#00e9fa] focus:outline-none transition-colors"
                                                 placeholder={t('quote_vendor_password_placeholder')}
                                             />
                                             <button
@@ -1282,7 +1282,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                                 const guide = vendorGuide[service.id];
                                                 if (!guide) return null;
                                                 return (
-                                                    <div key={service.id} className="p-4 sm:p-5 rounded-lg border border-gray-700 bg-black/50">
+                                                    <div key={service.id} className="p-4 sm:p-5 rounded-lg border border-gray-700 bg-void/50">
                                                         <div className="mb-4">
                                                             <h4 className="text-base sm:text-lg font-bold text-[#00e9fa] mb-1">
                                                                 {service.name}
@@ -1340,7 +1340,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                             </section>
 
                             {/* Form */}
-                            <section className="bg-black/60 border border-gray-700 rounded-lg p-4 sm:p-8 md:p-12">
+                            <section className="bg-void/60 border border-gray-700 rounded-lg p-4 sm:p-8 md:p-12">
                                 <div className="flex items-center gap-3 mb-6 sm:mb-8">
                                     <FileText className="text-[#00e9fa] flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8" />
                                     <h3 className="text-lg sm:text-2xl font-bold text-white font-mono uppercase tracking-wider">
@@ -1360,7 +1360,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                                 value={formData.name}
                                                 onChange={handleInputChange}
                                                 required
-                                                className="w-full px-4 py-3 bg-black/40 border border-gray-600 rounded-md text-white placeholder-gray-500 focus:border-[#00e9fa] focus:outline-none transition-colors"
+                                                className="w-full px-4 py-3 bg-void/40 border border-gray-600 rounded-md text-white placeholder-gray-500 focus:border-[#00e9fa] focus:outline-none transition-colors"
                                                 placeholder={t('quote_form_name_placeholder')}
                                             />
                                         </div>
@@ -1375,7 +1375,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                                 value={formData.email}
                                                 onChange={handleInputChange}
                                                 required
-                                                className="w-full px-4 py-3 bg-black/40 border border-gray-600 rounded-md text-white placeholder-gray-500 focus:border-[#00e9fa] focus:outline-none transition-colors"
+                                                className="w-full px-4 py-3 bg-void/40 border border-gray-600 rounded-md text-white placeholder-gray-500 focus:border-[#00e9fa] focus:outline-none transition-colors"
                                                 placeholder={t('quote_form_email_placeholder')}
                                             />
                                         </div>
@@ -1390,7 +1390,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                             name="company"
                                             value={formData.company}
                                             onChange={handleInputChange}
-                                            className="w-full px-4 py-3 bg-black/40 border border-gray-600 rounded-md text-white placeholder-gray-500 focus:border-[#00e9fa] focus:outline-none transition-colors"
+                                            className="w-full px-4 py-3 bg-void/40 border border-gray-600 rounded-md text-white placeholder-gray-500 focus:border-[#00e9fa] focus:outline-none transition-colors"
                                             placeholder={t('quote_form_company_placeholder')}
                                         />
                                     </div>
@@ -1404,7 +1404,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                             value={formData.service}
                                             onChange={handleInputChange}
                                             required
-                                            className="w-full px-4 py-3 bg-black/40 border border-gray-600 rounded-md text-white focus:border-[#00e9fa] focus:outline-none transition-colors"
+                                            className="w-full px-4 py-3 bg-void/40 border border-gray-600 rounded-md text-white focus:border-[#00e9fa] focus:outline-none transition-colors"
                                         >
                                             <option value="">{t('quote_form_service_placeholder')}</option>
                                             {services.map(service => (
@@ -1425,7 +1425,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                             onChange={handleInputChange}
                                             required
                                             rows="6"
-                                            className="w-full px-4 py-3 bg-black/40 border border-gray-600 rounded-md text-white placeholder-gray-500 focus:border-[#00e9fa] focus:outline-none transition-colors resize-none"
+                                            className="w-full px-4 py-3 bg-void/40 border border-gray-600 rounded-md text-white placeholder-gray-500 focus:border-[#00e9fa] focus:outline-none transition-colors resize-none"
                                             placeholder={t('quote_form_description_placeholder')}
                                         />
                                     </div>
@@ -1438,7 +1438,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                             name="budget"
                                             value={formData.budget}
                                             onChange={handleInputChange}
-                                            className="w-full px-4 py-3 bg-black/40 border border-gray-600 rounded-md text-white focus:border-[#00e9fa] focus:outline-none transition-colors"
+                                            className="w-full px-4 py-3 bg-void/40 border border-gray-600 rounded-md text-white focus:border-[#00e9fa] focus:outline-none transition-colors"
                                         >
                                             <option value="">{t('quote_form_budget_placeholder')}</option>
                                             <option value="5-10k">$5,000 - $10,000</option>
@@ -1472,7 +1472,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
 
                     {/* CALCULADOR TAB */}
                     {activeTab === 'calculador' && (
-                        <section className="bg-black/60 border border-gray-700 rounded-lg p-4 sm:p-8 md:p-12">
+                        <section className="bg-void/60 border border-gray-700 rounded-lg p-4 sm:p-8 md:p-12">
                             {selectedService ? (
                                 <>
                                     <div className="mb-6 sm:mb-8">
@@ -1539,7 +1539,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                                         }}
                                                         className={`p-4 sm:p-6 rounded-lg border-2 transition-all text-left ${timeUnit === key
                                                             ? 'border-[#00e9fa] bg-[#00e9fa]/10'
-                                                            : 'border-gray-700 hover:border-[#00e9fa]/50 bg-black/40'
+                                                            : 'border-gray-700 hover:border-[#00e9fa]/50 bg-void/40'
                                                             }`}
                                                     >
                                                         <p className="font-semibold text-sm sm:text-base text-white">{label}</p>
@@ -1589,7 +1589,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                                         }
                                                         className={`flex-1 px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-semibold transition-all text-sm sm:text-base ${calculatorAnswers[currentQuestionnaire[calculatorStep - 1]?.id] === true
                                                             ? 'bg-[#00e9fa] text-black'
-                                                            : 'bg-black/40 border border-gray-600 text-white hover:border-[#00e9fa]'
+                                                            : 'bg-void/40 border border-gray-600 text-white hover:border-[#00e9fa]'
                                                             }`}
                                                     >
                                                         {t('calc_yes')}
@@ -1605,7 +1605,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                                         }
                                                         className={`flex-1 px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-semibold transition-all text-sm sm:text-base ${calculatorAnswers[currentQuestionnaire[calculatorStep - 1]?.id] === false
                                                             ? 'bg-[#00e9fa] text-black'
-                                                            : 'bg-black/40 border border-gray-600 text-white hover:border-[#00e9fa]'
+                                                            : 'bg-void/40 border border-gray-600 text-white hover:border-[#00e9fa]'
                                                             }`}
                                                     >
                                                         {t('calc_no')}
@@ -1628,7 +1628,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                                                 { advance: false }
                                                             );
                                                         }}
-                                                        className="w-full px-3 sm:px-4 py-2 sm:py-3 bg-black/40 border border-gray-600 rounded-lg text-white focus:border-[#00e9fa] focus:outline-none text-sm"
+                                                        className="w-full px-3 sm:px-4 py-2 sm:py-3 bg-void/40 border border-gray-600 rounded-lg text-white focus:border-[#00e9fa] focus:outline-none text-sm"
                                                         placeholder={t('calc_enter_number')}
                                                     />
                                                 </div>
@@ -1650,7 +1650,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                                                 }}
                                                                 className={`p-3 sm:p-4 rounded-lg border-2 transition-all text-left ${isSelected
                                                                     ? 'border-[#00e9fa] bg-[#00e9fa]/10'
-                                                                    : 'border-gray-700 hover:border-[#00e9fa]/50 bg-black/40'
+                                                                    : 'border-gray-700 hover:border-[#00e9fa]/50 bg-void/40'
                                                                     }`}
                                                             >
                                                                 <span className="font-semibold text-sm sm:text-base text-white break-words">{option.label}</span>
@@ -1685,7 +1685,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                                                 }}
                                                                 className={`w-full p-3 sm:p-4 rounded-lg border-2 transition-all text-left flex items-center gap-3 ${isSelected
                                                                     ? 'border-[#00e9fa] bg-[#00e9fa]/10'
-                                                                    : 'border-gray-700 hover:border-[#00e9fa]/50 bg-black/40'
+                                                                    : 'border-gray-700 hover:border-[#00e9fa]/50 bg-void/40'
                                                                     }`}
                                                             >
                                                                 <div className={`w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0 ${isSelected ? 'bg-[#00e9fa] border-[#00e9fa]' : 'border-gray-600'
@@ -1715,7 +1715,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                             )}
 
                                             {/* Resumen de selecciones */}
-                                            <div className="bg-black/40 border border-gray-700 rounded-lg p-4 sm:p-6">
+                                            <div className="bg-void/40 border border-gray-700 rounded-lg p-4 sm:p-6">
                                                 <h4 className="text-base sm:text-lg font-semibold text-white mb-3 sm:mb-4">{t('calc_summary_title')}</h4>
                                                 <div className="space-y-2 sm:space-y-3">
                                                     <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
@@ -1781,7 +1781,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                             </div>
 
                                             {planningTable[selectedService] && (
-                                                <div className="bg-black/40 border border-gray-700 rounded-lg p-6">
+                                                <div className="bg-void/40 border border-gray-700 rounded-lg p-6">
                                                     <div className="flex items-center justify-between mb-4">
                                                         <h4 className="text-lg font-semibold text-white">{t('calc_planning_title')}</h4>
                                                         <div className="flex items-center gap-3">
@@ -1807,7 +1807,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                                         {planningTable[selectedService].map((row, index) => (
                                                             <div
                                                                 key={`${selectedService}-plan-${index}`}
-                                                                className="grid grid-cols-1 md:grid-cols-[1.2fr_2fr_0.8fr] gap-4 p-4 bg-black/50 rounded-lg border border-gray-700"
+                                                                className="grid grid-cols-1 md:grid-cols-[1.2fr_2fr_0.8fr] gap-4 p-4 bg-void/50 rounded-lg border border-gray-700"
                                                             >
                                                                 <div>
                                                                     <p className="text-sm font-semibold text-white">{t(row.phase)}</p>
@@ -1840,7 +1840,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                                 {timeUnit === 'horas' && hourBreakdown[selectedService] && (
                                                     <div className="mb-8 pb-8 border-b border-[#00e9fa]/30">
                                                         <p className="text-gray-400 uppercase tracking-wide mb-4 font-semibold">{t('calc_estimated_hours')}</p>
-                                                        <div className="bg-black/40 rounded-lg p-4 mb-4">
+                                                        <div className="bg-void/40 rounded-lg p-4 mb-4">
                                                             <div className="text-center mb-6">
                                                                 <p className="text-gray-400 mb-2">{t('calc_base_hours')}</p>
                                                                 <p className="text-4xl font-black text-[#00e9fa]">
@@ -1861,7 +1861,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                                                             <span className="text-sm text-gray-300">{t(task.name)}</span>
                                                                             <span className="text-xs text-[#00e9fa] font-semibold">{task.hours}h ({task.percentage}%)</span>
                                                                         </div>
-                                                                        <div className="w-full bg-black/60 rounded-full h-2 overflow-hidden">
+                                                                        <div className="w-full bg-void/60 rounded-full h-2 overflow-hidden">
                                                                             <div
                                                                                 className="bg-[#00e9fa] h-full transition-all"
                                                                                 style={{ width: `${task.percentage}%` }}
@@ -1883,7 +1883,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                                         <span>{t('calc_selected_duration')}</span>
                                                         <span className="text-[#00e9fa]">{timeMultipliers[timeUnit]?.label?.toLowerCase()} ({timeMultipliers[timeUnit]?.value}h)</span>
                                                     </div>
-                                                    <div className="text-xs mt-4 p-3 bg-black/40 rounded border border-gray-700">
+                                                    <div className="text-xs mt-4 p-3 bg-void/40 rounded border border-gray-700">
                                                         <p className="font-semibold text-gray-300 mb-2">{t('calc_calculation_breakdown')}</p>
                                                         <p>• Tarifa base × Duración × Multiplicadores de complejidad × IVA 19%</p>
                                                         <p>{t('calc_multipliers_note')}</p>
@@ -1929,7 +1929,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                                                 )}
 
                                                                 {/* Sprint Card */}
-                                                                <div className="relative flex gap-4 bg-black/40 border border-purple-500/30 rounded-lg p-6 hover:border-purple-500/60 transition-all">
+                                                                <div className="relative flex gap-4 bg-void/40 border border-purple-500/30 rounded-lg p-6 hover:border-purple-500/60 transition-all">
                                                                     {/* Sprint Number Badge */}
                                                                     <div className="flex-shrink-0">
                                                                         <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center text-white font-black text-lg shadow-lg">
@@ -2032,7 +2032,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                                                 name="clientName"
                                                                 value={emailFormData.clientName}
                                                                 onChange={handleEmailFormChange}
-                                                                className="w-full px-4 py-3 bg-black/40 border border-gray-600 rounded-lg text-white focus:border-green-500 focus:outline-none"
+                                                                className="w-full px-4 py-3 bg-void/40 border border-gray-600 rounded-lg text-white focus:border-green-500 focus:outline-none"
                                                                 placeholder={t('calc_full_name_placeholder')}
                                                                 required
                                                             />
@@ -2047,7 +2047,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                                                 name="clientEmail"
                                                                 value={emailFormData.clientEmail}
                                                                 onChange={handleEmailFormChange}
-                                                                className="w-full px-4 py-3 bg-black/40 border border-gray-600 rounded-lg text-white focus:border-green-500 focus:outline-none"
+                                                                className="w-full px-4 py-3 bg-void/40 border border-gray-600 rounded-lg text-white focus:border-green-500 focus:outline-none"
                                                                 placeholder="juan@empresa.com"
                                                                 required
                                                             />
@@ -2062,8 +2062,8 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                                                 name="clientCompany"
                                                                 value={emailFormData.clientCompany}
                                                                 onChange={handleEmailFormChange}
-                                                                className="w-full px-4 py-3 bg-black/40 border border-gray-600 rounded-lg text-white focus:border-green-500 focus:outline-none"
-                                                                placeholder="Mi Empresa SAS"
+                                                                className="w-full px-4 py-3 bg-void/40 border border-gray-600 rounded-lg text-white focus:border-green-500 focus:outline-none"
+                                                                placeholder={lang === 'en' ? 'My Company LLC' : 'Mi Empresa SAS'}
                                                             />
                                                         </div>
 
@@ -2076,7 +2076,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                                                 name="clientPhone"
                                                                 value={emailFormData.clientPhone}
                                                                 onChange={handleEmailFormChange}
-                                                                className="w-full px-4 py-3 bg-black/40 border border-gray-600 rounded-lg text-white focus:border-green-500 focus:outline-none"
+                                                                className="w-full px-4 py-3 bg-void/40 border border-gray-600 rounded-lg text-white focus:border-green-500 focus:outline-none"
                                                                 placeholder="+57 300 123 4567"
                                                             />
                                                         </div>
@@ -2091,8 +2091,8 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                                             value={emailFormData.additionalNotes}
                                                             onChange={handleEmailFormChange}
                                                             rows="4"
-                                                            className="w-full px-4 py-3 bg-black/40 border border-gray-600 rounded-lg text-white focus:border-green-500 focus:outline-none resize-none"
-                                                            placeholder="Información adicional sobre tu proyecto, requerimientos especiales, fechas límite, etc."
+                                                            className="w-full px-4 py-3 bg-void/40 border border-gray-600 rounded-lg text-white focus:border-green-500 focus:outline-none resize-none"
+                                                            placeholder={lang === 'en' ? 'Additional information about your project, special requirements, deadlines, etc.' : 'Información adicional sobre tu proyecto, requerimientos especiales, fechas límite, etc.'}
                                                         />
                                                     </div>
 
@@ -2127,7 +2127,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                                         setTimeUnit('');
                                                         setCalculatorAnswers({});
                                                     }}
-                                                    className="flex-1 px-6 py-3 bg-black/40 border border-gray-600 text-white rounded-md hover:border-[#00e9fa] transition-all font-semibold"
+                                                    className="flex-1 px-6 py-3 bg-void/40 border border-gray-600 text-white rounded-md hover:border-[#00e9fa] transition-all font-semibold"
                                                 >
                                                     ← Volver Atrás
                                                 </button>
@@ -2145,7 +2145,7 @@ Fecha: ${new Date().toLocaleString('es-CO')}
                                         <div className="flex gap-4 mt-8">
                                             <button
                                                 onClick={() => setCalculatorStep(Math.max(0, calculatorStep - 1))}
-                                                className="px-6 py-3 bg-black/40 border border-gray-600 text-white rounded-md hover:border-[#00e9fa] transition-colors"
+                                                className="px-6 py-3 bg-void/40 border border-gray-600 text-white rounded-md hover:border-[#00e9fa] transition-colors"
                                             >
                                                 ← {t('calc_previous')}
                                             </button>

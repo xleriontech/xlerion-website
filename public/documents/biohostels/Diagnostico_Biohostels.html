@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIOHOSTELS® | Diagnóstico Estratégico Integral</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-700-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/space-grotesk@latest/latin-700-normal.css">
+<style>
+  :root {
+    --bg-deep: #050814;
+    --bg-card: #0d1424;
+    --bg-card-hover: #141d33;
+    --emerald: #10b981;
+    --emerald-glow: #34d399;
+    --gold: #f59e0b;
+    --danger: #ef4444;
+    --text-primary: #e5e7eb;
+    --text-muted: #94a3b8;
+    --border: rgba(16, 185, 129, 0.15);
+  }
+  * { font-family: 'Inter', sans-serif; }
+  body {
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    background-image: 
+      radial-gradient(circle at 20% 10%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.06) 0%, transparent 40%);
+    min-height: 100vh;
+  }
+  h1, h2, h3, .display { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+  .glass {
+    background: rgba(13, 20, 36, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+  }
+  .glow-emerald { box-shadow: 0 0 40px rgba(16, 185, 129, 0.15); }
+  .glow-danger { box-shadow: 0 0 30px rgba(239, 68, 68, 0.2); }
+  .glow-gold { box-shadow: 0 0 30px rgba(245, 158, 11, 0.2); }
+  
+  .section {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .nav-item {
+    transition: all 0.3s ease;
+    border-left: 2px solid transparent;
+  }
+  .nav-item.active {
+    border-left-color: var(--emerald);
+    background: rgba(16, 185, 129, 0.08);
+    color: var(--emerald-glow);
+  }
+  .nav-item.completed::before {
+    content: '✓';
+    color: var(--emerald);
+    margin-right: 8px;
+  }
+  
+  .progress-bar {
+    height: 3px;
+    background: rgba(16, 185, 129, 0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--emerald), var(--emerald-glow));
+    width: 0%;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px var(--emerald);
+  }
+  
+  .card-hover {
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgba(16, 185, 129, 0.4);
+    background: var(--bg-card-hover);
+  }
+  
+  .pulse-dot {
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+  }
+  
+  .gradient-text {
+    background: linear-gradient(135deg, var(--emerald-glow) 0%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .risk-meter {
+    height: 8px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .risk-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1.5s ease;
+  }
+  
+  .timeline-line {
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--emerald), transparent);
+  }
+  .timeline-dot {
+    position: absolute;
+    left: 12px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--bg-deep);
+    border: 2px solid var(--emerald);
+    z-index: 2;
+  }
+  .timeline-dot.active {
+    background: var(--emerald);
+    box-shadow: 0 0 15px var(--emerald);
+  }
+  
+  .tab-btn {
+    transition: all 0.3s ease;
+  }
+  .tab-btn.active {
+    background: var(--emerald);
+    color: var(--bg-deep);
+  }
+  
+  .fade-in {
+    animation: fadeIn 0.6s ease forwards;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .scroll-indicator {
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+  }
+  
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg-deep); }
+  ::-webkit-scrollbar-thumb { background: rgba(16, 185, 129, 0.3); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--emerald); }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- Progress Bar -->
+<div class="progress-bar">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- Navigation Sidebar -->
+<nav class="fixed left-0 top-0 h-full w-64 glass z-50 hidden lg:block overflow-y-auto">
+  <div class="p-6 border-b border-emerald-500/10">
+    <div class="flex items-center gap-2 mb-2">
+      <div class="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center">
+        <span class="text-emerald-400 text-lg">◈</span>
+      </div>
+      <div>
+        <div class="font-bold text-sm">BIOHOSTELS®</div>
+        <div class="text-xs text-slate-400">Diagnóstico CFA</div>
+      </div>
+    </div>
+  </div>
+  <div class="p-4 space-y-1" id="navMenu">
+    <a href="#hero" class="nav-item block px-4 py-3 text-sm rounded-r-lg cursor-pointer">00 · Inicio</a>
+    <a href="#diagnostico" class="nav-item block px-4 py-3 text-sm rounded-r-lg cursor-pointer">01 · Diagnóstico</a>
+    <a href="#nichos" class="nav-item block px-4 py-3 text-sm rounded-r-lg cursor-pointer">02 · 10 Nichos</a>
+    <a href="#societaria" class="nav-item block px-4 py-3 text-sm rounded-r-lg cursor-pointer">03 · Estructura</a>
+    <a href="#riesgos" class="nav-item block px-4 py-3 text-sm rounded-r-lg cursor-pointer">04 · Riesgos</a>
+    <a href="#solucion" class="nav-item block px-4 py-3 text-sm rounded-r-lg cursor-pointer">05 · Solución</a>
+    <a href="#hoja-ruta" class="nav-item block px-4 py-3 text-sm rounded-r-lg cursor-pointer">06 · Hoja de Ruta</a>
+    <a href="#equipo" class="nav-item block px-4 py-3 text-sm rounded-r-lg cursor-pointer">07 · Equipo Xlerion</a>
+    <a href="#proyecciones" class="nav-item block px-4 py-3 text-sm rounded-r-lg cursor-pointer">08 · Proyecciones</a>
+  </div>
+  <div class="p-4 border-t border-emerald-500/10 mt-4">
+    <div class="text-xs text-slate-400 mb-2">Progreso del análisis</div>
+    <div class="risk-meter">
+      <div class="risk-fill bg-emerald-500" id="sideProgress" style="width: 0%"></div>
+    </div>
+    <div class="text-xs text-emerald-400 mt-2" id="progressText">0% completado</div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main class="lg:ml-64">
+
+  <!-- HERO -->
+  <section id="hero" class="section min-h-screen flex items-center justify-center px-6 py-20 relative">
+    <div class="max-w-5xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+        <span class="text-xs text-slate-300">Análisis Estratégico · Diciembre 2026</span>
+      </div>
+      <h1 class="text-5xl md:text-7xl font-bold mb-6 display">
+        <span class="gradient-text">BIOHOSTELS®</span>
+        <br>
+        <span class="text-3xl md:text-4xl text-slate-300">Diagnóstico Integral</span>
+      </h1>
+      <p class="text-lg text-slate-400 max-w-2xl mx-auto mb-12">
+        Un análisis exhaustivo del proyecto de turismo regenerativo en Colombia. 
+        Desde la realidad financiera hasta la hoja de ruta de viabilidad.
+      </p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
+        <div class="glass rounded-xl p-4">
+          <div class="text-3xl font-bold gradient-text">$3.000M</div>
+          <div class="text-xs text-slate-400 mt-1">COP Capital Social</div>
+        </div>
+        <div class="glass rounded-xl p-4">
+          <div class="text-3xl font-bold text-amber-400">80%</div>
+          <div class="text-xs text-slate-400 mt-1">Plataforma Xlerion</div>
+        </div>
+        <div class="glass rounded-xl p-4">
+          <div class="text-3xl font-bold text-red-400">$0</div>
+          <div class="text-xs text-slate-400 mt-1">Caja Operativa</div>
+        </div>
+        <div class="glass rounded-xl p-4">
+          <div class="text-3xl font-bold text-blue-400">10</div>
+          <div class="text-xs text-slate-400 mt-1">Nichos de Ingreso</div>
+        </div>
+      </div>
+      <div class="scroll-indicator text-slate-500">
+        <div class="text-xs mb-2">Desplázate para explorar</div>
+        <div class="text-2xl">↓</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 1: DIAGNÓSTICO -->
+  <section id="diagnostico" class="section px-6 py-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-12">
+        <div class="text-emerald-400 text-sm font-bold mb-2">SECCIÓN 01</div>
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">Diagnóstico de Realidad</h2>
+        <p class="text-slate-400 text-lg">El "baño de agua fría" financiero que el proyecto necesita escuchar.</p>
+      </div>
+
+      <div class="glass rounded-2xl p-8 mb-8 glow-danger border-red-500/30">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-red-500/20 flex items-center justify-center flex-shrink-0">
+            <span class="text-2xl">⚠</span>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-3 text-red-400">Veredicto del Analista CFA</h3>
+            <p class="text-slate-300 leading-relaxed mb-4">
+              La tesis de negocio es <strong class="text-emerald-400">altamente viable</strong> y está alineada con megatendencias globales, 
+              pero el plan de ejecución financiera actual —saltar de $0 en caja a una valoración de <strong class="text-red-400">$37.5M USD en 9 meses</strong>— 
+              es <strong class="text-red-400">inviable, ilegal en su forma actual de crowdfunding no regulado y operacionalmente suicida.</strong>
+            </p>
+            <p class="text-slate-400 text-sm">
+              Están en el <em>"Valle de la Muerte"</em>: tienen activos ilíquidos (tecnología al 80% y un terreno) pero <strong>cero liquidez (cash)</strong> 
+              para pagar el OPEX necesario para terminar el 20% restante de la plataforma y salir al mercado.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="glass rounded-2xl p-6 card-hover">
+          <div class="flex items-center justify-between mb-4">
+            <div class="text-2xl">💻</div>
+            <span class="text-xs px-2 py-1 rounded bg-amber-500/20 text-amber-400">Parcial</span>
+          </div>
+          <h4 class="font-bold mb-2">El 80% no es el 100%</h4>
+          <p class="text-sm text-slate-400">En desarrollo Fintech/PropTech, el último 20% (pasarelas de pago, APIs con OTAs, seguridad, normativas Bre-B) consume el 70% del presupuesto y tiempo.</p>
+        </div>
+
+        <div class="glass rounded-2xl p-6 card-hover">
+          <div class="flex items-center justify-between mb-4">
+            <div class="text-2xl">🌍</div>
+            <span class="text-xs px-2 py-1 rounded bg-red-500/20 text-red-400">Ilíquido</span>
+          </div>
+          <h4 class="font-bold mb-2">El terreno de $120M COP</h4>
+          <p class="text-sm text-slate-400">No pueden pagar nómina, servidores AWS ni marketing con tierra. Si el terreno no genera flujo de caja desde el día 1, se convierte en un pasivo.</p>
+        </div>
+
+        <div class="glass rounded-2xl p-6 card-hover">
+          <div class="flex items-center justify-between mb-4">
+            <div class="text-2xl">⚖️</div>
+            <span class="text-xs px-2 py-1 rounded bg-red-500/20 text-red-400">Crítico</span>
+          </div>
+          <h4 class="font-bold mb-2">Riesgo Regulatorio</h4>
+          <p class="text-sm text-slate-400">Vender "micro-acciones" por redes sociales sin pasar por una plataforma autorizada (como a2censo de la BVC) es delito de captación ilegal en Colombia.</p>
+        </div>
+
+        <div class="glass rounded-2xl p-6 card-hover">
+          <div class="flex items-center justify-between mb-4">
+            <div class="text-2xl">📈</div>
+            <span class="text-xs px-2 py-1 rounded bg-amber-500/20 text-amber-400">Irealista</span>
+          </div>
+          <h4 class="font-bold mb-2">Valoración $37.5M USD</h4>
+          <p class="text-sm text-slate-400">Ningún fondo de VC serio valorará una S.A.S. en $37.5M USD sin ingresos recurrentes (ARR), sin MVP transaccional y sin tracción comprobada.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: 10 NICOS -->
+  <section id="nichos" class="section px-6 py-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-12">
+        <div class="text-emerald-400 text-sm font-bold mb-2">SECCIÓN 02</div>
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">Los 10 Nichos de Negocio</h2>
+        <p class="text-slate-400 text-lg">Arquitectura de ingresos diversificada para mitigar riesgo operativo.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4" id="nichosGrid">
+        <!-- Nichos se generan por JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: ESTRUCTURA SOCIETARIA -->
+  <section id="societaria" class="section px-6 py-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-12">
+        <div class="text-emerald-400 text-sm font-bold mb-2">SECCIÓN 03</div>
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">Estructura Societaria</h2>
+        <p class="text-slate-400 text-lg">Cap Table actualizado · Valoración $3.000M COP + Casa Candelaria</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <div class="glass rounded-2xl p-6">
+          <h3 class="font-bold mb-4 text-emerald-400">Distribución de Acciones (3M acciones)</h3>
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span>Nazareth Luna (IP + Master Plan)</span>
+                <span class="text-emerald-400 font-bold">25%</span>
+              </div>
+              <div class="risk-meter"><div class="risk-fill bg-emerald-500" style="width: 25%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span>Xlerion (Tecnología)</span>
+                <span class="text-emerald-400 font-bold">25%</span>
+              </div>
+              <div class="risk-meter"><div class="risk-fill bg-blue-500" style="width: 25%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span>Rodrigo Peláez (Terreno)</span>
+                <span class="text-emerald-400 font-bold">25%</span>
+              </div>
+              <div class="risk-meter"><div class="risk-fill bg-amber-500" style="width: 25%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span>Ángel Inversionista</span>
+                <span class="text-emerald-400 font-bold">25%</span>
+              </div>
+              <div class="risk-meter"><div class="risk-fill bg-purple-500" style="width: 25%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl p-6">
+          <h3 class="font-bold mb-4 text-emerald-400">Aportes Detallados</h3>
+          <div class="space-y-4 text-sm">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded bg-emerald-500/20 flex items-center justify-center flex-shrink-0">🧠</div>
+              <div>
+                <div class="font-bold">Nazareth Luna</div>
+                <div class="text-slate-400 text-xs">$1.000M COP · Propiedad intelectual</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded bg-blue-500/20 flex items-center justify-center flex-shrink-0">💻</div>
+              <div>
+                <div class="font-bold">Xlerion (Miguel + Juliette)</div>
+                <div class="text-slate-400 text-xs">$1.000M COP · Plataforma 80% desarrollada</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded bg-amber-500/20 flex items-center justify-center flex-shrink-0">🌱</div>
+              <div>
+                <div class="font-bold">Rodrigo Peláez</div>
+                <div class="text-slate-400 text-xs">Terreno Nocaima · $120M COP</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded bg-purple-500/20 flex items-center justify-center flex-shrink-0">💰</div>
+              <div>
+                <div class="font-bold">Ángel Inversionista</div>
+                <div class="text-slate-400 text-xs">$750M COP + ¼ Casa Candelaria</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-6 glow-gold border-amber-500/30">
+        <h3 class="font-bold mb-4 text-amber-400">⚠️ Alerta de Parálisis Societaria</h3>
+        <p class="text-sm text-slate-300 mb-3">
+          Cuatro socios al 25% pueden generar parálisis por falta de un líder con mayoría decisoria.
+        </p>
+        <div class="text-sm text-slate-400">
+          <strong class="text-emerald-400">Recomendación:</strong> Estructurar acciones con derechos políticos diferenciados o crear un pacto de socios donde el CEO tenga voto de calidad.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 4: RIESGOS -->
+  <section id="riesgos" class="section px-6 py-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-12">
+        <div class="text-emerald-400 text-sm font-bold mb-2">SECCIÓN 04</div>
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">Matriz de Riesgos Críticos</h2>
+        <p class="text-slate-400 text-lg">Evaluación de sensibilidad del modelo de negocio.</p>
+      </div>
+
+      <div class="space-y-4" id="riesgosList">
+        <!-- Generado por JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 5: SOLUCIÓN -->
+  <section id="solucion" class="section px-6 py-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-12">
+        <div class="text-emerald-400 text-sm font-bold mb-2">SECCIÓN 05</div>
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">Solución Estratégica Completa</h2>
+        <p class="text-slate-400 text-lg">Del "Unicornio rápido" al Bootstrapping inteligente.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mb-8">
+        <div class="glass rounded-2xl p-6 card-hover border-emerald-500/30">
+          <div class="text-3xl mb-3">🎯</div>
+          <h4 class="font-bold mb-2 text-emerald-400">Ajuste 1: Valoración Real</h4>
+          <p class="text-sm text-slate-400 mb-3">La valoración real hoy está entre <strong class="text-white">$1.5M y $3M USD</strong> Pre-Money.</p>
+          <div class="text-xs text-slate-500">Ronda semilla realista: $150K-$300K USD por 10-15%</div>
+        </div>
+        <div class="glass rounded-2xl p-6 card-hover border-emerald-500/30">
+          <div class="text-3xl mb-3">🤝</div>
+          <h4 class="font-bold mb-2 text-emerald-400">Ajuste 2: Joint-Venture</h4>
+          <p class="text-sm text-slate-400 mb-3">El terreno de $120M debe arrendarse o estructurarse como JV con operador de Glamping existente.</p>
+          <div class="text-xs text-slate-500">Meta: flujo de caja desde Mes 2</div>
+        </div>
+        <div class="glass rounded-2xl p-6 card-hover border-emerald-500/30">
+          <div class="text-3xl mb-3">🏢</div>
+          <h4 class="font-bold mb-2 text-emerald-400">Ajuste 3: B2B First</h4>
+          <p class="text-sm text-slate-400 mb-3">Lanzar SaaS para hoteles rurales existentes, cobrando implementación por adelantado.</p>
+          <div class="text-xs text-slate-500">Generar caja antes del marketplace B2C</div>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-8 glow-emerald">
+        <h3 class="text-2xl font-bold mb-6 gradient-text">Los 3 Pilares de la Solución</h3>
+        <div class="space-y-6">
+          <div class="flex gap-4">
+            <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 font-bold text-emerald-400">1</div>
+            <div>
+              <h4 class="font-bold mb-1">Blindaje Legal y Activos</h4>
+              <p class="text-sm text-slate-400">Constituir S.A.S., formalizar aporte de industria de Xlerion mediante cesión de IP y código fuente, avalúo independiente del terreno, registro de marca ante SIC.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 font-bold text-emerald-400">2</div>
+            <div>
+              <h4 class="font-bold mb-1">Monetización Inmediata</h4>
+              <p class="text-sm text-slate-400">Xlerion enfoca el último 20% en Motor de Reservas + Split Checkout Wava/Bre-B. Rodrigo cierra Joint-Venture del terreno para generar $5M-$10M COP/mes.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 font-bold text-emerald-400">3</div>
+            <div>
+              <h4 class="font-bold mb-1">Tracción B2B "Red Gold 10"</h4>
+              <p class="text-sm text-slate-400">10 hoteles rurales seleccionados × $3M COP de tarifa de implementación = $30M COP en caja. Cubre OPEX de 3-4 meses y valida disposición a pagar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 6: HOJA DE RUTA -->
+  <section id="hoja-ruta" class="section px-6 py-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-12">
+        <div class="text-emerald-400 text-sm font-bold mb-2">SECCIÓN 06</div>
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">Hoja de Ruta Detallada</h2>
+        <p class="text-slate-400 text-lg">De $0 en caja a Ronda Semilla · 9 meses de ejecución.</p>
+      </div>
+
+      <div class="relative pl-12 space-y-8">
+        <div class="timeline-line"></div>
+
+        <!-- FASE 1 -->
+        <div class="relative">
+          <div class="timeline-dot active" style="top: 20px"></div>
+          <div class="glass rounded-2xl p-6 card-hover">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="text-xs px-2 py-1 rounded bg-emerald-500/20 text-emerald-400">FASE 1</span>
+              <span class="text-xs text-slate-400">Meses 1-2</span>
+            </div>
+            <h4 class="text-xl font-bold mb-3">Blindaje Legal y Activos</h4>
+            <div class="space-y-2 text-sm text-slate-300">
+              <div class="flex gap-2"><span class="text-emerald-400">✓</span> Constituir S.A.S. en Cámara de Comercio</div>
+              <div class="flex gap-2"><span class="text-emerald-400">✓</span> Formalizar aporte de Xlerion (Miguel + Juliette) con cesión de IP</div>
+              <div class="flex gap-2"><span class="text-emerald-400">✓</span> Avalúo comercial independiente del terreno de Rodrigo</div>
+              <div class="flex gap-2"><span class="text-emerald-400">✓</span> Registro de marca BIOHOSTELS® ante SIC</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FASE 2 -->
+        <div class="relative">
+          <div class="timeline-dot" style="top: 20px"></div>
+          <div class="glass rounded-2xl p-6 card-hover">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="text-xs px-2 py-1 rounded bg-blue-500/20 text-blue-400">FASE 2</span>
+              <span class="text-xs text-slate-400">Meses 2-4</span>
+            </div>
+            <h4 class="text-xl font-bold mb-3">Último 20% + Flujo de Caja</h4>
+            <div class="space-y-2 text-sm text-slate-300">
+              <div class="flex gap-2"><span class="text-blue-400">→</span> <strong>Xlerion:</strong> Motor de Reservas + Split Checkout Wava/Bre-B</div>
+              <div class="flex gap-2"><span class="text-blue-400">→</span> <strong>Rodrigo:</strong> Joint-Venture Glamping en terreno Nocaima</div>
+              <div class="flex gap-2"><span class="text-blue-400">→</span> <strong>Meta:</strong> $5M-$10M COP/mes para servidores y legal</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FASE 3 -->
+        <div class="relative">
+          <div class="timeline-dot" style="top: 20px"></div>
+          <div class="glass rounded-2xl p-6 card-hover">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="text-xs px-2 py-1 rounded bg-amber-500/20 text-amber-400">FASE 3</span>
+              <span class="text-xs text-slate-400">Meses 4-6</span>
+            </div>
+            <h4 class="text-xl font-bold mb-3">Tracción B2B "Red Gold 10"</h4>
+            <div class="space-y-2 text-sm text-slate-300">
+              <div class="flex gap-2"><span class="text-amber-400">★</span> Seleccionar 10 hoteles rurales de alta calidad</div>
+              <div class="flex gap-2"><span class="text-amber-400">★</span> Integración iCal + Cobro $3M COP por implementación</div>
+              <div class="flex gap-2"><span class="text-amber-400">★</span> <strong>Resultado:</strong> $30M COP en caja = 3-4 meses de OPEX</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FASE 4 -->
+        <div class="relative">
+          <div class="timeline-dot" style="top: 20px"></div>
+          <div class="glass rounded-2xl p-6 card-hover">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="text-xs px-2 py-1 rounded bg-purple-500/20 text-purple-400">FASE 4</span>
+              <span class="text-xs text-slate-400">Meses 6-9</span>
+            </div>
+            <h4 class="text-xl font-bold mb-3">Ronda Semilla "Smart Money"</h4>
+            <div class="space-y-2 text-sm text-slate-300">
+              <div class="flex gap-2"><span class="text-purple-400">◆</span> Data Room con estados financieros reales + código auditado</div>
+              <div class="flex gap-2"><span class="text-purple-400">◆</span> Levantar <strong>$200K USD</strong> por 10% (Pre-Money $1.8M USD)</div>
+              <div class="flex gap-2"><span class="text-purple-400">◆</span> Target: 1-2 Ángeles estratégicos (fondos de impacto)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FASE 5 -->
+        <div class="relative">
+          <div class="timeline-dot" style="top: 20px"></div>
+          <div class="glass rounded-2xl p-6 card-hover">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="text-xs px-2 py-1 rounded bg-pink-500/20 text-pink-400">FASE 5</span>
+              <span class="text-xs text-slate-400">Meses 9-12</span>
+            </div>
+            <h4 class="text-xl font-bold mb-3">Apadrinamiento ESG Corporativo</h4>
+            <div class="space-y-2 text-sm text-slate-300">
+              <div class="flex gap-2"><span class="text-pink-400">◈</span> Xlerion despliega sensores IoT + 22 Sellos BIO</div>
+              <div class="flex gap-2"><span class="text-pink-400">◈</span> Métricas de impacto auditadas (agua, energía, CO₂)</div>
+              <div class="flex gap-2"><span class="text-pink-400">◈</span> Venta de contratos trilaterales a Terpel/Ecopetrol</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 7: EQUIPO XLERION -->
+  <section id="equipo" class="section px-6 py-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-12">
+        <div class="text-emerald-400 text-sm font-bold mb-2">SECCIÓN 07</div>
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">Equipo Xlerion</h2>
+        <p class="text-slate-400 text-lg">El motor tecnológico del ecosistema BIOHOSTELS®.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="glass rounded-2xl p-8 card-hover border-blue-500/30">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-emerald-500 flex items-center justify-center mb-4 text-2xl font-bold">MR</div>
+          <h3 class="text-2xl font-bold mb-1">Miguel Rodríguez</h3>
+          <div class="text-emerald-400 text-sm mb-4">Co-fundador · CTO Xlerion</div>
+          <p class="text-sm text-slate-400 mb-4">Arquitectura de software, desarrollo backend, integración de pasarelas de pago y sistemas de gobernanza blockchain.</p>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Plataforma BIOHOSTELS® 80% desarrollada</div>
+            <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Smart Contracts y Split Checkout</div>
+            <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Aporte de industria: $1.000M COP</div>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl p-8 card-hover border-purple-500/30">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center mb-4 text-2xl font-bold">JG</div>
+          <h3 class="text-2xl font-bold mb-1">Juliette Gonzalez Torres</h3>
+          <div class="text-purple-400 text-sm mb-4">Co-fundadora · Lead Engineer Xlerion</div>
+          <p class="text-sm text-slate-400 mb-4">Ingeniería IoT, sensores para gestión de recursos, arquitectura de datos y monitoreo de los 22 Sellos BIO en tiempo real.</p>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span> IoT y edge computing para Biohostels</div>
+            <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span> Auditoría técnica NTC 6503</div>
+            <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span> Aporte de industria: $1.000M COP</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-6 mt-6 glow-emerald">
+        <h4 class="font-bold mb-3 text-emerald-400">🛡️ Protección del Aporte Tecnológico</h4>
+        <p class="text-sm text-slate-400 mb-3">
+          Xlerion asume un riesgo de oportunidad altísimo al desarrollar el 80% sin remuneración en efectivo.
+        </p>
+        <div class="text-sm text-slate-300">
+          <strong class="text-emerald-400">Recomendación:</strong> El contrato de aporte de industria debe estipular que, en la primera ronda de capital, se destine un porcentaje obligatorio (15%) a la capitalización de Xlerion o al pago de un bono de éxito (Success Fee) por la finalización de la plataforma.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 8: PROYECCIONES -->
+  <section id="proyecciones" class="section px-6 py-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-12">
+        <div class="text-emerald-400 text-sm font-bold mb-2">SECCIÓN 08</div>
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">Proyecciones: Fantasía vs Realidad</h2>
+        <p class="text-slate-400 text-lg">Comparativa de escenarios de valoración y crecimiento.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <div class="glass rounded-2xl p-6 border-red-500/30">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-2xl">🚫</span>
+            <h3 class="text-xl font-bold text-red-400">Plan Original (Inviable)</h3>
+          </div>
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between"><span class="text-slate-400">Valoración 9 meses:</span><span class="text-red-400 font-bold">$37.5M USD</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Crowdfunding:</span><span class="text-red-400">Ilegal sin BVC</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Expansión 2028:</span><span class="text-red-400">$100M+ USD</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">EBITDA 2031:</span><span class="text-red-400">58% (irreal)</span></div>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl p-6 border-emerald-500/30 glow-emerald">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-2xl">✓</span>
+            <h3 class="text-xl font-bold text-emerald-400">Plan Ajustado (Viable)</h3>
+          </div>
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between"><span class="text-slate-400">Valoración 9 meses:</span><span class="text-emerald-400 font-bold">$1.8M - $3M USD</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Ronda semilla:</span><span class="text-emerald-400">$200K USD (legal)</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Expansión 2028:</span><span class="text-emerald-400">LATAM controlada</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">EBITDA 2031:</span><span class="text-emerald-400">25-35% (realista)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-6">
+        <h3 class="font-bold mb-4">Proyección de Ingresros Escenario Realista (Miles COP)</h3>
+        <canvas id="proyeccionChart" height="100"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER / CONCLUSIÓN -->
+  <section class="px-6 py-20">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="glass rounded-2xl p-10 glow-emerald">
+        <div class="text-5xl mb-4">◈</div>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">Conclusión Profesional</h2>
+        <p class="text-slate-300 leading-relaxed mb-6">
+          BIOHOSTELS® S.A.S. <strong class="text-emerald-400">SÍ es viable</strong>, pero <strong class="text-red-400">NO bajo el plan financiero actual</strong>. 
+          Deben dejar de actuar como si ya fueran una empresa de $37.5M USD y empezar a operar como una startup en etapa semilla 
+          que necesita validar su unidad económica básica.
+        </p>
+        <p class="text-slate-400 text-sm">
+          El terreno de $120M y la tecnología de Xlerion (Miguel + Juliette) son excelentes palancas, pero requieren 
+          <strong class="text-emerald-400">capital de trabajo inteligente</strong> y <strong class="text-emerald-400">tracción real B2B</strong> 
+          antes de intentar cualquier estrategia de crowdfunding masivo o expansión inmobiliaria.
+        </p>
+        <div class="mt-8 pt-6 border-t border-emerald-500/10 text-xs text-slate-500">
+          Análisis basado en documentos de contexto · Diciembre 2026 · Perspectiva CFA
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Mobile Nav Toggle -->
+<button id="mobileNavBtn" class="lg:hidden fixed bottom-6 right-6 w-14 h-14 rounded-full bg-emerald-500 text-slate-900 flex items-center justify-center shadow-lg z-50">
+  <span class="text-2xl">☰</span>
+</button>
+
+<div id="mobileNav" class="lg:hidden fixed inset-0 bg-black/80 z-40 hidden">
+  <div class="glass w-72 h-full p-6 overflow-y-auto">
+    <div class="flex justify-between items-center mb-6">
+      <div class="font-bold">BIOHOSTELS®</div>
+      <button onclick="document.getElementById('mobileNav').classList.add('hidden')" class="text-2xl">×</button>
+    </div>
+    <div class="space-y-2" id="mobileNavMenu"></div>
+  </div>
+</div>
+
+<script>
+// Data
+const nichos = [
+  {n:1, icon:'🏨', title:'Hospitality B2B/B2C', desc:'Modelo Triple Tier (Free 15%, Gold 8%, Emerald 0%). 1,024 biohostels + 320 urbanos + 320 casas.', color:'emerald'},
+  {n:2, icon:'🏗️', title:'PropTech Inmobiliario', desc:'Hubs Patrimoniales (Casa Candelaria) y BioVillages fraccionados (Nocaima).', color:'blue'},
+  {n:3, icon:'📡', title:'IoT y Recursos', desc:'Sensores, edge computing, soberanía fotovoltaica y PTAR microbianas. Xlerion líder.', color:'purple'},
+  {n:4, icon:'⛓️', title:'Blockchain Gov.', desc:'Smart contracts, liquidación automática, penalizaciones por incumplimiento de Sellos BIO.', color:'pink'},
+  {n:5, icon:'💳', title:'Fintech Rural', desc:'Wava + Bre-B, Split Checkout, inclusión financiera sin datáfonos tradicionales.', color:'amber'},
+  {n:6, icon:'🍽️', title:'Marketplace Local', desc:'Take rate 10% en restaurantes, comedores y talleres artesanales del Libro Maestro.', color:'orange'},
+  {n:7, icon:'🛒', title:'E-Commerce Km 0', desc:'Carrito bifurcado: Colección Impacto Local (15%) y Corporativa Eco-Merchandising (45%).', color:'teal'},
+  {n:8, icon:'🧭', title:'Rutas de Aventura', desc:'320 guías SENA/RNT, comisión 10%. Rutas Ancestral Boyacá, Inmersión Caribe BIO.', color:'cyan'},
+  {n:9, icon:'🎮', title:'BioClub & BioQuest', desc:'Membresía BioTraveller Club + Founders Club (crowdfunding de equity regulado).', color:'indigo'},
+  {n:10, icon:'🌿', title:'Consultoría ESG', desc:'Auditoría NTC 6503, 22 Sellos BIO. Diagnósticos técnicos ejecutados por Xlerion.', color:'lime'}
+];
+
+const riesgos = [
+  {titulo:'Riesgo de Ejecución y Valoración', nivel:95, color:'red', desc:'Saltar de $0.7M USD a $37.5M USD en 9 meses implica un múltiplo de 50x. Estadísticamente poco común sin MVP validado.'},
+  {titulo:'Riesgo Regulatorio (Superfinanciera)', nivel:90, color:'red', desc:'Emisión de micro-acciones sin plataforma autorizada es delito de captación ilegal en Colombia.'},
+  {titulo:'Dependencia de Sponsors ESG', nivel:75, color:'amber', desc:'Ciclos de venta B2B corporativa suelen superar los 9 meses. Competencia alta por fondos ESG.'},
+  {titulo:'Riesgo Tecnológico', nivel:70, color:'amber', desc:'Integración Bre-B, iCal con OTAs y smart contracts requiere ejecución impecable.'},
+  {titulo:'Sensibilidad Macroeconómica', nivel:65, color:'amber', desc:'Turismo cíclico. Margen EBITDA 58% proyectado deja poco margen para errores.'},
+  {titulo:'Parálisis Societaria', nivel:60, color:'amber', desc:'Cuatro socios al 25% sin líder mayoritario puede generar bloqueos decisionales.'}
+];
+
+// Render Nichos
+const nichosGrid = document.getElementById('nichosGrid');
+nichos.forEach((n, i) => {
+  const div = document.createElement('div');
+  div.className = 'glass rounded-2xl p-6 card-hover';
+  div.style.animationDelay = (i * 0.05) + 's';
+  div.innerHTML = `
+    <div class="flex items-start justify-between mb-3">
+      <div class="text-3xl">${n.icon}</div>
+      <div class="text-xs px-2 py-1 rounded bg-${n.color}-500/20 text-${n.color}-400">Nicho ${n.n}</div>
+    </div>
+    <h4 class="font-bold mb-2">${n.title}</h4>
+    <p class="text-sm text-slate-400">${n.desc}</p>
+  `;
+  nichosGrid.appendChild(div);
+});
+
+// Render Riesgos
+const riesgosList = document.getElementById('riesgosList');
+riesgos.forEach((r, i) => {
+  const div = document.createElement('div');
+  div.className = 'glass rounded-2xl p-6 card-hover';
+  div.innerHTML = `
+    <div class="flex items-start justify-between mb-3">
+      <h4 class="font-bold">${r.titulo}</h4>
+      <div class="text-${r.color}-400 font-bold text-lg">${r.nivel}%</div>
+    </div>
+    <p class="text-sm text-slate-400 mb-3">${r.desc}</p>
+    <div class="risk-meter">
+      <div class="risk-fill bg-${r.color}-500" style="width: 0%" data-target="${r.nivel}"></div>
+    </div>
+  `;
+  riesgosList.appendChild(div);
+});
+
+// Intersection Observer para animaciones
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Activar barras de riesgo
+      entry.target.querySelectorAll('.risk-fill[data-target]').forEach(bar => {
+        setTimeout(() => {
+          bar.style.width = bar.dataset.target + '%';
+        }, 300);
+      });
+      // Marcar nav como completado
+      const id = entry.target.id;
+      if (id) {
+        const navItem = document.querySelector(`.nav-item[href="#${id}"]`);
+        if (navItem) navItem.classList.add('completed');
+        updateProgress();
+      }
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.section').forEach(s => observer.observe(s));
+
+// Active nav tracking
+const sectionIds = ['hero','diagnostico','nichos','societaria','riesgos','solucion','hoja-ruta','equipo','proyecciones'];
+const navItems = document.querySelectorAll('#navMenu .nav-item');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sectionIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 200) current = id;
+  });
+  navItems.forEach(item => {
+    item.classList.remove('active');
+    if (item.getAttribute('href') === '#' + current) item.classList.add('active');
+  });
+  updateProgress();
+});
+
+function updateProgress() {
+  const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('progressFill').style.width = scrollPercent + '%';
+  document.getElementById('sideProgress').style.width = scrollPercent + '%';
+  document.getElementById('progressText').textContent = Math.round(scrollPercent) + '% completado';
+}
+
+// Mobile nav
+document.getElementById('mobileNavBtn').addEventListener('click', () => {
+  const nav = document.getElementById('mobileNav');
+  nav.classList.toggle('hidden');
+});
+
+const mobileNavMenu = document.getElementById('mobileNavMenu');
+navItems.forEach(item => {
+  const clone = item.cloneNode(true);
+  clone.addEventListener('click', () => {
+    document.getElementById('mobileNav').classList.add('hidden');
+  });
+  mobileNavMenu.appendChild(clone);
+});
+
+// Chart Proyecciones
+const ctx = document.getElementById('proyeccionChart').getContext('2d');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: ['2027', '2028', '2029', '2030', '2031'],
+    datasets: [
+      {
+        label: 'Escenario Original (Inviable)',
+        data: [5260, 45000, 98000, 180000, 281156],
+        backgroundColor: 'rgba(239, 68, 68, 0.3)',
+        borderColor: 'rgba(239, 68, 68, 0.8)',
+        borderWidth: 1
+      },
+      {
+        label: 'Escenario Ajustado (Realista)',
+        data: [5260, 18500, 42000, 78000, 125000],
+        backgroundColor: 'rgba(16, 185, 129, 0.5)',
+        borderColor: 'rgba(16, 185, 129, 1)',
+        borderWidth: 1
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { labels: { color: '#94a3b8' } },
+      tooltip: {
+        callbacks: {
+          label: (ctx) => ctx.dataset.label + ': $' + ctx.parsed.y.toLocaleString() + 'M COP'
+        }
+      }
+    },
+    scales: {
+      y: { ticks: { color: '#94a3b8', callback: v => '$' + (v/1000) + 'B' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+      x: { ticks: { color: '#94a3b8' }, grid: { display: false } }
+    }
+  }
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+
+</body>
+</html>

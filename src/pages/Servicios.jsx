@@ -68,7 +68,7 @@ export default function Servicios() {
 
     return (
         <Layout>
-            <div className="bg-black text-white pt-24">
+            <div className="bg-void text-white pt-24">
                 <section className="max-w-7xl mx-auto px-6 py-12">
                     <p className="text-[#00e9fa] uppercase tracking-[0.2em] text-xs mb-3">Servicios</p>
                     <h1 className="text-4xl md:text-5xl font-semibold mb-4">Servicios pensados para vender, operar y escalar</h1>
@@ -79,7 +79,7 @@ export default function Servicios() {
 
                 <section className="max-w-7xl mx-auto px-6 pb-12 space-y-8">
                     {services.map(service => (
-                        <article key={service.slug} className="border border-white/10 rounded-2xl p-6 bg-black/50">
+                        <article key={service.slug} className="border border-white/[0.12] rounded-2xl p-6 bg-void/50">
                             <h2 className="text-2xl font-semibold mb-3">{service.title}</h2>
                             <p className="text-gray-300 mb-4">{service.problem}</p>
 

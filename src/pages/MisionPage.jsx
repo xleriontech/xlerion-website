@@ -17,7 +17,7 @@ export default function MisionPage() {
                     alt="Misión Banner"
                     className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black" />
+                <div className="absolute inset-0 bg-gradient-to-b from-void/70 via-void/50 to-void" />
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center px-8">
                         <Target className="text-[#00e9fa] mx-auto mb-4" size={64} />
@@ -57,25 +57,25 @@ export default function MisionPage() {
                             {t('mision_principles_title')}
                         </h3>
                         <div className="grid md:grid-cols-2 gap-6">
-                            <div className="bg-white/5 border border-white/10 p-6 rounded-sm">
+                            <div className="bg-white/5 border border-white/[0.12] p-6 rounded-sm">
                                 <h4 className="font-bold text-lg mb-3 text-white">{t('mision_modular_title')}</h4>
                                 <p className="text-gray-400 text-sm leading-relaxed">
                                     {t('mision_modular_desc')}
                                 </p>
                             </div>
-                            <div className="bg-white/5 border border-white/10 p-6 rounded-sm">
+                            <div className="bg-white/5 border border-white/[0.12] p-6 rounded-sm">
                                 <h4 className="font-bold text-lg mb-3 text-white">{t('mision_automation_title')}</h4>
                                 <p className="text-gray-400 text-sm leading-relaxed">
                                     {t('mision_automation_desc')}
                                 </p>
                             </div>
-                            <div className="bg-white/5 border border-white/10 p-6 rounded-sm">
+                            <div className="bg-white/5 border border-white/[0.12] p-6 rounded-sm">
                                 <h4 className="font-bold text-lg mb-3 text-white">{t('mision_diagnostic_title')}</h4>
                                 <p className="text-gray-400 text-sm leading-relaxed">
                                     {t('mision_diagnostic_desc')}
                                 </p>
                             </div>
-                            <div className="bg-white/5 border border-white/10 p-6 rounded-sm">
+                            <div className="bg-white/5 border border-white/[0.12] p-6 rounded-sm">
                                 <h4 className="font-bold text-lg mb-3 text-white">{t('mision_creator_title')}</h4>
                                 <p className="text-gray-400 text-sm leading-relaxed">
                                     {t('mision_creator_desc')}

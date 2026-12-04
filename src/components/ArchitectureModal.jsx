@@ -45,12 +45,12 @@ export default function ArchitectureModal({ solution, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
+      className="fixed inset-0 z-[100] bg-void/80 backdrop-blur-md flex items-center justify-center p-4"
       onClick={onClose}
       role="presentation"
     >
       <div
-        className="bg-[#0a0a12] border border-[#00e9fa]/20 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-8"
+        className="bg-[#0a0a0b] border border-[#00e9fa]/20 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-8"
         onClick={(event) => event.stopPropagation()}
         role="dialog"
         aria-modal="true"
@@ -84,7 +84,7 @@ export default function ArchitectureModal({ solution, onClose }) {
           </div>
 
           {/* Architecture highlight box */}
-          <div className="p-4 rounded-lg bg-[#050508] border border-[#00e9fa]/20">
+          <div className="p-4 rounded-lg bg-[#050507] border border-[#00e9fa]/20">
             <span className="block text-[10px] font-mono uppercase tracking-[0.2em] text-gray-500 mb-1">
               {c.topology}
             </span>

@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { METRICS, PERIODS, VILLAS, fmt, fmtMoney, genFromWaste, metricValue, rawValue } from '../data/biohostels';
+import { AutoTerms } from '../components/Term';
+import { useLanguage } from '../context/LanguageContext';
 
 function Stat({ label, value, unit, color }) {
   return (
@@ -45,7 +47,7 @@ function EntityCard({ entity, onClose }) {
           <div className="text-lg font-semibold text-white">{title}</div>
           <div className="text-xs text-gray-400">{subtitle}</div>
         </div>
-        <button onClick={onClose} className="text-gray-400 hover:text-white text-lg leading-none px-1" aria-label="Cerrar">×</button>
+        <button onClick={onClose} className="text-gray-400 hover:text-white text-lg leading-none p-2 -m-2" aria-label={lang === 'en' ? 'Close' : 'Cerrar'}>×</button>
       </div>
       <div className="grid grid-cols-2 gap-2 text-sm">
         <div className="rounded-md bg-white/[0.03] border border-white/[0.06] p-2"><div className="text-gray-500 text-[10px] font-mono">ENERGÍA</div><div className="text-[#f2b23e] font-semibold">{fmt(energia, true)} kWh</div></div>
@@ -83,8 +85,8 @@ function DetailBlock({ title, subtitle, rows }) {
         return (
           <g key={r.label}>
             <rect x="90" y={yy - 34} width="720" height="54" rx="12" fill="#ffffff04" stroke="#ffffff0a" />
-            <text x="118" y={yy} fontSize="17" fill="#c8d5ca">{r.label}</text>
-            <text x="782" y={yy} textAnchor="end" fontSize="21" fill={r.color || '#fff'} fontFamily="monospace" fontWeight="700">{r.value}</text>
+            <text x="118" y={yy} fontSize="17" fill="#c8d5ca">{<AutoTerms text={r.label} />}</text>
+            <text x="782" y={yy} textAnchor="end" fontSize="21" fill={r.color || '#fff'} fontFamily="monospace" fontWeight="700">{<AutoTerms text={r.value} />}</text>
           </g>
         );
       })}
@@ -141,15 +143,15 @@ function TerrainMap({ values, metric, selected, onSelect, zoomed, onResetZoom, f
   const overviewOpacity = fade;
 
   return (
-    <div className="rounded-xl border border-white/[0.08] bg-[#0a0a12]/80 p-3 sm:p-4 relative min-h-[420px]">
+    <div className="rounded-xl border border-white/[0.08] bg-[#0a0a0b]/80 p-3 sm:p-4 relative min-h-[420px]">
       {/* Cabecera: navegación + título del lote + métrica activa */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
         <div className="flex flex-wrap items-center gap-3">
           {zoomed && selectedVilla && !focus && (
-            <button onClick={onResetZoom} className="px-3 py-1.5 rounded-md text-xs font-mono border border-white/15 bg-black/60 text-gray-200 hover:text-white hover:border-white/30 transition-colors">← Ver todos los lotes</button>
+            <button onClick={onResetZoom} className="px-3 py-1.5 rounded-md text-xs font-mono border border-white/15 bg-void/60 text-gray-200 hover:text-white hover:border-white/30 transition-colors">← Ver todos los lotes</button>
           )}
           {zoomed && selectedVilla && focus && (
-            <button onClick={onClearFocus} className="px-3 py-1.5 rounded-md text-xs font-mono border border-[#00e9fa]/30 bg-black/60 text-[#00e9fa] hover:text-white transition-colors">← Volver al lote</button>
+            <button onClick={onClearFocus} className="px-3 py-1.5 rounded-md text-xs font-mono border border-[#00e9fa]/30 bg-void/60 text-[#00e9fa] hover:text-white transition-colors">← Volver al lote</button>
           )}
           {!zoomed && <span className="px-3 py-1.5 text-xs font-mono text-gray-500">Vista general · 8 lotes</span>}
           {zoomed && selectedVilla && (
@@ -164,7 +166,7 @@ function TerrainMap({ values, metric, selected, onSelect, zoomed, onResetZoom, f
         )}
       </div>
 
-      <svg viewBox={vb} className="w-full h-auto select-none" role="img" aria-label="Plano interactivo de lotes Biohostels">
+      <svg viewBox={vb} className="w-full h-auto select-none" role="img" aria-label={lang === 'en' ? 'Interactive Biohostels lots map' : 'Plano interactivo de lotes Biohostels'}>
         <defs>
           <pattern id="bioGrid" width="40" height="40" patternUnits="userSpaceOnUse">
             <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" strokeOpacity="0.035" strokeWidth="1" />
@@ -192,9 +194,9 @@ function TerrainMap({ values, metric, selected, onSelect, zoomed, onResetZoom, f
               return (
                 <g key={v.id} onClick={() => { onSelect(v.id); onEntity({ type: 'lot', data: v, period, drift: drift[v.id] }); }} style={{ cursor: 'pointer' }}>
                   <rect x={x} y={y} width={cw} height={ch} rx="16" fill={isSel ? color + '33' : color + '14'} stroke={isSel ? color : color + '55'} strokeWidth={isSel ? 2.5 : 1.2} />
-                  <text x={x + 18} y={y + 34} fontSize="14" fill="#9fd3ff" fontFamily="monospace">{v.id}</text>
-                  <text x={x + 18} y={y + 74} fontSize="27" fill="#fff" fontWeight="700">{v.name}</text>
-                  <text x={x + 18} y={y + 100} fontSize="14" fill="#b7c7b9">{v.sector}</text>
+                  <text x={x + 18} y={y + 34} fontSize="14" fill="#9fd3ff" fontFamily="monospace">{<AutoTerms text={v.id} />}</text>
+                  <text x={x + 18} y={y + 74} fontSize="27" fill="#fff" fontWeight="700">{<AutoTerms text={v.name} />}</text>
+                  <text x={x + 18} y={y + 100} fontSize="14" fill="#b7c7b9">{<AutoTerms text={v.sector} />}</text>
                   <line x1={x + 18} y1={y + 120} x2={x + cw - 18} y2={y + 120} stroke="#ffffff18" />
                   {row(y + 150, 'BIOHOSTELS', '4')}
                   {row(y + 176, 'MICROHOSTALES', '8')}
@@ -248,7 +250,7 @@ function TerrainMap({ values, metric, selected, onSelect, zoomed, onResetZoom, f
                     {/* Biohostel */}
                     <g onClick={() => onFocus({ type: 'biohostel', data: a.s, period, drift: d })} style={{ cursor: 'pointer' }}>
                       <rect x={bh.x - bhW / 2} y={bh.top} width={bhW} height={bh.h} rx="12" fill="#0f2b3a" stroke={color} strokeWidth="2.2" />
-                      <text x={bh.x} y={bh.top + 28} textAnchor="middle" fontSize="17" fill="#fff" fontWeight="700">{a.s.name}</text>
+                      <text x={bh.x} y={bh.top + 28} textAnchor="middle" fontSize="17" fill="#fff" fontWeight="700">{<AutoTerms text={a.s.name} />}</text>
                       <text x={bh.x} y={bh.top + 47} textAnchor="middle" fontSize="11" fill="#8fdfff" fontFamily="monospace">recibe de 2 microhostales</text>
                     </g>
 
@@ -311,6 +313,7 @@ function TerrainMap({ values, metric, selected, onSelect, zoomed, onResetZoom, f
 }
 
 export default function BiohostelsSection() {
+  const { lang } = useLanguage();
   const [selected, setSelected] = useState('V-04');
   const [zoomed, setZoomed] = useState(true);
   const [focus, setFocus] = useState(null);
@@ -359,7 +362,7 @@ export default function BiohostelsSection() {
   const selectedDrift = drift[selected] || { energia: 1, agua: 1, basura: 1 };
 
   return (
-    <section id="biohostels" className="py-20 px-6 md:px-8 max-w-7xl mx-auto w-full">
+    <section id="biohostels" className="py-24 md:py-32 lg:py-36 px-6 md:px-8 max-w-7xl mx-auto w-full">
       <div className="mb-10">
         <p className="text-[#00e9fa] font-mono text-[11px] uppercase tracking-[0.3em] mb-3">// proyecto_destacado</p>
         <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white">Biohostels · Terravista</h2>
@@ -384,12 +387,12 @@ export default function BiohostelsSection() {
       <div className="flex flex-wrap items-center gap-3 mb-5">
         <div className="flex flex-wrap gap-2">
           {Object.values(METRICS).map((m) => (
-            <button key={m.key} onClick={() => setMetric(m.key)} className={`px-3 py-2 rounded-md text-xs font-mono uppercase tracking-wider border transition-colors ${metric === m.key ? 'text-black border-transparent' : 'text-gray-400 border-white/[0.1] hover:text-white hover:border-white/20'}`} style={metric === m.key ? { background: m.color } : undefined}>{m.short}</button>
+            <button key={m.key} onClick={() => setMetric(m.key)} className={`px-3 py-2 rounded-md text-xs font-mono uppercase tracking-wider border transition-colors ${metric === m.key ? 'text-black border-transparent' : 'text-gray-400 border-white/[0.1] hover:text-white hover:border-white/20'}`} style={metric === m.key ? { background: m.color } : undefined}>{<AutoTerms text={m.short} />}</button>
           ))}
         </div>
         <div className="ml-auto flex gap-2">
           {Object.values(PERIODS).map((p) => (
-            <button key={p.key} onClick={() => { setPeriod(p.key); if (entity) setEntity({ ...entity, period: p.key }); }} className={`px-3 py-2 rounded-md text-xs font-mono border transition-colors ${period === p.key ? 'bg-white/10 text-white border-white/20' : 'text-gray-500 border-white/[0.08] hover:text-white'}`}>{p.label}</button>
+            <button key={p.key} onClick={() => { setPeriod(p.key); if (entity) setEntity({ ...entity, period: p.key }); }} className={`px-3 py-2 rounded-md text-xs font-mono border transition-colors ${period === p.key ? 'bg-white/10 text-white border-white/20' : 'text-gray-500 border-white/[0.08] hover:text-white'}`}>{<AutoTerms text={p.label} />}</button>
           ))}
         </div>
       </div>

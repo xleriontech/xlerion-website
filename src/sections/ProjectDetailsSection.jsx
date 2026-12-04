@@ -99,7 +99,7 @@ export default function ProjectDetailsSection() {
   const { lang } = useLanguage();
   const items = PROJECTS[lang] || PROJECTS.es;
   return (
-    <section id="detalle-proyectos" className="py-20 px-6 md:px-8 max-w-7xl mx-auto w-full border-t border-white/[0.06]">
+    <section id="detalle-proyectos" className="py-24 md:py-32 lg:py-36 px-6 md:px-8 max-w-7xl mx-auto w-full border-t border-white/[0.06]">
       <div className="mb-10">
         <p className="text-[#00e9fa] font-mono text-[11px] uppercase tracking-[0.3em] mb-3">// detalle_proyectos</p>
         <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white">{lang === 'es' ? 'Detalle de proyectos' : 'Project details'}</h2>
@@ -109,7 +109,7 @@ export default function ProjectDetailsSection() {
       </div>
       <div className="space-y-6">
         {items.map((p) => (
-          <article key={p.id} id={p.id} className="scroll-mt-24 grid lg:grid-cols-[420px_minmax(0,1fr)] gap-0 rounded-xl border border-white/[0.08] bg-[#0a0a12]/80 overflow-hidden">
+          <article key={p.id} id={p.id} className="scroll-mt-24 grid lg:grid-cols-[420px_minmax(0,1fr)] gap-0 rounded-xl border border-white/[0.08] bg-[#0a0a0b]/80 overflow-hidden">
             <div className="min-h-[260px] border-b lg:border-b-0 lg:border-r border-white/[0.08]">
               <img src={p.image} alt={p.title} loading="lazy" className="w-full h-full object-cover" />
             </div>

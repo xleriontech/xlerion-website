@@ -16,7 +16,7 @@ export default function TaxTrackerPage() {
                     alt="Tax Tracker Banner"
                     className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black" />
+                <div className="absolute inset-0 bg-gradient-to-b from-void/70 via-void/50 to-void" />
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center px-8">
                         <DollarSign className="text-[#00e9fa] mx-auto mb-4" size={64} />
@@ -148,7 +148,7 @@ export default function TaxTrackerPage() {
                         <span className="text-[#00e9fa]">//</span> Tecnología Implementada
                     </h2>
                     <div className="grid md:grid-cols-2 gap-8">
-                        <div className="p-8 bg-[#1a1a1a] border border-white/10 rounded-lg">
+                        <div className="p-8 bg-[#1a1a1a] border border-white/[0.12] rounded-lg">
                             <h3 className="text-white font-bold mb-4 flex items-center gap-2">
                                 <Zap size={20} className="text-[#00e9fa]" />
                                 Frontend Interactivo
@@ -162,7 +162,7 @@ export default function TaxTrackerPage() {
                             </ul>
                         </div>
 
-                        <div className="p-8 bg-[#1a1a1a] border border-white/10 rounded-lg">
+                        <div className="p-8 bg-[#1a1a1a] border border-white/[0.12] rounded-lg">
                             <h3 className="text-white font-bold mb-4 flex items-center gap-2">
                                 <DollarSign size={20} className="text-[#00e9fa]" />
                                 Backend y Blockchain

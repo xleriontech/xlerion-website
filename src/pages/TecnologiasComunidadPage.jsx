@@ -17,7 +17,7 @@ export default function TecnologiasComunidadPage() {
                     alt="Tecnologías al Alcance del Bienestar de la Comunidad Banner"
                     className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black" />
+                <div className="absolute inset-0 bg-gradient-to-b from-void/70 via-void/50 to-void" />
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center px-8">
                         <Heart className="text-[#00e9fa] mx-auto mb-4" size={64} />
@@ -32,7 +32,7 @@ export default function TecnologiasComunidadPage() {
                 </header>
 
                 <div className="grid md:grid-cols-3 gap-10 mb-16">
-                    <div className="p-8 border border-white/10 bg-white/5 rounded-sm">
+                    <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm">
                         <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3 flex items-center gap-2"><Smartphone size={18} className="text-[#00e9fa]" /> {t('tecnologias_accessibility_title')}</h3>
                         <ul className="space-y-2 text-gray-400 text-sm leading-relaxed">
                             <li>{t('tecnologias_accessibility_1')}</li>
@@ -40,7 +40,7 @@ export default function TecnologiasComunidadPage() {
                             <li>{t('tecnologias_accessibility_3')}</li>
                         </ul>
                     </div>
-                    <div className="p-8 border border-white/10 bg-white/5 rounded-sm">
+                    <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm">
                         <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3 flex items-center gap-2"><Users size={18} className="text-[#00e9fa]" /> {t('tecnologias_territorial_title')}</h3>
                         <ul className="space-y-2 text-gray-400 text-sm leading-relaxed">
                             <li>{t('tecnologias_territorial_1')}</li>
@@ -48,7 +48,7 @@ export default function TecnologiasComunidadPage() {
                             <li>{t('tecnologias_territorial_3')}</li>
                         </ul>
                     </div>
-                    <div className="p-8 border border-white/10 bg-white/5 rounded-sm">
+                    <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm">
                         <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3 flex items-center gap-2"><Lightbulb size={18} className="text-[#00e9fa]" /> {t('tecnologias_innovation_title')}</h3>
                         <ul className="space-y-2 text-gray-400 text-sm leading-relaxed">
                             <li>{t('tecnologias_innovation_1')}</li>
@@ -70,19 +70,19 @@ export default function TecnologiasComunidadPage() {
                 <section className="mb-16">
                     <h2 className="text-3xl font-black italic uppercase text-white mb-6">{t('tecnologias_areas_title')}</h2>
                     <div className="grid md:grid-cols-2 gap-6">
-                        <div className="p-6 border border-white/10 bg-white/5 rounded-sm">
+                        <div className="p-6 border border-white/[0.12] bg-white/5 rounded-sm">
                             <h4 className="text-[#00e9fa] font-mono text-sm uppercase tracking-[0.2em] mb-3">{t('tecnologias_health_title')}</h4>
                             <p className="text-gray-400 text-sm leading-relaxed">{t('tecnologias_health_desc')}</p>
                         </div>
-                        <div className="p-6 border border-white/10 bg-white/5 rounded-sm">
+                        <div className="p-6 border border-white/[0.12] bg-white/5 rounded-sm">
                             <h4 className="text-[#00e9fa] font-mono text-sm uppercase tracking-[0.2em] mb-3">{t('tecnologias_education_title')}</h4>
                             <p className="text-gray-400 text-sm leading-relaxed">{t('tecnologias_education_desc')}</p>
                         </div>
-                        <div className="p-6 border border-white/10 bg-white/5 rounded-sm">
+                        <div className="p-6 border border-white/[0.12] bg-white/5 rounded-sm">
                             <h4 className="text-[#00e9fa] font-mono text-sm uppercase tracking-[0.2em] mb-3">{t('tecnologias_economy_title')}</h4>
                             <p className="text-gray-400 text-sm leading-relaxed">{t('tecnologias_economy_desc')}</p>
                         </div>
-                        <div className="p-6 border border-white/10 bg-white/5 rounded-sm">
+                        <div className="p-6 border border-white/[0.12] bg-white/5 rounded-sm">
                             <h4 className="text-[#00e9fa] font-mono text-sm uppercase tracking-[0.2em] mb-3">{t('tecnologias_environment_title')}</h4>
                             <p className="text-gray-400 text-sm leading-relaxed">{t('tecnologias_environment_desc')}</p>
                         </div>

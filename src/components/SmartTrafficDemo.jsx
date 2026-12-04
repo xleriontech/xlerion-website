@@ -378,12 +378,12 @@ export default function SmartTrafficDemo() {
                     </div>
                 </div>
 
-                <div className="relative bg-[#0b0b0c] border border-white/10 rounded-lg overflow-hidden shadow-inner w-full h-[32rem]">
+                <div className="relative bg-[#0b0b0c] border border-white/[0.12] rounded-lg overflow-hidden shadow-inner w-full h-[32rem]">
                     {/* Roads */}
                     <div className="absolute left-1/2 top-0 -translate-x-1/2 w-24 h-full bg-[#1b1c1f]" />
                     <div className="absolute left-0 top-1/2 -translate-y-1/2 h-24 w-full bg-[#1b1c1f]" />
                     {/* Center box */}
-                    <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-[#222326] border border-white/10 rounded-md" />
+                    <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-[#222326] border border-white/[0.12] rounded-md" />
 
                     {/* Traffic lights */}
                     <div className={`absolute left-1/2 -translate-x-1/2 top-2 w-3 h-3 rounded-full ${lightClass(lights.N)} shadow-[0_0_8px_rgba(0,0,0,0.6)]`} />
@@ -403,16 +403,16 @@ export default function SmartTrafficDemo() {
                     ))}
 
                     {/* Phase label */}
-                    <div className="absolute left-2 top-2 text-xs text-white/60 bg-black/30 px-2 py-1 rounded">
+                    <div className="absolute left-2 top-2 text-xs text-white/60 bg-void/30 px-2 py-1 rounded">
                         {isNS ? t('traffic_phase_ns') : t('traffic_phase_ew')}
                     </div>
                 </div>
             </div>
 
             {/* Side panel */}
-            <div className="bg-[#111215] border border-white/10 rounded-lg p-4 flex flex-col gap-4">
+            <div className="bg-[#111215] border border-white/[0.12] rounded-lg p-4 flex flex-col gap-4">
                 {/* Xlerion Way Branding */}
-                <div className="pb-3 border-b border-white/10">
+                <div className="pb-3 border-b border-white/[0.12]">
                     <div className="text-primary font-bold text-xs tracking-wide">✦ XLERION WAY</div>
                     <div className="text-white/60 text-xs">Agente de Tránsito Digital</div>
                 </div>

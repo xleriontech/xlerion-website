@@ -188,7 +188,7 @@ export default function DiagramasFlujosPage() {
                     alt="Diagramas Banner"
                     className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black" />
+                <div className="absolute inset-0 bg-gradient-to-b from-void/70 via-void/50 to-void" />
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center px-8">
                         <TrendingUp className="text-[#00e9fa] mx-auto mb-4" size={64} />
@@ -203,7 +203,7 @@ export default function DiagramasFlujosPage() {
                 </header>
 
                 <div className="grid md:grid-cols-2 gap-10 mb-16">
-                    <div className="p-8 border border-white/10 bg-white/5 rounded-sm">
+                    <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm">
                         <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3 flex items-center gap-2"><Workflow size={18} className="text-[#00e9fa]" /> {t('diagramas_types')}</h3>
                         <ul className="space-y-2 text-gray-400 text-sm leading-relaxed">
                             <li>{t('diagramas_types_1')}</li>
@@ -211,7 +211,7 @@ export default function DiagramasFlujosPage() {
                             <li>{t('diagramas_types_3')}</li>
                         </ul>
                     </div>
-                    <div className="p-8 border border-white/10 bg-white/5 rounded-sm">
+                    <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm">
                         <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-3 flex items-center gap-2"><GitBranch size={18} className="text-[#00e9fa]" /> {t('diagramas_maintenance')}</h3>
                         <ul className="space-y-2 text-gray-400 text-sm leading-relaxed">
                             <li>{t('diagramas_maintenance_1')}</li>
@@ -221,7 +221,7 @@ export default function DiagramasFlujosPage() {
                     </div>
                 </div>
 
-                <div className="p-8 border border-white/10 bg-white/5 rounded-sm">
+                <div className="p-8 border border-white/[0.12] bg-white/5 rounded-sm">
                     <h3 className="text-white font-mono text-sm uppercase tracking-[0.2em] mb-4">{t('diagramas_purpose')}</h3>
                     <p className="text-gray-400 text-sm leading-relaxed">{t('diagramas_purpose_desc')}</p>
                 </div>
@@ -234,14 +234,14 @@ export default function DiagramasFlujosPage() {
                             <div className="text-gray-400 italic">{t('diagramas_no_data') || 'No hay diagramas disponibles.'}</div>
                         )}
                         {diagramas.map(d => (
-                            <div key={d.id} className="block p-6 border border-white/10 bg-white/5 rounded-sm">
+                            <div key={d.id} className="block p-6 border border-white/[0.12] bg-white/5 rounded-sm">
                                 <div className="flex items-center gap-3 mb-2">
                                     <Workflow className="text-[#00e9fa]" size={20} />
                                     <span className="font-mono text-white font-bold text-lg">{d.nombre}</span>
                                 </div>
                                 <div className="text-gray-300 text-sm mb-1">{d.descripcion}</div>
                                 <div className="text-xs text-gray-400 mb-2">{t('diagramas_actualizado') || 'Actualizado'}: {d.fecha_actualizacion}</div>
-                                <img src={d.imagen} alt={d.nombre} className="w-full max-h-64 object-contain rounded mt-2 bg-black/30" />
+                                <img src={d.imagen} alt={d.nombre} className="w-full max-h-64 object-contain rounded mt-2 bg-void/30" />
                             </div>
                         ))}
                     </div>

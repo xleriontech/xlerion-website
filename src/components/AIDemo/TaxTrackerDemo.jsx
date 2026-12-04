@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { DollarSign, TrendingUp, Activity, Zap, ArrowRight, Building2, Heart, BookOpen, Truck, AlertCircle, Copy, CheckCircle, Lock, Clock, Package } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 
 // Custom SVG Icons in Xlerion Wireframe Style
 const HeartIcon = ({ size = 16, color = '#00e9fa' }) => (
@@ -42,6 +43,7 @@ const BuildingIcon = ({ size = 16, color = '#00e9fa' }) => (
 
 // Generate a mock SHA-256 hash (simulating blockchain transaction)
 const generateTransactionHash = (data) => {
+  const { lang } = useLanguage();
     let hash = 0;
     const str = JSON.stringify(data);
     for (let i = 0; i < str.length; i++) {
@@ -346,22 +348,22 @@ const TaxTrackerDemo = () => {
                                             setTransactionAmount(10000);
                                         }
                                     }}
-                                    className="flex-1 bg-black/50 border border-white/10 text-white px-4 py-2 rounded font-mono text-lg focus:outline-none focus:border-[#00e9fa]"
-                                    placeholder="Ej: 1.000.000"
+                                    className="flex-1 bg-void/50 border border-white/[0.12] text-white px-4 py-2 rounded font-mono text-lg focus:outline-none focus:border-[#00e9fa]"
+                                    placeholder={lang === 'en' ? 'Ex: 1,000,000' : 'Ej: 1.000.000'}
                                 />
                             </div>
 
                             {/* Price Breakdown */}
-                            <div className="space-y-2 bg-black/50 p-4 rounded border border-white/10">
+                            <div className="space-y-2 bg-void/50 p-4 rounded border border-white/[0.12]">
                                 <div className="flex justify-between text-sm">
                                     <span className="text-gray-400">Precio Base:</span>
                                     <span className="text-white font-mono">$ {transactionAmount.toLocaleString('es-CO')}</span>
                                 </div>
-                                <div className="flex justify-between text-sm border-t border-white/10 pt-2 mt-2">
+                                <div className="flex justify-between text-sm border-t border-white/[0.12] pt-2 mt-2">
                                     <span className="text-gray-400">IVA (19%):</span>
                                     <span className="text-[#ef4444] font-mono">+ $ {Math.round(ivaAmount).toLocaleString('es-CO')}</span>
                                 </div>
-                                <div className="flex justify-between text-sm font-bold border-t border-white/10 pt-2 mt-2">
+                                <div className="flex justify-between text-sm font-bold border-t border-white/[0.12] pt-2 mt-2">
                                     <span className="text-white">Total a Pagar:</span>
                                     <span className="text-[#00e9fa] font-mono">$ {Math.round(totalPrice).toLocaleString('es-CO')}</span>
                                 </div>
@@ -384,7 +386,7 @@ const TaxTrackerDemo = () => {
                                             // Reset bars to 0 before animating again
                                             setTimeout(() => setAnimatingAllocation(true), 50);
                                         }}
-                                        className="p-3 bg-white/5 border border-white/10 rounded cursor-pointer hover:border-[#00e9fa]/50 hover:bg-white/10 transition-all"
+                                        className="p-3 bg-white/5 border border-white/[0.12] rounded cursor-pointer hover:border-[#00e9fa]/50 hover:bg-white/10 transition-all"
                                     >
                                         <div className="flex justify-between items-start">
                                             <div>
@@ -450,7 +452,7 @@ const TaxTrackerDemo = () => {
                             </div>
 
                             {/* Total IVA Summary */}
-                            <div className="mt-6 p-4 bg-white/5 border border-white/10 rounded">
+                            <div className="mt-6 p-4 bg-white/5 border border-white/[0.12] rounded">
                                 <div className="flex justify-between items-center">
                                     <span className="text-gray-400 font-mono">Total IVA a Distribuir:</span>
                                     <span className="text-[#00e9fa] font-bold font-mono text-lg">
@@ -475,7 +477,7 @@ const TaxTrackerDemo = () => {
                                 <div
                                     key={record.id}
                                     onClick={() => setSelectedBlockRecord(selectedBlockRecord?.id === record.id ? null : record)}
-                                    className="p-4 bg-black/50 border border-green-500/20 rounded cursor-pointer hover:border-green-500/50 transition-all"
+                                    className="p-4 bg-void/50 border border-green-500/20 rounded cursor-pointer hover:border-green-500/50 transition-all"
                                 >
                                     <div className="flex items-start justify-between mb-2">
                                         <div className="flex items-center gap-2">
@@ -494,7 +496,7 @@ const TaxTrackerDemo = () => {
                                     </div>
 
                                     {/* Hash Display */}
-                                    <div className="bg-black/80 p-3 rounded border border-green-500/20 font-mono text-xs">
+                                    <div className="bg-void/80 p-3 rounded border border-green-500/20 font-mono text-xs">
                                         <div className="flex items-center justify-between mb-2">
                                             <span className="text-gray-500">Hash SHA-256:</span>
                                             <button
@@ -549,7 +551,7 @@ const TaxTrackerDemo = () => {
                     <div className="grid md:grid-cols-5 gap-4">
                         {taxAllocation.map((sector) => (
                             <div key={sector.id} className="relative">
-                                <div className={`p-4 rounded border border-white/10 bg-white/5 text-center`}>
+                                <div className={`p-4 rounded border border-white/[0.12] bg-white/5 text-center`}>
                                     <div className={`p-3 rounded mb-3 ${sector.icon_bg} flex justify-center`}>
                                         {(() => {
                                             const Icon = sector.icon;
@@ -622,7 +624,7 @@ const TaxTrackerDemo = () => {
                                                 ? 'border-[#00e9fa] bg-[#00e9fa]/20 text-[#00e9fa] animate-pulse'
                                                 : isVisible
                                                     ? 'border-green-500 bg-green-500/20 text-green-400'
-                                                    : 'border-gray-600 bg-gray-800 text-gray-500'
+                                                    : 'border-gray-600 bg-graphite text-gray-500'
                                                 }`}>
                                                 Día {event.day}
                                             </div>
@@ -633,7 +635,7 @@ const TaxTrackerDemo = () => {
                                                     ? 'border-[#00e9fa] bg-[#00e9fa]/5'
                                                     : isVisible
                                                         ? 'border-green-500/30 bg-green-500/5'
-                                                        : 'border-gray-700 bg-gray-800/50'
+                                                        : 'border-gray-700 bg-graphite/50'
                                                     }`}>
                                                     <div className="flex items-center justify-between mb-3">
                                                         <h4 className="text-white font-bold flex items-center gap-2">
@@ -651,7 +653,7 @@ const TaxTrackerDemo = () => {
                                                             {event.items.map((item, itemIdx) => (
                                                                 <div
                                                                     key={itemIdx}
-                                                                    className="flex items-center justify-between text-sm bg-black/30 p-2 rounded"
+                                                                    className="flex items-center justify-between text-sm bg-void/30 p-2 rounded"
                                                                     style={{
                                                                         animation: isCurrent ? `fadeIn 0.5s ease-in ${itemIdx * 0.3}s both` : 'none'
                                                                     }}

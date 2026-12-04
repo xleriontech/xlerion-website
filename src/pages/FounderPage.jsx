@@ -74,7 +74,7 @@ export default function FounderPage() {
         <Layout>
             {/* Banner con foto */}
             <div className="relative h-[60vh] overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-b from-black via-black/80 to-black" />
+                <div className="absolute inset-0 bg-gradient-to-b from-void via-void/80 to-void" />
                 <img
                     src="/images/MikeProfile.jpg"
                     alt="Miguel E. Rodriguez Martinez"
@@ -89,7 +89,10 @@ export default function FounderPage() {
                         <p className="text-xl text-[#00e9fa] font-mono">
                             {lang === 'es' ? 'Senior Full-Stack Engineer & Fundador de Xlerion' : 'Senior Full-Stack Engineer & Founder of Xlerion'}
                         </p>
-                        <p className="text-gray-400 text-sm mt-2 font-mono uppercase tracking-wider">
+                        <p className="text-gray-300 text-sm mt-2 font-mono">
+                            {lang === 'es' ? 'Equipo fundador: junto a Juliette González Torres (Co-Founder & Business Strategy)' : 'Founding team: alongside Juliette González Torres (Co-Founder & Business Strategy)'}
+                        </p>
+                        <p className="text-gray-400 text-sm mt-1 font-mono uppercase tracking-wider">
                             Bogotá, Colombia
                         </p>
                     </div>
@@ -185,7 +188,7 @@ export default function FounderPage() {
                                     : 'Fault-tolerant design with local persistence (buffering), guaranteeing 99% uptime under simulated concurrent traffic. Stack: Python (Asyncio), Node.js, WebSockets/MQTT, PostgreSQL, Linux SysAdmin, Docker.',
                             },
                         ].map((project, i) => (
-                            <div key={i} className="p-6 border border-white/10 bg-white/5 rounded-sm">
+                            <div key={i} className="p-6 border border-white/[0.12] bg-white/5 rounded-sm">
                                 <h4 className="text-[#00e9fa] font-mono text-sm uppercase tracking-[0.2em] mb-3">
                                     {project.title}
                                 </h4>
@@ -225,7 +228,7 @@ export default function FounderPage() {
                             href="https://linkedin.com/in/miguelrodriguez-dataviz"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-3 px-6 py-3 bg-white/5 border border-white/10 rounded-sm hover:border-[#00e9fa] transition-colors"
+                            className="flex items-center gap-3 px-6 py-3 bg-white/5 border border-white/[0.12] rounded-sm hover:border-[#00e9fa] transition-colors"
                         >
                             <Linkedin className="text-[#00e9fa]" size={24} />
                             <span className="text-white font-mono text-sm">LinkedIn</span>
@@ -234,7 +237,7 @@ export default function FounderPage() {
                             href="https://github.com/miguelxlerion"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-3 px-6 py-3 bg-white/5 border border-white/10 rounded-sm hover:border-[#00e9fa] transition-colors"
+                            className="flex items-center gap-3 px-6 py-3 bg-white/5 border border-white/[0.12] rounded-sm hover:border-[#00e9fa] transition-colors"
                         >
                             <Github className="text-[#00e9fa]" size={24} />
                             <span className="text-white font-mono text-sm">GitHub</span>
@@ -243,7 +246,7 @@ export default function FounderPage() {
                             href="https://miguelxlerion.github.io/Mike_portfolio"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-3 px-6 py-3 bg-white/5 border border-white/10 rounded-sm hover:border-[#00e9fa] transition-colors"
+                            className="flex items-center gap-3 px-6 py-3 bg-white/5 border border-white/[0.12] rounded-sm hover:border-[#00e9fa] transition-colors"
                         >
                             <Globe className="text-[#00e9fa]" size={24} />
                             <span className="text-white font-mono text-sm">Portfolio</span>

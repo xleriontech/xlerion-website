@@ -20,14 +20,30 @@ import HardRedirect from './components/HardRedirect'
 import ContractsPage from './pages/ContractsPage.jsx'
 import LegalIndexPage from './pages/LegalIndexPage.jsx'
 import FunctionsManualPage from './pages/FunctionsManualPage.jsx'
+import GameStudioPage from './pages/GameStudioPage.jsx'
+
+function shouldShowBootLoader() {
+  if (typeof window === 'undefined') return false;
+  const ua = navigator.userAgent || '';
+  if (/bot|crawl|spider|slurp|bingpreview|lighthouse|pagespeed|headless/i.test(ua)) return false;
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
+  try {
+    if (sessionStorage.getItem('xlerion_booted_v1') === '1') return false;
+  } catch { /* ignore */ }
+  return true;
+}
 
 function Root() {
-  // Loader de arranque del sitio (sustituye al video intro).
-  const [booting, setBooting] = useState(true);
+  // Loader solo en sesión nueva real (no bots, no reduced-motion, no recargas dentro de la misma sesión).
+  const [booting, setBooting] = useState(shouldShowBootLoader);
+  const handleBootComplete = () => {
+    try { sessionStorage.setItem('xlerion_booted_v1', '1'); } catch { /* ignore */ }
+    setBooting(false);
+  };
 
   return (
     <>
-      {booting && <Loader onComplete={() => setBooting(false)} />}
+      {booting && <Loader onComplete={handleBootComplete} />}
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<App />} />
@@ -39,6 +55,7 @@ function Root() {
           <Route path="/proyectos/biohostels" element={<BiohostelsDocPage />} />
           <Route path="/identidad" element={<IdentityHubPage />} />
           <Route path="/corporativo" element={<CorporatePage />} />
+          <Route path="/game-studio" element={<GameStudioPage />} />
           <Route path="/legal/contratos" element={<ContractsPage />} />
           <Route path="/legal/manual-de-funciones" element={<FunctionsManualPage />} />
           <Route path="/fundador" element={<FounderPage />} />

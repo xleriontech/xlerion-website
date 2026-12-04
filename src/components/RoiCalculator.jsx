@@ -98,7 +98,7 @@ export default function RoiCalculator({ onApply }) {
   };
 
   return (
-    <div className="bg-[#050508] border border-[#00e9fa]/20 rounded-lg p-6 md:p-8" data-reveal>
+    <div className="bg-[#050507] border border-[#00e9fa]/20 rounded-lg p-6 md:p-8" data-reveal>
       {/* Header */}
       <div className="flex items-start gap-4 pb-5 border-b border-white/[0.08]">
         <div className="w-10 h-10 rounded-lg bg-[#00e9fa]/10 border border-[#00e9fa]/20 flex items-center justify-center text-[#00e9fa] shrink-0">
@@ -145,7 +145,7 @@ export default function RoiCalculator({ onApply }) {
         </div>
 
         {/* Outputs */}
-        <div className="lg:col-span-5 bg-black/60 border border-[#00e9fa]/20 rounded-lg p-5 flex flex-col justify-between gap-5">
+        <div className="lg:col-span-5 bg-void/60 border border-[#00e9fa]/20 rounded-lg p-5 flex flex-col justify-between gap-5">
           <div>
             <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
               <span className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-[#00e9fa]">
@@ -154,7 +154,7 @@ export default function RoiCalculator({ onApply }) {
               <span className="text-[10px] font-mono text-gray-500">{c.outputTag}</span>
             </div>
 
-            <div className="mt-4 p-4 rounded-lg bg-[#0a0a12]/80 border border-white/[0.08]">
+            <div className="mt-4 p-4 rounded-lg bg-[#0a0a0b]/80 border border-white/[0.08]">
               <span className="text-[11px] font-mono text-gray-400 block">{c.monthly}</span>
               <span className="font-mono text-2xl md:text-3xl font-extrabold text-[#00e9fa]">
                 ${Math.round(totalMonthlySavings).toLocaleString()}
@@ -166,7 +166,7 @@ export default function RoiCalculator({ onApply }) {
             </div>
 
             <div className="grid grid-cols-2 gap-2 mt-3">
-              <div className="p-3 rounded-lg bg-[#0a0a12]/80 border border-white/[0.08]">
+              <div className="p-3 rounded-lg bg-[#0a0a0b]/80 border border-white/[0.08]">
                 <span className="flex items-center gap-1 text-[10px] font-mono text-gray-400">
                   <Clock className="w-3 h-3 text-[#00e9fa]" /> {c.engHours}
                 </span>
@@ -174,7 +174,7 @@ export default function RoiCalculator({ onApply }) {
                   {totalHoursSaved} {c.engHoursUnit}
                 </span>
               </div>
-              <div className="p-3 rounded-lg bg-[#0a0a12]/80 border border-white/[0.08]">
+              <div className="p-3 rounded-lg bg-[#0a0a0b]/80 border border-white/[0.08]">
                 <span className="flex items-center gap-1 text-[10px] font-mono text-gray-400">
                   <DollarSign className="w-3 h-3 text-[#00e9fa]" /> {c.payback}
                 </span>

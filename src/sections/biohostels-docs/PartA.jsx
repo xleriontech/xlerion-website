@@ -1,8 +1,10 @@
 import React from 'react';
 import { BIO, Bar, Bullets, Card, Chip, DataTable, DocSection, Field, Kpi, Note, Sub } from './ui';
 import { XI, XIBadge } from './icons';
+import { useLanguage } from '../../context/LanguageContext';
 
 export function ResumenEjecutivo() {
+  const { lang } = useLanguage();
   const pilares = [
     { t: 'Sincronización Confiable', d: 'Cero overbooking. Transparencia total. La IA verifica disponibilidad en Booking, Airbnb e iCal antes de cobrar.', i: 'shield' },
     { t: 'Regeneración', d: '1 reserva = 1 árbol. Cada transacción genera impacto ambiental positivo medible y verificable.', i: 'leaf' },
@@ -76,25 +78,53 @@ export function ResumenEjecutivo() {
         </div>
       </Sub>
 
-      <Sub iconName="money" title="Modelo de inversión y proyección (referencia documental)">
+      <Sub iconName="chart" title="10 negocios y nichos del ecosistema (fácil → difícil)">
+        <Card className="mb-4">
+          <p className="text-sm text-gray-300 leading-relaxed">Biohostels se organiza en <strong className="text-white">10 negocios/nichos</strong> interdependientes. Los primeros validan operación y confianza; los últimos escalan capital, tecnología y gobernanza. El detalle completo, KPIs, MVP y ruta por fases está en <a href="#negocios-nichos" className="text-[#00e9fa] hover:underline">Cap. 23 · Negocios y Nichos del Ecosistema</a>.</p>
+        </Card>
+        <DataTable head={['#', 'Nicho / Negocio', 'Nivel', 'Horizonte', 'Rol']} rows={[
+          ['1', 'Certificación, auditoría y consultoría ESG/BIO', 'Fácil', '0–6 meses', 'Estandariza calidad y credibilidad.'],
+          ['2', 'Experiencias turísticas, rutas y operación de destinos', 'Fácil–Medio', '0–9 meses', 'Genera oferta y demanda inicial.'],
+          ['3', 'E-commerce / Biotienda Km 0', 'Medio', '3–12 meses', 'Monetiza productos locales.'],
+          ['4', 'Marketplace local / El Flecho', 'Medio', '3–12 meses', 'Conecta proveedores verificados.'],
+          ['5', 'Ecoturismo / Hospedaje regenerativo', 'Medio', '6–18 meses', 'Núcleo operativo del modelo.'],
+          ['6', 'Gamificación, educación ambiental y ciencia ciudadana (BioQuest)', 'Medio–Alto', '6–18 meses', 'Engagement e impacto ambiental.'],
+          ['7', 'Inversión inmobiliaria / PropTech', 'Alto', '6–24 meses', 'Estructura capital y activos.'],
+          ['8', 'IoT y gestión inteligente de recursos', 'Alto', '9–24 meses', 'Operación medible y eficiente.'],
+          ['9', 'Fintech / Token economy (BioCoin)', 'Muy alto', '12–36 meses', 'Pagos, incentivos y utilidad.'],
+          ['10', 'Blockchain / transparencia y gobernanza', 'Muy alto', '12–36 meses', 'Trazabilidad y confianza auditable.'],
+        ]} />
+      </Sub>
+
+      <Sub iconName="money" title="Estado real del proyecto y ajuste estratégico (documento anexo)">
         <div className="grid md:grid-cols-2 gap-4 mb-4">
           <Card tone="teal">
-            <h4 className="font-semibold text-white">Propiedad Fraccionada</h4>
-            <div className="mt-3"><Bullets items={['✓ Inversión: $80–120M COP por Biohostel (800 m²)', '✓ Retorno: $2.400–3.600 USD/mes por 2 Microhostales', '✓ Plusvalía: 8–12% anual · Payback: 3–4 años', '✓ Uso personal rotativo (6 semanas/año)']} /></div>
+            <h4 className="font-semibold text-white">Realidad actual (etapa semilla)</h4>
+            <div className="mt-3"><Bullets items={[
+              'Plataforma tecnológica: 80% desarrollada por Xlerion (Miguel Rodríguez y Juliette González Torres).',
+              'Caja: $0 COP; el proyecto está en "Valle de la Muerte" (activos ilíquidos, sin liquidez operativa).',
+              'Terreno: $120M COP aportado por Rodrigo Peláez (activo ilíquido; no paga nómina, servidores ni marketing).',
+              'Sociedad objetivo: 4 socios al 25% (Nazareth, Xlerion, Rodrigo, Ángel) con pacto societario para evitar parálisis decisoria.',
+            ]} /></div>
           </Card>
           <Card tone="accent">
-            <h4 className="font-semibold text-white">Fideicomiso Inmobiliario</h4>
-            <div className="mt-3"><Bullets items={['✓ Inversión mínima: $5–10M COP', '✓ Dividendos proyectados: 10–13% anual', '✓ Liquidez alta (mercado secundario)', '✓ Gestión profesional, supervisión SFC']} /></div>
+            <h4 className="font-semibold text-white">Ajuste de viabilidad (CFA)</h4>
+            <div className="mt-3"><Bullets items={[
+              'Valuación realista pre-money: $1,5M–$3M USD (no $37,5M USD sin ARR/MVP transaccional).',
+              'Ronda semilla objetivo: $150.000–$300.000 USD por 10%–15% del capital (smart money).',
+              'Monetizar terreno desde Mes 2: Joint-Venture/arrendamiento con operador de Glamping/Ecoturismo.',
+              'Modelo B2B antes que B2C: SaaS para hoteles rurales + "Red Gold 10" para validar disposición a pagar.',
+            ]} /></div>
           </Card>
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <Kpi value="$400M" label="Inversión inicial" hint="COP · 4 Biohostels piloto" />
-          <Kpi value="37.5%" label="ROI Año 1" hint="Proyección" color={BIO.accent} />
-          <Kpi value="$750M" label="Valor Año 5" hint="COP · proyección" />
-          <Kpi value="10-13%" label="Dividendo anual" hint="Rango proyectado" color={BIO.accent} />
+          <Kpi value="80%" label="Plataforma" hint="Avance Xlerion" color={BIO.teal} />
+          <Kpi value="$0" label="Caja actual" hint="COP/USD" color={BIO.danger} />
+          <Kpi value="$120M" label="Terreno" hint="COP · aporte ilíquido" color={BIO.accent} />
+          <Kpi value="$1.5M–$3M" label="Valuación pre-money" hint="USD · realista" color={BIO.teal} />
         </div>
         <div className="mt-3">
-          <Note title="Nota:">Las cifras financieras son proyecciones de los documentos fuente y no constituyen promesa de rentabilidad. Requieren validación legal, técnica y comercial antes de ejecutar inversión.</Note>
+          <Note title="Fuente anexa (Realidad Proyecto Biohostels.pdf):">Las proyecciones anteriores de ROI/valuación elevada no se presentan como promesa. El documento recomienda reestructurar valuación, evitar crowdfunding no regulado (riesgo Superfinanciera), formalizar aportes (IP de Xlerion, avalúo del terreno), y priorizar tracción B2B + flujo de caja antes de expansión masiva.</Note>
         </div>
       </Sub>
 
@@ -115,6 +145,7 @@ export function ResumenEjecutivo() {
 }
 
 export function OportunidadInversion() {
+  const { lang } = useLanguage();
   const diferenciadores = [
     '✓ Cero overbooking: IA verifica disponibilidad en Booking/Airbnb antes de cobrar',
     '✓ 1 reserva = 1 árbol: Impacto ambiental medible y verificable',
@@ -133,7 +164,7 @@ export function OportunidadInversion() {
     <DocSection id="oportunidad" cap="Capítulo 02" title="Oportunidad de Inversión" lead="Oportunidad de inversión · Noviembre 2026. Plataforma integral de ecoturismo que combina inversión inmobiliaria fraccionada en lotes de 800 m², gestión inteligente IoT de recursos naturales, transparencia blockchain y un marketplace comunitario.">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <Kpi value="$400M" label="Inversión inicial" hint="COP · 4 Biohostels piloto" />
-        <Kpi value="37.5%" label="ROI Año 1" color={BIO.accent} />
+        <Kpi value="$1.5M–$3M" label="Valuación pre-money" hint="USD · realista" color={BIO.accent} />
         <Kpi value="3-4" label="Años payback" color={BIO.accent} />
         <Kpi value="10-13%" label="Dividendo anual" />
       </div>
@@ -158,6 +189,7 @@ export function OportunidadInversion() {
 }
 
 export function IdentidadMarca() {
+  const { lang } = useLanguage();
   const colores = [
     { n: 'Bio Green', h: '#1B4D3E', u: 'Primario · Logos, headers' },
     { n: 'Bio Dark', h: '#0F3328', u: 'Footer, contraste' },
@@ -170,7 +202,7 @@ export function IdentidadMarca() {
       <Sub iconName="xlerion" title="Logotipo Principal">
         <Card className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
           <div className="shrink-0 rounded-2xl p-4" style={{ background: BIO.cream }}>
-            <svg width="88" height="88" viewBox="0 0 100 100" role="img" aria-label="Logotipo Biohostels">
+            <svg width="88" height="88" viewBox="0 0 100 100" role="img" aria-label={lang === 'en' ? 'Biohostels logo' : 'Logotipo Biohostels'}>
               <path d="M50 8 C32 8 18 22 18 40 C18 58 35 78 50 92 C65 78 82 58 82 40 C82 22 68 8 50 8 Z" fill="#1B4D3E" />
               <path d="M50 20 C38 20 28 30 28 42 C28 54 40 66 50 76 C60 66 72 54 72 42 C72 30 62 20 50 20 Z" fill="#FAFAF7" opacity="0.15" />
               <line x1="50" y1="30" x2="50" y2="68" stroke="#FAFAF7" strokeWidth="1.5" opacity="0.6" />
@@ -226,6 +258,7 @@ export function IdentidadMarca() {
 }
 
 export function LibroMaestro() {
+  const { lang } = useLanguage();
   const tabs = [
     ['home', 'Hospedajes', 'Alojamientos eco-amigables con datos de contacto y WhatsApp', true, 'Ecolodges_Colombia_320_Actividades.xlsx'],
     ['cafe', 'Restaurantes', 'Propuestas gastronómicas saludables de la huerta a la mesa', true, 'Restaurantes_EcoSaludables_Colombia_320.xlsx'],
@@ -269,7 +302,7 @@ export function LibroMaestro() {
                     <Chip color={ok ? BIO.teal : BIO.accent}>{ok ? 'Completa' : 'Pendiente'}</Chip>
                   </div>
                   <p className="text-xs text-gray-500 mt-1 leading-snug">{desc}</p>
-                  <code className="block mt-2 text-[11px] font-mono break-all px-2 py-1 rounded bg-black/40" style={{ color: BIO.teal }}>{file}</code>
+                  <code className="block mt-2 text-[11px] font-mono break-all px-2 py-1 rounded bg-void/40" style={{ color: BIO.teal }}>{file}</code>
                 </div>
               </div>
             </Card>
@@ -283,7 +316,7 @@ export function LibroMaestro() {
               <XIBadge name={icon} color={BIO.accent} />
               <h4 className="text-sm font-semibold text-white mt-2">{name}</h4>
               <p className="text-xs text-gray-500 mt-1 leading-snug">{desc}</p>
-              <code className="block mt-2 text-[11px] font-mono break-all px-2 py-1 rounded bg-black/40" style={{ color: BIO.accent }}>{file}</code>
+              <code className="block mt-2 text-[11px] font-mono break-all px-2 py-1 rounded bg-void/40" style={{ color: BIO.accent }}>{file}</code>
             </Card>
           ))}
         </div>
@@ -293,6 +326,7 @@ export function LibroMaestro() {
 }
 
 export function ModeloNegocio() {
+  const { lang } = useLanguage();
   const plots = [1, 2, 3, 4];
   const recursos = [
     { icon: 'water', t: 'Recursos Naturales', d: 'Agua de lluvia (50.000 L/año), energía solar (15 kW), alimentos orgánicos (huerta 500 m²), compostaje.', c: BIO.info },
@@ -300,7 +334,7 @@ export function ModeloNegocio() {
     { icon: 'leaf', t: 'Recursos de Impacto', d: '1 reserva = 1 árbol, reducción CO₂ 48.5%, economía circular local, empleo comunitario.', c: BIO.teal },
   ];
   return (
-    <DocSection id="modelo" cap="Capítulo 05" title="Modelo de Negocio" lead="Biohostels + Microhostales · 4 plots de 800 m² cada uno.">
+    <DocSection id="modelo" cap="Capítulo 05" title="Modelo de Negocio" lead="Biohostels + Microhostales · 4 plots de 800 m² cada uno. Núcleo operativo del ecosistema (nicho #5 en Cap. 23), conectado con experiencias, marketplace, IoT, BioCoin y gobernanza.">
       <Sub iconName="building" title="Arquitectura del Ecosistema">
         <Card>
           <div className="text-center mb-5">
@@ -308,7 +342,7 @@ export function ModeloNegocio() {
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {plots.map((p) => (
-              <div key={p} className="rounded-xl border border-white/[0.08] bg-black/30 p-3">
+              <div key={p} className="rounded-xl border border-white/[0.08] bg-void/30 p-3">
                 <div className="flex items-baseline justify-between"><span className="text-[10px] font-mono tracking-wider text-gray-500">PLOT {p}</span><span className="text-[10px] font-mono" style={{ color: BIO.teal }}>800 m²</span></div>
                 <div className="mt-2 text-sm font-bold text-white">BIOHOSTEL</div>
                 <div className="text-[11px] text-gray-500">Casa Principal</div>

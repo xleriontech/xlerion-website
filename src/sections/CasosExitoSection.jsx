@@ -194,7 +194,7 @@ export default function CasosExitoSection() {
       className="relative py-24 md:py-32 lg:py-36 px-6 md:px-10 lg:px-14 max-w-[90rem] mx-auto overflow-hidden"
     >
       <div
-        className="absolute top-1/3 right-0 w-[500px] h-[320px] bg-[#00e9fa]/[0.03] rounded-full blur-3xl pointer-events-none"
+        className="absolute top-1/3 right-0 w-[min(500px,100%)] h-[320px] bg-[#00e9fa]/[0.03] rounded-full blur-3xl pointer-events-none"
         aria-hidden="true"
       />
 
@@ -216,7 +216,7 @@ export default function CasosExitoSection() {
               <FadeUp key={item.id} delay={index * 0.08}>
               <motion.article
                 whileHover={{ y: -6, transition: { duration: 0.35 } }}
-                className="group relative h-full flex flex-col bg-white/[0.02] border border-white/10 rounded-2xl overflow-hidden hover:border-[#00e9fa]/30 transition-colors duration-300"
+                className="group relative h-full flex flex-col bg-white/[0.02] border border-white/[0.12] rounded-2xl overflow-hidden hover:border-[#00e9fa]/30 transition-colors duration-300"
               >
                 {/* Screenshot del sitio en vivo */}
                 <div className="relative h-48 overflow-hidden border-b border-white/[0.08]">
@@ -227,10 +227,10 @@ export default function CasosExitoSection() {
                     className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a12]/70 via-transparent to-transparent pointer-events-none" />
-                  <span className="absolute top-3 left-3 px-3 py-1 rounded bg-black/70 border border-[#00e9fa]/20 font-mono text-[9px] uppercase tracking-[0.2em] text-[#00e9fa] backdrop-blur-sm">
+                  <span className="absolute top-3 left-3 px-3 py-1 rounded bg-void/70 border border-[#00e9fa]/20 font-mono text-[9px] uppercase tracking-[0.2em] text-[#00e9fa] backdrop-blur-sm">
                     {item.category}
                   </span>
-                  <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2 py-1 rounded bg-black/70 border border-white/10 font-mono text-[9px] uppercase tracking-[0.15em] text-white/80 backdrop-blur-sm">
+                  <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2 py-1 rounded bg-void/70 border border-white/[0.12] font-mono text-[9px] uppercase tracking-[0.15em] text-white/80 backdrop-blur-sm">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     Live
                   </span>
@@ -264,7 +264,7 @@ export default function CasosExitoSection() {
                   </div>
 
                   {/* Stack */}
-                  <div className="rounded-lg border border-[#00e9fa]/15 bg-black/40 px-3 py-3">
+                  <div className="rounded-lg border border-[#00e9fa]/15 bg-void/40 px-3 py-3">
                     <p className="text-[9px] uppercase tracking-[0.2em] text-gray-500 mb-1.5">
                       {c.stackLabel}
                     </p>
@@ -307,9 +307,9 @@ export default function CasosExitoSection() {
                 <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl border border-[#00C9A7]/30 bg-[#00C9A7]/[0.08] mb-3">
                   <Lock size={24} className="text-[#00C9A7]" />
                 </div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#00C9A7]">Acceso restringido</div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#00C9A7]">{lang === 'en' ? 'Restricted access' : 'Acceso restringido'}</div>
               </div>
-              <span className="absolute top-3 left-3 px-3 py-1 rounded bg-black/70 border border-[#00C9A7]/20 font-mono text-[9px] uppercase tracking-[0.2em] text-[#00C9A7] backdrop-blur-sm">Documentación</span>
+              <span className="absolute top-3 left-3 px-3 py-1 rounded bg-void/70 border border-[#00C9A7]/20 font-mono text-[9px] uppercase tracking-[0.2em] text-[#00C9A7] backdrop-blur-sm">{lang === 'en' ? 'Documentation' : 'Documentación'}</span>
             </div>
             <div className="flex flex-col gap-4 p-5 md:p-6 flex-1">
               <div className="flex items-center gap-3">
@@ -318,14 +318,14 @@ export default function CasosExitoSection() {
                 </div>
                 <h3 className="text-lg font-semibold text-white leading-tight">Biohostels · Terravista</h3>
               </div>
-              <p className="text-sm text-[#00C9A7] font-medium leading-relaxed">Documentación completa del ecosistema Biohostels.</p>
-              <p className="text-sm text-gray-400 leading-relaxed">15 micro-secciones: IoT, blockchain, inversión, BioCoin, El Flecho, BioQuest gamificación, marco legal, roadmap y 5 documentos descargables.</p>
+              <p className="text-sm text-[#00C9A7] font-medium leading-relaxed">{lang === 'en' ? 'Complete documentation of the Biohostels ecosystem.' : 'Documentación completa del ecosistema Biohostels.'}</p>
+              <p className="text-sm text-gray-400 leading-relaxed">{lang === 'en' ? '15 micro-sections: IoT, blockchain, investment, BioCoin, El Flecho, BioQuest gamification, legal framework, roadmap and 5 downloadable documents.' : '15 micro-secciones: IoT, blockchain, inversión, BioCoin, El Flecho, BioQuest gamificación, marco legal, roadmap y 5 documentos descargables.'}</p>
               <div className="mt-auto pt-4 border-t border-white/[0.08]">
                 {!bioUnlocked ? (
                   <form onSubmit={unlockBio} className="space-y-2">
                     <label htmlFor="biohome-key-casos" className="block text-[11px] font-mono uppercase tracking-wider text-gray-500">{lang === 'en' ? 'Access key' : 'Clave de acceso'}</label>
                     <div className="flex gap-2">
-                      <input id="biohome-key-casos" type="password" value={bioKey} onChange={(e) => setBioKey(e.target.value)} className="min-w-0 flex-1 rounded-lg border border-white/15 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-gray-600 focus:outline-none focus:border-[#00C9A7]/60" placeholder={lang === 'en' ? 'Enter key' : 'Ingresar clave'} autoComplete="off" />
+                      <input id="biohome-key-casos" type="password" value={bioKey} onChange={(e) => setBioKey(e.target.value)} className="min-w-0 flex-1 rounded-lg border border-white/15 bg-void/40 px-3 py-2 text-sm text-white placeholder:text-gray-600 focus:outline-none focus:border-[#00C9A7]/60" placeholder={lang === 'en' ? 'Enter key' : 'Ingresar clave'} autoComplete="off" />
                       <button type="submit" className="shrink-0 rounded-lg border border-[#00C9A7]/60 text-[#00C9A7] px-3 py-2 text-sm hover:bg-[#00C9A7] hover:text-black transition-colors">{lang === 'en' ? 'Enter' : 'Entrar'}</button>
                     </div>
                     {bioError && <p className="text-xs text-red-400">{bioError}</p>}

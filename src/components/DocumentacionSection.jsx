@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import { useNavigate } from 'react-router-dom'
 import { Database, TrendingUp, Shield, X } from "lucide-react";
+import { useLanguage } from '../context/LanguageContext';
 
 export default function DocumentacionSection() {
+  const { lang } = useLanguage();
     const [modal, setModal] = useState(null);
     const navigate = useNavigate();
     const items = [
@@ -35,7 +37,7 @@ export default function DocumentacionSection() {
         }
     ];
     return (
-        <section id="documentacion" className="py-40 bg-[#080808]">
+        <section id="documentacion" className="py-24 md:py-32 lg:py-36 bg-void">
             <div className="max-w-7xl mx-auto px-8">
                 <div className="mb-16 border-l-2 border-[#00e9fa] pl-8">
                     <h2 className="text-[#00e9fa] font-mono text-xs tracking-[0.4em] uppercase mb-2">// Legado Replicable</h2>
@@ -47,7 +49,7 @@ export default function DocumentacionSection() {
                         return (
                             <button
                                 key={item.key}
-                                className="group p-8 border transition-all duration-500 bg-white/5 border-white/10 hover:border-[#00e9fa]/60 rounded-sm relative overflow-hidden block cursor-pointer text-left focus:outline-none"
+                                className="group p-8 border transition-all duration-500 bg-white/5 border-white/[0.12] hover:border-[#00e9fa]/60 rounded-sm relative overflow-hidden block cursor-pointer text-left focus:outline-none"
                                 onClick={() => setModal(item)}
                                 type="button"
                             >
@@ -66,12 +68,12 @@ export default function DocumentacionSection() {
                 <div className="mt-12 text-sm text-gray-300 leading-relaxed">Más que soporte técnico, la documentación es una herramienta estratégica para empoderar comunidades y fomentar autonomía.</div>
             </div>
             {modal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-void/70">
                     <div className="bg-[#10151a] rounded-lg shadow-2xl max-w-lg w-full p-8 relative animate-fade-in">
                         <button
                             className="absolute top-4 right-4 text-[#00e9fa] hover:text-white transition-colors"
                             onClick={() => setModal(null)}
-                            aria-label="Cerrar"
+                            aria-label={lang === 'en' ? 'Close' : 'Cerrar'}
                         >
                             <X size={28} />
                         </button>
@@ -83,7 +85,7 @@ export default function DocumentacionSection() {
                         <div className="text-gray-400 text-sm leading-relaxed">{modal.detail}</div>
                         <div className="mt-6 flex justify-end gap-3">
                             <button
-                                className="px-4 py-2 bg-transparent border border-white/10 text-white/90 rounded hover:bg-white/5 transition"
+                                className="px-4 py-2 bg-transparent border border-white/[0.12] text-white/90 rounded hover:bg-white/5 transition"
                                 onClick={() => setModal(null)}
                             >Cerrar</button>
                             <button

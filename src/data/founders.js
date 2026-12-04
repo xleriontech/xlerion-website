@@ -17,7 +17,7 @@ export const FOUNDER_SECTION = {
     subtitle: 'Sobre los Fundadores',
     title: 'Liderazgo Técnico y de Negocio',
     intro:
-      'Xlerion está liderada por dos co-fundadores. Miguel E. Rodriguez Martinez, Ingeniero Full-Stack Senior, diseña las arquitecturas donde los datos en tiempo real cobran vida y garantiza la resiliencia de los datos, la optimización de pipelines y la alineación técnica del proyecto con los objetivos de negocio. Juliette González, Co-Founder & Business Strategy, lidera la viabilidad comercial, el sourcing estratégico y la escalabilidad de los modelos, para que cada PoC llegue a producción de forma defendible en costos.',
+      'Xlerion está liderada por dos co-fundadores. Miguel E. Rodriguez Martinez, Ingeniero Full-Stack Senior, diseña las arquitecturas donde los datos en tiempo real cobran vida y garantiza la resiliencia de los datos, la optimización de pipelines y la alineación técnica del proyecto con los objetivos de negocio. Juliette González Torres, Co-Founder & Business Strategy, lidera la viabilidad comercial, el sourcing estratégico y la escalabilidad de los modelos, para que cada PoC llegue a producción de forma defendible en costos.',
     cta: 'Solicitar Evaluación Técnica y PoC',
     ctaHint: 'Evaluación técnica y comercial',
   },
@@ -25,7 +25,7 @@ export const FOUNDER_SECTION = {
     subtitle: 'About the Founders',
     title: 'Technical and Business Leadership',
     intro:
-      'Xlerion is led by two co-founders. Miguel E. Rodriguez Martinez, Senior Full-Stack Engineer, designs the architectures where real-time data comes alive and ensures data resilience, pipeline optimization, and technical alignment of the project with business objectives. Juliette González, Co-Founder & Business Strategy, leads commercial viability, strategic sourcing, and model scalability, so every PoC reaches production in a cost-defensible way.',
+      'Xlerion is led by two co-founders. Miguel E. Rodriguez Martinez, Senior Full-Stack Engineer, designs the architectures where real-time data comes alive and ensures data resilience, pipeline optimization, and technical alignment of the project with business objectives. Juliette González Torres, Co-Founder & Business Strategy, leads commercial viability, strategic sourcing, and model scalability, so every PoC reaches production in a cost-defensible way.',
     cta: 'Request Technical Evaluation and PoC',
     ctaHint: 'Joint technical and commercial evaluation',
   },
@@ -128,7 +128,7 @@ export const FOUNDERS = [
   {
     id: 'juliette',
     index: '02',
-    name: 'Juliette González',
+    name: 'Juliette González Torres',
     role: {
       es: 'Co-Founder & Business Strategy',
       en: 'Co-Founder & Business Strategy',
@@ -151,8 +151,8 @@ export const FOUNDERS = [
     },
     photo: '/images/juliette-vcard.jpg',
     photoAlt: {
-      es: 'Retrato de Juliette González',
-      en: 'Portrait of Juliette González',
+      es: 'Retrato de Juliette González Torres',
+      en: 'Portrait of Juliette González Torres',
     },
     photoZoom: 1.12,
     photoOrigin: '58% 20%',

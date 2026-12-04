@@ -79,12 +79,12 @@ export default function CaseStudyModal({ caseStudy, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
+      className="fixed inset-0 z-[100] bg-void/80 backdrop-blur-md flex items-center justify-center p-4"
       onClick={onClose}
       role="presentation"
     >
       <div
-        className="bg-[#0a0a12] border border-[#00e9fa]/20 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+        className="bg-[#0a0a0b] border border-[#00e9fa]/20 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto"
         onClick={(event) => event.stopPropagation()}
       >
         {/* Header */}
@@ -124,7 +124,7 @@ export default function CaseStudyModal({ caseStudy, onClose }) {
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a12] via-transparent to-transparent pointer-events-none" />
-            <span className="absolute bottom-3 left-4 px-3 py-1 rounded bg-black/70 border border-emerald-400/20 text-[10px] font-mono uppercase tracking-[0.2em] text-emerald-400 backdrop-blur-sm">
+            <span className="absolute bottom-3 left-4 px-3 py-1 rounded bg-void/70 border border-emerald-400/20 text-[10px] font-mono uppercase tracking-[0.2em] text-emerald-400 backdrop-blur-sm">
               {c.roi}: {caseStudy.roiTimeline}
             </span>
           </div>

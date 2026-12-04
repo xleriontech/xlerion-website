@@ -16,7 +16,7 @@ export function Input({
       <input
         className={`
           w-full px-4 py-3
-          bg-surface/50 border border-white/10
+          bg-surface/50 border border-white/[0.12]
           rounded-lg text-white
           placeholder-gray-500
           transition-all duration-300
@@ -51,7 +51,7 @@ export function Textarea({
         rows={rows}
         className={`
           w-full px-4 py-3
-          bg-surface/50 border border-white/10
+          bg-surface/50 border border-white/[0.12]
           rounded-lg text-white
           placeholder-gray-500
           transition-all duration-300
@@ -86,7 +86,7 @@ export function Select({
       <select
         className={`
           w-full px-4 py-3
-          bg-surface/50 border border-white/10
+          bg-surface/50 border border-white/[0.12]
           rounded-lg text-white
           transition-all duration-300
           focus:outline-none focus:border-primary focus:bg-primary/5 focus:shadow-glow

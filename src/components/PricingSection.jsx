@@ -48,7 +48,7 @@ const plans = [
 
 export default function PricingSection() {
     return (
-        <section id="precios" className="py-20 border-t border-white/10">
+        <section id="precios" className="py-24 md:py-32 lg:py-36 border-t border-white/[0.12]">
             <div className="max-w-7xl mx-auto px-6">
                 <div className="text-center mb-10">
                     <p className="text-[#00e9fa] uppercase tracking-[0.2em] text-xs mb-3">Precios transparentes</p>
@@ -59,7 +59,7 @@ export default function PricingSection() {
                     {plans.map(plan => (
                         <article
                             key={plan.name}
-                            className={`rounded-2xl border p-6 bg-black/60 ${plan.popular ? 'border-[#00e9fa] shadow-[0_0_30px_rgba(0,233,250,0.12)]' : 'border-white/10'
+                            className={`rounded-2xl border p-6 bg-void/60 ${plan.popular ? 'border-[#00e9fa] shadow-[0_0_30px_rgba(0,233,250,0.12)]' : 'border-white/[0.12]'
                                 }`}
                         >
                             {plan.popular && (

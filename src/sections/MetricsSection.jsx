@@ -3,6 +3,7 @@ import { Activity, ArrowUpRight, Brain, CheckCircle2, ChevronRight, Clock, Serve
 import { useLanguage } from '../context/LanguageContext';
 import { SectionHeader } from '../components/ui';
 import RoiCalculator from '../components/RoiCalculator';
+import { AutoTerms } from '../components/Term';
 
 const COPY = {
   es: {
@@ -190,7 +191,7 @@ export default function MetricsSection({ onApplyRoi, onOpenPoC }) {
           return (
             <div
               key={metric.id}
-              className={`stagger-${index + 1} relative overflow-hidden bg-white/[0.02] border border-white/10 rounded-2xl p-6 md:p-7 card-hover glow-on-hover transition-colors`}
+              className={`stagger-${index + 1} relative overflow-hidden bg-white/[0.02] border border-white/[0.12] rounded-2xl p-6 md:p-7 card-hover glow-on-hover transition-colors`}
               data-reveal
             >
               <div className="flex items-center justify-between mb-4">
@@ -207,7 +208,7 @@ export default function MetricsSection({ onApplyRoi, onOpenPoC }) {
                 {metric.value}
               </div>
 
-              <h3 className="text-lg font-bold text-white mb-3 leading-snug">{metric.label}</h3>
+              <h3 className="text-lg font-bold text-white mb-3 leading-snug">{<AutoTerms text={metric.label} />}</h3>
 
               <div className="flex items-center gap-2 text-xs font-mono text-gray-500 mt-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#00e9fa]" />
