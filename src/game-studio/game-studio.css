@@ -1,0 +1,367 @@
+/* ==================================================================
+   XLERION — design system
+   Surfaces (void · coal · paper · volt) switch per section and every
+   component reads the surface tokens (canvas / fg / fg-soft / rule).
+   ================================================================== */
+
+.gamestudio-root {
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif-display: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-void: #0a0a0b;
+  --color-coal: #111113;
+  --color-graphite: #19191d;
+  --color-ash: #2a2a30;
+  --color-smoke: #8b8b94;
+  --color-paper: #f1f0ea;
+  --color-bone: #e6e4db;
+  --color-ink: #0c0c0e;
+  --color-volt: #00e9fa;
+  --color-volt-deep: #00c7d6;
+  --color-violet: #7b5cff;
+  --color-ember: #ff5a36;
+  --color-amber: #ffb547;
+  --color-live: #4ade80;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-swift: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-marquee-rev: marquee-rev var(--marquee-duration, 40s) linear infinite;
+  --animate-blink: blink 1.1s steps(1, end) infinite;
+  --animate-ping-slow: ping-slow 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-spin-slow: spin-slow 16s linear infinite;
+  --animate-shake: shake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  --animate-scan: scan 2.8s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-eq: eq 0.8s ease-in-out infinite alternate;
+  --animate-scrollcue: scrollcue 1.8s ease-in-out infinite;
+  --animate-letter: letter-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+}
+
+@keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+@keyframes marquee-rev {
+    from { transform: translate3d(-50%, 0, 0); }
+    to { transform: translate3d(0, 0, 0); }
+  }
+@keyframes blink {
+    0%, 55% { opacity: 1; }
+    56%, 100% { opacity: 0; }
+  }
+@keyframes ping-slow {
+    0% { transform: scale(1); opacity: 0.7; }
+    80%, 100% { transform: scale(2.8); opacity: 0; }
+  }
+@keyframes spin-slow {
+    to { transform: rotate(360deg); }
+  }
+@keyframes shake {
+    10%, 90% { transform: translate3d(-2px, 0, 0); }
+    20%, 80% { transform: translate3d(4px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-8px, 0, 0); }
+    40%, 60% { transform: translate3d(8px, 0, 0); }
+  }
+@keyframes scan {
+    from { top: -10%; }
+    to { top: 110%; }
+  }
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+@keyframes eq {
+    from { transform: scaleY(0.2); }
+    to { transform: scaleY(1); }
+  }
+@keyframes scrollcue {
+    0% { transform: translateY(0); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(18px); opacity: 0; }
+  }
+@keyframes letter-in {
+    from { transform: translate3d(0, 110%, 0); }
+    to { transform: none; }
+  }
+
+/* surface-aware colours: bg-[var(--canvas)] · text-[var(--ink)] · text-[var(--ink-soft)] · border-[var(--rule)] · bg-[var(--panel)] */
+.gamestudio-root {
+  --color-canvas: var(--canvas);
+  --color-fg: var(--ink);
+  --color-fg-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-panel: var(--panel);
+  --color-panel-fg: var(--panel-ink);
+}
+
+/* base */
+
+  :root {
+    --canvas: #0a0a0b;
+    --ink: #f3f3ee;
+    --ink-soft: #9a9aa3;
+    --rule: rgb(255 255 255 / 0.12);
+    --panel: #141417;
+    --panel-ink: #f3f3ee;
+    --dot-field: rgb(255 255 255 / 0.05);
+    --gutter: clamp(1.25rem, 0.8rem + 2vw, 3rem);
+    color-scheme: dark;
+  }
+  .gamestudio-root {
+    background: #0a0a0b;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-width: thin;
+    scrollbar-color: #34343b #0a0a0b;
+  }
+  .gamestudio-root .gs-body, .gamestudio-root {
+    font-family: var(--font-sans);
+    background: #0a0a0b;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  .gamestudio-root ::selection {
+    background: #00e9fa;
+    color: #0c0c0e;
+  }
+  .gamestudio-root :focus-visible {
+    outline: 2px solid #00e9fa;
+    outline-offset: 3px;
+  }
+  button {
+    cursor: pointer;
+  }
+  .gamestudio-root ::-webkit-scrollbar { width: 10px; height: 10px; }
+  .gamestudio-root ::-webkit-scrollbar-track { background: #0a0a0b; }
+  .gamestudio-root ::-webkit-scrollbar-thumb { background: #2c2c32; border-radius: 99px; border: 2px solid #0a0a0b; }
+  .gamestudio-root ::-webkit-scrollbar-thumb:hover { background: #00e9fa; }
+
+
+
+/* components */
+
+  .shell {
+    width: 100%;
+    max-width: 1720px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* ── Surfaces ─────────────────────────────────────────────── */
+  .surface-void {
+    --canvas: #0a0a0b; --ink: #f3f3ee; --ink-soft: #9a9aa3; --rule: rgb(255 255 255 / 0.12);
+    --panel: #141417; --panel-ink: #f3f3ee; --dot-field: rgb(255 255 255 / 0.055);
+    color: var(--ink); color-scheme: dark;
+  }
+  .surface-coal {
+    --canvas: #111113; --ink: #f3f3ee; --ink-soft: #9c9ca5; --rule: rgb(255 255 255 / 0.12);
+    --panel: #1a1a1e; --panel-ink: #f3f3ee; --dot-field: rgb(255 255 255 / 0.05);
+    color: var(--ink); color-scheme: dark;
+  }
+  .surface-paper {
+    --canvas: #f1f0ea; --ink: #0c0c0e; --ink-soft: #62626a; --rule: rgb(12 12 14 / 0.13);
+    --panel: #ffffff; --panel-ink: #0c0c0e; --dot-field: rgb(12 12 14 / 0.085);
+    color: var(--ink); color-scheme: light;
+  }
+  .surface-volt {
+    --canvas: #00e9fa; --ink: #0c0c0e; --ink-soft: rgb(12 12 14 / 0.64); --rule: rgb(12 12 14 / 0.2);
+    --panel: #0c0c0e; --panel-ink: #f3f3ee; --dot-field: rgb(12 12 14 / 0.11);
+    color: var(--ink); color-scheme: light;
+  }
+
+  /* 2px dot every 24px — the logo's pixel grid, barely there */
+  .dots {
+    background-image: conic-gradient(at 2px 2px, #0000 75%, var(--dot-field) 0);
+    background-size: 24px 24px;
+    background-position: 11px 11px;
+  }
+
+  .glass {
+    background: rgb(14 14 16 / 0.62);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgb(255 255 255 / 0.09);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 12px 40px -12px rgb(0 0 0 / 0.6);
+    color: #f3f3ee;
+  }
+
+  .grain {
+    position: absolute;
+    inset: -60%;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    opacity: 0.09;
+    mix-blend-mode: overlay;
+    animation: grain 1.2s steps(6) infinite;
+  }
+
+  /* headings written as clipped sentences that slide up */
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding: 0 0.08em 0.14em;
+    margin: 0 -0.08em -0.14em;
+  }
+  .line-mask > span {
+    display: block;
+    transform: translate3d(0, 110%, 0);
+    transition: transform 1.1s var(--ease-out-expo);
+  }
+  .is-in .line-mask > span { transform: none; }
+
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+    transition-delay: var(--d, 0ms);
+  }
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  .sheen {
+    background: linear-gradient(100deg, var(--ink-soft) 0 42%, var(--ink) 50%, var(--ink-soft) 58% 100%);
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: sheen 7s var(--ease-in-out-cubic) infinite;
+  }
+
+  .strike { position: relative; display: inline-block; }
+  .strike::after {
+    content: "";
+    position: absolute;
+    left: -3%;
+    right: -3%;
+    top: 55%;
+    height: 0.075em;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 1s var(--ease-out-expo) 0.5s;
+  }
+  .is-in .strike::after { transform: scaleX(1); }
+
+  .hex { clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%); }
+  .chamfer {
+    clip-path: polygon(0 0, calc(100% - var(--cut, 16px)) 0, 100% var(--cut, 16px), 100% 100%, var(--cut, 16px) 100%, 0 calc(100% - var(--cut, 16px)));
+  }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  .text-stroke { -webkit-text-stroke: 1px currentColor; color: transparent; }
+
+  .redacted { background: rgb(243 243 238 / 0.55); border-radius: 2px; color: transparent; user-select: none; }
+
+  /* gamified HUD bits */
+  .toast { animation: toast-in 0.7s var(--ease-out-expo) both, toast-out 0.5s ease-in 4.6s forwards; }
+  .toast-shine {
+    background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.16) 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: shine 1.4s 0.35s var(--ease-out-expo) forwards;
+  }
+  .xp-pop { animation: xp-pop 1.6s var(--ease-out-expo) forwards; }
+
+  .cursor-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    width: 86px;
+    height: 86px;
+    border-radius: 9999px;
+    background: #00e9fa;
+    color: #0c0c0e;
+    font: 600 11px/1 var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    scale: 0;
+    transition: scale 0.35s var(--ease-out-expo);
+  }
+  .cursor-follower.is-on .cursor-label { scale: 1; }
+
+  /* retro / konami mode */
+  .crt {
+    background:
+      repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.26) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.55) 100%);
+    -webkit-backdrop-filter: saturate(1.6) contrast(1.12) hue-rotate(-10deg);
+    backdrop-filter: saturate(1.6) contrast(1.12) hue-rotate(-10deg);
+    animation: flicker 0.15s steps(2) infinite;
+  }
+  .crt-bezel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.22) 0 1px, transparent 1px 3px);
+    box-shadow: inset 0 0 80px rgb(0 0 0 / 0.65);
+  }
+
+
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  17% { transform: translate(-6%, 4%); }
+  33% { transform: translate(5%, -6%); }
+  50% { transform: translate(-3%, 7%); }
+  67% { transform: translate(7%, 2%); }
+  83% { transform: translate(-7%, -4%); }
+}
+@keyframes sheen {
+  0%, 25% { background-position: 100% 0; }
+  75%, 100% { background-position: 0% 0; }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes toast-out {
+  to { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.96); }
+}
+@keyframes shine {
+  to { transform: translateX(100%); }
+}
+@keyframes xp-pop {
+  0% { opacity: 0; transform: translateY(8px) scale(0.9); }
+  14% { opacity: 1; transform: none; }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-16px); }
+}
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.93; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gamestudio-root *, .gamestudio-root *::before, .gamestudio-root *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .gamestudio-root .reveal { opacity: 1; transform: none; }
+  .gamestudio-root .line-mask > span { transform: none; }
+}
