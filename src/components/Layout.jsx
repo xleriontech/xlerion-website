@@ -107,7 +107,18 @@ export default function Layout({
 
     return (
         <div className="min-h-screen bg-[#0a0a0b] text-[#f3f3ee] flex flex-col surface-void selection:bg-[#00e9fa] selection:text-[#0c0c0e]">
-            {!embedded && <SiteNav onNavReady={handleNavReady} variant={navVariant} onLogoClick={onLogoClick} />}
+            {!embedded && (
+                <div className="sticky top-0 z-50 h-12 bg-[#1b1f23]/96 backdrop-blur-xl border-b border-white/10 flex items-center gap-3 px-3 shadow-lg">
+                  <a href="/" className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-semibold text-white hover:bg-white/[0.07] transition-colors">
+                    <span className="w-6 h-6 rounded-md bg-[#0d1114] border border-[#00e9fa]/40 flex items-center justify-center overflow-hidden">
+                      <img src="/LogoX_mark.svg" alt="" aria-hidden="true" className="w-4 h-4 object-contain" />
+                    </span>
+                    <span className="text-[13px]">Xlerion OS</span>
+                  </a>
+                  <div className="flex-1" />
+                  <a href="/" className="h-9 px-3 rounded-lg border border-white/10 bg-white/[0.03] text-xs text-white/75 hover:text-[#00e9fa] hover:bg-white/[0.07] flex items-center">Volver al escritorio</a>
+                </div>
+            )}
             <main id="main" className="flex-1">{children}</main>
             {showFooter && !embedded && <Footer navTo={navToFn} />}
         </div>
