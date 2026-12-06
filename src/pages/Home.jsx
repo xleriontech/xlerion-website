@@ -217,7 +217,7 @@ export default function Home() {
                         <Link to="/contacto" className="rounded-lg bg-[#00e9fa] text-black font-medium px-6 py-3 hover:opacity-90 transition-opacity">
                             Agendar diagnóstico gratuito
                         </Link>
-                        <a href="https://wa.me/573054283052?text=Hola%20Xlerion%2C%20quiero%20hablar%20sobre%20un%20proyecto" target="_blank" rel="noreferrer noopener" className="rounded-lg border border-[#00e9fa] text-[#00e9fa] px-6 py-3 hover:bg-[#00e9fa] hover:text-black transition-colors">
+                        <a href="https://wa.me/573222550163?text=Hola%20Xlerion%2C%20quiero%20hablar%20sobre%20un%20proyecto" target="_blank" rel="noreferrer noopener" className="rounded-lg border border-[#00e9fa] text-[#00e9fa] px-6 py-3 hover:bg-[#00e9fa] hover:text-black transition-colors">
                             Hablar por WhatsApp
                         </a>
                         <Link to="/portfolio" className="rounded-lg border border-white/20 text-white/85 px-6 py-3 hover:border-[#00e9fa]/60 hover:text-[#00e9fa] transition-colors">
@@ -495,11 +495,11 @@ export default function Home() {
                         <Link to="/contacto" className="rounded-lg bg-[#00e9fa] text-black font-medium px-6 py-3 hover:opacity-90 transition-opacity">
                             Agendar diagnóstico gratuito
                         </Link>
-                        <a href="https://wa.me/573054283052?text=Hola%20Xlerion%2C%20quiero%20hablar%20sobre%20un%20proyecto" target="_blank" rel="noreferrer noopener" className="rounded-lg border border-[#00e9fa] text-[#00e9fa] px-6 py-3 hover:bg-[#00e9fa] hover:text-black transition-colors">
+                        <a href="https://wa.me/573222550163?text=Hola%20Xlerion%2C%20quiero%20hablar%20sobre%20un%20proyecto" target="_blank" rel="noreferrer noopener" className="rounded-lg border border-[#00e9fa] text-[#00e9fa] px-6 py-3 hover:bg-[#00e9fa] hover:text-black transition-colors">
                             Escribir por WhatsApp
                         </a>
                     </div>
-                    <p className="mt-6 text-sm text-white/60">Xlerion · Bogotá, Colombia · contacto@xlerion.com.co · +57 305 428 3052</p>
+                    <p className="mt-6 text-sm text-white/60">Xlerion · Bogotá, Colombia · contacto@xlerion.com.co · +57 322 255 0163</p>
                 </ShowcaseSection>
 
             </div>

@@ -211,12 +211,33 @@ export default function SolucionesSection() {
           <p className="text-sm text-gray-300">{t.more}</p>
           <div className="mt-4 flex flex-wrap gap-4">
             <a href="#contacto" className="inline-flex items-center justify-center rounded-full border border-[#00e9fa]/60 text-[#00e9fa] px-5 py-2.5 text-sm hover:bg-[#00e9fa] hover:text-black transition-colors">Agendar diagnóstico</a>
-            <a href="https://wa.me/573054283052?text=Hola%20Xlerion%2C%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noreferrer noopener" className="inline-flex items-center justify-center rounded-full border border-white/20 text-white/85 px-5 py-2.5 text-sm hover:border-[#00e9fa]/60 hover:text-[#00e9fa] transition-colors">Hablar por WhatsApp</a>
+            <a href="https://wa.me/573222550163?text=Hola%20Xlerion%2C%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noreferrer noopener" className="inline-flex items-center justify-center rounded-full border border-white/20 text-white/85 px-5 py-2.5 text-sm hover:border-[#00e9fa]/60 hover:text-[#00e9fa] transition-colors">Hablar por WhatsApp</a>
           </div>
         </div>
       </FadeUp>
 
-      {/* División Xlerion Game Studio */}
+            <FadeUp delay={0.1}>
+        <div className="mt-6 lg:mt-8 bg-white/[0.02] border border-white/[0.12] rounded-2xl p-7 md:p-8">
+          <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#00e9fa] mb-3">{lang === 'es' ? 'Escalera de valor / Paquetes de arranque' : 'Value ladder / Quick-start packages'}</p>
+          <h3 className="text-2xl font-semibold text-white mb-2">{lang === 'es' ? 'Empieza pequeño, con un siguiente paso claro.' : 'Start small, with a clear next step.'}</h3>
+          <p className="text-sm text-gray-300 mb-6 max-w-2xl">{lang === 'es' ? 'Si aún no necesitas un proyecto grande, podemos iniciar con una fase corta y concreta. Cotizamos según alcance y prioridad.' : 'If you do not need a big project yet, we can start with a short, concrete phase. We quote based on scope and priority.'}</p>
+          <div className="grid md:grid-cols-3 gap-4">
+            {[
+              { t: lang==='es'?'Diagnóstico y plan':'Diagnostic & plan', d: lang==='es'?'Sesión de 20 min + mapa de oportunidades y siguiente paso recomendado.':'20-min session + opportunity map and recommended next step.', cta: lang==='es'?'Agendar diagnóstico':'Book diagnostic', href:'#contacto' },
+              { t: lang==='es'?'Landing / web base':'Landing / base website', d: lang==='es'?'Una página clara para presentar tu oferta y captar contactos.':'A clear page to present your offer and capture leads.', cta: lang==='es'?'Cotizar en 1 clic':'Quote in 1 click', href:'https://wa.me/573222550163?text=Hola%20Xlerion%2C%20quiero%20cotizar%20una%20web%20o%20landing' },
+              { t: lang==='es'?'Automatización inicial':'Starter automation', d: lang==='es'?'Automatiza una tarea repetitiva (mensajes, reportes o flujo interno).':'Automate one repetitive task (messages, reports or internal flow).', cta: lang==='es'?'Cotizar en 1 clic':'Quote in 1 click', href:'https://wa.me/573222550163?text=Hola%20Xlerion%2C%20quiero%20cotizar%20una%20automatizacion' },
+            ].map((p) => (
+              <div key={p.t} className="rounded-xl border border-white/10 bg-black/20 p-5">
+                <p className="text-white font-medium mb-2">{p.t}</p>
+                <p className="text-sm text-gray-400 leading-relaxed mb-4">{p.d}</p>
+                <a href={p.href} target={p.href.startsWith('http') ? '_blank' : undefined} rel={p.href.startsWith('http') ? 'noreferrer noopener' : undefined} className="inline-flex items-center text-sm text-[#00e9fa] hover:text-white transition-colors">{p.cta} -></a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </FadeUp>
+
+{/* División Xlerion Game Studio */}
       <FadeUp delay={0.1}>
         <div className="mt-6 lg:mt-8 relative bg-white/[0.02] border border-white/[0.12] rounded-2xl p-7 md:p-8 hover:border-[#00e9fa]/30 transition-colors duration-300">
           <div className="flex flex-col lg:flex-row lg:items-start gap-6 lg:gap-10">

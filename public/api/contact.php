@@ -309,8 +309,8 @@ $consent = !empty($decoded['consent']);
 if ($data['name'] === '' || $data['email'] === '' || $data['message'] === '') {
     respond(['success' => false, 'error' => 'Faltan campos requeridos'], 400);
 }
-if ($isPoc && ($data['company'] === '' || !$consent)) {
-    respond(['success' => false, 'error' => 'Faltan campos requeridos'], 400);
+if ($isPoc && !$consent) {
+    respond(['success' => false, 'error' => 'Debes aceptar la política de tratamiento de datos para continuar.'], 400);
 }
 if (!valid_email($data['email'])) {
     respond(['success' => false, 'error' => 'Correo electrónico inválido'], 400);

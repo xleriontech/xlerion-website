@@ -17,7 +17,7 @@ const HERO_COPY = {
       'En Xlerion (Bogotá, Colombia) creamos sitios web, aplicaciones, automatizaciones con IA y visualización 3D para empresas en Colombia. Te ayudamos a ordenar procesos, presentar mejor tu negocio y tomar decisiones con información clara.',
     ctaPrimary: 'Agendar diagnóstico gratuito (20 min)',
     ctaSecondary: 'Hablar por WhatsApp',
-    ctaSecondaryHref: 'https://wa.me/573054283052?text=Hola%20Xlerion%2C%20quiero%20agendar%20un%20diagn%C3%B3stico',
+    ctaSecondaryHref: 'https://wa.me/573222550163?text=Hola%20Xlerion%2C%20quiero%20agendar%20un%20diagn%C3%B3stico',
     scroll: 'Ver cómo te ayudamos',
     proofs: [
       'Bogotá, Colombia (atención en todo el país)',
@@ -35,7 +35,7 @@ const HERO_COPY = {
       'At Xlerion (Bogotá, Colombia) we build websites, custom apps, AI automations, and 3D visualization for businesses in Colombia. We help you organize processes, present your business better, and make decisions with clear information.',
     ctaPrimary: 'Book a free diagnostic (20 min)',
     ctaSecondary: 'Chat on WhatsApp',
-    ctaSecondaryHref: 'https://wa.me/573054283052?text=Hi%20Xlerion%2C%20I%20would%20like%20to%20book%20a%20diagnostic',
+    ctaSecondaryHref: 'https://wa.me/573222550163?text=Hi%20Xlerion%2C%20I%20would%20like%20to%20book%20a%20diagnostic',
     scroll: 'See how we can help',
     proofs: [
       'Based in Bogotá, Colombia (serving nationwide)',

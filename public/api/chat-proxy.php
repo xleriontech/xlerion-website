@@ -28,7 +28,7 @@ const RATE_WINDOW     = 60;
 const TIMEOUT         = 25;
 const MIN_CONFIDENCE  = 0.75;
 
-const REFUSAL_TEXT = 'No cuento con informaci??n verificable sobre ese tema en las fuentes oficiales de Xlerion. Para brindarte una respuesta precisa, te recomiendo contactar directamente a nuestro equipo en contacto@xlerion.com.co o al WhatsApp +57 313 226 3265.';
+const REFUSAL_TEXT = 'No cuento con informaci??n verificable sobre ese tema en las fuentes oficiales de Xlerion. Para brindarte una respuesta precisa, te recomiendo contactar directamente a nuestro equipo en contacto@xlerion.com.co o al WhatsApp +57 322 255 0163.';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');

@@ -111,14 +111,14 @@ const foundersData = {
     contact: {
       location: 'Bogotá, Colombia',
       email: 'mike@xlerion.com.co',
-      phone: '+57 313 226 3265',
-      phoneTel: '+573132263265',
+      phone: '+57 322 255 0163',
+      phoneTel: '+573222550163',
     },
 
     links: {
       portfolio: 'https://xlerion.com.co',
       linkedin: 'https://www.linkedin.com/in/mikerodriguez84',
-      whatsapp: '573132263265',
+      whatsapp: '573222550163',
       whatsappMessage:
         'Hola Miguel, escaneé tu tarjeta digital de Xlerion y me interesa su stack de IA/3D.',
     },
@@ -232,8 +232,8 @@ const foundersData = {
     contact: {
       location: 'Chía, Cundinamarca, Colombia',
       email: 'juliette@xlerion.com.co',
-      phone: '+57 3008744650',
-      phoneTel: '+573008744650',
+      phone: '+57 319 2452444',
+      phoneTel: '+573192452444',
     },
 
     links: {
@@ -243,7 +243,7 @@ const foundersData = {
       onePager: '/Xlerion_OnePager.pdf',
       // WhatsApp: se abre el chat con el numero, sin mensaje prellenado
       // (no hay copy aprobado para Juliette).
-      whatsapp: '573008744650',
+      whatsapp: '573192452444',
       whatsappMessage: '',
     },
 

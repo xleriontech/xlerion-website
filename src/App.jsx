@@ -19,16 +19,28 @@ import ContactPoCSection from './sections/ContactPoCSection';
 const STAR_CATALOG = [['Sirius',6.7525,-16.7161],['Canopus',6.3992,-52.6957],['Alpha Centauri',14.66,-60.835],['Arcturus',14.261,-19.182],['Vega',18.6156,38.7837],['Capella',5.2782,45.998],['Rigel',5.2423,-8.2016],['Procyon',7.655,-5.225],['Betelgeuse',5.9195,7.407],['Achernar',1.6286,-57.2368],['Hadar',14.0637,-60.373],['Altair',19.8464,8.8683],['Acrux',12.4433,-63.0991],['Aldebaran',4.5987,16.5093],['Antares',16.4901,-26.432],['Spica',13.4199,-11.1614],['Pollux',7.7553,28.0262],['Fomalhaut',22.9608,-29.6222],['Deneb',20.6905,45.2803],['Regulus',10.1395,11.9672],['Dubhe',11.0621,61.751],['Alioth',12.9005,55.9598],['Mizar',13.3987,54.9254],['Alkaid',13.7924,49.3133],['Polaris',2.5303,89.2641]];
 
 async function getStarLocation() {
+  if (typeof navigator !== 'undefined' && navigator.geolocation) {
+    try {
+      const pos = await new Promise((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout: 7000, maximumAge: 300000 });
+      });
+      if (pos?.coords) {
+        let city = '', country = '';
+        try { const r = await fetch('https://ipwho.is/?fields=success,city,country,region'); const d = await r.json(); if (d?.success) { city = d.city || d.region || ''; country = d.country || ''; } } catch {}
+        return { lat: pos.coords.latitude, lon: pos.coords.longitude, city: city || 'Tu ubicación', country, source: 'gps' };
+      }
+    } catch {}
+  }
   try {
-    const r = await fetch('https://ipwho.is/?fields=success,latitude,longitude,city,country');
+    const r = await fetch('https://ipwho.is/?fields=success,latitude,longitude,city,country,region');
     const d = await r.json();
-    if (d && d.success) return { lat: d.latitude, lon: d.longitude, city: d.city || '', country: d.country || '' };
+    if (d && d.success) return { lat: d.latitude, lon: d.longitude, city: d.city || d.region || '', country: d.country || '', source: 'ip' };
   } catch {}
-  return { lat: 4.711, lon: -74.0721, city: 'Bogota', country: 'Colombia' };
+  return { lat: 4.711, lon: -74.0721, city: 'Bogota', country: 'Colombia', source: 'fallback' };
 }
 
 function runAutoStarScan(location) {
-  const glyphs = ['A','E','H','M','N','O','V','X','1','2','3','7','+','?'];
+  const glyphs = ['A','E','H','M','N','O','V','X','1','2','3','7','+','?','RES','CAP','DIO','GND','COIL','IC','TRACE','ANT'];
   const found = [];
   for (let i=0;i<STAR_CATALOG.length;i++) {
     const [name] = STAR_CATALOG[i];
@@ -163,12 +175,24 @@ function StarScanViewer({ lang = 'es' }) {
   const pushLog = (line) => setLog((prev) => [`[${new Date().toLocaleTimeString()}] ${line}`, ...prev].slice(0, 80));
 
   const getLoc = async () => {
+    if (navigator.geolocation) {
+      try {
+        const pos = await new Promise((resolve, reject) => {
+          navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout: 7000, maximumAge: 300000 });
+        });
+        if (pos?.coords) {
+          let city = '', country = '';
+          try { const r = await fetch('https://ipwho.is/?fields=success,city,country,region'); const d = await r.json(); if (d?.success) { city = d.city || d.region || ''; country = d.country || ''; } } catch {}
+          return { lat: pos.coords.latitude, lon: pos.coords.longitude, city: city || 'Tu ubicación', country, source: 'gps' };
+        }
+      } catch {}
+    }
     try {
-      const r = await fetch('https://ipwho.is/?fields=success,latitude,longitude,city,country');
+      const r = await fetch('https://ipwho.is/?fields=success,latitude,longitude,city,country,region');
       const d = await r.json();
-      if (d && d.success) return { lat: d.latitude, lon: d.longitude, city: d.city || '', country: d.country || '' };
+      if (d && d.success) return { lat: d.latitude, lon: d.longitude, city: d.city || d.region || '', country: d.country || '', source: 'ip' };
     } catch {}
-    return { lat: 4.711, lon: -74.0721, city: 'Bogota', country: 'Colombia' };
+    return { lat: 4.711, lon: -74.0721, city: 'Bogota', country: 'Colombia', source: 'fallback' };
   };
 
   const runScan = async () => {
@@ -192,7 +216,7 @@ function StarScanViewer({ lang = 'es' }) {
       window.dispatchEvent(new CustomEvent('xlerion:star-scan-state', { detail: { running: true, progress: pct, current: name, speed, hit: null } }));
       const hit = Math.random() > 0.72;
       if (hit) {
-        const glyphs = ['A','E','H','M','N','O','V','X','1','2','3','7','+','?'];
+        const glyphs = ['A','E','H','M','N','O','V','X','1','2','3','7','+','?','RES','CAP','DIO','GND','COIL','IC','TRACE','ANT'];
         const glyph = glyphs[Math.floor(Math.random()*glyphs.length)];
         const item = { glyph, score: Number((0.78 + Math.random()*0.18).toFixed(3)), stars:[name, catalog[(i+2)%catalog.length][0], catalog[(i+5)%catalog.length][0]], at: new Date().toISOString(), location };
         found.push(item);
@@ -226,13 +250,29 @@ function StarScanViewer({ lang = 'es' }) {
   const localInterpretation = (items, location) => {
     const sample = (items || []).slice(-12);
     const city = (location||loc||{}).city || 'tu ubicación';
-    const glyphs = [...new Set(sample.map(f=>f.glyph))].slice(0,6).join(', ');
+    const glyphs = [...new Set(sample.map(f=>f.glyph))].slice(0,8).join(', ');
     const stars = [...new Set(sample.flatMap(f=>f.stars||[]))].slice(0,6).join(', ');
+    const pcbMap = {
+      RES: { name: 'Resistencia', idea: 'controlar corriente/LEDs en un circuito básico' },
+      CAP: { name: 'Capacitor', idea: 'filtrar ruido o estabilizar una fuente pequeña' },
+      DIO: { name: 'Diodo', idea: 'proteger contra polaridad inversa en un proyecto DC' },
+      GND: { name: 'Tierra', idea: 'definir referencia común y seguridad en prototipos' },
+      COIL:{ name: 'Bobina/Inductor', idea: 'experimentar con filtros o electromagnetismo simple' },
+      IC:  { name: 'Chip/IC', idea: 'usar un microcontrolador (ej. Arduino/ESP32) para automatizar algo pequeño' },
+      TRACE:{ name: 'Traza/Unión', idea: 'diseñar una PCB simple para ordenar conexiones' },
+      ANT: { name: 'Antena', idea: 'probar un sensor/IoT inalámbrico (WiFi/BLE) de bajo alcance' },
+    };
+    const pcbFound = [...new Set(sample.map(f=>f.glyph).filter(g => pcbMap[g]))];
+    const pcbLines = pcbFound.length
+      ? pcbFound.map(g => `- ${g} (${pcbMap[g].name}): ${pcbMap[g].idea}.`)
+      : ['- No se detectaron símbolos PCB en esta muestra. Puedes ejecutar otro escaneo para buscar coincidencias.'];
     return [
       `1) Interpretación simbólica breve: en el cielo visible sobre ${city}, el escaneo encontró coincidencias heurísticas con ${glyphs || 'patrones variados'}.`,
       `2) Patrones observados: se repiten formas tipo ${glyphs || 'mixtas'} en grupos de estrellas como ${stars || 'las estrellas visibles'}.`,
       '3) Significado (narrativa creativa/experimental): puede leerse como una "firma" visual del cielo de este momento y lugar: no es un mensaje real, sino un juego de patrones que conecta astronomía, ubicación y curiosidad.',
-      '4) Siguiente paso: ejecuta otro escaneo a distinta hora o desde otra ciudad y compara qué símbolos cambian.',
+      '4) Electrónica / PCB (ideas para proyectos pequeños):',
+      ...pcbLines,
+      '5) Siguiente paso: ejecuta otro escaneo a distinta hora o desde otra ciudad y compara qué símbolos cambian.',
       '',
       'Nota: interpretación especulativa/experimental. No es evidencia astronómica ni científica.'
     ].join('\n');
@@ -245,7 +285,7 @@ function StarScanViewer({ lang = 'es' }) {
     setPrediction('');
     try {
       const summary = sample.map((f) => `${f.glyph} (${Math.round((f.score||0)*100)}%) [${(f.stars||[]).join(', ')}]`).join('; ');
-      const question = `Interpreta estos hallazgos experimentales de Star Scan de Xlerion. Ubicación: ${(location||loc||{}).city || 'desconocida'}, ${(location||loc||{}).country || ''}. Hallazgos: ${summary}. Da una interpretación creativa breve y aclara que es especulativa, no evidencia astronómica.`;
+      const question = `Interpreta estos hallazgos experimentales de Star Scan de Xlerion. Ubicación: ${(location||loc||{}).city || 'desconocida'}, ${(location||loc||{}).country || ''}. Hallazgos: ${summary}. Incluye: 1) interpretación simbólica breve, 2) patrones observados, 3) narrativa creativa/experimental (aclara que es especulativa), 4) si aparecen símbolos PCB/electrónica (RES,CAP,DIO,GND,COIL,IC,TRACE,ANT) da ideas prácticas de proyectos pequeños con esos símbolos, 5) siguiente paso. Responde en español, claro y corto.`;
       const res = await fetch('/api/chat-proxy.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -270,7 +310,7 @@ function StarScanViewer({ lang = 'es' }) {
     <div className="p-6 md:p-8 max-w-6xl text-white">
       <p className="text-[11px] font-mono tracking-[0.25em] text-[#00e9fa]/80 uppercase mb-3">Xlerion / Star Scan</p>
       <h2 className="text-2xl md:text-4xl font-bold mb-3">{W('Escáner de estrellas (modo programa)', 'Star scanner (program mode)')}</h2>
-      <p className="text-gray-300 mb-6 max-w-2xl text-sm leading-relaxed">{W('Ejecuta el escaneo según la ubicación detectada. Elige la velocidad y observa el proceso en consola.', 'Run the scan based on detected location. Choose speed and watch the process in console.')}</p>
+      <p className="text-gray-300 mb-6 max-w-2xl text-sm leading-relaxed">{W('Ejecuta el escaneo según la ubicación detectada. Elige la velocidad y observa el proceso en consola. También busca similitudes visuales con símbolos de ensamblado de tarjetas electrónicas (RES, CAP, DIO, GND, COIL, IC, TRACE, ANT).', 'Run the scan based on detected location. Choose speed and watch the process in console. It also looks for visual similarities with PCB/electronics assembly symbols (RES, CAP, DIO, GND, COIL, IC, TRACE, ANT).')}</p>
       <div className="rounded-xl border border-white/10 bg-black/30 p-4 mb-6">
         <div className="flex flex-wrap items-center gap-3 mb-4">
           <button onClick={runScan} disabled={running} className="h-10 px-4 rounded-lg bg-[#00e9fa] text-[#0c0c0e] font-semibold text-sm disabled:opacity-50">{running ? W('Escaneando...', 'Scanning...') : W('Ejecutar star-scan.bat', 'Run star-scan.bat')}</button>
@@ -290,7 +330,12 @@ function StarScanViewer({ lang = 'es' }) {
         <div className="h-2 rounded-full bg-white/10 overflow-hidden mb-3"><div className="h-full bg-[#00e9fa] transition-all" style={{width: progress + '%'}} /></div>
         <div className="grid lg:grid-cols-[1fr_0.9fr] gap-4">
           <div className="rounded-lg border border-white/10 bg-[#050607] p-3 h-[260px] overflow-auto font-mono text-[11px] text-[#9ad7dd]">
-            {log.length === 0 ? <div className="text-white/35">{W('Consola lista. Presiona ejecutar para iniciar.', 'Console ready. Press run to start.')}</div> : log.map((l,i)=><div key={i} className="mb-1">{l}</div>)}
+            {log.length === 0 ? (
+              <div className="text-white/35">
+                <div>{W('Consola lista. Presiona ejecutar para iniciar.', 'Console ready. Press run to start.')}</div>
+                {data.last?.at && <div className="mt-2 text-white/25">{W('Último escaneo:', 'Last scan:')} {new Date(data.last.at).toLocaleString()} {data.last?.location?.city ? '· ' + data.last.location.city : ''}</div>}
+              </div>
+            ) : log.map((l,i)=><div key={i} className="mb-1">{l}</div>)}
           </div>
           <div className="rounded-lg border border-white/10 bg-white/[0.03] p-3">
             <div className="grid grid-cols-3 gap-2 mb-3 text-xs">
@@ -302,6 +347,22 @@ function StarScanViewer({ lang = 'es' }) {
             <div className="flex flex-wrap gap-2">{top.length ? top.map(([g,n]) => <div key={g} className="px-2 py-1 rounded border border-[#00e9fa]/20 bg-[#00e9fa]/[0.06] text-[#00e9fa] text-xs">{g} <span className="text-white/40">{n}</span></div>) : <span className="text-white/40 text-xs">{W('Sin datos', 'No data')}</span>}</div>
             <div className="text-sm font-medium mt-4 mb-2">{W('Recientes', 'Recent')}</div>
             <div className="space-y-1 max-h-[110px] overflow-auto text-xs">{recent.map((f,i)=><div key={i} className="text-white/60"><span className="text-[#00e9fa]">{f.glyph}</span> {Math.round((f.score||0)*100)}% · {(f.stars||[]).slice(0,2).join(', ')}</div>)}</div>
+            <div className="mt-4 pt-3 border-t border-white/10">
+              <div className="text-sm font-medium mb-2">{W('Intérprete PCB / electrónica', 'PCB / electronics interpreter')}</div>
+              <div className="grid grid-cols-2 gap-1 text-[11px] text-white/65">
+                {[
+                  ['RES', W('Resistencia / zigzag', 'Resistor / zigzag')],
+                  ['CAP', W('Capacitor / placas', 'Capacitor / plates')],
+                  ['DIO', W('Diodo / flecha', 'Diode / arrow')],
+                  ['GND', W('Tierra / masa', 'Ground')],
+                  ['COIL', W('Bobina / inductor', 'Coil / inductor')],
+                  ['IC', W('Chip / circuito integrado', 'IC / chip')],
+                  ['TRACE', W('Traza / unión', 'Trace / junction')],
+                  ['ANT', W('Antena', 'Antenna')],
+                ].map(([k,v]) => <div key={k}><span className="text-[#00e9fa] font-mono">{k}</span> <span className="text-white/40">= {v}</span></div>)}
+              </div>
+              <p className="mt-2 text-[10px] text-white/35">{W('Similitud visual heurística (no diagnóstico electrónico real).', 'Heuristic visual similarity (not real electronic diagnosis).')}</p>
+            </div>
           </div>
         </div>
       </div>
@@ -331,6 +392,19 @@ export default function App() {
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [contactPrefill, setContactPrefill] = useState(null);
   const [showWelcome, setShowWelcome] = useState(true);
+  const [osTheme, setOsTheme] = useState(() => { try { return localStorage.getItem('xlerion.os-theme') || 'windows'; } catch { return 'windows'; } });
+
+  useEffect(() => { try { localStorage.setItem('xlerion.os-theme', osTheme); } catch {} document.documentElement.setAttribute('data-os-theme', osTheme); }, [osTheme]);
+  useEffect(() => {
+    const onCmd = (e) => {
+      const cmd = e?.detail?.command;
+      if (cmd === 'mac' || cmd === 'macos' || cmd === 'iphone') setOsTheme('mac');
+      if (cmd === 'linux' || cmd === 'mint' || cmd === 'android') setOsTheme('linux');
+      if (cmd === 'windows' || cmd === 'win' || cmd === 'normal' || cmd === 'reset') setOsTheme('windows');
+    };
+    window.addEventListener('xlerion:os-command', onCmd);
+    return () => window.removeEventListener('xlerion:os-command', onCmd);
+  }, []);
   const [poweredOff, setPoweredOff] = useState(false);
   const [sleeping, setSleeping] = useState(false);
   const [shuttingDown, setShuttingDown] = useState(false);
@@ -349,11 +423,11 @@ export default function App() {
   });
   const [contextMenu, setContextMenu] = useState(null);
   const [soundOn, setSoundOn] = useState(() => { try { return localStorage.getItem('xlerion.sound.muted') !== '1'; } catch { return true; } });
-  const [soundVol, setSoundVol] = useState(() => { try { const v = Number(localStorage.getItem('xlerion.sound.vol')); return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.6; } catch { return 0.6; } });
+  const [soundVol, setSoundVol] = useState(() => { try { const raw = localStorage.getItem('xlerion.sound.vol'); if (raw === null || raw === '') return 1; const v = Number(raw); return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 1; } catch { return 1; } });
   const [soundPanelOpen, setSoundPanelOpen] = useState(false);
   const audioCtxRef = React.useRef(null);
   const soundOnRef = React.useRef(true);
-  const soundVolRef = React.useRef(0.6);
+  const soundVolRef = React.useRef(1);
   const playOsSoundRef = React.useRef(null);
   const dragRef = React.useRef(null);
   const [iconPos, setIconPos] = useState(() => {
@@ -520,14 +594,38 @@ export default function App() {
       if (!story || !sameDay) {
         // startup scan notifications (each boot after power off clears storage)
         pushNotice({ id: 'boot-scan-' + Date.now(), order: -3, title: 'Star Scan iniciado', body: 'Escaneando el cielo visible para tu ubicación al iniciar Xlerion OS...' }, false);
-        await new Promise(r => { timers.push(setTimeout(r, 1800)); });
+        window.dispatchEvent(new CustomEvent('xlerion:star-scan-state', { detail: { running: true, progress: 0, current: null, speed: 35 } }));
+        await new Promise(r => { timers.push(setTimeout(r, 1200)); });
         if (cancelled) return;
         const location = await getStarLocation();
         if (cancelled) return;
         pushNotice({ id: 'boot-scan-loc-' + Date.now(), order: -2, title: 'Ubicación detectada', body: `Cielo calculado para ${location.city || 'tu ubicación'}${location.country ? ', ' + location.country : ''}. Buscando patrones...` }, false);
-        await new Promise(r => { timers.push(setTimeout(r, 1800)); });
+        await new Promise(r => { timers.push(setTimeout(r, 900)); });
         if (cancelled) return;
-        const findings = runAutoStarScan(location);
+
+        // visual step-by-step scan
+        const glyphs = ['A','E','H','M','N','O','V','X','1','2','3','7','+','?','RES','CAP','DIO','GND','COIL','IC','TRACE','ANT'];
+        const findings = [];
+        for (let i=0;i<STAR_CATALOG.length;i++) {
+          if (cancelled) return;
+          const [name] = STAR_CATALOG[i];
+          const progress = Math.round(((i+1)/STAR_CATALOG.length)*100);
+          window.dispatchEvent(new CustomEvent('xlerion:star-scan-state', { detail: { running: true, progress, current: name, speed: 35, hit: null } }));
+          await new Promise(r => { timers.push(setTimeout(r, 420)); });
+          const hit = Math.random() > 0.72;
+          if (hit) {
+            const glyph = glyphs[Math.floor(Math.random()*glyphs.length)];
+            const item = { glyph, score: Number((0.78 + Math.random()*0.18).toFixed(3)), stars:[name, STAR_CATALOG[(i+2)%STAR_CATALOG.length][0], STAR_CATALOG[(i+5)%STAR_CATALOG.length][0]], at: new Date().toISOString(), location };
+            findings.push(item);
+            window.dispatchEvent(new CustomEvent('xlerion:star-scan-state', { detail: { running: true, progress, current: name, speed: 35, hit: { glyph, stars: item.stars, score: item.score } } }));
+            await new Promise(r => { timers.push(setTimeout(r, 900)); }); // pause to frame found pattern
+          }
+        }
+        if (!findings.length) {
+          findings.push({ glyph:'*', score:0.8, stars:[STAR_CATALOG[0][0], STAR_CATALOG[1][0], STAR_CATALOG[2][0]], at:new Date().toISOString(), location });
+        }
+        window.dispatchEvent(new CustomEvent('xlerion:star-scan-state', { detail: { running: false, progress: 100, speed: 35, done: true, hit: findings.at(-1) ? { glyph: findings.at(-1).glyph, stars: findings.at(-1).stars, score: findings.at(-1).score } : null } }));
+
         try {
           const key='xlerion.star-scan.findings';
           const prev = JSON.parse(localStorage.getItem(key) || '[]');
@@ -536,7 +634,7 @@ export default function App() {
           localStorage.setItem('xlerion.star-scan.last', JSON.stringify({ at: new Date().toISOString(), count: merged.length, location, auto: true }));
         } catch {}
         pushNotice({ id: 'boot-scan-interpret-' + Date.now(), order: -1, title: 'Interpretando hallazgos', body: `Se detectaron ${findings.length} coincidencias. Generando interpretación y leyenda...` }, false);
-        await new Promise(r => { timers.push(setTimeout(r, 1600)); });
+        await new Promise(r => { timers.push(setTimeout(r, 1200)); });
         if (cancelled) return;
         story = buildStarStory(findings, location);
         saveStory(story);
@@ -680,7 +778,11 @@ export default function App() {
     setStartOpen(false);
     const def = APP_DEFS.find((a) => a.id === id);
     if (def?.href) {
-      window.location.href = def.href;
+      if (def.href.startsWith('/')) {
+        openUrlWindow(def.href, (lang === 'en' ? def.en : def.es) || def.href);
+      } else {
+        window.open(def.href, '_blank', 'noopener,noreferrer');
+      }
       return;
     }
     try { window.dispatchEvent(new CustomEvent('xlerion:camera-target', { detail: { section: id } })); } catch {}
@@ -702,6 +804,129 @@ export default function App() {
     });
   }, []);
 
+  const [tour, setTour] = useState(null); // {title,text,app,index,total,type,steps,paused}
+  const tourTimerRef = React.useRef(null);
+  const tourStepsRef = React.useRef([]);
+  const tourIndexRef = React.useRef(0);
+  const pauseTourAuto = useCallback(() => { if (tourTimerRef.current) { clearTimeout(tourTimerRef.current); tourTimerRef.current = null; } setTour(t => t ? { ...t, paused: true } : t); }, []);
+  const stopTour = useCallback(() => { if (tourTimerRef.current) clearTimeout(tourTimerRef.current); tourTimerRef.current = null; tourStepsRef.current = []; setTour(null); }, []);
+  const showTourStep = useCallback((index, auto) => {
+    const steps = tourStepsRef.current || [];
+    const step = steps[index];
+    if (!step) { stopTour(); return; }
+    tourIndexRef.current = index;
+    if (step.url) openUrlWindow(step.url, step.windowTitle || step.title || step.url);
+    else openApp(step.app);
+    setTour({ ...step, index: index + 1, total: steps.length, type: step._type, paused: !auto });
+    if (step.scrollY != null || step.scrollSelector) {
+      const doScroll = (attempt) => {
+        try {
+          const frames = Array.from(document.querySelectorAll('iframe'));
+          const frame = frames.reverse().find(f => (f.getAttribute('src') || '').includes('/game-studio'));
+          if (!frame || !frame.contentWindow) return;
+          const win = frame.contentWindow;
+          const doc = frame.contentDocument || win.document;
+          if (step.scrollSelector) {
+            const el = doc.querySelector(step.scrollSelector);
+            if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+          }
+          if (step.scrollY != null) { win.scrollTo({ top: step.scrollY, behavior: 'smooth' }); return; }
+          if (attempt < 5) setTimeout(() => doScroll(attempt + 1), 350);
+        } catch {
+          if (attempt < 5) setTimeout(() => doScroll(attempt + 1), 350);
+        }
+      };
+      setTimeout(() => doScroll(0), 500);
+    }
+    if (tourTimerRef.current) clearTimeout(tourTimerRef.current);
+    if (auto) {
+      tourTimerRef.current = setTimeout(() => {
+        const next = index + 1;
+        if (next < steps.length) showTourStep(next, true);
+        else { tourTimerRef.current = null; setTour(t => t ? { ...t, paused: true } : t); }
+      }, 7000);
+    }
+  }, [openApp, openUrlWindow, stopTour]);
+  const startTour = useCallback((type) => {
+    const Wt = (es,en)=> (lang==='en'?en:es);
+    const tours = {
+      xlerion: [
+        { app:'home', title:Wt('Xlerion','Xlerion'), text:Wt('Soy Xlerion, la capa digital de esta empresa. Nací para convertir ideas complejas en sistemas claros: web, IA y 3D trabajando juntos.','I am Xlerion, this company\'s digital layer. I was built to turn complex ideas into clear systems: web, AI and 3D working together.') },
+        { app:'impacto', title:Wt('Razón de ser','Purpose'), text:Wt('Mi razón de ser es simple: ayudarte a tomar mejores decisiones y hacer crecer tu negocio con tecnología útil, no humo.','My purpose is simple: help you make better decisions and grow your business with useful technology, not hype.') },
+        { app:'casos', title:Wt('Prueba real','Real proof'), text:Wt('Aquí puedes ver proyectos y demos reales. La idea no es prometer: es mostrar.','Here you can see real projects and demos. The idea is not to promise: it is to show.') },
+        { app:'contacto', title:Wt('Siguiente paso','Next step'), text:Wt('Si algo de esto encaja contigo, agenda un diagnóstico de 20 minutos y lo aterrizamos a tu caso.','If this fits you, book a 20-minute diagnostic and we will map it to your case.') },
+      ],
+      soluciones: [
+        { app:'soluciones', title:Wt('Soluciones','Solutions'), text:Wt('Estas son las soluciones de Xlerion: páginas web, automatización con IA y visualización 3D. Cada una se adapta al objetivo de tu negocio.','These are Xlerion solutions: websites, AI automation and 3D visualization. Each one adapts to your business goal.') },
+        { app:'casos', title:Wt('Casos reales','Real cases'), text:Wt('Aquí ves cómo se ven esas soluciones en proyectos reales y demos.','Here you can see how those solutions look in real projects and demos.') },
+        { app:'impacto', title:Wt('Confianza','Trust'), text:Wt('Trabajamos con alcance claro, etapas y contacto directo. Sin números inflados.','We work with clear scope, stages and direct contact. No inflated numbers.') },
+        { app:'contacto', title:Wt('Cotiza','Get a quote'), text:Wt('Puedes empezar con un diagnóstico o pedir una cotización rápida por WhatsApp.','You can start with a diagnostic or request a quick quote via WhatsApp.') },
+      ],
+      tour: [
+        { app:'home', title:Wt('Bienvenida','Welcome'), text:Wt('Bienvenido a Xlerion. Te haré un tour rápido para que encuentres el servicio adecuado.','Welcome to Xlerion. I will give you a quick tour so you can find the right service.') },
+        { app:'soluciones', title:Wt('Qué hacemos','What we do'), text:Wt('Ofrecemos web/apps, automatización con IA y visualización 3D para empresas en Colombia.','We offer web/apps, AI automation and 3D visualization for businesses in Colombia.') },
+        { app:'casos', title:Wt('Proyectos','Projects'), text:Wt('Estos son casos reales y demos para ver el nivel de ejecución.','These are real cases and demos so you can see the execution level.') },
+        { app:'impacto', title:Wt('Cómo trabajamos','How we work'), text:Wt('Diagnóstico, propuesta clara, implementación por etapas y entrega con acompañamiento.','Diagnostic, clear proposal, staged implementation and supported delivery.') },
+        { app:'contacto', title:Wt('Elige tu siguiente paso','Choose your next step'), text:Wt('Si quieres avanzar, agenda un diagnóstico de 20 minutos o escríbenos por WhatsApp. El mejor servicio es el que resuelve tu necesidad real.','If you want to move forward, book a 20-minute diagnostic or message us on WhatsApp. The best service is the one that solves your real need.') },
+      ],
+      gamestudio: [
+        { url:'/game-studio', windowTitle:'Xlerion Game Studio', scrollY:0, title:Wt('Xlerion Game Studio','Xlerion Game Studio'), text:Wt('Esta es la división Game Studio de Xlerion. Creamos experiencias interactivas, simuladores y videojuegos serios para aprendizaje, entrenamiento y visualización.','This is Xlerion Game Studio. We build interactive experiences, simulators and serious games for learning, training and visualization.') },
+        { url:'/game-studio', windowTitle:'Xlerion Game Studio', scrollSelector:'[data-section="estudio"]', title:Wt('El estudio','The studio'), text:Wt('Aquí se presenta el enfoque del estudio: diseño, tecnología y narrativa interactiva para resolver retos reales con experiencias jugables.','Here is the studio approach: design, technology and interactive storytelling to solve real challenges through playable experiences.') },
+        { url:'/game-studio', windowTitle:'Xlerion Game Studio', scrollSelector:'[data-section="juegos"]', title:Wt('Juegos y experiencias','Games and experiences'), text:Wt('Esta sección muestra proyectos y líneas de juego. El objetivo es convertir una idea en una experiencia que la gente entienda y use.','This section shows game projects and lines. The goal is to turn an idea into an experience people can understand and use.') },
+        { url:'/game-studio', windowTitle:'Xlerion Game Studio', scrollSelector:'[data-section="aetherfall"], [data-section="arcade"]', title:Wt('Prototipos y siguiente paso','Prototypes and next step'), text:Wt('Game Studio puede empezar con un prototipo pequeño y viable. Si te encaja, agenda un diagnóstico y lo aterrizamos a tu caso.','Game Studio can start with a small, viable prototype. If it fits, book a diagnostic and we will shape it to your case.') },
+      ]
+    };
+    const steps = (tours[type] || tours.tour).map(s => ({ ...s, _type: type }));
+    tourStepsRef.current = steps;
+    tourIndexRef.current = 0;
+    showTourStep(0, true);
+  }, [lang, showTourStep]);
+
+  useEffect(() => {
+    const onTour = (e) => { const t = e?.detail?.type || 'tour'; startTour(t); };
+    window.addEventListener('xlerion:tour', onTour);
+    return () => { window.removeEventListener('xlerion:tour', onTour); if (tourTimerRef.current) clearTimeout(tourTimerRef.current); };
+  }, [startTour]);
+
+  useEffect(() => {
+    if (!tour || tour.paused) return;
+    const onInteract = (e) => {
+      const el = e.target && e.target.closest ? e.target.closest('[data-tour-ui="1"]') : null;
+      if (el) return;
+      pauseTourAuto();
+    };
+    window.addEventListener('pointerdown', onInteract, true);
+    window.addEventListener('wheel', onInteract, { passive: true, capture: true });
+    window.addEventListener('keydown', onInteract, true);
+    return () => {
+      window.removeEventListener('pointerdown', onInteract, true);
+      window.removeEventListener('wheel', onInteract, true);
+      window.removeEventListener('keydown', onInteract, true);
+    };
+  }, [tour, pauseTourAuto]);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setStartOpen(false);
+        setSoundPanelOpen(false);
+        setNoticeCenterOpen(false);
+        setContextMenu(null);
+        setShutdownAsk(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  useEffect(() => {
+    if (!activeId) return;
+    const t = setTimeout(() => {
+      const el = document.querySelector('[data-os-window="'+activeId+'"] [role="dialog"]') || document.querySelector('[role="dialog"]');
+      if (el && typeof el.focus === 'function') el.focus({ preventScroll: true });
+    }, 60);
+    return () => clearTimeout(t);
+  }, [activeId, windows.length]);
   const closeApp = useCallback((id) => {
     setWindows(ws => ws.filter(w => w.id !== id));
     setActiveId(curr => curr === id ? null : curr);
@@ -771,7 +996,7 @@ export default function App() {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const href = a.getAttribute('href') || '';
       if (!href.startsWith('/')) return;
-      if (href.startsWith('/game-studio')) return;
+      // allow internal routes including /game-studio to open inside OS
       // internal route -> open inside OS window
       e.preventDefault();
       const label = (a.textContent || href).trim().slice(0, 40) || href;
@@ -955,7 +1180,7 @@ export default function App() {
       case 'liderazgo': return <FounderLeadershipSection onOpenPoC={goToContact} />;
       case 'star-scan': return <StarScanViewer lang={lang} />;
       case 'contacto': return <ContactPoCSection prefill={contactPrefill} />;
-      default: return null;
+      default: return (<div className="p-8 text-white"><p className="text-[#00e9fa] font-mono text-xs tracking-[0.2em] uppercase mb-3">Xlerion OS</p><h2 className="text-2xl font-bold mb-2">{lang==='en'?'Section not found':'Sección no encontrada'}</h2><p className="text-white/60">{lang==='en'?'This window has no content yet.':'Esta ventana no tiene contenido todavía.'}</p></div>);
     }
   };
 
@@ -1055,6 +1280,7 @@ export default function App() {
 
   return (
     <div className="relative bg-void text-white selection:bg-[#00e9fa] selection:text-black min-h-screen overflow-hidden font-sans">
+      <a href="#os-main" className="skip-link">{lang === 'en' ? 'Skip to desktop content' : 'Saltar al contenido del escritorio'}</a>
       {shutdownAsk && !shuttingDown && (
         <div className="fixed inset-0 z-[296] bg-black/55 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setShutdownAsk(false)}>
           <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#12161a]/96 shadow-2xl p-5 text-white" onClick={(e)=>e.stopPropagation()}>
@@ -1146,7 +1372,7 @@ export default function App() {
         ))}
       </div>
 
-      <div className={"relative z-10 min-h-screen " + (isMobile ? "pt-14 pb-24" : "pb-20")}>
+      <div id="os-main" role="main" tabIndex={-1} className={"relative z-10 min-h-screen " + (isMobile ? "pt-14 pb-24" : "pb-20")}>
         {!isMobile && (
           <div className="absolute inset-0 z-[1]" onContextMenu={(e) => { if (e.target.closest('button')) return; e.preventDefault(); setContextMenu({ x: e.clientX, y: e.clientY, itemId: null }); }}>
             {apps.map((app) => {
@@ -1157,9 +1383,11 @@ export default function App() {
                   style={{ left: pos.x, top: pos.y }}
                   onPointerDown={(e) => startIconDrag(e, app.id)}
                   onDoubleClick={() => { if (iconDragRef.current?.moved) return; openApp(app.id); }}
-                  onClick={() => { if (iconDragRef.current?.moved) return; }}
-                  className="absolute w-[84px] rounded-xl px-2 py-3 text-center hover:bg-white/[0.08] border border-transparent hover:border-white/10 transition-colors group cursor-default active:cursor-grabbing select-none"
-                  title={W('Arrastra para mover. Doble clic para abrir', 'Drag to move. Double click to open')}
+                  onClick={() => { if (iconDragRef.current?.moved) return; openApp(app.id); }}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openApp(app.id); } }}
+                  className="absolute w-[84px] rounded-xl px-2 py-3 text-center hover:bg-white/[0.08] border border-transparent hover:border-white/10 transition-colors group cursor-default active:cursor-grabbing select-none focus-visible:ring-2 focus-visible:ring-[#00e9fa]"
+                  aria-label={W('Abrir ' + app.title, 'Open ' + app.title)}
+                  title={W('Arrastra para mover. Clic o Enter para abrir', 'Drag to move. Click or Enter to open')}
                 >
                   <div className={"mx-auto w-11 h-11 rounded-xl border flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform " + (app.id === 'game-studio' ? 'bg-[#1a1020]/90 border-[#a855f7]/40 text-[#c084fc]' : 'bg-[#101317]/80 border-white/15 text-[#00e9fa]')}>
                     <Icon name={app.icon} size={20} />
@@ -1179,8 +1407,10 @@ export default function App() {
                   onPointerDown={(e) => startItemDrag(e, item.id)}
                   onContextMenu={(e) => { e.preventDefault(); e.stopPropagation(); setContextMenu({ x: e.clientX, y: e.clientY, itemId: item.id }); }}
                   onDoubleClick={() => { if (itemDragRef.current?.moved) return; openDesktopItem(item); }}
-                  onClick={() => { if (itemDragRef.current?.moved) return; }}
-                  className="absolute w-[84px] rounded-xl px-2 py-3 text-center hover:bg-white/[0.08] border border-transparent hover:border-white/10 transition-colors group cursor-default active:cursor-grabbing select-none"
+                  onClick={() => { if (itemDragRef.current?.moved) return; openDesktopItem(item); }}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDesktopItem(item); } }}
+                  className="absolute w-[84px] rounded-xl px-2 py-3 text-center hover:bg-white/[0.08] border border-transparent hover:border-white/10 transition-colors group cursor-default active:cursor-grabbing select-none focus-visible:ring-2 focus-visible:ring-[#00e9fa]"
+                  aria-label={(item.type==='folder' ? (lang==='en'?'Open folder ':'Abrir carpeta ') : (lang==='en'?'Open file ':'Abrir archivo ')) + item.name}
                   title={item.name}
                 >
                   <div className={"mx-auto w-11 h-11 rounded-xl border flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform " + (item.type === 'folder' ? 'bg-[#1a1710]/90 border-[#f6d365]/35 text-[#f6d365]' : 'bg-[#101317]/80 border-white/15 text-[#c7d2fe]')}>
@@ -1196,7 +1426,15 @@ export default function App() {
         {isMobile && (
           <div className="absolute inset-x-0 top-14 bottom-20 z-[1] overflow-auto px-4 py-5">
             <div className="mx-auto max-w-md">
-              <p className="text-[10px] font-mono tracking-[0.25em] text-[#00e9fa]/70 uppercase mb-4">Xlerion OS</p>
+              <p className="text-[10px] font-mono tracking-[0.25em] text-[#00e9fa]/70 uppercase mb-3">Xlerion OS / Bogotá, Colombia</p>
+              <div className="mb-5 rounded-2xl border border-white/15 bg-[#101317]/82 backdrop-blur-md p-4 shadow-xl">
+                <h1 className="text-2xl font-bold text-white mb-2 leading-tight">{W('Software, IA y 3D para que tu empresa crezca.', 'Software, AI and 3D to help your business grow.')}</h1>
+                <p className="text-xs text-gray-300 leading-relaxed mb-4">{W('Páginas web, apps y automatizaciones útiles para empresas en Colombia.', 'Websites, apps and useful automations for businesses in Colombia.')}</p>
+                <div className="flex flex-wrap gap-2">
+                  <button onClick={() => openApp('contacto')} className="inline-flex h-10 items-center rounded-lg bg-[#00e9fa] px-4 text-sm font-semibold text-[#0c0c0e]">{W('Agendar diagnóstico', 'Book diagnostic')}</button>
+                  <a href="https://wa.me/573222550163?text=Hola%20Xlerion%2C%20quiero%20hablar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center rounded-lg border border-[#25D366]/30 bg-[#25D366]/[0.08] px-4 text-sm font-semibold text-[#86efac]">WhatsApp</a>
+                </div>
+              </div>
               <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
                 {apps.map((app) => (
                   <button key={app.id} onClick={() => openApp(app.id)} className="rounded-2xl p-3 text-center bg-white/[0.04] border border-white/10 active:scale-[0.98] transition-transform">
@@ -1213,17 +1451,19 @@ export default function App() {
 
         {windows.length === 0 && !isMobile && showWelcome && (
           <div className="absolute inset-0 z-[5] flex items-center justify-center p-6 pointer-events-none">
-            <div className="pointer-events-auto max-w-lg w-full rounded-2xl border border-white/15 bg-[#101317]/80 backdrop-blur-md p-6 shadow-2xl">
-              <div className="flex items-start justify-between gap-4 mb-3">
-                <p className="text-[11px] font-mono tracking-[0.25em] text-[#00e9fa]/80 uppercase">Xlerion OS</p>
+            <div className="pointer-events-auto max-w-2xl w-full rounded-2xl border border-white/15 bg-[#101317]/82 backdrop-blur-md p-7 md:p-8 shadow-2xl">
+              <div className="flex items-start justify-between gap-4 mb-4">
+                <p className="text-[11px] font-mono tracking-[0.25em] text-[#00e9fa]/80 uppercase">Xlerion OS / Bogotá, Colombia</p>
                 <button onClick={() => setShowWelcome(false)} aria-label={W('Cerrar','Close')} className="w-8 h-8 rounded-lg border border-white/10 bg-white/[0.04] text-white/60 hover:text-white hover:bg-white/[0.08] flex items-center justify-center">X</button>
               </div>
-              <h1 className="text-2xl md:text-3xl font-bold text-white mb-3">{W('Bienvenido al escritorio de Xlerion', 'Welcome to Xlerion desktop')}</h1>
-              <p className="text-sm text-gray-300 leading-relaxed mb-5">{W('Abre un programa desde el Menú Inicio o con doble clic en los íconos para ver servicios, proyectos y contacto.', 'Open a program from Start menu or double-click icons to see services, projects and contact.')}</p>
+              <h1 className="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">{W('Software, IA y 3D para que tu empresa crezca con claridad.', 'Software, AI and 3D to help your business grow with clarity.')}</h1>
+              <p className="text-sm md:text-base text-gray-300 leading-relaxed mb-6 max-w-xl">{W('En Xlerion construimos páginas web, aplicaciones y automatizaciones útiles para empresas en Colombia. Explora el escritorio para ver soluciones, casos reales y el siguiente paso.', 'At Xlerion we build websites, apps and useful automations for businesses in Colombia. Explore the desktop to see solutions, real cases, and the next step.')}</p>
               <div className="flex flex-wrap gap-3">
-                <button onClick={() => openApp('soluciones')} className="inline-flex h-10 items-center rounded-lg bg-[#00e9fa] px-4 text-sm font-semibold text-[#0c0c0e] hover:bg-white transition-colors">{W('Abrir Servicios', 'Open Services')}</button>
-                <button onClick={() => openApp('contacto')} className="inline-flex h-10 items-center rounded-lg border border-white/20 px-4 text-sm font-semibold text-white hover:bg-white/[0.06] transition-colors">{W('Abrir Contacto', 'Open Contact')}</button>
+                <button onClick={() => openApp('contacto')} className="inline-flex h-11 items-center rounded-lg bg-[#00e9fa] px-5 text-sm font-semibold text-[#0c0c0e] hover:bg-white transition-colors">{W('Agendar diagnóstico gratis (20 min)', 'Book a free diagnostic (20 min)')}</button>
+                <button onClick={() => openApp('casos')} className="inline-flex h-11 items-center rounded-lg border border-white/20 px-5 text-sm font-semibold text-white hover:bg-white/[0.06] transition-colors">{W('Ver casos de éxito', 'See success cases')}</button>
+                <a href="https://wa.me/573222550163?text=Hola%20Xlerion%2C%20quiero%20hablar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center rounded-lg border border-[#25D366]/30 bg-[#25D366]/[0.08] px-5 text-sm font-semibold text-[#86efac] hover:bg-[#25D366]/[0.14] transition-colors">WhatsApp</a>
               </div>
+              <p className="mt-5 text-[11px] text-white/35">{W('Tip: también puedes abrir programas desde el Menú Inicio o los íconos del escritorio.', 'Tip: you can also open programs from the Start menu or desktop icons.')}</p>
             </div>
           </div>
         )}
@@ -1238,18 +1478,27 @@ export default function App() {
             ? { zIndex: w.z, left: isMobile ? 6 : 12, right: isMobile ? 6 : 12, top: topInset, bottom: bottomInset }
             : { zIndex: w.z, left, top, width: `min(1100px, calc(100vw - ${left + 12}px))`, height: `min(72vh, calc(100vh - ${top + 96}px))` };
           return (
-          <div key={w.id} className={"absolute " + (isMax ? "" : "max-w-[calc(100vw-24px)]")} style={style} onMouseDown={() => bringToFront(w.id)}>
-            <div className="h-full rounded-2xl border border-white/15 bg-[#0b0d10]/95 backdrop-blur-md shadow-2xl shadow-black/50 overflow-hidden flex flex-col">
+          <div key={w.id} data-os-window={w.id} className={"absolute " + (isMax ? "" : "max-w-[calc(100vw-24px)]")} style={style} onMouseDown={() => bringToFront(w.id)}>
+            <div role="dialog" aria-label={titleFor(w.id)} aria-modal="false" tabIndex={-1} className="h-full rounded-2xl border border-white/15 bg-[#0b0d10]/95 backdrop-blur-md shadow-2xl shadow-black/50 overflow-hidden flex flex-col outline-none focus-visible:ring-2 focus-visible:ring-[#00e9fa]">
               <div className={"h-11 px-3 md:px-4 flex items-center gap-3 border-b border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.09),rgba(255,255,255,0.02))] shrink-0 " + (isMax ? "cursor-default" : "cursor-grab active:cursor-grabbing")} onPointerDown={(e) => startDrag(e, w.id)} onDoubleClick={() => toggleMax(w.id)}>
-                <div className="flex items-center gap-1.5 mr-1">
-                  <button aria-label="Cerrar" onClick={() => closeApp(w.id)} className="w-3 h-3 rounded-full bg-[#ff5f57] border border-black/20 hover:brightness-110" />
-                  <button aria-label="Minimizar" onClick={() => minimizeApp(w.id)} className="w-3 h-3 rounded-full bg-[#febc2e] border border-black/20 hover:brightness-110" />
-                  <button aria-label="Maximizar" onClick={() => toggleMax(w.id)} className="w-3 h-3 rounded-full bg-[#28c840] border border-black/20 hover:brightness-110" />
-                </div>
-                <div className="flex items-center gap-2 min-w-0 text-sm text-white/85 select-none">
+                {osTheme === 'mac' && (
+                  <div className="flex items-center gap-1.5 mr-1">
+                    <button aria-label="Cerrar" onClick={() => closeApp(w.id)} className="w-3 h-3 rounded-full bg-[#ff5f57] border border-black/20 hover:brightness-110" />
+                    <button aria-label="Minimizar" onClick={() => minimizeApp(w.id)} className="w-3 h-3 rounded-full bg-[#febc2e] border border-black/20 hover:brightness-110" />
+                    <button aria-label="Maximizar" onClick={() => toggleMax(w.id)} className="w-3 h-3 rounded-full bg-[#28c840] border border-black/20 hover:brightness-110" />
+                  </div>
+                )}
+                <div className={"flex items-center gap-2 min-w-0 text-sm text-white/85 select-none " + (osTheme === 'mac' ? 'flex-1 justify-center pr-10' : 'flex-1')}>
                   <span className="text-[#00e9fa]"><Icon name={iconFor(w.id)} size={14} /></span>
                   <span className="truncate font-medium">{titleFor(w.id)}</span>
                 </div>
+                {osTheme !== 'mac' && (
+                  <div className="ml-auto flex items-center gap-1">
+                    <button aria-label="Minimizar" onClick={() => minimizeApp(w.id)} className="w-9 h-8 rounded-md hover:bg-white/[0.08] text-white/75 flex items-center justify-center">—</button>
+                    <button aria-label="Maximizar" onClick={() => toggleMax(w.id)} className="w-9 h-8 rounded-md hover:bg-white/[0.08] text-white/75 flex items-center justify-center">□</button>
+                    <button aria-label="Cerrar" onClick={() => closeApp(w.id)} className="w-9 h-8 rounded-md hover:bg-red-500/70 text-white/75 flex items-center justify-center">×</button>
+                  </div>
+                )}
               </div>
               <div className="flex-1 overflow-auto bg-[#0a0a0b]">
                 {renderApp(w.id)}
@@ -1259,7 +1508,7 @@ export default function App() {
         ); })}
       </div>
 
-      <div id="site-menu" className={"fixed z-[75] transition-all duration-300 " + (isMobile ? "left-2 right-2 top-[56px] origin-top " : "left-3 w-[min(420px,calc(100vw-24px))] bottom-[72px] origin-bottom-left ") + (startOpen ? "translate-y-0 opacity-100 scale-100" : "pointer-events-none " + (isMobile ? "-translate-y-2 opacity-0 scale-[0.98]" : "translate-y-4 opacity-0 scale-[0.98]"))}>
+      <div id="site-menu" className={"fixed z-[75] transition-all duration-300 " + (isMobile ? "left-2 right-2 top-[56px] origin-top " : (osTheme === 'mac' ? "left-1/2 w-[min(420px,calc(100vw-24px))] bottom-[96px] origin-bottom " : "left-3 w-[min(420px,calc(100vw-24px))] bottom-[72px] origin-bottom-left ")) + (startOpen ? (osTheme==='mac' && !isMobile ? "-translate-x-1/2 translate-y-0 opacity-100 scale-100" : "translate-y-0 opacity-100 scale-100") : "pointer-events-none " + (isMobile ? "-translate-y-2 opacity-0 scale-[0.98]" : (osTheme==='mac' ? "-translate-x-1/2 translate-y-4 opacity-0 scale-[0.98]" : "translate-y-4 opacity-0 scale-[0.98]")))}>
         <div className="rounded-2xl border border-white/15 bg-[#101317]/95 backdrop-blur-xl shadow-2xl shadow-black/50 overflow-visible">
           <div className="px-4 py-4 border-b border-white/10 bg-[linear-gradient(135deg,rgba(0,233,250,0.10),rgba(124,58,237,0.10))]">
             <div className="flex items-center gap-3">
@@ -1364,6 +1613,27 @@ export default function App() {
           </div>
         </div>
       )}
+      {tour && (
+        <div className="fixed left-1/2 -translate-x-1/2 bottom-[92px] md:bottom-[96px] z-[90] w-[min(760px,calc(100vw-24px))] pointer-events-auto" data-tour-ui="1">
+          <div className="rounded-2xl border border-[#00e9fa]/45 bg-[#0b1014] shadow-2xl shadow-black/80 p-4 md:p-5 ring-1 ring-black/60">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-[10px] font-mono tracking-[0.2em] uppercase text-[#7ff6ff]">Xlerion Tour · {tour.index}/{tour.total}{tour.paused ? (lang==='en' ? ' · paused' : ' · en pausa') : ''}</p>
+                <h3 className="mt-1 text-base md:text-lg font-semibold text-white">{tour.title}</h3>
+                <p className="mt-2 text-sm text-gray-100 leading-relaxed">{tour.text}</p>
+              </div>
+              <button onClick={stopTour} className="shrink-0 h-8 px-3 rounded-lg border border-white/10 bg-white/[0.04] text-xs text-white/70 hover:text-white">{lang==='en'?'Close':'Cerrar'}</button>
+            </div>
+            <div className="mt-4 flex items-center gap-2 flex-wrap">
+              <button onClick={() => { pauseTourAuto(); showTourStep(Math.max(0, tourIndexRef.current - 1), false); }} disabled={tour.index <= 1} className="h-9 px-3 rounded-lg border border-white/15 bg-white/[0.04] text-xs text-white/80 disabled:opacity-40">{lang==='en'?'Back':'Atrás'}</button>
+              <button onClick={() => { pauseTourAuto(); showTourStep(Math.min((tourStepsRef.current.length-1), tourIndexRef.current + 1), false); }} disabled={tour.index >= tour.total} className="h-9 px-3 rounded-lg border border-white/15 bg-white/[0.04] text-xs text-white/80 disabled:opacity-40">{lang==='en'?'Next':'Siguiente'}</button>
+              <button onClick={() => { if (tour.paused) showTourStep(tourIndexRef.current, true); else pauseTourAuto(); }} className="h-9 px-3 rounded-lg border border-[#00e9fa]/25 bg-[#00e9fa]/[0.08] text-xs text-[#9ef7ff]">{tour.paused ? (lang==='en'?'Resume auto':'Reanudar auto') : (lang==='en'?'Pause auto':'Pausar auto')}</button>
+              <div className="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden min-w-[120px]"><div className="h-full bg-[#00e9fa]" style={{width: ((tour.index/tour.total)*100)+'%'}} /></div>
+              <button onClick={() => { stopTour(); openApp('contacto'); }} className="h-9 px-3 rounded-lg bg-[#00e9fa] text-[#0c0c0e] text-xs font-semibold">{lang==='en'?'Book diagnostic':'Agendar diagnóstico'}</button>
+            </div>
+          </div>
+        </div>
+      )}
       {isMobile && soundPanelOpen && (
         <div className="fixed top-14 right-3 z-[85] w-72 rounded-2xl border border-white/15 bg-[#12161a]/96 backdrop-blur-xl shadow-2xl p-4">
           <div className="flex items-center justify-between mb-3">
@@ -1382,8 +1652,16 @@ export default function App() {
       )}
       {isMobile && (
         <header className="fixed inset-x-0 top-0 z-[80]">
-          <div className="h-12 bg-[#1b1f23]/96 backdrop-blur-xl border-b border-white/10 flex items-center gap-2 px-3 shadow-lg">
-            <button onClick={() => setStartOpen(o => !o)} aria-expanded={startOpen} aria-controls="site-menu" className={"flex h-9 items-center gap-2 rounded-lg px-2.5 text-sm font-semibold transition-colors " + (startOpen ? 'bg-[#00e9fa]/15 text-[#00e9fa]' : 'text-white hover:bg-white/[0.07]')}>
+          <div className={(osTheme==='mac'
+            ? "h-14 bg-white/[0.08] backdrop-blur-2xl border-b border-white/10 flex items-center gap-2 px-4 shadow-lg"
+            : osTheme==='linux'
+            ? "h-14 bg-[#121a14]/96 backdrop-blur-xl border-b border-[#7CFF6B]/15 flex items-center gap-2 px-3 shadow-lg"
+            : "h-12 bg-[#1b1f23]/96 backdrop-blur-xl border-b border-white/10 flex items-center gap-2 px-3 shadow-lg")}>
+            <button onClick={() => setStartOpen(o => !o)} aria-expanded={startOpen} aria-controls="site-menu" className={(osTheme==='mac'
+              ? "flex h-9 items-center gap-2 rounded-full px-3 text-sm font-semibold transition-colors " + (startOpen ? 'bg-white/15 text-white' : 'text-white/90 hover:bg-white/[0.08]')
+              : osTheme==='linux'
+              ? "flex h-9 items-center gap-2 rounded-full px-3 text-sm font-semibold transition-colors " + (startOpen ? 'bg-[#7CFF6B]/15 text-[#A7FF9A]' : 'text-white hover:bg-white/[0.07]')
+              : "flex h-9 items-center gap-2 rounded-lg px-2.5 text-sm font-semibold transition-colors " + (startOpen ? 'bg-[#00e9fa]/15 text-[#00e9fa]' : 'text-white hover:bg-white/[0.07]'))}>
               <span className="w-6 h-6 rounded-md bg-[#0d1114] border border-[#00e9fa]/40 flex items-center justify-center overflow-hidden">
                 <img src="/LogoX_mark.svg" alt="" aria-hidden="true" className="w-4 h-4 object-contain" />
               </span>
@@ -1414,20 +1692,24 @@ export default function App() {
       )}
 
       {isMobile && (
-        <div className="fixed inset-x-0 bottom-0 z-[80] px-2 pb-2">
-          <div className="h-16 rounded-2xl border border-white/15 bg-[#101317]/94 backdrop-blur-xl shadow-2xl flex items-center justify-around px-2 gap-1">
+        <div className={(osTheme==='mac' ? "fixed inset-x-0 bottom-2 z-[80] px-4" : "fixed inset-x-0 bottom-0 z-[80] px-2 pb-2")}>
+          <div className={(osTheme==='mac'
+            ? "h-[74px] rounded-[28px] border border-white/20 bg-white/[0.12] backdrop-blur-2xl shadow-2xl flex items-center justify-around px-3 gap-1"
+            : osTheme==='linux'
+            ? "h-[72px] rounded-[26px] border border-[#7CFF6B]/15 bg-[#111915]/96 backdrop-blur-xl shadow-2xl flex items-center justify-around px-3 gap-1"
+            : "h-16 rounded-2xl border border-white/15 bg-[#101317]/94 backdrop-blur-xl shadow-2xl flex items-center justify-around px-2 gap-1")}>
             {apps.slice(0,5).map((app) => {
               const isOpen = windows.some(w => w.id === app.id);
               const isActive = activeId === app.id && !windows.find(w=>w.id===app.id)?.minimized;
               return (
-                <button key={app.id} onClick={() => onTaskbarAppClick(app.id)} className={"flex flex-col items-center justify-center gap-1 w-14 h-12 rounded-xl transition-colors " + (isActive ? 'bg-[#00e9fa]/12 text-[#00e9fa]' : 'text-white/65 hover:text-white')}>
+                <button key={app.id} onClick={() => onTaskbarAppClick(app.id)} className={"flex flex-col items-center justify-center gap-1 w-14 h-12 rounded-2xl transition-colors " + (isActive ? (osTheme==='linux' ? 'bg-[#7CFF6B]/12 text-[#A7FF9A]' : osTheme==='mac' ? 'bg-white/15 text-white' : 'bg-[#00e9fa]/12 text-[#00e9fa]') : 'text-white/65 hover:text-white')}>
                   <Icon name={app.icon} size={18} />
                   <span className="text-[9px] leading-none truncate max-w-full">{app.title.slice(0,8)}</span>
                   {isOpen && <span className="w-1 h-1 rounded-full bg-[#00e9fa] -mt-0.5" />}
                 </button>
               );
             })}
-            <button onClick={() => openApp('contacto')} className={"flex flex-col items-center justify-center gap-1 w-14 h-12 rounded-xl transition-colors " + (activeId==='contacto' ? 'bg-[#00e9fa]/12 text-[#00e9fa]' : 'text-white/65 hover:text-white')}>
+            <button onClick={() => openApp('contacto')} className={"flex flex-col items-center justify-center gap-1 w-14 h-12 rounded-2xl transition-colors " + (activeId==='contacto' ? (osTheme==='linux' ? 'bg-[#7CFF6B]/12 text-[#A7FF9A]' : osTheme==='mac' ? 'bg-white/15 text-white' : 'bg-[#00e9fa]/12 text-[#00e9fa]') : 'text-white/65 hover:text-white')}>
               <Icon name="mail" size={18} />
               <span className="text-[9px] leading-none">Contacto</span>
             </button>
@@ -1436,10 +1718,14 @@ export default function App() {
       )}
 
       {!isMobile && (
-        <header className="fixed inset-x-0 bottom-0 z-[80]">
-          <div className="mx-auto max-w-[100rem] px-2 pb-2">
-            <div className="h-14 rounded-2xl border border-white/15 bg-[#101317]/92 backdrop-blur-xl shadow-2xl shadow-black/40 flex items-center gap-2 px-2">
-              <button onClick={() => setStartOpen(o => !o)} aria-expanded={startOpen} aria-controls="site-menu" className={"flex h-10 items-center gap-2 rounded-xl px-3 text-sm font-semibold transition-colors shrink-0 " + (startOpen ? 'bg-[#00e9fa]/15 text-[#00e9fa]' : 'text-white hover:bg-white/[0.07]')}>
+        <header className={osTheme === 'mac' ? "fixed inset-x-0 bottom-3 z-[80] flex justify-center" : "fixed inset-x-0 bottom-0 z-[80]"}>
+          <div className={osTheme === 'mac' ? "px-2" : "mx-auto max-w-[100rem] px-2 pb-2"}>
+            <div className={osTheme === 'mac'
+              ? "h-16 rounded-[22px] border border-white/20 bg-white/[0.10] backdrop-blur-2xl shadow-2xl shadow-black/40 flex items-center gap-2 px-3"
+              : osTheme === 'linux'
+              ? "h-14 rounded-xl border border-[#7CFF6B]/20 bg-[#141a16]/95 backdrop-blur-xl shadow-2xl shadow-black/40 flex items-center gap-2 px-2"
+              : "h-14 rounded-2xl border border-white/15 bg-[#101317]/92 backdrop-blur-xl shadow-2xl shadow-black/40 flex items-center gap-2 px-2"}>
+              <button onClick={() => setStartOpen(o => !o)} aria-expanded={startOpen} aria-controls="site-menu" className={"flex h-10 items-center gap-2 rounded-xl px-3 text-sm font-semibold transition-colors shrink-0 " + (startOpen ? (osTheme==='linux' ? 'bg-[#7CFF6B]/12 text-[#A7FF9A]' : 'bg-[#00e9fa]/15 text-[#00e9fa]') : 'text-white hover:bg-white/[0.07]')}>
                 <span className="w-7 h-7 rounded-lg bg-[#0d1114] border border-[#00e9fa]/40 flex items-center justify-center overflow-hidden"><img src="/LogoX_mark.svg" alt="" aria-hidden="true" className="w-5 h-5 object-contain" /></span>
                 <span className="hidden sm:inline">Xlerion</span>
               </button>
@@ -1457,6 +1743,12 @@ export default function App() {
                 {windows.length === 0 && <span className="text-xs text-white/35 px-2">{W('Sin programas abiertos', 'No open programs')}</span>}
               </nav>
               <div className="ml-auto flex items-center gap-2">
+                <a href="https://wa.me/573222550163?text=Hola%20Xlerion%2C%20quiero%20hablar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer" className="hidden lg:flex h-10 items-center gap-2 rounded-xl px-3 text-sm text-[#86efac] hover:bg-[#25D366]/[0.08] border border-[#25D366]/20 bg-[#25D366]/[0.05]" title="WhatsApp">
+                  <span className="text-[12px] font-semibold">WhatsApp</span>
+                </a>
+                <button onClick={() => openApp('contacto')} className="hidden md:flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold bg-[#00e9fa] text-[#0c0c0e] hover:bg-white transition-colors" title={W('Agendar diagnóstico gratis', 'Book free diagnostic')}>
+                  <span>{W('Agendar diagnóstico', 'Book diagnostic')}</span>
+                </button>
                 <button onClick={() => { if (window.XlerionChat?.toggle) window.XlerionChat.toggle(); }} className="flex h-10 items-center gap-2 rounded-xl px-3 text-sm text-white/85 hover:bg-white/[0.07] border border-white/10 bg-white/[0.03]" title={W('Abrir chat', 'Open chat')}>
                   <span className="text-[#00e9fa]"><Icon name="chat" /></span>
                   <span className="hidden sm:inline">{W('Chat', 'Chat')}</span>

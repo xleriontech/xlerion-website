@@ -25,7 +25,7 @@ export default function ContactSection() {
             </h3>
             <div className="space-y-4 text-sm font-sans">
               <a
-                href="https://wa.me/573208605600"
+                href="https://wa.me/573222550163"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-between px-4 py-3 border border-[#00e9fa]/40 bg-void/40 hover:border-[#00e9fa] hover:bg-[#00e9fa]/5 transition-all duration-300 rounded-lg group"

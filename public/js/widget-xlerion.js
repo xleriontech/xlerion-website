@@ -61,6 +61,7 @@
 
     var style = document.createElement('style');
     style.textContent = [
+      "@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap');",
       ':host{all:initial}',
       '.fab{position:fixed;right:20px;bottom:20px;z-index:2147483000;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 50% 50%,#070710 0 58%,transparent 59%),linear-gradient(135deg,#00e9fa,#7c3aed);box-shadow:0 10px 30px rgba(0,233,250,.35)}',
       'input{cursor:text}',
@@ -68,9 +69,9 @@
       '.fab:focus-visible{outline:2px solid #00e9fa;outline-offset:3px}',
       '.panel{position:fixed;right:20px;bottom:88px;z-index:2147483000;display:none;flex-direction:column;width:min(380px,calc(100vw - 40px));height:min(560px,calc(100vh - 120px));border-radius:16px;background:#0a0a12;color:#e8eaf2;border:1px solid rgba(0,233,250,.25);overflow:hidden;font:14px/1.5 \'Noto Sans\',\'Segoe UI\',system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.55);overscroll-behavior:contain;cursor:auto}',
       '.panel.open{display:flex}',
-      'header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px;background:linear-gradient(135deg,rgba(0,233,250,.12),rgba(124,58,237,.16));border-bottom:1px solid rgba(255,255,255,.08)}',
-      'header strong{display:block;font-size:14px;letter-spacing:.04em}',
-      'header small{color:#9aa3b2;font-size:11px}',
+      'header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px;background:linear-gradient(135deg,rgba(0,233,250,.14),rgba(10,18,24,.0) 55%), linear-gradient(180deg,#121a21,#0d1419);border-bottom:1px solid rgba(0,233,250,.14)}',
+      'header strong{display:block;font-size:14px;letter-spacing:.04em;color:#f4fbfc}',
+      'header small{color:#8fb7bd;font-size:11px}',
       '.close{border:0;background:transparent;color:#9aa3b2;font-size:20px;line-height:1;cursor:pointer;padding:0 2px}',
       'a,button{cursor:pointer}',
       '.close:hover{color:#e8eaf2}',
@@ -80,8 +81,8 @@
       '.log::-webkit-scrollbar-thumb{background:#2a7f8a;border-radius:8px;border:2px solid #12121d}',
       '.log::-webkit-scrollbar-thumb:hover{background:#00e9fa}',
       '.msg{max-width:86%;padding:10px 12px;border-radius:12px;white-space:pre-wrap;word-wrap:break-word}',
-      '.msg.bot{align-self:flex-start;background:#12121d;border:1px solid rgba(255,255,255,.07)}',
-      '.msg.user{align-self:flex-end;background:rgba(0,233,250,.16);border:1px solid rgba(0,233,250,.35)}',
+      '.msg.bot{align-self:flex-start;background:#111920;border:1px solid rgba(0,233,250,.10)}',
+      '.msg.user{align-self:flex-end;background:rgba(0,233,250,.14);border:1px solid rgba(0,233,250,.28)}',
       '.meta{font-size:11px;color:#8a93a5;margin-top:8px;white-space:normal}',
       '.meta a{color:#00e9fa;text-decoration:none;margin-right:6px}',
       '.msg p{margin:0 0 8px}',
@@ -97,7 +98,7 @@
       '.row[hidden]{display:none}',
       'input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#070710;color:#e8eaf2;font:inherit}',
       'input:focus{outline:2px solid rgba(0,233,250,.45);outline-offset:1px}',
-      'button.primary{padding:10px 14px;border:0;border-radius:10px;cursor:pointer;font-weight:600;color:#070710;background:linear-gradient(135deg,#00e9fa,#7c3aed)}',
+      'button.primary{padding:10px 14px;border:0;border-radius:10px;cursor:pointer;font-weight:700;color:#071013;background:linear-gradient(135deg,#00e9fa,#67f3ff);box-shadow:0 6px 18px rgba(0,233,250,.18)}',
       'button.primary[disabled]{opacity:.45;cursor:not-allowed}',
       '.foot{padding:0 14px 10px;font-size:10px;color:#6f7889;margin:0}',
       '.foot[hidden]{display:none}',
@@ -121,14 +122,23 @@
     panel.setAttribute('aria-label', 'Asistente Xlerion');
 
     var header = el('header');
+    var brand = el('div');
+    brand.style.cssText = 'display:flex;align-items:center;gap:10px;min-width:0;';
+    var logo = document.createElement('img');
+    logo.src = '/LogoX_mark.svg';
+    logo.alt = 'Xlerion';
+    logo.width = 28; logo.height = 28;
+    logo.style.cssText = 'width:28px;height:28px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(0,233,250,.25));flex:0 0 auto;';
     var titles = el('div');
     titles.appendChild(el('strong', null, 'Asistente Xlerion'));
-    var sub = el('small', null, 'Respuestas basadas en fuentes oficiales');
+    var sub = el('small', null, 'Contacto directo con el equipo');
     titles.appendChild(sub);
+    brand.appendChild(logo);
+    brand.appendChild(titles);
     var closeBtn = el('button', 'close', '\u00d7');
     closeBtn.type = 'button';
     closeBtn.setAttribute('aria-label', 'Cerrar asistente');
-    header.appendChild(titles);
+    header.appendChild(brand);
     header.appendChild(closeBtn);
 
     var log = el('div', 'log');
@@ -155,13 +165,17 @@
 
     var composer = el('div', 'row');
     composer.hidden = true;
+    composer.style.position = 'relative';
+    var suggestions = el('div');
+    suggestions.style.cssText = 'display:none;position:absolute;left:10px;right:10px;bottom:56px;background:#10131a;border:1px solid rgba(255,255,255,.12);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.35);overflow:hidden;z-index:5;';
     var input = el('input');
     input.type = 'text';
     input.maxLength = 500;
-    input.placeholder = 'Escribe tu preguntaâ€¦';
+    input.placeholder = 'Escribe tu pregunta o usa /comandos...';
     input.setAttribute('aria-label', 'Tu pregunta');
     var sendBtn = el('button', 'primary', 'Enviar');
     sendBtn.type = 'button';
+    composer.appendChild(suggestions);
     composer.appendChild(input);
     composer.appendChild(sendBtn);
 
@@ -216,7 +230,7 @@
       var contacts = el('ul');
       var wa = el('li');
       wa.appendChild(document.createTextNode('WhatsApp: '));
-      wa.appendChild(link('https://wa.me/573054283052', '+57 305 428 3052'));
+      wa.appendChild(link('https://wa.me/573222550163', '+57 322 255 0163'));
       contacts.appendChild(wa);
       var mail = el('li');
       mail.appendChild(document.createTextNode('Email: '));
@@ -317,9 +331,120 @@
       return msg;
     }
 
+    function setInvertMode(force) {
+      var root = document.documentElement;
+      var on = typeof force === 'boolean' ? force : !root.classList.contains('xlerion-invert');
+      root.classList.toggle('xlerion-invert', on);
+      if (!document.getElementById('xlerion-invert-style')) {
+        var st = document.createElement('style');
+        st.id = 'xlerion-invert-style';
+        st.textContent = 'html{transition:filter 900ms ease, background-color 900ms ease;} html.xlerion-invert{filter:invert(1) hue-rotate(180deg);} html.xlerion-invert img, html.xlerion-invert video{filter:invert(1) hue-rotate(180deg);}';
+        document.head.appendChild(st);
+      }
+      try { window.dispatchEvent(new CustomEvent('xlerion:easter-egg', { detail: { type: 'invert', on: on } })); } catch (_) {}
+      return on;
+    }
+
+    var COMMANDS = [
+      { cmd: '/xlerion', name: 'Xlerion', desc: 'Narra la historia de Xlerion y recorre la web.' },
+      { cmd: '/soluciones', name: 'Soluciones', desc: 'Recorrido por las soluciones que ofrece Xlerion.' },
+      { cmd: '/tour', name: 'Tour', desc: 'Tour completo para ayudarte a elegir el servicio adecuado.' },
+      { cmd: '/gamestudio', name: 'Game Studio', desc: 'Tour por Xlerion Game Studio y sus experiencias interactivas.' },
+      { cmd: '/colors', name: 'Colors', desc: 'Invierte/restaura los colores del sitio.' },
+      { cmd: '/mac', name: 'Mac', desc: 'Activa estilo macOS/iPhone según dispositivo.' },
+      { cmd: '/linux', name: 'Linux', desc: 'Activa estilo Linux Mint/Android según dispositivo.' },
+      { cmd: '/windows', name: 'Windows', desc: 'Vuelve al estilo Windows.' },
+      { cmd: '/normal', name: 'Normal', desc: 'Restaura el estilo original.' },
+      { cmd: '/ayuda', name: 'Ayuda', desc: 'Muestra los comandos disponibles.' }
+    ];
+
+    function renderSuggestions() {
+      var v = (input.value || '').trim().toLowerCase();
+      if (!v.startsWith('/')) { suggestions.style.display = 'none'; suggestions.innerHTML = ''; return; }
+      var q = v.slice(1);
+      var items = COMMANDS.filter(function(c){ return c.cmd.slice(1).indexOf(q) === 0 || c.name.toLowerCase().indexOf(q) === 0; });
+      if (!items.length) { suggestions.style.display = 'none'; suggestions.innerHTML = ''; return; }
+      suggestions.innerHTML = '';
+      items.forEach(function(item){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.style.cssText = 'display:block;width:100%;text-align:left;padding:10px 12px;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.06);color:#e8eaf2;cursor:pointer;font:inherit;';
+        b.innerHTML = '<strong style="color:#00e9fa">' + item.cmd + '</strong> <span style="color:#aeb4c2;font-size:12px">- ' + item.desc + '</span>';
+        b.addEventListener('mouseenter', function(){ b.style.background='rgba(255,255,255,.06)'; });
+        b.addEventListener('mouseleave', function(){ b.style.background='transparent'; });
+        b.addEventListener('mousedown', function(ev){ ev.preventDefault(); input.value = item.cmd; suggestions.style.display='none'; ask(); });
+        suggestions.appendChild(b);
+      });
+      suggestions.style.display = 'block';
+    }
+
+    function startTour(type) {
+      try { window.dispatchEvent(new CustomEvent('xlerion:tour', { detail: { type: type } })); } catch (_) {}
+    }
+
+    function runCommand(raw) {
+      var cmd = (raw || '').toLowerCase().trim();
+      if (cmd.charAt(0) === '/') cmd = cmd.slice(1);
+      if (cmd === 'colors') {
+        var on = setInvertMode();
+        return on ? 'Comando Colors: colores invertidos activados.' : 'Comando Colors: colores normales restaurados.';
+      }
+      if (cmd === 'mac' || cmd === 'macos' || cmd === 'iphone') {
+        document.documentElement.setAttribute('data-os-theme', 'mac');
+        try { window.dispatchEvent(new CustomEvent('xlerion:os-command', { detail: { command: 'mac' } })); } catch (_) {}
+        return 'Comando Mac: estilo macOS/iPhone activado según tu dispositivo.';
+      }
+      if (cmd === 'linux' || cmd === 'mint' || cmd === 'android') {
+        document.documentElement.setAttribute('data-os-theme', 'linux');
+        try { window.dispatchEvent(new CustomEvent('xlerion:os-command', { detail: { command: 'linux' } })); } catch (_) {}
+        return 'Comando Linux: estilo Linux Mint/Android activado según tu dispositivo.';
+      }
+      if (cmd === 'windows' || cmd === 'win') {
+        document.documentElement.setAttribute('data-os-theme', 'windows');
+        try { window.dispatchEvent(new CustomEvent('xlerion:os-command', { detail: { command: 'windows' } })); } catch (_) {}
+        return 'Comando Windows: diseño de escritorio tipo Windows restaurado.';
+      }
+      if (cmd === 'normal' || cmd === 'reset') {
+        setInvertMode(false);
+        document.documentElement.setAttribute('data-os-theme', 'windows');
+        try { window.dispatchEvent(new CustomEvent('xlerion:os-command', { detail: { command: 'normal' } })); } catch (_) {}
+        return 'Comando Normal: se restauró el estilo original.';
+      }
+      if (cmd === 'xlerion') {
+        startTour('xlerion');
+        return 'Iniciando recorrido: historia de Xlerion. Te voy mostrando la web mientras narro quiénes somos y por qué existimos.';
+      }
+      if (cmd === 'soluciones') {
+        startTour('soluciones');
+        return 'Iniciando recorrido de soluciones. Te mostraré las opciones de Xlerion y para qué sirve cada una.';
+      }
+      if (cmd === 'tour') {
+        startTour('tour');
+        return 'Iniciando tour completo. Te guiaré por el sitio para ayudarte a elegir el servicio adecuado.';
+      }
+      if (cmd === 'gamestudio' || cmd === 'game-studio' || cmd === 'game studio') {
+        startTour('gamestudio');
+        return 'Iniciando tour de Xlerion Game Studio. Te mostraré cómo usamos simuladores y experiencias interactivas.';
+      }
+      if (cmd === 'ayuda' || cmd === 'help' || cmd === 'comandos') {
+        return 'Comandos: /xlerion, /soluciones, /tour, /gamestudio, /colors, /mac, /linux, /windows, /normal.';
+      }
+      return null;
+    }
+
     function ask() {
+      suggestions.style.display = 'none';
       var text = input.value.trim();
       if (!text || busy) return;
+      var normalized = text.toLowerCase().replace(/\s+/g, ' ').trim();
+      var cmd = runCommand(normalized);
+      if (cmd) {
+        input.value = '';
+        addMessage('user', text);
+        addMessage('bot', cmd);
+        setTimeout(function(){ togglePanel(false); }, 350);
+        return;
+      }
       if (live === false) {
         addFallback();
         return;
@@ -329,7 +454,7 @@
       sendBtn.disabled = true;
       input.value = '';
       addMessage('user', text);
-      var pending = addMessage('bot', 'â€¦');
+      var pending = addMessage('bot', 'Pensando...');
 
       fetch(ENDPOINT, {
         method: 'POST',
@@ -377,8 +502,11 @@
     closeBtn.addEventListener('click', function () { togglePanel(false); });
     acceptBtn.addEventListener('click', setConsent);
     sendBtn.addEventListener('click', ask);
+    input.addEventListener('input', renderSuggestions);
+    input.addEventListener('focus', renderSuggestions);
     input.addEventListener('keydown', function (event) {
-      if (event.key === 'Enter') ask();
+      if (event.key === 'Escape') { suggestions.style.display = 'none'; return; }
+      if (event.key === 'Enter') { suggestions.style.display = 'none'; ask(); }
     });
     panel.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') togglePanel(false);

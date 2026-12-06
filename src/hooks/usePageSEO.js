@@ -37,7 +37,7 @@ export default function usePageSEO({
   locale = 'es_CO',
 }) {
   useEffect(() => {
-    const fullTitle = title ? (title.includes('Xlerion') ? title : `${title} | Xlerion`) : 'Xlerion | Gemelos digitales e IoT en tiempo real, Colombia';
+    const fullTitle = title ? (title.includes('Xlerion') ? title : `${title} | Xlerion`) : 'Xlerion | Software, IA y 3D para empresas en Colombia';
     const url = `${SITE}${path.startsWith('/') ? path : `/${path}`}`;
     const desc = description || 'Modelado 3D, IoT y visualización web para ver tu operación en tiempo real. PoC sobre tus datos. Cundinamarca, Colombia.';
 

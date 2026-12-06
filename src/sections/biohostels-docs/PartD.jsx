@@ -103,7 +103,7 @@ export function Roadmap() {
         </Sub>
       </div>
       <Sub iconName="send" title="Contacto">
-        <div className="grid sm:grid-cols-3 gap-3"><Card><div className="text-[10px] font-mono text-gray-500">CONTACTO DIRECTO</div><div className="mt-2 text-sm text-white">+57 313 226 3265</div><div className="text-sm text-gray-400">miguelxlerion@gmail.com</div></Card><Card><div className="text-[10px] font-mono text-gray-500">PLATAFORMA</div><div className="mt-2 text-sm text-white break-all">biohostel-com.xleriondev.workers.dev</div><div className="text-sm text-gray-400">Xlerion.com.co</div></Card><Card><div className="text-[10px] font-mono text-gray-500">UBICACIÓN</div><div className="mt-2 text-sm text-white">Bogotá, Colombia</div><div className="text-sm text-gray-400">Disponible remoto</div></Card></div>
+        <div className="grid sm:grid-cols-3 gap-3"><Card><div className="text-[10px] font-mono text-gray-500">CONTACTO DIRECTO</div><div className="mt-2 text-sm text-white">+57 322 255 0163</div><div className="text-sm text-gray-400">miguelxlerion@gmail.com</div></Card><Card><div className="text-[10px] font-mono text-gray-500">PLATAFORMA</div><div className="mt-2 text-sm text-white break-all">biohostel-com.xleriondev.workers.dev</div><div className="text-sm text-gray-400">Xlerion.com.co</div></Card><Card><div className="text-[10px] font-mono text-gray-500">UBICACIÓN</div><div className="mt-2 text-sm text-white">Bogotá, Colombia</div><div className="text-sm text-gray-400">Disponible remoto</div></Card></div>
       </Sub>
     </DocSection>
   );

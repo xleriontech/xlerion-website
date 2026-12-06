@@ -149,7 +149,15 @@ export default function ContactPoCSection() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (isSubmitting || !formData.consent) return;
+    if (isSubmitting) return;
+    if (!formData.name.trim() || !formData.email.trim() || !formData.challenge.trim()) {
+      setErrorMessage(lang === 'en' ? 'Please complete name, email and your need.' : 'Completa nombre, correo y lo que necesitas.');
+      return;
+    }
+    if (!formData.consent) {
+      setErrorMessage(lang === 'en' ? 'You must accept the data processing policy before sending.' : 'Debes aceptar la política de tratamiento de datos antes de enviar.');
+      return;
+    }
     setErrorMessage('');
 
     setIsSubmitting(true);
@@ -219,7 +227,7 @@ export default function ContactPoCSection() {
                 <span className="text-sm text-white font-mono">{c.contactSla}</span>
               </div>
             </div>
-            <a href="https://wa.me/573054283052?text=Hola%20Xlerion%2C%20quiero%20hablar%20sobre%20un%20proyecto" target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-2 rounded-full border border-[#00e9fa]/60 text-[#00e9fa] px-5 py-3 text-sm hover:bg-[#00e9fa] hover:text-black transition-colors">
+            <a href="https://wa.me/573222550163?text=Hola%20Xlerion%2C%20quiero%20hablar%20sobre%20un%20proyecto" target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-2 rounded-full border border-[#00e9fa]/60 text-[#00e9fa] px-5 py-3 text-sm hover:bg-[#00e9fa] hover:text-black transition-colors">
               <MessageCircle size={16} /> {c.whatsapp}
             </a>
           </div>
@@ -271,7 +279,7 @@ export default function ContactPoCSection() {
                 </div>
 
                 <div className="flex items-start gap-3 pt-2">
-                  <input id="poc-consent" type="checkbox" required checked={formData.consent} onChange={setField('consent')} className="mt-0.5 accent-[#00e9fa]" />
+                  <input id="poc-consent" type="checkbox" checked={formData.consent} onChange={setField('consent')} className="mt-1 h-4 w-4 accent-[#00e9fa]" />
                   <label htmlFor="poc-consent" className="text-[11px] font-mono text-gray-400 leading-relaxed cursor-pointer">
                     {c.consent}{' '}
                     <a href="/legal/privacidad" target="_blank" rel="noopener" className="text-[#00e9fa] underline underline-offset-2">
@@ -280,7 +288,7 @@ export default function ContactPoCSection() {
                   </label>
                 </div>
 
-                {errorMessage && <p className="text-sm text-red-400">{errorMessage}</p>}
+                {errorMessage && <p className="text-sm text-red-400 bg-red-500/10 border border-red-400/20 rounded-lg px-3 py-2">{errorMessage}</p>}
 
                 <button type="submit" disabled={isSubmitting} className="xl-btn-primary w-full flex justify-center items-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed">
                   {isSubmitting ? c.submitting : c.submit} <Send size={16} />

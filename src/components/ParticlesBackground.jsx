@@ -69,6 +69,15 @@ const GLYPH_TEMPLATES = {
   '=': [0,0,0,1,1,1,0,0,0,1,1,1,0,0,0],
   '?': [1,1,0,0,0,1,0,1,0,0,0,0,0,1,0],
   '/': [0,0,1,0,0,1,0,1,0,1,0,0,1,0,0],
+  // PCB / electronics assembly symbols (visual similarity heuristic)
+  RES: [1,0,0,1,1,0,0,1,1,0,1,0,0,0,1],      // resistor-like zigzag
+  CAP: [0,1,0,0,1,0,1,1,1,0,1,0,0,1,0],      // capacitor plates
+  DIO: [1,0,0,1,1,0,1,0,1,1,1,0,1,0,0],      // diode/arrow
+  GND: [1,1,1,0,1,0,0,1,0,0,1,0,0,0,0],      // ground
+  COIL:[0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],      // inductor/coil
+  IC:  [1,1,1,1,0,1,1,0,1,1,0,1,1,1,1],      // chip/IC
+  TRACE:[0,1,0,0,1,0,1,1,1,0,1,0,0,1,0],     // trace junction
+  ANT: [0,1,0,0,1,0,0,1,0,1,1,1,0,1,0],      // antenna
 };
 
 function toRad(d){return d*Math.PI/180;}
@@ -198,6 +207,7 @@ export function ParticlesBackground() {
   useEffect(() => {
     let cancelled = false;
     const startTravel = (nextLoc) => {
+      if (cancelled) return;
       const v = viewRef.current;
       v.toLat = nextLoc.lat; v.toLon = nextLoc.lon;
       v.phase = 'travel'; v.travel = 0;
@@ -205,18 +215,49 @@ export function ParticlesBackground() {
       locReadyRef.current = true;
       setLocReady(true);
     };
-    const timer = setTimeout(() => { if (!cancelled && !locReady) startTravel({ lat: 4.711, lon: -74.0721, city: 'Bogota', country: 'Colombia' }); }, 3500);
-    fetch('https://ipwho.is/?fields=success,latitude,longitude,city,country')
-      .then(r => r.json())
-      .then(d => {
-        if (cancelled) return;
+    const fallbackIp = async () => {
+      try {
+        const r = await fetch('https://ipwho.is/?fields=success,latitude,longitude,city,country,region');
+        const d = await r.json();
         if (d && d.success && typeof d.latitude === 'number') {
-          startTravel({ lat: d.latitude, lon: d.longitude, city: d.city || '' , country: d.country || '' });
-        } else {
-          startTravel({ lat: 4.711, lon: -74.0721, city: 'Bogota', country: 'Colombia' });
+          return { lat: d.latitude, lon: d.longitude, city: d.city || d.region || '', country: d.country || '', source: 'ip' };
         }
-      })
-      .catch(() => { if (!cancelled) startTravel({ lat: 4.711, lon: -74.0721, city: 'Bogota', country: 'Colombia' }); });
+      } catch {}
+      return { lat: 4.711, lon: -74.0721, city: 'Bogota', country: 'Colombia', source: 'fallback' };
+    };
+    const timer = setTimeout(async () => {
+      if (!cancelled && !locReadyRef.current) startTravel(await fallbackIp());
+    }, 7000);
+
+    (async () => {
+      // Prefer precise browser geolocation
+      if (navigator.geolocation) {
+        try {
+          const pos = await new Promise((resolve, reject) => {
+            navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout: 7000, maximumAge: 300000 });
+          });
+          if (!cancelled && pos?.coords) {
+            const lat = pos.coords.latitude;
+            const lon = pos.coords.longitude;
+            // reverse-ish label via ipwho not needed; keep coordinates accurate
+            let city = '';
+            let country = '';
+            try {
+              const r = await fetch(`https://ipwho.is/?fields=success,city,country,region`);
+              const d = await r.json();
+              if (d && d.success) { city = d.city || d.region || ''; country = d.country || ''; }
+            } catch {}
+            startTravel({ lat, lon, city: city || 'Tu ubicación', country, source: 'gps' });
+            clearTimeout(timer);
+            return;
+          }
+        } catch {}
+      }
+      const ipLoc = await fallbackIp();
+      if (!cancelled) startTravel(ipLoc);
+      clearTimeout(timer);
+    })();
+
     return () => { cancelled = true; clearTimeout(timer); };
   }, []);
 
@@ -361,7 +402,26 @@ export function ParticlesBackground() {
       }
       const cam = camRef.current;
       const section = sectionTargetRef.current || 'home';
+      const scan = scanStateRef.current;
       let targets = (cam.targetNames || []).map(n => basePoints.get(n)).filter(Boolean);
+
+      // During scan: follow current/hit pattern
+      let scanTargets = [];
+      if (scan?.running || (scan?.done && scan?.hit?.stars)) {
+        if (Array.isArray(scan?.hit?.stars) && scan.hit.stars.length) {
+          scanTargets = scan.hit.stars.map(n => basePoints.get(n)).filter(Boolean);
+        } else if (scan?.current && basePoints.get(scan.current)) {
+          const cur = basePoints.get(scan.current);
+          // include nearest visible stars around current for framing
+          const near = Array.from(basePoints.entries())
+            .filter(([n]) => n !== scan.current)
+            .map(([n,p]) => ({ n, p, d: Math.hypot(p.x-cur.x, p.y-cur.y) }))
+            .sort((a,b)=>a.d-b.d).slice(0,2).map(x=>x.p);
+          scanTargets = [cur, ...near];
+        }
+      }
+      if (scanTargets.length) targets = scanTargets;
+
       if (!targets.length) {
         const visibleList = Array.from(basePoints.values());
         if (visibleList.length) {
@@ -374,15 +434,21 @@ export function ParticlesBackground() {
       if (targets.length) {
         const cxT = targets.reduce((a,p)=>a+p.x,0)/targets.length;
         const cyT = targets.reduce((a,p)=>a+p.y,0)/targets.length;
+        // frame bounding box
+        let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+        for (const p of targets) { if(p.x<minX)minX=p.x; if(p.y<minY)minY=p.y; if(p.x>maxX)maxX=p.x; if(p.y>maxY)maxY=p.y; }
+        const bw = Math.max(80, maxX-minX), bh = Math.max(80, maxY-minY);
+        const fit = Math.min((width*0.32)/bw, (height*0.28)/bh);
+        const framedZoom = Math.max(1.1, Math.min(2.8, fit));
         cam.tx = (width/2 - cxT) * 0.45;
         cam.ty = (height*0.52 - cyT) * 0.45;
-        cam.tzoom = zoomMap[section] || 1.15;
+        cam.tzoom = scanTargets.length ? framedZoom : (zoomMap[section] || 1.15);
       } else {
         cam.tx = 0; cam.ty = 0; cam.tzoom = zoomMap[section] || 1.05;
       }
-      cam.x += (cam.tx - cam.x) * 0.05;
-      cam.y += (cam.ty - cam.y) * 0.05;
-      cam.zoom += (cam.tzoom - cam.zoom) * 0.05;
+      cam.x += (cam.tx - cam.x) * 0.06;
+      cam.y += (cam.ty - cam.y) * 0.06;
+      cam.zoom += (cam.tzoom - cam.zoom) * 0.06;
       const points = new Map();
       const transform = (p) => ({ x: (p.x - width/2) * cam.zoom + width/2 + cam.x, y: (p.y - height*0.52) * cam.zoom + height*0.52 + cam.y });
       for (const [name, p] of basePoints.entries()) points.set(name, { ...transform(p), mag: p.mag });
@@ -435,11 +501,12 @@ export function ParticlesBackground() {
 
       ctx.font = '11px Segoe UI, Noto Sans, sans-serif';
       ctx.fillStyle = 'rgba(255,255,255,0.35)';
-      const label = (phase === 'local' ? (loc.city ? `Cielo sobre ${loc.city}${loc.country ? ', '+loc.country : ''}` : 'Mapa estelar') : (locReadyRef.current ? 'Acercando a tu ubicación...' : 'Mapa estelar global')) + ' - ' + section;
+      const locName = loc.city ? `${loc.city}${loc.country ? ', '+loc.country : ''}` : 'Tu ubicación';
+      const precision = loc.source === 'gps' ? ' · GPS' : (loc.source === 'ip' ? ' · IP aprox.' : '');
+      const label = (phase === 'local' ? (`Cielo sobre ${locName}${precision}`) : (locReadyRef.current ? `Acercando a ${locName}${precision}` : 'Mapa estelar global')) + ' - ' + section;
       ctx.fillText(label, 14, height - 86);
 
-      // live algorithm visualization
-      const scan = scanStateRef.current;
+      // live algorithm visualization (scan declared above)
       if (scan && (scan.running || scan.done)) {
         const t = Date.now() / 1000;
         const sweepY = ((t * (12 + (scan.speed||50) * 0.8)) % (height + 120)) - 60; // slower/visible
