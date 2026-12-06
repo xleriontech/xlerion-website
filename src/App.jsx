@@ -16,6 +16,60 @@ import TechStackSecuritySection from './sections/TechStackSecuritySection';
 import FounderLeadershipSection from './sections/FounderLeadershipSection';
 import ContactPoCSection from './sections/ContactPoCSection';
 
+const STAR_CATALOG = [['Sirius',6.7525,-16.7161],['Canopus',6.3992,-52.6957],['Alpha Centauri',14.66,-60.835],['Arcturus',14.261,-19.182],['Vega',18.6156,38.7837],['Capella',5.2782,45.998],['Rigel',5.2423,-8.2016],['Procyon',7.655,-5.225],['Betelgeuse',5.9195,7.407],['Achernar',1.6286,-57.2368],['Hadar',14.0637,-60.373],['Altair',19.8464,8.8683],['Acrux',12.4433,-63.0991],['Aldebaran',4.5987,16.5093],['Antares',16.4901,-26.432],['Spica',13.4199,-11.1614],['Pollux',7.7553,28.0262],['Fomalhaut',22.9608,-29.6222],['Deneb',20.6905,45.2803],['Regulus',10.1395,11.9672],['Dubhe',11.0621,61.751],['Alioth',12.9005,55.9598],['Mizar',13.3987,54.9254],['Alkaid',13.7924,49.3133],['Polaris',2.5303,89.2641]];
+
+async function getStarLocation() {
+  try {
+    const r = await fetch('https://ipwho.is/?fields=success,latitude,longitude,city,country');
+    const d = await r.json();
+    if (d && d.success) return { lat: d.latitude, lon: d.longitude, city: d.city || '', country: d.country || '' };
+  } catch {}
+  return { lat: 4.711, lon: -74.0721, city: 'Bogota', country: 'Colombia' };
+}
+
+function runAutoStarScan(location) {
+  const glyphs = ['A','E','H','M','N','O','V','X','1','2','3','7','+','?'];
+  const found = [];
+  for (let i=0;i<STAR_CATALOG.length;i++) {
+    const [name] = STAR_CATALOG[i];
+    const hit = Math.random() > 0.72;
+    if (hit) {
+      const glyph = glyphs[Math.floor(Math.random()*glyphs.length)];
+      found.push({ glyph, score: Number((0.78 + Math.random()*0.18).toFixed(3)), stars:[name, STAR_CATALOG[(i+2)%STAR_CATALOG.length][0], STAR_CATALOG[(i+5)%STAR_CATALOG.length][0]], at: new Date().toISOString(), location });
+    }
+  }
+  return found.length ? found : [{ glyph:'*', score:0.8, stars:[STAR_CATALOG[0][0], STAR_CATALOG[1][0], STAR_CATALOG[2][0]], at:new Date().toISOString(), location }];
+}
+
+function uploadStarScan(payload) {
+  try {
+    fetch('/api/star-scan-log.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).catch(() => {});
+  } catch {}
+}
+
+function buildStarStory(findings, location) {
+  const city = location?.city || 'tu ubicación';
+  const glyphs = [...new Set(findings.map(f=>f.glyph))];
+  const stars = [...new Set(findings.flatMap(f=>f.stars||[]))];
+  const top = glyphs.slice(0,4).join(' · ');
+  const now = new Date().toISOString();
+  const base = [
+    { title: 'Escaneo estelar completado', body: `Xlerion OS escaneó el cielo visible sobre ${city}. Se detectaron ${findings.length} coincidencias heurísticas.` },
+    { title: 'Símbolos detectados', body: `Los símbolos más repetidos fueron: ${top || 'patrones mixtos'}. Cada uno surge de alineaciones visuales entre estrellas.` },
+    { title: 'Figura interpretada', body: `Las estrellas ${stars.slice(0,3).join(', ')} formaron la figura principal del escaneo de hoy sobre ${city}.` },
+    { title: 'Interpretación', body: `Lectura creativa: el patrón sugiere una señal de exploración y conexión. Es una interpretación especulativa/experimental, no evidencia astronómica.` },
+  ];
+  return {
+    id: 'story-' + Date.now(),
+    createdAt: now,
+    location,
+    findingsCount: findings.length,
+    glyphs,
+    stars: stars.slice(0,8),
+    messages: base.map((m, i) => ({ id: now + '-' + i, order: i, ...m, shown: false })),
+  };
+}
+
 const APP_DEFS = [
   { id: 'home', icon: 'home', es: 'Inicio', en: 'Home' },
   { id: 'soluciones', icon: 'apps', es: 'Servicios', en: 'Services', children: [
@@ -78,6 +132,11 @@ function Icon({ name, size = 16 }) {
   if (name === 'game') return <svg {...p}><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>;
   if (name === 'power') return <svg {...p}><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" x2="12" y1="2" y2="12"/></svg>;
   if (name === 'sleep') return <svg {...p}><path d="M21 12.79A9 9 0 1 1 11.21 3c.2 0 .4 0 .6.02A7 7 0 0 0 21 12.17c0 .21.01.41 0 .62z"/></svg>;
+  if (name === 'volume') return <svg {...p}><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M19 5a8 8 0 0 1 0 14"/></svg>;
+  if (name === 'mute') return <svg {...p}><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m16 9 5 5"/><path d="m21 9-5 5"/></svg>;
+  if (name === 'folder') return <svg {...p}><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>;
+  if (name === 'file') return <svg {...p}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h6"/></svg>;
+  if (name === 'bell') return <svg {...p}><path d="M6 8a6 6 0 1 1 12 0c0 7 3 7 3 7H3s3 0 3-7"/><path d="M10 21h4"/></svg>;
   return <svg {...p}><circle cx="12" cy="12" r="8"/></svg>;
 }
 
@@ -154,6 +213,7 @@ function StarScanViewer({ lang = 'es' }) {
     pushLog(W(`Escaneo completado. Nuevos hallazgos: ${found.length}`, `Scan complete. New findings: ${found.length}`));
     window.dispatchEvent(new CustomEvent('xlerion:star-scan-state', { detail: { running: false, progress: 100, speed, done: true, found: found.length } }));
     setRunning(false);
+    uploadStarScan({ source: 'manual_scan', location, findings: found, interpretation: '' });
     window.dispatchEvent(new CustomEvent('xlerion:open-app', { detail: 'star-scan' }));
     await interpretFindings(found.length ? found : JSON.parse(localStorage.getItem('xlerion.star-scan.findings') || '[]').slice(-10), location);
   };
@@ -194,11 +254,9 @@ function StarScanViewer({ lang = 'es' }) {
       const json = await res.json();
       const answer = json?.answer || '';
       const refused = json?.refused === true || /No cuento con informaci/i.test(answer);
-      if (answer && !refused) {
-        setPrediction(answer);
-      } else {
-        setPrediction(localInterpretation(sample, location));
-      }
+      const finalText = (answer && !refused) ? answer : localInterpretation(sample, location);
+      setPrediction(finalText);
+      uploadStarScan({ source: 'manual_interpretation', location: location || loc || null, findings: sample, interpretation: finalText });
     } catch (e) {
       setPrediction(localInterpretation(sample, location));
     } finally {
@@ -275,6 +333,28 @@ export default function App() {
   const [showWelcome, setShowWelcome] = useState(true);
   const [poweredOff, setPoweredOff] = useState(false);
   const [sleeping, setSleeping] = useState(false);
+  const [shuttingDown, setShuttingDown] = useState(false);
+  const [shutdownLines, setShutdownLines] = useState([]);
+  const [shutdownAsk, setShutdownAsk] = useState(false);
+  const [shutdownWipe, setShutdownWipe] = useState(false);
+  const [notices, setNotices] = useState([]);
+  const noticeTimersRef = React.useRef([]);
+  const [activeNotice, setActiveNotice] = useState(null);
+  const [noticeHistory, setNoticeHistory] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('xlerion.notifications.history') || '[]'); } catch { return []; }
+  });
+  const [noticeCenterOpen, setNoticeCenterOpen] = useState(false);
+  const [desktopItems, setDesktopItems] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('xlerion.desktop.items') || '[]'); } catch { return []; }
+  });
+  const [contextMenu, setContextMenu] = useState(null);
+  const [soundOn, setSoundOn] = useState(() => { try { return localStorage.getItem('xlerion.sound.muted') !== '1'; } catch { return true; } });
+  const [soundVol, setSoundVol] = useState(() => { try { const v = Number(localStorage.getItem('xlerion.sound.vol')); return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.6; } catch { return 0.6; } });
+  const [soundPanelOpen, setSoundPanelOpen] = useState(false);
+  const audioCtxRef = React.useRef(null);
+  const soundOnRef = React.useRef(true);
+  const soundVolRef = React.useRef(0.6);
+  const playOsSoundRef = React.useRef(null);
   const dragRef = React.useRef(null);
   const [iconPos, setIconPos] = useState(() => {
     try {
@@ -288,10 +368,185 @@ export default function App() {
     return base;
   });
   const iconDragRef = React.useRef(null);
+  const itemDragRef = React.useRef(null);
 
   useEffect(() => {
     try { localStorage.setItem('xlerion.desktop.icons', JSON.stringify(iconPos)); } catch {}
   }, [iconPos]);
+
+  useEffect(() => { try { localStorage.setItem('xlerion.desktop.items', JSON.stringify(desktopItems)); } catch {} }, [desktopItems]);
+  useEffect(() => {
+    const close = () => setContextMenu(null);
+    window.addEventListener('click', close);
+    window.addEventListener('resize', close);
+    return () => { window.removeEventListener('click', close); window.removeEventListener('resize', close); };
+  }, []);
+  useEffect(() => { try { localStorage.setItem('xlerion.notifications.history', JSON.stringify(noticeHistory.slice(0,80))); } catch {} }, [noticeHistory]);
+  useEffect(() => { soundOnRef.current = soundOn; try { localStorage.setItem('xlerion.sound.muted', soundOn ? '0' : '1'); } catch {} }, [soundOn]);
+  useEffect(() => { soundVolRef.current = soundVol; try { localStorage.setItem('xlerion.sound.vol', String(soundVol)); } catch {} }, [soundVol]);
+
+  const pushSystemNotice = useCallback((msg) => {
+    const item = { ...msg, _ts: Date.now(), read: false };
+    setNotices((prev) => [...prev.filter(n => n.id !== item.id), item].slice(-4));
+    setNoticeHistory((prev) => [{ ...item }, ...prev.filter(n => n.id !== item.id)].slice(0, 80));
+    try { playOsSoundRef.current?.('notify'); } catch {}
+    setTimeout(() => {
+      setNotices((prev) => prev.map(n => n.id === item.id ? { ...n, leaving: true } : n));
+      setTimeout(() => setNotices((prev) => prev.filter(n => n.id !== item.id)), 320);
+    }, 9000);
+  }, []);
+
+  const playOsSound = useCallback((type = 'notify') => {
+    if (!soundOnRef.current) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtxRef.current) audioCtxRef.current = new Ctx();
+      const ctx = audioCtxRef.current;
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      const now = ctx.currentTime;
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(Math.max(0.001, soundVolRef.current * 0.35), now);
+      master.connect(ctx.destination);
+      const freqs = type === 'notify' ? [740, 988] : [523, 659];
+      freqs.forEach((f, i) => {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(f, now + i * 0.08);
+        g.gain.setValueAtTime(0.0001, now + i * 0.08);
+        g.gain.exponentialRampToValueAtTime(1, now + i * 0.08 + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 0.28);
+        o.connect(g); g.connect(master);
+        o.start(now + i * 0.08);
+        o.stop(now + i * 0.08 + 0.3);
+      });
+    } catch {}
+  }, []);
+
+  useEffect(() => { playOsSoundRef.current = playOsSound; }, [playOsSound]);
+
+  useEffect(() => {
+    const unlock = () => {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtxRef.current) audioCtxRef.current = new Ctx();
+        if (audioCtxRef.current.state === 'suspended') audioCtxRef.current.resume().catch(() => {});
+      } catch {}
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+    window.addEventListener('pointerdown', unlock);
+    window.addEventListener('keydown', unlock);
+    return () => { window.removeEventListener('pointerdown', unlock); window.removeEventListener('keydown', unlock); };
+  }, []);
+
+  useEffect(() => {
+    if (!booted || poweredOff || !activeId) return;
+    const W = (es, en) => (lang === 'en' ? en : es);
+    const key = 'xlerion.notice.seen.' + activeId;
+    try { if (sessionStorage.getItem(key) === '1') return; } catch {}
+    const map = {
+      soluciones: { delay: 25000, title: W('¿Buscas la solución adecuada?', 'Looking for the right solution?'), body: W('Si quieres, te ayudamos a elegir la opción que más encaja con tu negocio. Un diagnóstico de 20 min es suficiente para aclararlo.', 'If you want, we can help you choose the best fit for your business. A 20-minute diagnostic is enough.'), actions:[{label:W('Agendar diagnóstico','Book diagnostic'),app:'contacto'},{label:W('Ver proyectos','See projects'),app:'casos'}] },
+      casos: { delay: 25000, title: W('¿Te imaginas algo así para tu empresa?', 'Can you imagine this for your business?'), body: W('Podemos revisar tu caso y proponerte un siguiente paso claro, sin compromiso.', 'We can review your case and suggest a clear next step, no commitment.'), actions:[{label:W('Hablar con Xlerion','Talk to Xlerion'),app:'contacto'}] },
+      impacto: { delay: 20000, title: W('Un pequeño cambio puede hacer diferencia', 'A small change can make a difference'), body: W('Si tienes un proceso lento o manual, podemos mostrarte una forma práctica de mejorarlo.', 'If you have a slow or manual process, we can show you a practical way to improve it.'), actions:[{label:W('Quiero una idea','I want an idea'),app:'contacto'}] },
+      arquitectura: { delay: 30000, title: W('Sin humo técnico', 'No tech fog'), body: W('Si esta parte te suena compleja, te la traducimos a decisiones simples para tu negocio.', 'If this feels complex, we can translate it into simple business decisions.'), actions:[{label:W('Agendar diagnóstico','Book diagnostic'),app:'contacto'}] },
+      'star-scan': { delay: 20000, title: W('El cielo también inspira productos', 'The sky inspires products too'), body: W('Nos gusta convertir ideas creativas en experiencias digitales reales. ¿Tienes una idea en mente?', 'We like turning creative ideas into real digital experiences. Do you have one in mind?'), actions:[{label:W('Contar mi idea','Share my idea'),app:'contacto'}] },
+      contacto: { delay: 15000, title: W('Estamos listos cuando tú lo estés', 'We are ready when you are'), body: W('Cuéntanos tu reto y te respondemos en menos de 24 horas hábiles.', 'Tell us your challenge and we will reply in under 24 business hours.'), actions:[{label:W('Ver servicios','See services'),app:'soluciones'}] }
+    };
+    const rule = map[activeId];
+    if (!rule) return;
+    const t = setTimeout(() => {
+      try { sessionStorage.setItem(key, '1'); } catch {}
+      pushSystemNotice({ id: 'ctx-' + activeId + '-' + Date.now(), title: rule.title, body: rule.body, actions: rule.actions });
+    }, rule.delay);
+    return () => clearTimeout(t);
+  }, [activeId, booted, poweredOff, lang, pushSystemNotice]);
+
+  useEffect(() => {
+    if (!booted || poweredOff) return;
+    let cancelled = false;
+    const timers = noticeTimersRef.current;
+    const clearTimers = () => { while (timers.length) clearTimeout(timers.pop()); };
+    clearTimers();
+
+    const loadStory = () => {
+      try { return JSON.parse(localStorage.getItem('xlerion.star-scan.story') || 'null'); } catch { return null; }
+    };
+    const saveStory = (story) => { try { localStorage.setItem('xlerion.star-scan.story', JSON.stringify(story)); } catch {} };
+    const pushNotice = (msg, persist = true) => {
+      const item = { ...msg, _ts: Date.now(), read: false };
+      setNotices((prev) => [...prev.filter(n => n.id !== item.id), item].slice(-4));
+      setNoticeHistory((prev) => [{ ...item }, ...prev.filter(n => n.id !== item.id)].slice(0, 80));
+      playOsSound('notify');
+      if (persist) {
+        const latest = loadStory();
+        if (latest && Array.isArray(latest.messages)) {
+          latest.messages = latest.messages.map(m => m.id === msg.id ? { ...m, shown: true, shownAt: new Date().toISOString() } : m);
+          saveStory(latest);
+        }
+      }
+      timers.push(setTimeout(() => {
+        setNotices((prev) => prev.map(n => n.id === item.id ? { ...n, leaving: true } : n));
+        timers.push(setTimeout(() => setNotices((prev) => prev.filter(n => n.id !== item.id)), 320));
+      }, 9000));
+    };
+
+    const scheduleStory = (story) => {
+      const pending = (story.messages || []).filter(m => !m.shown).sort((a,b)=>a.order-b.order);
+      let delay = 1800;
+      pending.forEach((msg, idx) => {
+        delay += idx === 0 ? Math.floor(1200 + Math.random()*1800) : Math.floor(3500 + Math.random()*6500);
+        timers.push(setTimeout(() => {
+          if (cancelled) return;
+          pushNotice(msg, true);
+        }, delay));
+      });
+    };
+
+    (async () => {
+      let story = loadStory();
+      const today = new Date().toDateString();
+      const sameDay = story?.createdAt && new Date(story.createdAt).toDateString() === today;
+      // Welcome notification on boot
+      pushNotice({ id: 'boot-welcome-' + Date.now(), order: -10, title: 'Bienvenido a Xlerion OS', body: 'Bienvenido a Xlerion OS.\n\nExplora servicios, proyectos y tecnología. También puedes agendar un diagnóstico gratuito.', actions: [
+        { label: 'Ver servicios', app: 'soluciones' },
+        { label: 'Agendar diagnóstico', app: 'contacto' },
+        { label: 'Abrir Star Scan', app: 'star-scan' }
+      ] }, false);
+      await new Promise(r => { timers.push(setTimeout(r, 1200)); });
+      if (cancelled) return;
+      if (!story || !sameDay) {
+        // startup scan notifications (each boot after power off clears storage)
+        pushNotice({ id: 'boot-scan-' + Date.now(), order: -3, title: 'Star Scan iniciado', body: 'Escaneando el cielo visible para tu ubicación al iniciar Xlerion OS...' }, false);
+        await new Promise(r => { timers.push(setTimeout(r, 1800)); });
+        if (cancelled) return;
+        const location = await getStarLocation();
+        if (cancelled) return;
+        pushNotice({ id: 'boot-scan-loc-' + Date.now(), order: -2, title: 'Ubicación detectada', body: `Cielo calculado para ${location.city || 'tu ubicación'}${location.country ? ', ' + location.country : ''}. Buscando patrones...` }, false);
+        await new Promise(r => { timers.push(setTimeout(r, 1800)); });
+        if (cancelled) return;
+        const findings = runAutoStarScan(location);
+        try {
+          const key='xlerion.star-scan.findings';
+          const prev = JSON.parse(localStorage.getItem(key) || '[]');
+          const merged = [...prev, ...findings].slice(-500);
+          localStorage.setItem(key, JSON.stringify(merged));
+          localStorage.setItem('xlerion.star-scan.last', JSON.stringify({ at: new Date().toISOString(), count: merged.length, location, auto: true }));
+        } catch {}
+        pushNotice({ id: 'boot-scan-interpret-' + Date.now(), order: -1, title: 'Interpretando hallazgos', body: `Se detectaron ${findings.length} coincidencias. Generando interpretación y leyenda...` }, false);
+        await new Promise(r => { timers.push(setTimeout(r, 1600)); });
+        if (cancelled) return;
+        story = buildStarStory(findings, location);
+        saveStory(story);
+        uploadStarScan({ source: 'boot_auto_scan', location, findings, story, interpretation: (story.messages||[]).map(m=>m.title+': '+m.body).join('\n') });
+      }
+      if (!cancelled) scheduleStory(story);
+    })();
+
+    return () => { cancelled = true; clearTimers(); };
+  }, [booted, poweredOff]);
 
   useAnalytics('Home', 'page');
   usePageSEO({
@@ -364,6 +619,41 @@ export default function App() {
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onUp);
   }, [iconPos]);
+
+  const startItemDrag = useCallback((e, id) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    const item = desktopItems.find(i => i.id === id);
+    if (!item) return;
+    const pos = { x: item.x ?? 120, y: item.y ?? 120 };
+    itemDragRef.current = { id, startX: e.clientX, startY: e.clientY, origX: pos.x, origY: pos.y, moved: false };
+    const onMove = (ev) => {
+      const d = itemDragRef.current; if (!d) return;
+      const dx = ev.clientX - d.startX; const dy = ev.clientY - d.startY;
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) d.moved = true;
+      const nx = Math.max(0, Math.min(window.innerWidth - 90, d.origX + dx));
+      const ny = Math.max(0, Math.min(window.innerHeight - 140, d.origY + dy));
+      setDesktopItems(prev => prev.map(it => it.id === d.id ? { ...it, x: nx, y: ny } : it));
+    };
+    const onUp = (ev) => {
+      const d = itemDragRef.current;
+      const wasMoved = d?.moved;
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      if (d && wasMoved) {
+        const els = document.elementsFromPoint ? document.elementsFromPoint(ev.clientX, ev.clientY) : [document.elementFromPoint(ev.clientX, ev.clientY)];
+        const folderEl = els.map(el => el?.closest?.('[data-desktop-folder]')).find(el => el && el.getAttribute('data-desktop-folder'));
+        const folderId = folderEl?.getAttribute?.('data-desktop-folder');
+        if (folderId && folderId !== d.id) {
+          setDesktopItems(prev => prev.map(it => it.id === d.id ? { ...it, parentId: folderId, x: 24, y: 24 } : it));
+        }
+      }
+      itemDragRef.current = wasMoved ? { moved: true } : null;
+      setTimeout(() => { if (itemDragRef.current?.moved) itemDragRef.current = null; }, 60);
+    };
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+  }, [desktopItems]);
 
   const openUrlWindow = useCallback((url, title) => {
     setStartOpen(false);
@@ -492,6 +782,85 @@ export default function App() {
   }, [openUrlWindow]);
 
   const renderApp = (id) => {
+    if (id.startsWith('file:')) {
+      const itemId = id.slice(5);
+      const item = desktopItems.find(i => i.id === itemId);
+      if (!item) return <div className="p-6 text-white/60">{lang==='en'?'File not found.':'Archivo no encontrado.'}</div>;
+      return (
+        <div className="p-6 md:p-8 max-w-4xl text-white">
+          <div className="flex items-center gap-3 mb-4">
+            <button onClick={() => { if (item.parentId) { closeApp(id); openApp('folder:' + item.parentId); } else { closeApp(id); } }} className="h-9 px-3 rounded-lg border border-white/10 bg-white/[0.04] text-sm text-white/80 hover:bg-white/[0.08]">{lang==='en'?'← Back':'← Atrás'}</button>
+            <p className="text-[11px] font-mono tracking-[0.25em] text-[#00e9fa]/80 uppercase">Xlerion OS / {lang==='en'?'File':'Archivo'}</p>
+          </div>
+          <h2 className="text-2xl font-bold mb-4">{item.name}</h2>
+          <textarea
+            value={item.content || ''}
+            onChange={(e) => setDesktopItems(prev => prev.map(i => i.id===itemId ? { ...i, content: e.target.value, updatedAt: new Date().toISOString() } : i))}
+            className="w-full min-h-[320px] rounded-xl border border-white/10 bg-black/30 p-4 text-sm text-white/85 outline-none focus:border-[#00e9fa]/40 font-mono"
+            placeholder={lang==='en'?'Write here...':'Escribe aquí...'}
+          />
+          <p className="mt-3 text-xs text-white/35">{lang==='en'?'Saved locally in your browser.':'Guardado localmente en tu navegador.'}</p>
+        </div>
+      );
+    }
+    if (id.startsWith('folder:')) {
+      const itemId = id.slice(7);
+      const item = desktopItems.find(i => i.id === itemId);
+      if (!item) return <div className="p-6 text-white/60">{lang==='en'?'Folder not found.':'Carpeta no encontrada.'}</div>;
+      const children = desktopItems.filter(i => i.parentId === itemId);
+      return (
+        <div className="p-6 md:p-8 max-w-4xl text-white">
+          <div className="flex items-center gap-3 mb-4">
+            <button onClick={() => item.parentId ? openApp('folder:' + item.parentId) : closeApp(id)} className="h-9 px-3 rounded-lg border border-white/10 bg-white/[0.04] text-sm text-white/80 hover:bg-white/[0.08]">{lang==='en'?'← Back':'← Atrás'}</button>
+            <p className="text-[11px] font-mono tracking-[0.25em] text-[#00e9fa]/80 uppercase">Xlerion OS / {lang==='en'?'Folder':'Carpeta'}</p>
+          </div>
+          <h2 className="text-2xl font-bold mb-4">{item.name}</h2>
+          {children.length === 0 ? (
+            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6 text-white/45 text-sm">{lang==='en'?'This folder is empty.':'Esta carpeta está vacía.'}</div>
+          ) : (
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              {children.map(ch => (
+                <div key={ch.id} className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-left hover:bg-white/[0.06]">
+                  <button onClick={() => openDesktopItem(ch)} className="w-full text-left">
+                    <div className="text-[#00e9fa] mb-2"><Icon name={ch.type==='folder'?'folder':'file'} size={22} /></div>
+                    <div className="text-sm text-white/85 truncate">{ch.name}</div>
+                  </button>
+                  <button onClick={() => setDesktopItems(prev => prev.map(i => i.id===ch.id ? { ...i, parentId: null, x: 140 + Math.random()*120, y: 140 + Math.random()*120 } : i))} className="mt-3 text-[11px] text-white/45 hover:text-[#00e9fa]">{lang==='en'?'Move to desktop':'Sacar al escritorio'}</button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      );
+    }
+    if (id === 'notification-view') {
+      const n = activeNotice;
+      const actions = Array.isArray(n?.actions) ? n.actions : [];
+      return (
+        <div className="p-6 md:p-8 max-w-3xl text-white">
+          <p className="text-[11px] font-mono tracking-[0.25em] text-[#00e9fa]/80 uppercase mb-3">Xlerion OS / {lang==='en'?'Notification':'Notificación'}</p>
+          <div className="flex items-start gap-4 mb-6">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#6ee7ff] to-[#3b82f6] text-[#07131a] flex items-center justify-center shrink-0 shadow">
+              <Icon name="scan" size={22} />
+            </div>
+            <div>
+              <h2 className="text-2xl md:text-3xl font-bold mb-2">{n?.title || (lang==='en'?'Notification':'Notificación')}</h2>
+              <p className="text-white/45 text-sm">{lang==='en'?'System notification':'Notificación del sistema'}</p>
+            </div>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+            <p className="text-base leading-relaxed text-white/85 whitespace-pre-wrap">{n?.body || (lang==='en'?'No notification selected.':'No hay notificación seleccionada.')}</p>
+          </div>
+          <div className="mt-5 flex flex-wrap gap-3">
+            {(actions.length ? actions : [{ label: lang==='en'?'Open Star Scan':'Abrir Star Scan', app: 'star-scan' }]).map((a, i) => (
+              <button key={i} onClick={() => { if (a.app) openApp(a.app); }} className={"h-10 px-4 rounded-lg text-sm font-semibold " + (i===0 ? 'bg-[#00e9fa] text-[#0c0c0e]' : 'border border-white/15 bg-white/[0.04] text-white/85 hover:bg-white/[0.08]')}>
+                {a.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      );
+    }
     const win = windows.find(w => w.id === id);
     if (win?.url) {
       return (
@@ -502,50 +871,78 @@ export default function App() {
     }
     switch (id) {
       case 'home': return (
-        <div className="p-6 md:p-10 max-w-6xl">
-          <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-start">
-            <div>
-              <p className="text-[11px] font-mono tracking-[0.25em] text-[#00e9fa]/80 uppercase mb-3">Xlerion / Bogotá, Colombia</p>
-              <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">{W('Hacemos que tu negocio se vea, venda y funcione mejor con tecnología.', 'We make your business look, sell, and run better with technology.')}</h2>
-              <p className="text-gray-300 leading-relaxed mb-6 max-w-2xl text-base">{W('En Xlerion creamos páginas web, aplicaciones a medida, automatizaciones con IA y experiencias 3D para empresas en Colombia. Sin humo técnico: te explicamos claro qué conviene, cuánto cuesta y cuál es el siguiente paso.', 'At Xlerion we build websites, custom apps, AI automations, and 3D experiences for businesses in Colombia. No tech fog: we clearly explain what makes sense, what it costs, and the next step.')}</p>
-              <div className="flex flex-wrap gap-3 mb-8">
-                <button onClick={() => openApp('contacto')} className="inline-flex h-11 items-center rounded-lg bg-[#00e9fa] px-5 text-sm font-semibold text-[#0c0c0e] hover:bg-white transition-colors">{W('Agendar diagnóstico gratis (20 min)', 'Book a free diagnostic (20 min)')}</button>
-                <button onClick={() => openApp('casos')} className="inline-flex h-11 items-center rounded-lg border border-white/20 px-5 text-sm font-semibold text-white hover:bg-white/[0.06] transition-colors">{W('Ver proyectos reales', 'See real projects')}</button>
+        <div className="p-6 md:p-8 max-w-5xl text-white">
+          <p className="text-[11px] font-mono tracking-[0.25em] text-[#00e9fa]/80 uppercase mb-3">Xlerion OS / {W('Acerca de','About')}</p>
+          <h2 className="text-3xl md:text-4xl font-bold mb-2">{W('Configuración del sistema', 'System settings')}</h2>
+          <p className="text-white/45 mb-8">{W('Información de Xlerion OS y de la empresa detrás de esta experiencia.', 'Information about Xlerion OS and the company behind this experience.')}</p>
+
+          <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-6">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+              <div className="flex items-center gap-4 mb-6">
+                <div className="w-20 h-20 rounded-2xl bg-[#0d1114] border border-[#00e9fa]/30 flex items-center justify-center shadow-lg">
+                  <img src="/LogoX_mark.svg" alt="Xlerion" className="w-10 h-10 object-contain" />
+                </div>
+                <div>
+                  <p className="text-2xl font-semibold">Xlerion OS</p>
+                  <p className="text-white/50 text-sm">Web Edition</p>
+                </div>
               </div>
-              <div className="grid sm:grid-cols-3 gap-3 text-sm">
+              <div className="space-y-3 text-sm">
                 {[
-                  { t: W('Respuesta rápida', 'Fast response'), d: W('Te respondemos en menos de 24 horas hábiles.', 'We reply in under 24 business hours.') },
-                  { t: W('Trabajo real', 'Real work'), d: W('Proyectos y demos en producción, no solo promesas.', 'Live projects and demos, not just promises.') },
-                  { t: W('Datos con cuidado', 'Data handled carefully'), d: W('Tratamiento de datos alineado con Ley 1581 de 2012.', 'Data handling aligned with Colombian Law 1581 of 2012.') },
-                ].map((x) => (
-                  <div key={x.t} className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-4">
-                    <p className="text-white font-medium mb-1">{x.t}</p>
-                    <p className="text-gray-400 text-xs leading-relaxed">{x.d}</p>
+                  [W('Edición','Edition'), 'Xlerion OS Web'],
+                  [W('Versión','Version'), '2026.1'],
+                  [W('Compilación','Build'), 'Bogotá / Star-Scan'],
+                  [W('Tipo de sistema','System type'), W('Sitio web interactivo (SPA)','Interactive website (SPA)')],
+                  [W('Experiencia','Experience'), W('Escritorio, ventanas, notificaciones y Star Scan','Desktop, windows, notifications and Star Scan')],
+                ].map(([k,v]) => (
+                  <div key={k} className="flex items-start justify-between gap-4 py-2 border-b border-white/6 last:border-0">
+                    <span className="text-white/45">{k}</span>
+                    <span className="text-white/85 text-right">{v}</span>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="rounded-2xl border border-[#00e9fa]/20 bg-[linear-gradient(180deg,rgba(0,233,250,0.08),rgba(255,255,255,0.02))] p-5">
-              <p className="text-[10px] font-mono tracking-[0.2em] text-[#00e9fa]/80 uppercase mb-4">{W('Qué podemos construir contigo', 'What we can build with you')}</p>
-              <div className="space-y-3">
-                {[
-                  { icon: 'apps', t: W('Webs y apps que convierten', 'Websites and apps that convert'), d: W('Páginas y plataformas rápidas, claras y listas para captar clientes.', 'Fast, clear pages and platforms ready to capture customers.') },
-                  { icon: 'cpu', t: W('IA útil para tu operación', 'Useful AI for your operations'), d: W('Asistentes y automatizaciones que ahorran tiempo en tareas repetitivas.', 'Assistants and automations that save time on repetitive tasks.') },
-                  { icon: 'work', t: W('Visualización 3D / producto', '3D / product visualization'), d: W('Muestra tus espacios o productos de forma interactiva antes de construir o vender.', 'Show your spaces or products interactively before building or selling.') },
-                ].map((item) => (
-                  <button key={item.t} onClick={() => openApp(item.icon === 'work' ? 'casos' : 'soluciones')} className="w-full text-left rounded-xl border border-white/10 bg-black/20 px-4 py-3 hover:bg-white/[0.04] transition-colors">
-                    <div className="flex items-start gap-3">
-                      <span className="mt-0.5 text-[#00e9fa]"><Icon name={item.icon} size={16} /></span>
-                      <div>
-                        <p className="text-sm text-white font-medium">{item.t}</p>
-                        <p className="text-xs text-gray-400 mt-1 leading-relaxed">{item.d}</p>
-                      </div>
+
+            <div className="space-y-4">
+              <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+                <p className="text-sm font-medium text-white mb-3">{W('Empresa', 'Company')}</p>
+                <div className="space-y-2 text-sm">
+                  {[
+                    [W('Nombre','Name'), 'Xlerion'],
+                    [W('Ubicación','Location'), 'Bogotá, Colombia'],
+                    [W('Enfoque','Focus'), W('Software web, apps a medida, automatización con IA y visualización 3D','Web software, custom apps, AI automation and 3D visualization')],
+                    [W('Contacto','Contact'), 'contacto@xlerion.com.co'],
+                    [W('Respuesta','Response'), W('Menos de 24 horas hábiles','Under 24 business hours')],
+                  ].map(([k,v]) => (
+                    <div key={k} className="flex items-start justify-between gap-4">
+                      <span className="text-white/45">{k}</span>
+                      <span className="text-white/85 text-right">{v}</span>
                     </div>
-                  </button>
-                ))}
+                  ))}
+                </div>
               </div>
-              <div className="mt-4 pt-4 border-t border-white/10">
-                <p className="text-xs text-gray-400">{W('Hecho en Bogotá para empresas en Colombia.', 'Made in Bogotá for businesses in Colombia.')}</p>
+
+              <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+                <p className="text-sm font-medium text-white mb-3">{W('Especificaciones del dispositivo (parodia)', 'Device specs (parody)')}</p>
+                <div className="space-y-2 text-sm">
+                  {[
+                    [W('Procesador','Processor'), W('Motor creativo Xlerion (humano + IA)', 'Xlerion creative engine (human + AI)')],
+                    [W('Memoria instalada','Installed RAM'), W('Ideas suficientes para el siguiente sprint', 'Enough ideas for the next sprint')],
+                    [W('Almacenamiento','Storage'), W('LocalStorage del navegador (controlado por ti)', 'Browser LocalStorage (controlled by you)')],
+                    [W('Gráficos','Graphics'), W('Star Scan / cielo en tiempo real', 'Star Scan / real-time sky')],
+                    [W('Soporte','Support'), 'WhatsApp + contacto@xlerion.com.co'],
+                  ].map(([k,v]) => (
+                    <div key={k} className="flex items-start justify-between gap-4">
+                      <span className="text-white/45">{k}</span>
+                      <span className="text-white/85 text-right">{v}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-3">
+                <button onClick={() => openApp('contacto')} className="h-10 px-4 rounded-lg bg-[#00e9fa] text-[#0c0c0e] font-semibold text-sm">{W('Contactar', 'Contact')}</button>
+                <button onClick={() => openApp('soluciones')} className="h-10 px-4 rounded-lg border border-white/15 bg-white/[0.04] text-sm text-white/85">{W('Ver servicios', 'See services')}</button>
               </div>
             </div>
           </div>
@@ -562,11 +959,142 @@ export default function App() {
     }
   };
 
-  const titleFor = (id) => { const w = windows.find(x=>x.id===id); if (w?.title) return w.title; return apps.find(a => a.id === id)?.title || id; };
-  const iconFor = (id) => { const w = windows.find(x=>x.id===id); if (w?.icon) return w.icon; return apps.find(a => a.id === id)?.icon || 'apps'; };
+  const createDesktopItem = (type) => {
+    const id = 'di-' + Date.now() + '-' + Math.random().toString(36).slice(2,7);
+    const base = type === 'folder' ? (lang==='en'?'New folder':'Nueva carpeta') : (lang==='en'?'New note.txt':'Nueva nota.txt');
+    const name = base;
+    const item = { id, type, name, content: type === 'file' ? '' : undefined, x: 20 + (Object.keys(iconPos).length * 10) % 120, y: 120 + (desktopItems.length * 90) % 320, createdAt: new Date().toISOString() };
+    setDesktopItems(prev => [...prev, item]);
+    setContextMenu(null);
+  };
+
+  const renameDesktopItem = (id) => {
+    const item = desktopItems.find(i=>i.id===id);
+    if (!item) return;
+    const name = window.prompt(lang==='en'?'New name':'Nuevo nombre', item.name);
+    if (!name) return;
+    setDesktopItems(prev => prev.map(i => i.id===id ? { ...i, name: name.slice(0,60) } : i));
+    setContextMenu(null);
+  };
+
+  const deleteDesktopItem = (id) => {
+    setDesktopItems(prev => prev.filter(i => i.id !== id));
+    setWindows(prev => prev.filter(w => w.id !== 'file:'+id && w.id !== 'folder:'+id));
+    setContextMenu(null);
+  };
+
+  const openDesktopItem = (item) => {
+    if (!item) return;
+    if (item.type === 'file') openApp('file:' + item.id);
+    if (item.type === 'folder') openApp('folder:' + item.id);
+  };
+
+  const shutdownSystem = async (wipe = false) => {
+    if (shuttingDown) return;
+    setStartOpen(false);
+    setSoundPanelOpen(false);
+    setShutdownAsk(false);
+    setShuttingDown(true);
+    setShutdownLines([]);
+    const steps = [
+      W('Cerrando sesiones de usuario...', 'Closing user sessions...'),
+      W('Guardando configuración local...', 'Saving local configuration...'),
+      W('Deteniendo servicios de notificaciones...', 'Stopping notification services...'),
+      W('Deteniendo Star Scan y procesos en segundo plano...', 'Stopping Star Scan and background processes...'),
+      W('Sincronizando almacenamiento local...', 'Syncing local storage...'),
+      ...(wipe ? [W('Limpiando cookies, caché y datos del sitio...', 'Clearing cookies, cache and site data...')] : [W('Conservando datos locales del usuario...', 'Keeping local user data...')]),
+      W('Desmontando servicios del sistema...', 'Unmounting system services...'),
+      W('Apagando Xlerion OS...', 'Powering off Xlerion OS...')
+    ];
+    for (const step of steps) {
+      setShutdownLines(prev => [...prev, { text: step, ok: false }]);
+      await new Promise(r => setTimeout(r, 450 + Math.random()*350));
+      setShutdownLines(prev => prev.map((l, i) => i === prev.length - 1 ? { ...l, ok: true } : l));
+    }
+    try {
+      // always end session boot flag so it boots again on power on
+      sessionStorage.removeItem('xlerion.booted');
+      if (wipe) {
+        sessionStorage.clear();
+        localStorage.clear();
+      }
+    } catch {}
+    if (wipe) {
+      try {
+        document.cookie.split(';').forEach((c) => {
+          const name = c.split('=')[0].trim();
+          if (!name) return;
+          document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+          document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=' + window.location.hostname;
+        });
+      } catch {}
+      try { if ('caches' in window) { const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); } } catch {}
+      try { if (navigator.serviceWorker) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.unregister())); } } catch {}
+    }
+    await new Promise(r => setTimeout(r, 700));
+    setWindows([]);
+    setNotices([]);
+    setActiveNotice(null);
+    setBooted(false);
+    setShuttingDown(false);
+    setPoweredOff(true);
+  };
+
+  const titleFor = (id) => {
+    if (id === 'notification-view') return activeNotice?.title || (lang==='en'?'Notification':'Notificación');
+    if (id.startsWith('file:')) { const item = desktopItems.find(i=>'file:'+i.id===id); return item?.name || (lang==='en'?'Note':'Nota'); }
+    if (id.startsWith('folder:')) { const item = desktopItems.find(i=>'folder:'+i.id===id); return item?.name || (lang==='en'?'Folder':'Carpeta'); }
+    const w = windows.find(x=>x.id===id); if (w?.title) return w.title; return apps.find(a => a.id === id)?.title || id;
+  };
+  const iconFor = (id) => {
+    if (id === 'notification-view') return 'scan';
+    if (id.startsWith('file:')) return 'file';
+    if (id.startsWith('folder:')) return 'folder';
+    const w = windows.find(x=>x.id===id); if (w?.icon) return w.icon; return apps.find(a => a.id === id)?.icon || 'apps';
+  };
 
   return (
     <div className="relative bg-void text-white selection:bg-[#00e9fa] selection:text-black min-h-screen overflow-hidden font-sans">
+      {shutdownAsk && !shuttingDown && (
+        <div className="fixed inset-0 z-[296] bg-black/55 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setShutdownAsk(false)}>
+          <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#12161a]/96 shadow-2xl p-5 text-white" onClick={(e)=>e.stopPropagation()}>
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-xl bg-red-500/15 border border-red-400/25 text-red-200 flex items-center justify-center"><Icon name="power" size={18} /></div>
+              <div>
+                <h3 className="text-lg font-semibold">{W('Apagar Xlerion OS', 'Shut down Xlerion OS')}</h3>
+                <p className="text-xs text-white/45">{W('Elige qué hacer con los datos locales.', 'Choose what to do with local data.')}</p>
+              </div>
+            </div>
+            <label className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 cursor-pointer">
+              <input type="checkbox" checked={shutdownWipe} onChange={(e)=>setShutdownWipe(e.target.checked)} className="mt-1 accent-[#00e9fa]" />
+              <span className="text-sm text-white/80">
+                {W('Borrar cookies, caché y datos del sitio (incluye archivos/carpetas creados en el escritorio).', 'Delete cookies, cache and site data (includes files/folders created on desktop).')}
+              </span>
+            </label>
+            <p className="mt-3 text-xs text-white/40">{W('Si no lo marcas, tus datos locales se conservarán al encender de nuevo.', 'If unchecked, your local data will remain when you power on again.')}</p>
+            <div className="mt-5 flex justify-end gap-2">
+              <button onClick={() => setShutdownAsk(false)} className="h-9 px-3 rounded-lg border border-white/10 bg-white/[0.03] text-sm text-white/75 hover:bg-white/[0.07]">{W('Cancelar','Cancel')}</button>
+              <button onClick={() => shutdownSystem(shutdownWipe)} className="h-9 px-3 rounded-lg bg-red-500/20 border border-red-400/25 text-sm text-red-100 hover:bg-red-500/30">{W('Apagar ahora','Shut down now')}</button>
+            </div>
+          </div>
+        </div>
+      )}
+      {shuttingDown && (
+        <div className="fixed inset-0 z-[295] bg-black/95 text-[#d7ffe3] font-mono flex items-center justify-center p-6">
+          <div className="w-full max-w-2xl">
+            <p className="text-[#7CFFB2] text-sm mb-4">Xlerion OS shutdown sequence</p>
+            <div className="space-y-2 text-sm">
+              {shutdownLines.map((line, i) => (
+                <div key={i} className="flex items-center gap-3">
+                  <span className={line.ok ? 'text-[#7CFFB2]' : 'text-yellow-300/80'}>{line.ok ? '[ OK ]' : '[ .. ]'}</span>
+                  <span className="text-white/80">{line.text}</span>
+                </div>
+              ))}
+            </div>
+            <p className="mt-6 text-white/35 text-xs">{W('No apagues el navegador hasta finalizar.', 'Do not close the browser until finished.')}</p>
+          </div>
+        </div>
+      )}
       {poweredOff && (
         <div className="fixed inset-0 z-[300] bg-black flex items-center justify-center">
           <button onClick={() => { setPoweredOff(false); setBooted(false); }} className="flex flex-col items-center gap-4 text-white/70 hover:text-[#00e9fa] transition-colors">
@@ -593,9 +1121,34 @@ export default function App() {
       <ParticlesBackground />
       <div className="grain-overlay" aria-hidden="true" />
 
+      {/* macOS-like notifications */}
+      <div className={(isMobile ? "top-16" : "top-4") + " fixed right-4 z-[260] w-[min(360px,calc(100vw-2rem))] space-y-3 pointer-events-none"}>
+        {notices.map((n) => (
+          <button
+            key={n.id}
+            onClick={() => { setActiveNotice(n); setNotices(prev => prev.filter(x => x.id !== n.id)); openApp('notification-view'); }}
+            className={"pointer-events-auto w-full text-left rounded-2xl border border-white/15 bg-[#1a1d22]/78 backdrop-blur-2xl shadow-2xl shadow-black/40 px-4 py-3 transition-all duration-300 " + (n.leaving ? 'opacity-0 translate-x-3' : 'opacity-100 translate-x-0')}
+          >
+            <div className="flex items-start gap-3">
+              <div className="mt-0.5 w-9 h-9 rounded-xl bg-gradient-to-br from-[#6ee7ff] to-[#3b82f6] text-[#07131a] flex items-center justify-center shrink-0 shadow">
+                <Icon name="scan" size={18} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[13px] font-semibold text-white/95 truncate">{n.title}</p>
+                  <span className="text-[10px] text-white/35 shrink-0">ahora</span>
+                </div>
+                <p className="mt-1 text-[12px] leading-relaxed text-white/72">{n.body}</p>
+                <p className="mt-2 text-[10px] text-[#8fefff]/70">Star Scan · Xlerion OS</p>
+              </div>
+            </div>
+          </button>
+        ))}
+      </div>
+
       <div className={"relative z-10 min-h-screen " + (isMobile ? "pt-14 pb-24" : "pb-20")}>
         {!isMobile && (
-          <div className="absolute inset-0 z-[1]">
+          <div className="absolute inset-0 z-[1]" onContextMenu={(e) => { if (e.target.closest('button')) return; e.preventDefault(); setContextMenu({ x: e.clientX, y: e.clientY, itemId: null }); }}>
             {apps.map((app) => {
               const pos = iconPos[app.id] || { x: 20, y: 20 + (apps.findIndex(a=>a.id===app.id) * 92) };
               return (
@@ -612,6 +1165,28 @@ export default function App() {
                     <Icon name={app.icon} size={20} />
                   </div>
                   <span className="mt-2 block text-[11px] leading-tight text-white/85 drop-shadow">{app.title}</span>
+                </button>
+              );
+            })}
+            {desktopItems.filter(i => !i.parentId).map((item, idx) => {
+              const pos = { x: item.x ?? (120 + (idx%4)*100), y: item.y ?? (120 + Math.floor(idx/4)*100) };
+              return (
+                <button
+                  key={item.id}
+                  data-desktop-item={item.id}
+                  data-desktop-folder={item.type === 'folder' ? item.id : ''}
+                  style={{ left: pos.x, top: pos.y }}
+                  onPointerDown={(e) => startItemDrag(e, item.id)}
+                  onContextMenu={(e) => { e.preventDefault(); e.stopPropagation(); setContextMenu({ x: e.clientX, y: e.clientY, itemId: item.id }); }}
+                  onDoubleClick={() => { if (itemDragRef.current?.moved) return; openDesktopItem(item); }}
+                  onClick={() => { if (itemDragRef.current?.moved) return; }}
+                  className="absolute w-[84px] rounded-xl px-2 py-3 text-center hover:bg-white/[0.08] border border-transparent hover:border-white/10 transition-colors group cursor-default active:cursor-grabbing select-none"
+                  title={item.name}
+                >
+                  <div className={"mx-auto w-11 h-11 rounded-xl border flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform " + (item.type === 'folder' ? 'bg-[#1a1710]/90 border-[#f6d365]/35 text-[#f6d365]' : 'bg-[#101317]/80 border-white/15 text-[#c7d2fe]')}>
+                    <Icon name={item.type === 'folder' ? 'folder' : 'file'} size={20} />
+                  </div>
+                  <span className="mt-2 block text-[11px] leading-tight text-white/85 drop-shadow break-words">{item.name}</span>
                 </button>
               );
             })}
@@ -737,21 +1312,7 @@ export default function App() {
                 <Icon name="sleep" size={14} />
                 <span>{W('Suspender', 'Sleep')}</span>
               </button>
-              <button onClick={async () => {
-                try { sessionStorage.clear(); localStorage.clear(); } catch {}
-                try {
-                  document.cookie.split(';').forEach((c) => {
-                    const name = c.split('=')[0].trim();
-                    if (!name) return;
-                    document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
-                    document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=' + window.location.hostname;
-                  });
-                } catch {}
-                try { if ('caches' in window) { const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); } } catch {}
-                try { if (navigator.serviceWorker) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.unregister())); } } catch {}
-                setStartOpen(false);
-                setPoweredOff(true);
-              }} className="inline-flex h-9 items-center gap-2 rounded-lg border border-red-400/25 bg-red-500/10 px-3 text-xs font-semibold text-red-200 hover:bg-red-500/20 transition-colors">
+              <button onClick={() => { setStartOpen(false); setShutdownAsk(true); }} className="inline-flex h-9 items-center gap-2 rounded-lg border border-red-400/25 bg-red-500/10 px-3 text-xs font-semibold text-red-200 hover:bg-red-500/20 transition-colors">
                 <Icon name="power" size={14} />
                 <span>{W('Apagar', 'Shut down')}</span>
               </button>
@@ -761,7 +1322,64 @@ export default function App() {
         </div>
       </div>
       {startOpen && <button aria-label={W('Cerrar menú','Close menu')} className="fixed inset-0 z-[70]" onClick={() => setStartOpen(false)} />}
+      {soundPanelOpen && <button aria-label={W('Cerrar sonido','Close sound')} className="fixed inset-0 z-[75]" onClick={() => setSoundPanelOpen(false)} />}
+      {noticeCenterOpen && <button aria-label={W('Cerrar notificaciones','Close notifications')} className="fixed inset-0 z-[75]" onClick={() => setNoticeCenterOpen(false)} />}
+      {contextMenu && !isMobile && (
+        <div className="fixed z-[120] min-w-[220px] rounded-xl border border-white/15 bg-[#12161a]/96 backdrop-blur-xl shadow-2xl p-1" style={{ left: Math.min(contextMenu.x, (typeof window!=='undefined'?window.innerWidth:1000)-240), top: Math.min(contextMenu.y, (typeof window!=='undefined'?window.innerHeight:800)-260) }} onClick={(e)=>e.stopPropagation()}>
+          {!contextMenu.itemId ? (
+            <>
+              <button onClick={() => createDesktopItem('folder')} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-white/85 hover:bg-white/[0.07] hover:text-[#00e9fa]"><Icon name="folder" size={15} /><span>{lang==='en'?'New folder':'Nueva carpeta'}</span></button>
+              <button onClick={() => createDesktopItem('file')} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-white/85 hover:bg-white/[0.07] hover:text-[#00e9fa]"><Icon name="file" size={15} /><span>{lang==='en'?'New text file':'Nuevo archivo de texto'}</span></button>
+            </>
+          ) : (
+            <>
+              <button onClick={() => { const item = desktopItems.find(i=>i.id===contextMenu.itemId); if(item) openDesktopItem(item); setContextMenu(null); }} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-white/85 hover:bg-white/[0.07] hover:text-[#00e9fa]"><span>{lang==='en'?'Open':'Abrir'}</span></button>
+              <button onClick={() => renameDesktopItem(contextMenu.itemId)} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-white/85 hover:bg-white/[0.07] hover:text-[#00e9fa]"><span>{lang==='en'?'Rename':'Renombrar'}</span></button>
+              <button onClick={() => deleteDesktopItem(contextMenu.itemId)} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-red-300 hover:bg-red-500/10"><span>{lang==='en'?'Delete':'Eliminar'}</span></button>
+            </>
+          )}
+        </div>
+      )}
 
+      {isMobile && noticeCenterOpen && (
+        <div className="fixed top-14 right-3 z-[85] w-[min(340px,calc(100vw-1.5rem))] max-h-[420px] overflow-hidden rounded-2xl border border-white/15 bg-[#12161a]/96 backdrop-blur-xl shadow-2xl">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
+            <span className="text-sm font-medium text-white/90">{lang==='en'?'Notification center':'Centro de notificaciones'}</span>
+            {noticeHistory.length > 0 && <button onClick={() => setNoticeHistory([])} className="text-[11px] text-white/45 hover:text-red-300">{lang==='en'?'Clear all':'Borrar todo'}</button>}
+          </div>
+          <div className="max-h-[360px] overflow-auto p-2 space-y-2">
+            {noticeHistory.length === 0 ? (
+              <div className="px-3 py-8 text-center text-sm text-white/35">{lang==='en'?'No notifications':'No hay notificaciones'}</div>
+            ) : noticeHistory.map((n) => (
+              <div key={n.id} className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                <button onClick={() => { setActiveNotice(n); setNoticeCenterOpen(false); openApp('notification-view'); }} className="w-full text-left">
+                  <p className="text-[12px] font-semibold text-white/90">{n.title}</p>
+                  <p className="mt-1 text-[11px] text-white/55 line-clamp-2">{n.body}</p>
+                </button>
+                <div className="mt-2 flex justify-end">
+                  <button onClick={() => setNoticeHistory(prev => prev.filter(x => x.id !== n.id))} className="text-[10px] text-white/35 hover:text-red-300">{lang==='en'?'Delete':'Borrar'}</button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+      {isMobile && soundPanelOpen && (
+        <div className="fixed top-14 right-3 z-[85] w-72 rounded-2xl border border-white/15 bg-[#12161a]/96 backdrop-blur-xl shadow-2xl p-4">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-sm font-medium text-white/90">{lang==='en'?'System sound':'Sonido del sistema'}</span>
+            <button onClick={() => { const next = !soundOn; setSoundOn(next); if (next) playOsSound('notify'); }} className={"text-[11px] px-2 py-1 rounded-md border " + (soundOn ? 'border-[#00e9fa]/30 text-[#00e9fa] bg-[#00e9fa]/10' : 'border-white/15 text-white/50 bg-white/[0.03]')}>
+              {soundOn ? 'On' : 'Off'}
+            </button>
+          </div>
+          <div className="flex items-center gap-3">
+            <button onClick={() => setSoundOn(v=>!v)} className="text-white/70 hover:text-[#00e9fa]"><Icon name={soundOn && soundVol > 0 ? 'volume' : 'mute'} size={16} /></button>
+            <input type="range" min="0" max="100" value={Math.round(soundVol * 100)} onChange={(e)=>{ const v = Number(e.target.value)/100; setSoundVol(v); if (v>0 && !soundOn) setSoundOn(true); }} className="w-full accent-[#00e9fa]" />
+            <span className="text-xs text-white/55 w-9 text-right">{Math.round(soundVol*100)}%</span>
+          </div>
+          <p className="mt-3 text-[11px] text-white/35">{lang==='en'?'Controls notification and OS sounds.':'Controla notificaciones y sonidos del OS.'}</p>
+        </div>
+      )}
       {isMobile && (
         <header className="fixed inset-x-0 top-0 z-[80]">
           <div className="h-12 bg-[#1b1f23]/96 backdrop-blur-xl border-b border-white/10 flex items-center gap-2 px-3 shadow-lg">
@@ -776,6 +1394,16 @@ export default function App() {
             </div>
             <button onClick={() => { if (window.XlerionChat?.toggle) window.XlerionChat.toggle(); }} className="h-9 w-9 rounded-lg border border-white/10 bg-white/[0.03] text-[#00e9fa] flex items-center justify-center" title={W('Abrir chat','Open chat')}>
               <Icon name="chat" size={16} />
+            </button>
+            <button onClick={() => { setNoticeCenterOpen(o=>!o); setSoundPanelOpen(false); }} className="h-9 w-9 rounded-lg border border-white/10 bg-white/[0.03] text-white/75 flex items-center justify-center relative" title={lang==='en'?'Notifications':'Notificaciones'}>
+              <Icon name="bell" size={16} />
+              {noticeHistory.length > 0 && <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-[#00e9fa]" />}
+            </button>
+            <button onClick={() => { setSoundPanelOpen(o => !o); setNoticeCenterOpen(false); }} className="h-9 w-9 rounded-lg border border-white/10 bg-white/[0.03] text-white/75 flex items-center justify-center" title={soundOn ? (lang==='en'?'Sound':'Sonido') : (lang==='en'?'Muted':'Silencio')}>
+              <Icon name={soundOn && soundVol > 0 ? 'volume' : 'mute'} size={16} />
+            </button>
+            <button onClick={() => setLang(lang === 'es' ? 'en' : 'es')} className="h-9 px-2 rounded-lg border border-white/10 bg-white/[0.03] text-[10px] font-mono text-[#00e9fa] flex items-center justify-center" title={lang==='es'?'Cambiar a English':'Switch to Español'}>
+              {lang.toUpperCase()}
             </button>
             <div className="flex items-center gap-1 text-[10px] text-white/45 font-mono">
               <span className="w-1.5 h-1.5 rounded-full bg-[#28c840]" />
@@ -836,6 +1464,56 @@ export default function App() {
                 <div className="hidden sm:flex items-center gap-0.5 rounded-lg border border-white/10 bg-white/[0.03] px-1 py-1">
                   <button onClick={() => setLang('es')} className={"text-[10px] tracking-[0.1em] px-2 py-1 rounded-md transition-all duration-200 font-mono " + (lang === 'es' ? 'text-[#00e9fa] bg-[#00e9fa]/10' : 'text-white/45 hover:text-[#00e9fa]')}>ES</button>
                   <button onClick={() => setLang('en')} className={"text-[10px] tracking-[0.1em] px-2 py-1 rounded-md transition-all duration-200 font-mono " + (lang === 'en' ? 'text-[#00e9fa] bg-[#00e9fa]/10' : 'text-white/45 hover:text-[#00e9fa]')}>EN</button>
+                </div>
+                <div className="relative">
+                  <button onClick={() => { setNoticeCenterOpen(o=>!o); setSoundPanelOpen(false); }} className={"relative flex h-10 w-10 items-center justify-center rounded-xl border transition-colors " + (noticeCenterOpen ? 'bg-[#00e9fa]/12 border-[#00e9fa]/30 text-[#00e9fa]' : 'border-white/10 bg-white/[0.03] text-white/75 hover:bg-white/[0.07] hover:text-white')} title={lang==='en'?'Notifications':'Notificaciones'}>
+                    <Icon name="bell" size={16} />
+                    {noticeHistory.length > 0 && <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#00e9fa]" />}
+                  </button>
+                  {noticeCenterOpen && (
+                    <div className="absolute bottom-12 right-0 w-[340px] max-h-[420px] overflow-hidden rounded-2xl border border-white/15 bg-[#12161a]/96 backdrop-blur-xl shadow-2xl z-20">
+                      <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
+                        <span className="text-sm font-medium text-white/90">{lang==='en'?'Notification center':'Centro de notificaciones'}</span>
+                        {noticeHistory.length > 0 && <button onClick={() => setNoticeHistory([])} className="text-[11px] text-white/45 hover:text-red-300">{lang==='en'?'Clear all':'Borrar todo'}</button>}
+                      </div>
+                      <div className="max-h-[360px] overflow-auto p-2 space-y-2">
+                        {noticeHistory.length === 0 ? (
+                          <div className="px-3 py-8 text-center text-sm text-white/35">{lang==='en'?'No notifications':'No hay notificaciones'}</div>
+                        ) : noticeHistory.map((n) => (
+                          <div key={n.id} className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                            <button onClick={() => { setActiveNotice(n); setNoticeCenterOpen(false); openApp('notification-view'); }} className="w-full text-left">
+                              <p className="text-[12px] font-semibold text-white/90">{n.title}</p>
+                              <p className="mt-1 text-[11px] text-white/55 line-clamp-2">{n.body}</p>
+                            </button>
+                            <div className="mt-2 flex justify-end">
+                              <button onClick={() => setNoticeHistory(prev => prev.filter(x => x.id !== n.id))} className="text-[10px] text-white/35 hover:text-red-300">{lang==='en'?'Delete':'Borrar'}</button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+                <div className="relative">
+                  <button onClick={() => { setSoundPanelOpen(o => !o); setNoticeCenterOpen(false); }} className={"flex h-10 w-10 items-center justify-center rounded-xl border transition-colors " + (soundPanelOpen ? 'bg-[#00e9fa]/12 border-[#00e9fa]/30 text-[#00e9fa]' : 'border-white/10 bg-white/[0.03] text-white/75 hover:bg-white/[0.07] hover:text-white')} title={soundOn ? (lang==='en'?'Sound on':'Sonido activado') : (lang==='en'?'Muted':'Silenciado')}>
+                    <Icon name={soundOn && soundVol > 0 ? 'volume' : 'mute'} size={16} />
+                  </button>
+                  {soundPanelOpen && (
+                    <div className="absolute bottom-12 right-0 w-64 rounded-2xl border border-white/15 bg-[#12161a]/96 backdrop-blur-xl shadow-2xl p-4 z-20">
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="text-sm font-medium text-white/90">{lang==='en'?'System sound':'Sonido del sistema'}</span>
+                        <button onClick={() => { const next = !soundOn; setSoundOn(next); if (next) playOsSound('notify'); }} className={"text-[11px] px-2 py-1 rounded-md border " + (soundOn ? 'border-[#00e9fa]/30 text-[#00e9fa] bg-[#00e9fa]/10' : 'border-white/15 text-white/50 bg-white/[0.03]')}>
+                          {soundOn ? (lang==='en'?'On':'On') : (lang==='en'?'Off':'Off')}
+                        </button>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <button onClick={() => setSoundOn(v=>!v)} className="text-white/70 hover:text-[#00e9fa]"><Icon name={soundOn && soundVol > 0 ? 'volume' : 'mute'} size={16} /></button>
+                        <input type="range" min="0" max="100" value={Math.round(soundVol * 100)} onChange={(e)=>{ const v = Number(e.target.value)/100; setSoundVol(v); if (v>0 && !soundOn) setSoundOn(true); }} className="w-full accent-[#00e9fa]" />
+                        <span className="text-xs text-white/55 w-9 text-right">{Math.round(soundVol*100)}%</span>
+                      </div>
+                      <p className="mt-3 text-[11px] text-white/35">{lang==='en'?'Controls notification and OS sounds.':'Controla notificaciones y sonidos del OS.'}</p>
+                    </div>
+                  )}
                 </div>
                 <div className="hidden md:flex flex-col items-end justify-center rounded-lg border border-white/10 bg-white/[0.03] px-3 h-10 min-w-[76px]">
                   <span className="text-[12px] text-white/85 leading-none">{clock}</span>
