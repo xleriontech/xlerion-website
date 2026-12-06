@@ -14,6 +14,7 @@ export default function Layout({
     showFooter = true,
     onLogoClick
 }) {
+    const embedded = typeof window !== 'undefined' && window.self !== window.top;
     const [scrolled, setScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [empresaOpen, setEmpresaOpen] = useState(false);
@@ -106,9 +107,9 @@ export default function Layout({
 
     return (
         <div className="min-h-screen bg-[#0a0a0b] text-[#f3f3ee] flex flex-col surface-void selection:bg-[#00e9fa] selection:text-[#0c0c0e]">
-            <SiteNav onNavReady={handleNavReady} variant={navVariant} onLogoClick={onLogoClick} />
+            {!embedded && <SiteNav onNavReady={handleNavReady} variant={navVariant} onLogoClick={onLogoClick} />}
             <main id="main" className="flex-1">{children}</main>
-            {showFooter && <Footer navTo={navToFn} />}
+            {showFooter && !embedded && <Footer navTo={navToFn} />}
         </div>
     );
 }
