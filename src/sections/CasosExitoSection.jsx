@@ -16,23 +16,23 @@ import { FadeUp } from '../components/TextReveal';
 
 const COPY = {
   es: {
-    subtitle: 'Proyectos desplegados y operativos, construidos y entregados por Xlerion.',
-    title: 'Casos de Éxito en Producción',
-    intro: 'Tres plataformas reales, en línea y con usuarios, que validan la capacidad de Xlerion para diseñar, construir y poner en producción productos digitales completos.',
-    liveLabel: 'Ver proyecto en vivo',
+    subtitle: 'Proyectos reales, en línea, hechos por Xlerion en Colombia.',
+    title: 'Proyectos reales',
+    intro: 'No son maquetas: son plataformas que ya están funcionando y que personas reales usan.',
+    liveLabel: 'Ver sitio en vivo',
     locationLabel: 'Ubicación',
-    stackLabel: 'Stack Tecnológico',
-    impactLabel: 'Impacto',
-    imageAlt: 'Captura de pantalla del sitio en producción',
+    stackLabel: 'Qué se usó',
+    impactLabel: 'Resultado',
+    imageAlt: 'Captura del sitio en producción',
   },
   en: {
-    subtitle: 'Deployed and operational projects, built and delivered by Xlerion.',
-    title: 'Production Case Studies',
-    intro: 'Three real platforms, live and with users, that validate Xlerion’s capacity to design, build and ship complete digital products.',
-    liveLabel: 'View live project',
+    subtitle: 'Real projects, live, built by Xlerion in Colombia.',
+    title: 'Real projects',
+    intro: 'Not mockups: these are live platforms used by real people.',
+    liveLabel: 'View live site',
     locationLabel: 'Location',
-    stackLabel: 'Technology Stack',
-    impactLabel: 'Impact',
+    stackLabel: 'What we used',
+    impactLabel: 'Result',
     imageAlt: 'Screenshot of the live site',
   },
 };
@@ -41,14 +41,12 @@ const CASES_ES = [
   {
     id: 'tropical-biohostel',
     icon: TreePine,
-    category: 'Turismo & Agro',
+    category: 'Turismo y hospedaje',
     title: 'Tropical Biohostel',
     image: '/images/casos/tropical-biohostel.jpg',
-    imageAlt:
-      'Tropical Biohostel en Nocaima, Cundinamarca: portada del sitio de turismo experiencial y hospedaje rural con Cosmic Bungalow 3D',
-    tagline: 'Plataforma de turismo experiencial y hospedaje rural con buscador inteligente y Cosmic Bungalow 3D.',
-    description:
-      'Sitio web de destino turístico y hospedaje rural en Nocaima, Cundinamarca. Incluye buscador inteligente (Zemisqua), catálogo por categorías (hostales, glamping, actividades, restaurantes, fincas), fichas de propiedad y experiencia de Cosmic Bungalow con visualización 3D.',
+    imageAlt: 'Tropical Biohostel en Nocaima, Cundinamarca: sitio de turismo y hospedaje rural',
+    tagline: 'Sitio web para mostrar el hospedaje, atraer visitantes y facilitar reservas.',
+    description: 'Creamos el sitio web de Tropical Biohostel (Nocaima, Cundinamarca) para presentar el lugar, sus experiencias y opciones de hospedaje de forma clara y visual.',
     url: 'https://tropicalbiohostel.com/',
     location: 'Nocaima, Cundinamarca',
     metrics: [
@@ -56,21 +54,18 @@ const CASES_ES = [
       { value: '~400', label: 'Plantas de café' },
       { value: '10 min', label: 'Del casco urbano' },
     ],
-    techStack: 'React · Three.js · Búsqueda inteligente · Cloudflare Pages',
-    impact:
-      'Plataforma de turismo completa en producción: reserva de hospedaje, catálogo por categorías, gastronomía de la finca y bienestar (Yoga, Tai Chi, Chi Kung).',
+    techStack: 'Sitio web + catálogo + experiencia 3D + búsqueda',
+    impact: 'El negocio tiene una presencia digital clara para mostrar su oferta y recibir interesados.',
   },
   {
     id: 'alma-semilla',
     icon: Sprout,
-    category: 'ONG · Agro-TIC',
+    category: 'Fundación / educación',
     title: 'Fundación Alma y Semilla',
     image: '/images/casos/alma-semilla.jpg',
-    imageAlt:
-      'Fundación Alma y Semilla en Chía, Cundinamarca: portada del repositorio etnográfico con IA RAG, realidad virtual y sensores IoT',
-    tagline: 'Etnotecnología y saberes ancestrales 5.0: RAG con IA, Realidad Virtual e IoT para el patrimonio inmaterial.',
-    description:
-      'Sitio institucional y repositorio vivo para una ESAL de Chía, Cundinamarca. Asistente etnográfico con IA (RAG sobre LangChain y pgvector), recorridos de Realidad Virtual y 360° (Three.js / WebXR) e IoT para biocultura (LoRaWAN). Vectorización ética con 3 niveles de acceso y trazabilidad de autoría conforme al Convenio 169 OIT.',
+    imageAlt: 'Fundación Alma y Semilla en Chía, Cundinamarca: plataforma web institucional',
+    tagline: 'Plataforma web para visibilizar el trabajo social y organizar su conocimiento.',
+    description: 'Construimos una plataforma para la Fundación Alma y Semilla (Chía, Cundinamarca) que comunica su impacto y organiza información con herramientas digitales modernas.',
     url: 'https://alma-semilla.xlerionultimate.workers.dev/',
     location: 'Chía, Cundinamarca',
     metrics: [
@@ -78,21 +73,18 @@ const CASES_ES = [
       { value: '38', label: 'Huertas escolares' },
       { value: '140', label: 'Mujeres en emprendimientos' },
     ],
-    techStack: 'LangChain · pgvector · Three.js / WebXR · LoRaWAN IoT · Cloudflare Workers',
-    impact:
-      'Puente tecnológico entre saberes ancestrales y la Cuarta Revolución Industrial: conocimiento documentado, trazable y respetuoso de las autoridades comunitarias.',
+    techStack: 'Plataforma web + contenido organizado + experiencias interactivas',
+    impact: 'La fundación puede mostrar su trabajo y su impacto con una plataforma digital propia.',
   },
   {
     id: 'el-ropero-magco',
     icon: ShoppingBag,
-    category: 'E-commerce · Moda circular',
+    category: 'Tienda online / moda circular',
     title: 'El Ropero Mag&co',
     image: '/images/casos/el-ropero-magco.jpg',
-    imageAlt:
-      'El Ropero Mag&co en Bogotá: portada de la tienda e-commerce de moda circular con probador virtual 3D y pagos en línea',
-    tagline: 'Tienda de moda circular con catálogo curado, drops, probador virtual 3D y pagos en línea.',
-    description:
-      'Plataforma e-commerce de ropa y accesorios de segunda mano, curados pieza por pieza en Bogotá. Catálogo, calendario de drops, probador virtual 3D, carrito y pasarela de pagos (Wompi / Bancolombia, PSE, Nequi, Daviplata, tarjeta y contra entrega).',
+    imageAlt: 'El Ropero Mag&co en Bogotá: tienda online de moda circular',
+    tagline: 'Tienda online para vender ropa de segunda mano con una experiencia moderna.',
+    description: 'Desarrollamos la tienda online de El Ropero Mag&co (Bogotá) para mostrar productos, gestionar ventas y ofrecer una experiencia de compra clara.',
     url: 'https://elropero-magico-platform.xlerionultimate.workers.dev/',
     location: 'Chapinero, Bogotá',
     metrics: [
@@ -100,9 +92,8 @@ const CASES_ES = [
       { value: '23', label: 'Puntos de revisión por prenda' },
       { value: 'Mismo día', label: 'Envío en Bogotá' },
     ],
-    techStack: 'Three.js (probador virtual 3D) · E-commerce · Wompi / Bancolombia · Cloudflare Workers',
-    impact:
-      'Comercio electrónico de moda circular operando en producción: cada pieza única, revisada y medida, con venta y envío nacional.',
+    techStack: 'Tienda online + catálogo + pagos + experiencia visual',
+    impact: 'El negocio puede vender en línea con un catálogo claro y proceso de compra digital.',
   },
 ];
 
@@ -110,14 +101,12 @@ const CASES_EN = [
   {
     id: 'tropical-biohostel',
     icon: TreePine,
-    category: 'Tourism & Agro',
+    category: 'Tourism & lodging',
     title: 'Tropical Biohostel',
     image: '/images/casos/tropical-biohostel.jpg',
-    imageAlt:
-      'Tropical Biohostel in Nocaima, Cundinamarca: homepage of the experiential tourism and rural lodging site with Cosmic Bungalow 3D',
-    tagline: 'Experiential tourism and rural lodging platform with smart search and Cosmic Bungalow 3D.',
-    description:
-      'Tourism destination and rural lodging website in Nocaima, Cundinamarca. Includes smart search (Zemisqua), category catalog (hostels, glamping, activities, restaurants, farms), property listings and a Cosmic Bungalow experience with 3D visualization.',
+    imageAlt: 'Tropical Biohostel in Nocaima, Cundinamarca: tourism and rural lodging website',
+    tagline: 'Website to showcase lodging, attract visitors, and make booking easier.',
+    description: 'We built the Tropical Biohostel website (Nocaima, Cundinamarca) to present the place, experiences, and lodging options clearly and visually.',
     url: 'https://tropicalbiohostel.com/',
     location: 'Nocaima, Cundinamarca',
     metrics: [
@@ -125,43 +114,37 @@ const CASES_EN = [
       { value: '~400', label: 'Coffee plants' },
       { value: '10 min', label: 'From town center' },
     ],
-    techStack: 'React · Three.js · Smart search · Cloudflare Pages',
-    impact:
-      'Complete tourism platform in production: lodging booking, category catalog, farm gastronomy and wellness (Yoga, Tai Chi, Chi Kung).',
+    techStack: 'Website + catalog + 3D experience + search',
+    impact: 'The business now has a clear digital presence to show its offer and receive inquiries.',
   },
   {
     id: 'alma-semilla',
     icon: Sprout,
-    category: 'NGO · Agro-TIC',
+    category: 'Foundation / education',
     title: 'Alma y Semilla Foundation',
     image: '/images/casos/alma-semilla.jpg',
-    imageAlt:
-      'Alma y Semilla Foundation in Chía, Cundinamarca: homepage of the ethnographic repository with AI RAG, virtual reality and IoT sensors',
-    tagline: 'Ethnotechnology and ancestral knowledge 5.0: AI RAG, Virtual Reality and IoT for intangible heritage.',
-    description:
-      'Institutional website and living repository for an ESAL in Chía, Cundinamarca. Ethnographic assistant with AI (RAG over LangChain and pgvector), Virtual Reality and 360° tours (Three.js / WebXR) and IoT for bioculture (LoRaWAN). Ethical vectorization with 3 access levels and authorship traceability under ILO Convention 169.',
+    imageAlt: 'Alma y Semilla Foundation in Chía, Cundinamarca: institutional web platform',
+    tagline: 'Web platform to showcase social impact and organize knowledge.',
+    description: 'We built a platform for Alma y Semilla Foundation (Chía, Cundinamarca) to communicate impact and organize information with modern digital tools.',
     url: 'https://alma-semilla.xlerionultimate.workers.dev/',
     location: 'Chía, Cundinamarca',
     metrics: [
       { value: '1,200+', label: 'Children and youth' },
       { value: '38', label: 'School gardens' },
-      { value: '140', label: 'Women in solidarity ventures' },
+      { value: '140', label: 'Women in ventures' },
     ],
-    techStack: 'LangChain · pgvector · Three.js / WebXR · LoRaWAN IoT · Cloudflare Workers',
-    impact:
-      'Technological bridge between ancestral knowledge and the Fourth Industrial Revolution: documented, traceable knowledge respectful of community authorities.',
+    techStack: 'Web platform + organized content + interactive experiences',
+    impact: 'The foundation can show its work and impact through its own digital platform.',
   },
   {
     id: 'el-ropero-magco',
     icon: ShoppingBag,
-    category: 'E-commerce · Circular fashion',
+    category: 'Online store / circular fashion',
     title: 'El Ropero Mag&co',
     image: '/images/casos/el-ropero-magco.jpg',
-    imageAlt:
-      'El Ropero Mag&co in Bogotá: homepage of the circular fashion e-commerce store with 3D virtual try-on and online payments',
-    tagline: 'Circular fashion store with curated catalog, drops, 3D virtual try-on and online payments.',
-    description:
-      'Second-hand clothing and accessories e-commerce platform, curated piece by piece in Bogotá. Catalog, drops calendar, 3D virtual try-on, cart and payment gateway (Wompi / Bancolombia, PSE, Nequi, Daviplata, card and cash on delivery).',
+    imageAlt: 'El Ropero Mag&co in Bogotá: circular fashion online store',
+    tagline: 'Online store to sell second-hand clothing with a modern experience.',
+    description: 'We built the El Ropero Mag&co online store (Bogotá) to showcase products, manage sales, and offer a clear shopping experience.',
     url: 'https://elropero-magico-platform.xlerionultimate.workers.dev/',
     location: 'Chapinero, Bogotá',
     metrics: [
@@ -169,9 +152,8 @@ const CASES_EN = [
       { value: '23', label: 'Review points per garment' },
       { value: 'Same day', label: 'Bogotá shipping' },
     ],
-    techStack: 'Three.js (3D virtual try-on) · E-commerce · Wompi / Bancolombia · Cloudflare Workers',
-    impact:
-      'Circular fashion e-commerce operating in production: each unique piece reviewed and measured, with nationwide sales and shipping.',
+    techStack: 'Online store + catalog + payments + visual experience',
+    impact: 'The business can sell online with a clear catalog and digital checkout flow.',
   },
 ];
 
@@ -218,81 +200,68 @@ export default function CasosExitoSection() {
                 whileHover={{ y: -6, transition: { duration: 0.35 } }}
                 className="group relative h-full flex flex-col bg-white/[0.02] border border-white/[0.12] rounded-2xl overflow-hidden hover:border-[#00e9fa]/30 transition-colors duration-300"
               >
-                {/* Screenshot del sitio en vivo */}
-                <div className="relative h-48 overflow-hidden border-b border-white/[0.08]">
+                <div className="h-44 border-b border-white/[0.08] bg-void relative overflow-hidden">
                   <img
                     src={item.image}
-                    alt={item.imageAlt || c.imageAlt}
+                    alt={item.imageAlt || item.title}
                     loading="lazy"
-                    className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover object-top opacity-60 saturate-[0.7] group-hover:opacity-90 group-hover:saturate-100 group-hover:scale-[1.03] transition-all duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a12]/70 via-transparent to-transparent pointer-events-none" />
-                  <span className="absolute top-3 left-3 px-3 py-1 rounded bg-void/70 border border-[#00e9fa]/20 font-mono text-[9px] uppercase tracking-[0.2em] text-[#00e9fa] backdrop-blur-sm">
-                    {item.category}
-                  </span>
-                  <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2 py-1 rounded bg-void/70 border border-white/[0.12] font-mono text-[9px] uppercase tracking-[0.15em] text-white/80 backdrop-blur-sm">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    Live
-                  </span>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" aria-hidden="true" />
+                  <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <Icon size={16} className="text-[#00e9fa] shrink-0" aria-hidden="true" />
+                      <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-gray-200">{item.category}</span>
+                    </div>
+                    <div className="flex items-center gap-1.5 text-[10px] text-gray-300 font-mono">
+                      <MapPin size={10} className="text-[#00e9fa]" aria-hidden="true" />
+                      <span>{item.location}</span>
+                    </div>
+                  </div>
                 </div>
 
-                <div className="flex flex-col gap-4 p-5 md:p-6 flex-1">
-                  {/* Header */}
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-[#00e9fa]/[0.06] border border-[#00e9fa]/20 flex items-center justify-center shrink-0">
-                      <Icon size={18} className="text-[#00e9fa]" />
-                    </div>
-                    <h3 className="text-lg font-semibold text-white leading-tight">{item.title}</h3>
-                  </div>
+                <div className="p-6 md:p-7 flex flex-col flex-1">
+                  <h3 className="text-xl font-semibold text-white mb-2 group-hover:text-[#00e9fa] transition-colors duration-300">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-[#00e9fa]/80 leading-relaxed mb-3">{item.tagline}</p>
+                  <p className="text-sm text-gray-400 leading-relaxed mb-5">{item.description}</p>
 
-                  <p className="text-sm text-[#00e9fa] font-medium leading-relaxed">{item.tagline}</p>
-                  <p className="text-sm text-gray-400 leading-relaxed">{item.description}</p>
-
-                  {/* Metrics */}
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-3 gap-3 mb-6 py-4 border-y border-white/[0.06]">
                     {item.metrics.map((m) => (
-                      <div
-                        key={m.label}
-                        className="rounded-lg bg-white/[0.02] border border-white/[0.08] p-2.5 text-center"
-                      >
-                        <span className="block font-mono text-sm font-bold text-[#00e9fa]">{m.value}</span>
-                        <span className="block text-[9px] text-gray-500 uppercase tracking-[0.1em] mt-0.5">
+                      <div key={m.label} className="text-center">
+                        <span className="block text-lg font-bold font-mono text-white">{m.value}</span>
+                        <span className="block text-[9px] font-mono uppercase tracking-[0.12em] text-gray-500 mt-1 leading-tight">
                           {m.label}
                         </span>
                       </div>
                     ))}
                   </div>
 
-                  {/* Stack */}
-                  <div className="rounded-lg border border-[#00e9fa]/15 bg-void/40 px-3 py-3">
-                    <p className="text-[9px] uppercase tracking-[0.2em] text-gray-500 mb-1.5">
+                  <div className="mb-5">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-gray-500 block mb-2">
                       {c.stackLabel}
-                    </p>
-                    <p className="text-[11px] text-white leading-relaxed">{item.techStack}</p>
+                    </span>
+                    <p className="text-xs text-gray-300 leading-relaxed">{item.techStack}</p>
                   </div>
 
-                  {/* Impact */}
-                  <p className="text-[11px] text-gray-400 leading-relaxed">
-                    <span className="text-[#00e9fa] font-mono uppercase tracking-[0.15em] text-[9px] block mb-1">
+                  <div className="mb-6 flex-1">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-[#00e9fa] block mb-2">
                       {c.impactLabel}
                     </span>
-                    {item.impact}
-                  </p>
+                    <p className="text-xs text-gray-400 leading-relaxed">{item.impact}</p>
+                  </div>
 
-                  {/* Location + CTA */}
-                  <div className="mt-auto pt-4 border-t border-white/[0.08] flex items-center justify-between gap-3">
-                    <span className="flex items-center gap-2 text-[11px] font-mono text-gray-500">
-                      <MapPin size={12} className="text-[#00e9fa]/60 shrink-0" />
-                      {item.location}
-                    </span>
+                  <div className="pt-5 border-t border-white/[0.08]">
                     <a
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#00e9fa] text-black font-semibold text-xs hover:bg-[#00b8c9] hover:shadow-[0_0_20px_rgba(0,233,250,0.3)] transition-all duration-300"
+                      className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#00e9fa] hover:text-white transition-colors duration-300"
                     >
-                      <ExternalLink size={13} />
                       {c.liveLabel}
+                      <ExternalLink size={13} aria-hidden="true" />
                     </a>
                   </div>
                 </div>
@@ -300,39 +269,40 @@ export default function CasosExitoSection() {
               </FadeUp>
             );
           })}
+
           <FadeUp delay={0.24}>
-          <motion.article whileHover={{ y: -6, transition: { duration: 0.35 } }} className="group relative h-full flex flex-col bg-white/[0.02] border border-[#00C9A7]/25 rounded-2xl overflow-hidden hover:border-[#00C9A7]/40 transition-colors duration-300">
-            <div className="relative h-48 overflow-hidden border-b border-white/[0.08] bg-gradient-to-br from-[#0b1712] to-[#081018] flex items-center justify-center">
-              <div className="text-center px-6">
-                <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl border border-[#00C9A7]/30 bg-[#00C9A7]/[0.08] mb-3">
-                  <Lock size={24} className="text-[#00C9A7]" />
-                </div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#00C9A7]">{lang === 'en' ? 'Restricted access' : 'Acceso restringido'}</div>
+          <motion.article
+            whileHover={{ y: -6, transition: { duration: 0.35 } }}
+            className="group relative h-full flex flex-col bg-white/[0.02] border border-[#00C9A7]/20 rounded-2xl overflow-hidden hover:border-[#00C9A7]/40 transition-colors duration-300"
+          >
+            <div className="h-44 border-b border-white/[0.08] bg-gradient-to-br from-[#031a16] via-void to-[#0a1a10] relative overflow-hidden flex items-center justify-center">
+              <div className="absolute inset-0 opacity-20" aria-hidden="true" style={{ backgroundImage: 'radial-gradient(circle at 30% 40%, #00C9A7 0, transparent 50%), radial-gradient(circle at 75% 70%, #39F0C2 0, transparent 45%)' }} />
+              <div className="relative text-center px-6">
+                <Lock size={28} className="text-[#00C9A7] mx-auto mb-3" aria-hidden="true" />
+                <span className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#00C9A7]/80 block">{lang === 'en' ? 'Restricted access' : 'Acceso restringido'}</span>
               </div>
-              <span className="absolute top-3 left-3 px-3 py-1 rounded bg-void/70 border border-[#00C9A7]/20 font-mono text-[9px] uppercase tracking-[0.2em] text-[#00C9A7] backdrop-blur-sm">{lang === 'en' ? 'Documentation' : 'Documentación'}</span>
             </div>
-            <div className="flex flex-col gap-4 p-5 md:p-6 flex-1">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-[#00C9A7]/[0.06] border border-[#00C9A7]/20 flex items-center justify-center shrink-0">
-                  <Lock size={18} className="text-[#00C9A7]" />
-                </div>
-                <h3 className="text-lg font-semibold text-white leading-tight">Biohostels · Terravista</h3>
+            <div className="p-6 md:p-7 flex flex-col flex-1">
+              <div className="flex items-center gap-2 mb-2">
+                <Sprout size={16} className="text-[#00C9A7]" aria-hidden="true" />
+                <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-gray-200">{lang === 'en' ? 'Eco-sustainable tourism / Investment' : 'Turismo eco-sostenible / Inversión'}</span>
               </div>
-              <p className="text-sm text-[#00C9A7] font-medium leading-relaxed">{lang === 'en' ? 'Complete documentation of the Biohostels ecosystem.' : 'Documentación completa del ecosistema Biohostels.'}</p>
-              <p className="text-sm text-gray-400 leading-relaxed">{lang === 'en' ? '15 micro-sections: IoT, blockchain, investment, BioCoin, El Flecho, BioQuest gamification, legal framework, roadmap and 5 downloadable documents.' : '15 micro-secciones: IoT, blockchain, inversión, BioCoin, El Flecho, BioQuest gamificación, marco legal, roadmap y 5 documentos descargables.'}</p>
-              <div className="mt-auto pt-4 border-t border-white/[0.08]">
+              <h3 className="text-xl font-semibold text-white mb-2 group-hover:text-[#00C9A7] transition-colors duration-300">Biohostels — Terravista</h3>
+              <p className="text-sm text-[#00C9A7]/80 leading-relaxed mb-3">{lang === 'en' ? 'Private project documentation: business model, operations, finances and roadmap.' : 'Documentación privada del proyecto: modelo de negocio, operación, finanzas y hoja de ruta.'}</p>
+              <p className="text-sm text-gray-400 leading-relaxed mb-5 flex-1">{lang === 'en' ? 'Includes master plan, ESG/SDG framework, corporate structure, financial model and diagnosis. Access protected by key.' : 'Incluye plan maestro, marco ESG/ODS, estructura societaria, modelo financiero y diagnóstico. Acceso protegido por clave.'}</p>
+              <div className="pt-5 border-t border-white/[0.08]">
                 {!bioUnlocked ? (
                   <form onSubmit={unlockBio} className="space-y-2">
-                    <label htmlFor="biohome-key-casos" className="block text-[11px] font-mono uppercase tracking-wider text-gray-500">{lang === 'en' ? 'Access key' : 'Clave de acceso'}</label>
+                    <label htmlFor="bio-case-key" className="block font-mono text-[9px] uppercase tracking-[0.15em] text-gray-500">{lang === 'en' ? 'Access key' : 'Clave de acceso'}</label>
                     <div className="flex gap-2">
-                      <input id="biohome-key-casos" type="password" value={bioKey} onChange={(e) => setBioKey(e.target.value)} className="min-w-0 flex-1 rounded-lg border border-white/15 bg-void/40 px-3 py-2 text-sm text-white placeholder:text-gray-600 focus:outline-none focus:border-[#00C9A7]/60" placeholder={lang === 'en' ? 'Enter key' : 'Ingresar clave'} autoComplete="off" />
-                      <button type="submit" className="shrink-0 rounded-lg border border-[#00C9A7]/60 text-[#00C9A7] px-3 py-2 text-sm hover:bg-[#00C9A7] hover:text-black transition-colors">{lang === 'en' ? 'Enter' : 'Entrar'}</button>
+                      <input id="bio-case-key" type="password" value={bioKey} onChange={(e) => setBioKey(e.target.value)} className="min-w-0 flex-1 rounded-md border border-white/15 bg-void/40 px-3 py-2 text-sm text-white placeholder:text-gray-600 focus:outline-none focus:border-[#00C9A7]/60" placeholder={lang === 'en' ? 'Enter password' : 'Ingresar clave'} autoComplete="off" />
+                      <button type="submit" className="shrink-0 rounded-md border border-[#00C9A7]/60 text-[#00C9A7] px-3 py-2 text-sm hover:bg-[#00C9A7] hover:text-black transition-colors">{lang === 'en' ? 'Open' : 'Entrar'}</button>
                     </div>
                     {bioError && <p className="text-xs text-red-400">{bioError}</p>}
                   </form>
                 ) : (
-                  <Link to="/proyectos/biohostels" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#00C9A7] text-black font-semibold text-xs hover:bg-[#00b894] transition-all duration-300">
-                    {lang === 'en' ? 'Open documentation' : 'Abrir documentación'} <ArrowRight size={13} />
+                  <Link to="/proyectos/biohostels" className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#00C9A7] hover:text-white transition-colors duration-300">
+                    {lang === 'en' ? 'Open documentation' : 'Abrir documentación'} <ArrowRight size={13} aria-hidden="true" />
                   </Link>
                 )}
               </div>

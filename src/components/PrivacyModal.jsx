@@ -26,7 +26,7 @@ const COPY = {
       {
         icon: ShieldCheck,
         title: '3. Seguridad y no comercialización',
-        body: 'Xlerion no comercializa, cede ni transfiere información a terceros bajo ninguna circunstancia. Aplicamos cifrado en tránsito (TLS 1.3 / WSS) y en reposo (AES-256), control de acceso basado en roles (RBAC) y auditoría de registros, alineados con el estándar ISO/IEC 27001.',
+        body: 'Xlerion no comercializa, cede ni transfiere información a terceros bajo ninguna circunstancia. Aplicamos medidas de seguridad como cifrado en tránsito (TLS 1.3 / WSS), control de acceso por roles y buenas prácticas de protección de datos.',
       },
       {
         icon: Server,
@@ -66,7 +66,7 @@ const COPY = {
       {
         icon: ShieldCheck,
         title: '3. Security and no commercialization',
-        body: 'Xlerion does not commercialize, assign or transfer information to third parties under any circumstance. We apply encryption in transit (TLS 1.3 / WSS) and at rest (AES-256), role-based access control (RBAC) and log auditing, aligned with the ISO/IEC 27001 standard.',
+        body: 'Xlerion does not commercialize, assign or transfer information to third parties under any circumstance. We apply security measures such as encryption in transit (TLS 1.3 / WSS), role-based access control, and good data protection practices.',
       },
       {
         icon: Server,

@@ -8,33 +8,39 @@ const EASE = [0.16, 1, 0.3, 1];
 
 const HERO_COPY = {
   es: {
-    badge: 'Gemelos digitales · IoT · Visualización 3D',
-    line1: 'Datos que se',
-    line2a: 'vuelven',
-    line2b: 'visibles.',
+    badge: 'Bogotá, Colombia · Software · IA · 3D',
+    mintic: 'Inscrita en Banco de Postulación MinTIC (2025, listado público)',
+    line1: 'Tecnología clara para',
+    line2a: 'operar mejor y',
+    line2b: 'decidir con datos.',
     subtitle:
-      'Xlerion integra modelado 3D, IoT (MQTT) y visualización web para que tu equipo vea qué pasa en la planta, la mina o el municipio, y actúe a tiempo.',
-    ctaPrimary: 'Agenda 20 minutos para evaluar tu caso',
-    scroll: 'Explorar soluciones',
+      'En Xlerion (Bogotá, Colombia) creamos sitios web, aplicaciones, automatizaciones con IA y visualización 3D para empresas en Colombia. Te ayudamos a ordenar procesos, presentar mejor tu negocio y tomar decisiones con información clara.',
+    ctaPrimary: 'Agendar diagnóstico gratuito (20 min)',
+    ctaSecondary: 'Hablar por WhatsApp',
+    ctaSecondaryHref: 'https://wa.me/573054283052?text=Hola%20Xlerion%2C%20quiero%20agendar%20un%20diagn%C3%B3stico',
+    scroll: 'Ver cómo te ayudamos',
     proofs: [
-      'Plataforma de gestión para 12+ municipios',
-      'Dashboards en tiempo real con WebSockets y MQTT',
-      'Entregas con pruebas automatizadas y CI/CD',
+      'Bogotá, Colombia (atención en todo el país)',
+      'Proyectos reales en producción (ver casos)',
+      'Diagnóstico inicial sin costo · respuesta < 24 h hábiles',
     ],
   },
   en: {
-    badge: 'Digital twins · IoT · 3D visualization',
-    line1: 'Data that',
-    line2a: 'becomes',
-    line2b: 'visible.',
+    badge: 'Bogotá, Colombia · Software · AI · 3D',
+    mintic: 'Listed in MinTIC Application Bank (2025, public listing)',
+    line1: 'Clear technology to',
+    line2a: 'run better and',
+    line2b: 'decide with data.',
     subtitle:
-      'Xlerion integrates 3D modeling, IoT (MQTT) and web visualization so your team can see what is happening in the plant, mine or municipality, and act in time.',
-    ctaPrimary: 'Book a 20-minute case review',
-    scroll: 'Explore solutions',
+      'At Xlerion (Bogotá, Colombia) we build websites, custom apps, AI automations, and 3D visualization for businesses in Colombia. We help you organize processes, present your business better, and make decisions with clear information.',
+    ctaPrimary: 'Book a free diagnostic (20 min)',
+    ctaSecondary: 'Chat on WhatsApp',
+    ctaSecondaryHref: 'https://wa.me/573054283052?text=Hi%20Xlerion%2C%20I%20would%20like%20to%20book%20a%20diagnostic',
+    scroll: 'See how we can help',
     proofs: [
-      'Management platform for 12+ municipalities',
-      'Real-time dashboards with WebSockets and MQTT',
-      'Deliveries with automated tests and CI/CD',
+      'Based in Bogotá, Colombia (serving nationwide)',
+      'Real projects in production (see cases)',
+      'Free initial diagnostic · reply within 24 business hours',
     ],
   },
 };
@@ -57,31 +63,64 @@ function Reveal({ children, delay = 0, className = '' }) {
 export default function HeroWithDemos({ onOpenPoC }) {
   const { lang } = useLanguage();
   const c = HERO_COPY[lang] || HERO_COPY.es;
+  const sectionRef = React.useRef(null);
+  const contentRef = React.useRef(null);
+  const bgRef = React.useRef(null);
 
   const handleExplore = () => {
     const target = document.getElementById('soluciones');
     if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  React.useEffect(() => {
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+    if (reduceMotion) return undefined;
+    const onScroll = () => {
+      const el = sectionRef.current;
+      const content = contentRef.current;
+      const bg = bgRef.current;
+      if (!el || !content) return;
+      const rect = el.getBoundingClientRect();
+      const scrollRange = Math.max(1, rect.height - window.innerHeight);
+      const p = Math.max(0, Math.min(1, (-rect.top) / scrollRange));
+      // Content scrolls naturally; only a soft fade as it leaves
+      content.style.opacity = String(Math.max(0, 1 - p * 0.8));
+      if (bg) {
+        const inView = rect.bottom > 0 && rect.top < window.innerHeight;
+        // Opacity 100% -> 60% from home down to first section; reverse on scroll up.
+        // Fade out only when hero is almost fully scrolled away.
+        const leave = rect.bottom < window.innerHeight * 0.15
+          ? Math.max(0, rect.bottom / (window.innerHeight * 0.15))
+          : 1;
+        const opacity = Math.max(0, Math.min(1, (1 - p * 0.4) * leave));
+        bg.style.opacity = inView ? String(opacity) : '0';
+        bg.style.visibility = inView ? 'visible' : 'hidden';
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
-    <section id="home" className="relative min-h-[100svh] overflow-hidden bg-void" data-reveal>
-      <div className="absolute inset-0 z-0 pointer-events-none">
+    <div ref={sectionRef} id="home" className="relative min-h-[320svh]">
+      <div ref={bgRef} className="fixed inset-0 z-0 pointer-events-none h-[100svh]">
         <Suspense fallback={null}>
           <HeroScene />
         </Suspense>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_80%_70%_at_50%_45%,transparent_55%,rgba(0,0,0,0.10)_100%)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/5 z-[1] bg-gradient-to-t from-void/25 via-transparent to-transparent" />
       </div>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_65%_55%_at_50%_45%,transparent_25%,rgba(0,0,0,0.62)_100%)]" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 z-[1] bg-gradient-to-t from-void/90 via-void/35 to-transparent" />
 
-      <div className="relative z-10 flex min-h-[100svh] flex-col justify-between px-6 md:px-10 lg:px-14 pt-28 md:pt-32 pb-8 md:pb-10 max-w-[100rem] mx-auto">
+      <div ref={contentRef} className="relative z-10 flex min-h-[100svh] flex-col justify-between px-6 md:px-10 lg:px-14 pt-28 md:pt-32 pb-20 md:pb-24 max-w-[100rem] mx-auto will-change-transform">
         <motion.div
-          className="flex items-center justify-between font-mono text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-gray-400"
+          className="flex items-center justify-between gap-4 font-mono text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-gray-400"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.8 }}
         >
           <span className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-[#00e9fa] animate-pulse-dot" />{c.badge}</span>
-          <span className="hidden md:block">Xlerion / Colombia</span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#00e9fa]/25 bg-[#00e9fa]/[0.06] px-3 py-1 text-[9px] md:text-[10px] text-[#00e9fa]/90 normal-case tracking-[0.04em] max-w-[16rem] md:max-w-none">{c.mintic}</span>
         </motion.div>
 
         <div className="flex flex-col gap-8 md:gap-10">
@@ -93,7 +132,7 @@ export default function HeroWithDemos({ onOpenPoC }) {
             </Reveal>
             <Reveal delay={0.32}>
               <span className="text-[clamp(3.2rem,11vw,10rem)] font-bold uppercase leading-[0.88] tracking-[-0.04em]">
-                <span className="text-stroke">{c.line2a}</span>{' '}
+                <span className="text-white">{c.line2a}</span>{' '}
                 <span className="text-[#00e9fa]">{c.line2b}</span>
               </span>
             </Reveal>
@@ -124,6 +163,15 @@ export default function HeroWithDemos({ onOpenPoC }) {
                 {c.ctaPrimary}
                 <ArrowRight className="w-4 h-4" />
               </button>
+              <a
+                href={c.ctaSecondaryHref}
+                target="_blank"
+                rel="noreferrer noopener"
+                data-hover
+                className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full border border-white/25 text-white font-semibold text-sm tracking-wide hover:border-[#00e9fa] hover:text-[#00e9fa] transition-colors duration-300"
+              >
+                {c.ctaSecondary}
+              </a>
               <button
                 type="button"
                 onClick={handleExplore}
@@ -150,6 +198,6 @@ export default function HeroWithDemos({ onOpenPoC }) {
           ))}
         </motion.div>
       </div>
-    </section>
+    </div>
   );
 }

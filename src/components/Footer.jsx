@@ -26,7 +26,6 @@ export default function Footer({ navTo }) {
         { label: lang === 'es' ? 'Información corporativa' : 'Corporate information', to: '/corporativo' },
         { label: lang === 'es' ? 'Manual de funciones' : 'Functions manual', to: '/legal/manual-de-funciones' },
         { label: lang === 'es' ? 'Manual de imagen' : 'Brand manual', href: '/manual-de-imagen.html' },
-        { label: lang === 'es' ? 'Creador de contenido' : 'Content creator', href: '/xlerion-content-creator.html' },
       ],
     },
     {
@@ -59,8 +58,8 @@ export default function Footer({ navTo }) {
               className="group mt-4 flex items-center gap-5 text-left text-[clamp(2rem,1.4rem+2vw,3.4rem)] font-medium leading-none tracking-[-0.045em]"
             >
               <span>
-                {lang === 'en' ? 'Back to ' : 'Volver a la '}
-                <em className="font-serif font-normal italic tracking-[-0.01em] pr-1 text-[#00e9fa]">{lang === 'en' ? 'origin' : 'ignición'}</em>
+                {lang === 'en' ? 'Back to ' : 'Volver al '}
+                <em className="font-serif font-normal italic tracking-[-0.01em] pr-1 text-[#00e9fa]">{lang === 'en' ? 'top' : 'inicio'}</em>
               </span>
               <span className="grid size-14 shrink-0 place-items-center rounded-full border border-white/[0.12] transition-all duration-500 group-hover:-translate-y-1 group-hover:border-[#00e9fa] group-hover:bg-[#00e9fa] group-hover:text-[#0c0c0e]">
                 <svg className="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8"><path strokeLinecap="round" strokeLinejoin="round" d="M12 19V5M6 11l6-6 6 6" /></svg>
@@ -68,12 +67,12 @@ export default function Footer({ navTo }) {
             </button>
 
             <div className="mt-10 space-y-3 text-sm text-white/60">
-              <a href={`mailto:${t('contact_email') || 'contacto@xlerion.com.co'}`} className="flex items-center gap-3 hover:text-[#00e9fa] transition-colors">
+              <a href="mailto:contacto@xlerion.com.co" className="flex items-center gap-3 hover:text-[#00e9fa] transition-colors">
                 <Mail size={16} className="text-[#00e9fa]" /> contacto@xlerion.com.co
               </a>
               <div className="flex items-center gap-3">
                 <MapPin size={16} className="text-[#00e9fa]/70" />
-                <span>Bogotá / Nocaima, Cundinamarca, Colombia</span>
+                <span>Bogotá, Colombia</span>
               </div>
             </div>
 
@@ -100,10 +99,10 @@ export default function Footer({ navTo }) {
             <img src="/LogoX_mark.svg" alt="" aria-hidden="true" className="h-7 w-auto object-contain" />
             <span className="font-sans text-sm font-bold tracking-[0.22em] text-white/80 uppercase">Xlerion</span>
             <span className="text-white/25">·</span>
-            <span>{lang === 'es' ? 'DeepTech Industrial' : 'DeepTech Industrial'}</span>
+            <span>{lang === 'es' ? 'Software, IA y 3D para empresas' : 'Software, AI and 3D for business'}</span>
           </div>
           <p className="font-mono text-[11px] uppercase tracking-[0.08em]">
-            © {new Date().getFullYear()} Xlerion · NIT 817.201.64 · Cundinamarca, Colombia
+            © {new Date().getFullYear()} Xlerion · NIT 817.201.64 · Colombia
           </p>
         </div>
       </div>

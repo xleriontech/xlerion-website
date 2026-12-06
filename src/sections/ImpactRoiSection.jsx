@@ -1,48 +1,42 @@
 import React, { useState } from 'react';
-import { Activity, Brain, Calculator, Clock, Server } from 'lucide-react';
+import { Calculator, CheckCircle2, Clock, MapPin, ShieldCheck, ExternalLink } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { SectionHeader } from '../components/ui';
 import RoiCalculator from '../components/RoiCalculator';
 import { scrollToTarget } from '../lib/scroll';
-import { AutoTerms } from '../components/Term';
 
-const METRICS_ES = [
-  { icon: Clock, value: '-60%', label: 'Tiempo de toma de decisiones operativas', case: 'Plataforma de gestión municipal' },
-  { icon: Brain, value: '-40%', label: 'Tiempo de análisis de datos complejos', case: 'Visualización 3D para estrategias neurocientíficas/industriales' },
-  { icon: Server, value: '-80%', label: 'Tiempo de exportación de pipelines 3D', case: 'Automatización propietaria' },
-  { icon: Activity, value: '99.9%', label: 'Uptime en ingesta de telemetría', case: 'Arquitectura de persistencia local' },
+const PROOFS_ES = [
+  { icon: CheckCircle2, value: 'Proyectos reales', label: 'En producción y con usuarios', case: 'Casos públicos que puedes ver en vivo', href: '#casos' },
+  { icon: MapPin, value: 'Bogotá, Colombia', label: 'Atención en todo el país', case: 'Trabajo remoto y acompañamiento cercano' },
+  { icon: Clock, value: '< 24 h hábiles', label: 'Tiempo de respuesta', case: 'Diagnóstico inicial y siguiente paso claro' },
+  { icon: ShieldCheck, value: 'Datos protegidos', label: 'Ley 1581 de 2012 (Habeas Data)', case: 'Política de tratamiento de datos visible', href: '/legal/privacidad' },
 ];
 
-const METRICS_EN = [
-  { icon: Clock, value: '-60%', label: 'Operational decision-making time', case: 'Municipal management platform' },
-  { icon: Brain, value: '-40%', label: 'Complex data analysis time', case: '3D visualization for neuro-scientific/industrial strategies' },
-  { icon: Server, value: '-80%', label: '3D pipeline export time', case: 'Proprietary automation' },
-  { icon: Activity, value: '99.9%', label: 'Telemetry ingestion uptime', case: 'Local persistence architecture' },
+const PROOFS_EN = [
+  { icon: CheckCircle2, value: 'Real projects', label: 'Live and used by real people', case: 'Public cases you can see live', href: '#casos' },
+  { icon: MapPin, value: 'Bogotá, Colombia', label: 'Serving nationwide', case: 'Remote work and close support' },
+  { icon: Clock, value: '< 24 business hours', label: 'Response time', case: 'Initial diagnostic and clear next step' },
+  { icon: ShieldCheck, value: 'Data protected', label: 'Law 1581 of 2012 (Habeas Data)', case: 'Visible data processing policy', href: '/legal/privacidad' },
 ];
 
 export default function ImpactRoiSection() {
   const { lang } = useLanguage();
   const [showCalc, setShowCalc] = useState(false);
-  const metrics = lang === 'en' ? METRICS_EN : METRICS_ES;
+  const proofs = lang === 'en' ? PROOFS_EN : PROOFS_ES;
 
-  const titles = {
-    es: {
-      title: 'Resultados Medibles y Servicios de Consultoría',
-      subtitle: 'Ofrecemos mediciones auditadas de implementaciones reales, junto con servicios de consultoría de IA y cumplimiento (Ley 1581).',
-      note: 'Ofrecemos una calculadora de ROI personalizada para su operación específica durante la fase de PoC, y auditorías de cumplimiento normativo para departamentos legales.',
-      open: 'Abrir calculadora de ROI',
-      close: 'Ocultar calculadora',
-    },
-    en: {
-      title: 'Measurable Results and Consulting Services',
-      subtitle: 'Audited metrics from real implementations, along with AI and compliance consulting services (Law 1581).',
-      note: 'We offer a customized ROI calculator for your specific operation during the PoC phase, and norm compliance audits for legal departments.',
-      open: 'Open ROI calculator',
-      close: 'Hide calculator',
-    },
+  const t = lang === 'en' ? {
+    title: 'Clear reasons to trust us',
+    subtitle: 'No inflated numbers: real proof, clear process and direct contact.',
+    note: 'Want to estimate impact for your case? Use the calculator as a reference and we’ll review it with you in a free diagnostic.',
+    open: 'Open ROI calculator',
+    close: 'Hide calculator',
+  } : {
+    title: 'Razones claras para confiar',
+    subtitle: 'Sin números inflados: pruebas reales, proceso claro y contacto directo.',
+    note: '¿Quieres estimar el impacto en tu caso? Usa la calculadora como referencia y la revisamos contigo en un diagnóstico gratuito.',
+    open: 'Abrir calculadora de ROI',
+    close: 'Ocultar calculadora',
   };
-
-  const t = titles[lang] || titles.es;
 
   const handleApply = (prefill) => {
     window.__xlerion_poc_prefill = prefill;
@@ -61,16 +55,26 @@ export default function ImpactRoiSection() {
       </div>
 
       <div data-reveal className="stagger-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mt-12">
-        {metrics.map((m, index) => {
+        {proofs.map((m, index) => {
           const Icon = m.icon;
-          return (
-            <div key={m.value} data-reveal className={`stagger-${index + 1} relative bg-white/[0.02] border border-white/[0.12] rounded-2xl p-6 md:p-8 card-hover`}>
+          const inner = (
+            <>
               <div className="w-10 h-10 rounded-lg bg-[#00e9fa]/[0.06] border border-[#00e9fa]/20 flex items-center justify-center mb-4">
                 <Icon size={18} className="text-[#00e9fa]" />
               </div>
-              <span className="block text-3xl md:text-4xl font-bold font-mono text-[#00e9fa] leading-none">{m.value}</span>
-              <span className="block mt-2 text-sm font-semibold text-white"><AutoTerms text={m.label} /></span>
-              <span className="block mt-1 text-[10px] font-mono text-gray-500 uppercase tracking-[0.2em]"><AutoTerms text={m.case} /></span>
+              <span className="block text-xl md:text-2xl font-bold text-[#00e9fa] leading-tight">{m.value}</span>
+              <span className="block mt-2 text-sm font-semibold text-white">{m.label}</span>
+              <span className="block mt-1 text-[10px] font-mono text-gray-500 uppercase tracking-[0.2em]">{m.case}</span>
+            </>
+          );
+          return (
+            <div key={m.label} data-reveal className={`stagger-${index + 1} relative bg-white/[0.02] border border-white/[0.12] rounded-2xl p-6 md:p-8 card-hover`}>
+              {inner}
+              {m.href && (
+                <a href={m.href} className="mt-4 inline-flex items-center gap-1 text-xs text-[#00e9fa] hover:text-white transition-colors">
+                  {lang === 'en' ? 'See more' : 'Ver más'} <ExternalLink size={12} />
+                </a>
+              )}
             </div>
           );
         })}

@@ -36,7 +36,7 @@ export default function ProjectsHubPage() {
           Proyectos Destacados
         </h1>
         <p className="text-gray-400 text-sm md:text-base leading-relaxed mt-4 max-w-3xl">
-          Arquitecturas y productos digitales con enfoque operativo, visualización de datos y resultados medibles. Incluye Biohostels y casos DeepTech industriales.
+          Proyectos web, plataformas y experiencias 3D/IA construidos para necesidades reales. Incluye Biohostels y otros casos en producción.
         </p>
         <Link to="/" className="xl-btn-secondary mt-8">
           ← Volver al inicio

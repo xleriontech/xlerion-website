@@ -1,5 +1,5 @@
 /*
- * Asistente Xlerion — widget embebible (vanilla JS, sin dependencias).
+ * Asistente Xlerion â€” widget embebible (vanilla JS, sin dependencias).
  *
  * Siempre visible. Si /api/chat-proxy.php?health=1 responde { enabled: true }
  * el chat funciona contra el proxy; si no, el panel muestra el protocolo de
@@ -63,16 +63,22 @@
     style.textContent = [
       ':host{all:initial}',
       '.fab{position:fixed;right:20px;bottom:20px;z-index:2147483000;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 50% 50%,#070710 0 58%,transparent 59%),linear-gradient(135deg,#00e9fa,#7c3aed);box-shadow:0 10px 30px rgba(0,233,250,.35)}',
+      'input{cursor:text}',
       '.fab-icon{width:32px;height:32px;object-fit:contain;display:block}',
       '.fab:focus-visible{outline:2px solid #00e9fa;outline-offset:3px}',
-      '.panel{position:fixed;right:20px;bottom:88px;z-index:2147483000;display:none;flex-direction:column;width:min(380px,calc(100vw - 40px));height:min(560px,calc(100vh - 120px));border-radius:16px;background:#0a0a12;color:#e8eaf2;border:1px solid rgba(0,233,250,.25);overflow:hidden;font:14px/1.5 Inter,system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.55)}',
+      '.panel{position:fixed;right:20px;bottom:88px;z-index:2147483000;display:none;flex-direction:column;width:min(380px,calc(100vw - 40px));height:min(560px,calc(100vh - 120px));border-radius:16px;background:#0a0a12;color:#e8eaf2;border:1px solid rgba(0,233,250,.25);overflow:hidden;font:14px/1.5 Inter,system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.55);overscroll-behavior:contain;cursor:auto}',
       '.panel.open{display:flex}',
       'header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px;background:linear-gradient(135deg,rgba(0,233,250,.12),rgba(124,58,237,.16));border-bottom:1px solid rgba(255,255,255,.08)}',
       'header strong{display:block;font-size:14px;letter-spacing:.04em}',
       'header small{color:#9aa3b2;font-size:11px}',
       '.close{border:0;background:transparent;color:#9aa3b2;font-size:20px;line-height:1;cursor:pointer;padding:0 2px}',
+      'a,button{cursor:pointer}',
       '.close:hover{color:#e8eaf2}',
-      '.log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}',
+      '.log{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:14px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:#00e9fa #12121d}',
+      '.log::-webkit-scrollbar{width:10px}',
+      '.log::-webkit-scrollbar-track{background:#12121d;border-radius:8px}',
+      '.log::-webkit-scrollbar-thumb{background:#2a7f8a;border-radius:8px;border:2px solid #12121d}',
+      '.log::-webkit-scrollbar-thumb:hover{background:#00e9fa}',
       '.msg{max-width:86%;padding:10px 12px;border-radius:12px;white-space:pre-wrap;word-wrap:break-word}',
       '.msg.bot{align-self:flex-start;background:#12121d;border:1px solid rgba(255,255,255,.07)}',
       '.msg.user{align-self:flex-end;background:rgba(0,233,250,.16);border:1px solid rgba(0,233,250,.35)}',
@@ -133,10 +139,10 @@
     gateText.appendChild(el('strong', null, 'Aviso de privacidad. '));
     gateText.appendChild(document.createTextNode(
       'Tus mensajes se tratan conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013. ' +
-      'En este sitio no se almacena el texto de la conversación, solo un hash técnico para ' +
-      'auditoría; el procesamiento se realiza con un proveedor de IA externo. '
+      'En este sitio no se almacena el texto de la conversaciÃ³n, solo un hash tÃ©cnico para ' +
+      'auditorÃ­a; el procesamiento se realiza con un proveedor de IA externo. '
     ));
-    var privacyLink = el('a', null, 'Política de tratamiento');
+    var privacyLink = el('a', null, 'PolÃ­tica de tratamiento');
     privacyLink.href = PRIVACY_URL;
     privacyLink.target = '_blank';
     privacyLink.rel = 'noopener';
@@ -152,7 +158,7 @@
     var input = el('input');
     input.type = 'text';
     input.maxLength = 500;
-    input.placeholder = 'Escribe tu pregunta…';
+    input.placeholder = 'Escribe tu preguntaâ€¦';
     input.setAttribute('aria-label', 'Tu pregunta');
     var sendBtn = el('button', 'primary', 'Enviar');
     sendBtn.type = 'button';
@@ -169,6 +175,16 @@
     panel.appendChild(foot);
 
     root.appendChild(fab);
+    // Integrated with OS taskbar
+    fab.style.display = 'none';
+    panel.style.bottom = '84px';
+    panel.style.right = '12px';
+    window.XlerionChat = {
+      toggle: function(){ fab.click(); },
+      open: function(){ if(!panel.classList.contains('open')) fab.click(); },
+      close: function(){ if(panel.classList.contains('open')) fab.click(); },
+      isOpen: function(){ return panel.classList.contains('open'); }
+    };
     root.appendChild(panel);
 
     function link(href, label) {
@@ -193,15 +209,14 @@
 
       var msg = el('div', 'msg bot');
       msg.appendChild(el('p', null,
-        '\u26a0\ufe0f Nuestro asistente de IA est\u00e1 experimentando un alto volumen de consultas o ' +
-        'mantenimiento t\u00e9cnico en este momento. Para brindarte la atenci\u00f3n DeepTech que mereces, ' +
-        'te ofrecemos dos opciones:'));
+        '\u26a0\ufe0f Nuestro asistente de IA no estÃ¡ disponible en este momento. ' +
+        'Para atenderte rÃ¡pido, te ofrecemos estas opciones:'));
 
       msg.appendChild(el('span', 'sec', '\ud83d\udcde Contacto directo con especialistas'));
       var contacts = el('ul');
       var wa = el('li');
       wa.appendChild(document.createTextNode('WhatsApp: '));
-      wa.appendChild(link('https://wa.me/573132263265', '+57 313 226 3265'));
+      wa.appendChild(link('https://wa.me/573054283052', '+57 305 428 3052'));
       contacts.appendChild(wa);
       var mail = el('li');
       mail.appendChild(document.createTextNode('Email: '));
@@ -215,12 +230,12 @@
 
       msg.appendChild(el('span', 'sec', '\ud83d\udccb Mientras tanto, informaci\u00f3n b\u00e1sica sobre nuestros servicios'));
       var faq = el('ul');
-      addListItem(faq, 'Gemelos Digitales 3D (SmartFactory).',
-        'Monitoreo de telemetr\u00eda industrial y mantenimiento predictivo con renderizado GPU en navegador. Stack: React 18, Three.js, FastAPI, Docker.');
-      addListItem(faq, 'Asistentes RAG Corporativos.',
-        'B\u00fasqueda en conocimiento no estructurado con IA generativa controlada. Stack: Python, LangChain, PostgreSQL/pgvector.');
-      addListItem(faq, 'Backend IoT Resiliente.',
-        'Ingesta de datos en entornos de conectividad intermitente. Stack: Python Asyncio, MQTT, TimescaleDB, Linux Edge.');
+      addListItem(faq, 'PÃ¡gina web profesional.',
+        'Sitio claro y rÃ¡pido para que tu negocio se entienda y te contacten (diseÃ±o responsive, WhatsApp/formulario, analÃ­tica bÃ¡sica).');
+      addListItem(faq, 'AplicaciÃ³n o sistema a medida.',
+        'Paneles, portales y automatizaciÃ³n de procesos para ordenar tu operaciÃ³n y escalar por etapas.');
+      addListItem(faq, 'IA y automatizaciÃ³n / 3D interactivo.',
+        'Asistentes con IA sobre tu informaciÃ³n y experiencias 3D para explicar, vender o capacitar mejor.');
       msg.appendChild(faq);
 
       msg.appendChild(el('p', null,
@@ -237,9 +252,7 @@
 
     function greet() {
       if (log.children.length) return;
-      addMessage('bot', 'Hola. Soy el asistente de Xlerion. Puedo explicarte nuestras soluciones, ' +
-        'casos de \u00e9xito y nuestra inscripci\u00f3n en el Banco de Postulaci\u00f3n de Empresas de la ' +
-        'Industria Digital del MinTIC 2025. \u00bfQu\u00e9 necesitas?');
+      addMessage('bot', 'Hola. Soy el asistente de Xlerion. Puedo contarte quÃ© hacemos, nuestros servicios, casos reales y cÃ³mo empezar. Â¿QuÃ© necesitas?');
     }
 
     function applyMode() {
@@ -316,7 +329,7 @@
       sendBtn.disabled = true;
       input.value = '';
       addMessage('user', text);
-      var pending = addMessage('bot', '…');
+      var pending = addMessage('bot', 'â€¦');
 
       fetch(ENDPOINT, {
         method: 'POST',
@@ -338,7 +351,7 @@
           pending.remove();
           if (!result.ok || !result.body.answer) {
             if (result.status === 429) {
-              addMessage('bot', 'Has alcanzado el límite de consultas por minuto. Espera un momento e intenta de nuevo.');
+              addMessage('bot', 'Has alcanzado el lÃ­mite de consultas por minuto. Espera un momento e intenta de nuevo.');
             } else {
               addFallback();
             }
@@ -382,3 +395,4 @@
     mount();
   }
 })();
+

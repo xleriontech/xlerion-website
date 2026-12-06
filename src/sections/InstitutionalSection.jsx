@@ -9,7 +9,7 @@ const DOC_URL = 'https://www.mintic.gov.co/portal/715/articles-403137_recurso_3.
 
 const COPY = {
   es: {
-    subtitle: 'Banco de Postulación de Empresas de la Industria Digital · MinTIC 2025',
+    subtitle: 'Banco de Postulación de Empresas de la Industria Digital · listado público 2025',
     title: 'Compromiso con la Industria Digital Colombiana',
     heading:
       'Xlerion hace parte del Banco de Postulación de Empresas de la Industria Digital del MinTIC (2025)',
@@ -21,7 +21,7 @@ const COPY = {
     cta: 'Ver documento oficial',
   },
   en: {
-    subtitle: 'Digital Industry Companies Application Bank · MinTIC 2025',
+    subtitle: 'Digital Industry Companies Application Bank · public listing 2025',
     title: 'Committed to the Colombian Digital Industry',
     heading:
       'Xlerion is part of the MinTIC Digital Industry Companies Application Bank (2025)',

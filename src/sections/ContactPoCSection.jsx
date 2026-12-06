@@ -7,20 +7,11 @@ import {
   Send,
   Building2,
   User,
-  Briefcase,
-  Layers,
-  HelpCircle,
-  Check,
+  MessageCircle,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { SectionHeader } from '../components/ui';
 import { AutoTerms } from '../components/Term';
-
-const SECTORS_ES = ['Minería', 'Manufactura', 'Smart Cities', 'Energía', 'Otro'];
-const SECTORS_EN = ['Mining', 'Manufacturing', 'Smart Cities', 'Energy', 'Other'];
-
-const INTERESTS_ES = ['Gemelos Digitales 3D', 'Plataformas RAG/IA', 'Telemetría IoT', 'Consultoría'];
-const INTERESTS_EN = ['Digital Twins 3D', 'RAG/AI Platforms', 'IoT Telemetry', 'Consulting'];
 
 const INITIAL_FORM = {
   name: '',
@@ -40,104 +31,86 @@ const LABEL_CLASS = 'block text-xs font-mono uppercase tracking-[0.15em] text-gr
 
 const COPY = {
   es: {
-    subtitle: 'Inicie su Prueba de Concepto Técnica',
-    title: 'Solicitud de PoC',
-    commitmentTitle: 'Compromiso de respuesta técnica',
-    commitmentDesc:
-      'Cada solicitud es analizada directamente por nuestra arquitectura. Recibirá una respuesta técnica estructurada en menos de 24 horas hábiles. Firmamos NDA (Acuerdo de Confidencialidad) antes de revisar planos, redes o telemetría de planta.',
-    channelLabel: 'Correo corporativo',
+    subtitle: 'Respuesta clara, sin tecnicismos',
+    title: 'Hablemos de tu proyecto',
+    commitmentTitle: 'Qué pasa después de escribirnos',
+    commitmentDesc: 'Leemos tu mensaje y te respondemos en menos de 24 horas hábiles con el siguiente paso: una llamada corta, una cotización o una propuesta clara.',
+    channelLabel: 'Correo',
     channelValue: 'contacto@xlerion.com.co',
     hqLabel: 'Ubicación',
-    hqValue: 'Bogotá / Nocaima, Cundinamarca, Colombia',
-    slaLabel: 'SLA de respuesta',
-    slaValue: '< 24 horas hábiles',
-    ndaLabel: 'NDA',
-    ndaValue: 'Firmamos Acuerdo de Confidencialidad mutuo antes de compartir planos, redes o telemetría de planta.',
-    formTitle: 'Formulario de solicitud de PoC',
-    formSubtitle: 'Campos requeridos para preparar la evaluación técnica',
-    name: 'Nombre completo',
-    company: 'Empresa',
-    email: 'Correo corporativo',
-    role: 'Cargo',
-    sector: 'Sector de interés',
-    interest: 'Línea de interés',
-    challenge: '¿Cuál es su mayor desafío actual con los datos?',
-    namePh: 'Ej. Ing. Carlos Mendoza',
-    companyPh: 'Ej. Minera Andina S.A.',
-    emailPh: 'nombre@empresa.com',
-    rolePh: 'Ej. CTO / Gerente de Planta / Director TI',
-    challengePh: 'Describa su desafío actual con los datos industriales...',
+    hqValue: 'Bogotá, Colombia (atendemos todo el país)',
+    slaLabel: 'Tiempo de respuesta',
+    slaValue: 'Menos de 24 horas hábiles',
+    ndaLabel: 'Confidencialidad',
+    ndaValue: 'Si tu proyecto requiere confidencialidad, podemos firmar un acuerdo (NDA) antes de revisar información sensible.',
+    formTitle: 'Cuéntanos qué necesitas',
+    formSubtitle: 'Con esto nos basta para entender tu caso y responderte bien.',
+    name: 'Nombre',
+    company: 'Empresa (opcional)',
+    email: 'Correo',
+    challenge: '¿Qué necesitas o qué problema quieres resolver?',
+    namePh: 'Tu nombre',
+    companyPh: 'Nombre de tu empresa',
+    emailPh: 'tu@correo.com',
+    challengePh: 'Ej: Necesito una página web para mi negocio / Quiero automatizar un proceso / Quiero una cotización para una app...',
     consent: 'Autorizo el tratamiento de mis datos personales conforme a la Política de Tratamiento de Datos de Xlerion, en cumplimiento de la Ley 1581 de 2012 y el Decreto 1377 de 2013 de la República de Colombia.',
-    submit: 'Solicitar Evaluación Técnica y PoC',
-    submitting: 'Procesando solicitud técnica...',
-    successTicket: 'Ticket generado',
-    successTitle: 'Solicitud de PoC registrada exitosamente',
+    submit: 'Enviar y agendar diagnóstico',
+    submitting: 'Enviando...',
+    successTicket: 'Mensaje recibido',
+    successTitle: '¡Listo! Recibimos tu mensaje',
     successThanks: 'Gracias,',
-    successArchitect: 'Hemos asignado su desafío técnico al equipo de arquitectura de Xlerion y le contactaremos en menos de 24 horas hábiles.',
+    successArchitect: 'Te responderemos en menos de 24 horas hábiles con el siguiente paso.',
     contactEmail: 'contacto@xlerion.com.co',
-    contactLocation: 'Bogotá / Nocaima, Cundinamarca, Colombia',
-    contactSla: '< 24 horas hábiles',
+    contactLocation: 'Bogotá, Colombia',
+    contactSla: 'Menos de 24 horas hábiles',
     legalNotice: 'Política de Tratamiento de Datos (Ley 1581 de 2012) | © 2026 Xlerion',
-    emailCorporateError: 'El correo debe ser corporativo: no se aceptan gmail.com, yahoo.com, hotmail.com, outlook.com, live.com ni icloud.com.',
-    sendError: 'No pudimos registrar la solicitud. Intente de nuevo o escriba a contacto@xlerion.com.co.',
-    connectionError: 'Error de conexión. Revise su red e intente de nuevo.',
+    sendError: 'No pudimos enviar tu mensaje. Intenta de nuevo o escríbenos a contacto@xlerion.com.co.',
+    connectionError: 'Error de conexión. Revisa tu internet e intenta de nuevo.',
+    whatsapp: 'Escribir por WhatsApp',
   },
   en: {
-    subtitle: 'Start Your Technical Proof of Concept',
-    title: 'PoC Request',
-    commitmentTitle: 'Technical response commitment',
-    commitmentDesc: 'Each request is analyzed directly by our architecture team. You will receive a structured technical response in under 24 business hours. We sign an NDA (Confidentiality Agreement) before reviewing blueprints, networks or plant telemetry.',
-    channelLabel: 'Corporate email',
+    subtitle: 'Clear answers, no jargon',
+    title: "Let's talk about your project",
+    commitmentTitle: 'What happens next',
+    commitmentDesc: 'We read your message and reply within 24 business hours with the next step: a short call, a quote, or a clear proposal.',
+    channelLabel: 'Email',
     channelValue: 'contacto@xlerion.com.co',
     hqLabel: 'Location',
-    hqValue: 'Bogotá / Nocaima, Cundinamarca, Colombia',
-    slaLabel: 'Response SLA',
-    slaValue: '< 24 business hours',
-    ndaLabel: 'NDA',
-    ndaValue: 'We sign a mutual Confidentiality Agreement before sharing blueprints, network diagrams or plant telemetry.',
-    formTitle: 'PoC Request Form',
-    formSubtitle: 'Required fields to prepare the technical evaluation',
-    name: 'Full Name',
-    company: 'Company',
-    email: 'Corporate Email',
-    role: 'Role',
-    sector: 'Industry of Interest',
-    interest: 'Line of Interest',
-    challenge: 'What is your biggest data challenge today?',
-    namePh: 'E.g. Eng. Carlos Mendoza',
-    companyPh: 'E.g. Andean Mining Corp.',
-    emailPh: 'name@company.com',
-    rolePh: 'E.g. CTO / Plant Manager / IT Director',
-    challengePh: 'Describe your current challenge with industrial data...',
-    consent: 'I authorize the processing of my personal data in accordance with Xlerion Data Processing Policy, complying with Law 1581 of 2012 and Decree 1377 of 2013 of the Republic of Colombia.',
-    submit: 'Request Technical Evaluation and PoC',
-    submitting: 'Processing technical request...',
-    successTicket: 'Ticket generated',
-    successTitle: 'PoC request successfully registered',
+    hqValue: 'Bogotá, Colombia (serving nationwide)',
+    slaLabel: 'Response time',
+    slaValue: 'Under 24 business hours',
+    ndaLabel: 'Confidentiality',
+    ndaValue: 'If your project requires confidentiality, we can sign an NDA before reviewing sensitive information.',
+    formTitle: 'Tell us what you need',
+    formSubtitle: 'This is enough for us to understand your case and reply properly.',
+    name: 'Name',
+    company: 'Company (optional)',
+    email: 'Email',
+    challenge: 'What do you need or what problem do you want to solve?',
+    namePh: 'Your name',
+    companyPh: 'Your company name',
+    emailPh: 'you@email.com',
+    challengePh: 'E.g.: I need a website for my business / I want to automate a process / I need a quote for an app...',
+    consent: 'I authorize the processing of my personal data in accordance with Xlerion\'s Data Processing Policy, in compliance with Law 1581 of 2012 and Decree 1377 of 2013 of Colombia.',
+    submit: 'Send and book a diagnostic',
+    submitting: 'Sending...',
+    successTicket: 'Message received',
+    successTitle: 'Done! We received your message',
     successThanks: 'Thank you,',
-    successArchitect: 'We have assigned your technical challenge to the Xlerion architecture team and will contact you within 24 business hours.',
+    successArchitect: 'We will reply within 24 business hours with the next step.',
     contactEmail: 'contacto@xlerion.com.co',
-    contactLocation: 'Bogotá / Nocaima, Cundinamarca, Colombia',
-    contactSla: '< 24 business hours',
+    contactLocation: 'Bogotá, Colombia',
+    contactSla: 'Under 24 business hours',
     legalNotice: 'Data Processing Policy (Law 1581 of 2012) | © 2026 Xlerion',
-    emailCorporateError: 'A corporate email is required: gmail.com, yahoo.com, hotmail.com, outlook.com, live.com and icloud.com are not accepted.',
-    sendError: 'We could not register your request. Try again or email contacto@xlerion.com.co.',
-    connectionError: 'Connection error. Check your network and try again.',
+    sendError: 'We could not send your message. Try again or email contacto@xlerion.com.co.',
+    connectionError: 'Connection error. Check your internet and try again.',
+    whatsapp: 'Chat on WhatsApp',
   },
-};
-
-const matchOption = (options, input) => {
-  if (!input) return null;
-  const norm = String(input).trim().toLowerCase();
-  const found = options.find((o) => o.toLowerCase() === norm);
-  return found ? found : null;
 };
 
 export default function ContactPoCSection() {
   const { lang } = useLanguage();
   const c = COPY[lang] || COPY.es;
-  const sectors = lang === 'en' ? SECTORS_EN : SECTORS_ES;
-  const interests = lang === 'en' ? INTERESTS_EN : INTERESTS_ES;
 
   const [formData, setFormData] = useState(() => ({ ...INITIAL_FORM }));
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -153,11 +126,9 @@ export default function ContactPoCSection() {
   useEffect(() => {
     const applyPrefill = (detail) => {
       if (!detail) return;
-      const sectorOptions = lang === 'en' ? SECTORS_EN : SECTORS_ES;
-      const matchedSector = matchOption(sectorOptions, detail.sector);
       setFormData((prev) => ({
         ...prev,
-        sector: matchedSector || prev.sector,
+        sector: detail.sector || prev.sector,
         challenge: detail.challenge ? String(detail.challenge) : prev.challenge,
       }));
     };
@@ -176,22 +147,10 @@ export default function ContactPoCSection() {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
-  const isCorporateEmail = (email) => {
-    if (!email) return false;
-    const publicDomains = ['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'live.com', 'icloud.com'];
-    const domain = email.split('@')[1]?.toLowerCase();
-    return domain && !publicDomains.includes(domain);
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (isSubmitting || !formData.consent) return;
     setErrorMessage('');
-
-    if (!isCorporateEmail(formData.email)) {
-      setErrorMessage(c.emailCorporateError);
-      return;
-    }
 
     setIsSubmitting(true);
     try {
@@ -218,263 +177,115 @@ export default function ContactPoCSection() {
     setFormData(INITIAL_FORM);
     setTicketId('');
     setIsSuccess(false);
-    setErrorMessage('');
   };
 
-  const contactRows = [
-    { icon: Mail, label: c.channelLabel, value: c.contactEmail, accent: 'text-[#00e9fa]' },
-    { icon: MapPin, label: c.hqLabel, value: c.contactLocation, accent: 'text-[#00e9fa]' },
-    { icon: Clock, label: c.slaLabel, value: c.contactSla, accent: 'text-[#00e9fa]' },
-  ];
-
   return (
-    <section
-      id="contacto"
-      className="relative py-24 md:py-32 lg:py-36 px-6 md:px-10 lg:px-14 max-w-[90rem] mx-auto overflow-hidden"
-    >
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(700px,100%)] h-[420px] bg-[#00e9fa]/[0.04] rounded-full blur-3xl pointer-events-none"
-        aria-hidden="true"
-      />
+    <section id="contacto" className="relative py-24 md:py-32 lg:py-36 px-6 md:px-10 lg:px-14 max-w-[90rem] mx-auto overflow-hidden">
+      <div data-reveal>
+        <SectionHeader title={c.title} subtitle={c.subtitle} />
+      </div>
 
-      <div className="relative">
-        <div data-reveal>
-          <SectionHeader title={c.title} subtitle={c.subtitle} />
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-start">
-          {/* Left column: response commitment */}
-          <div data-reveal className="stagger-1 space-y-6">
-            <div className="relative bg-[#0a0a0b]/80 border border-[#00e9fa]/20 border-l-4 border-l-[#00e9fa] rounded-lg p-6 md:p-8 backdrop-blur-sm glow-on-hover">
-              <h3 className="text-white text-lg font-semibold mb-2">{<AutoTerms text={c.commitmentTitle} />}</h3>
-              <p className="text-gray-400 text-sm leading-relaxed mb-6">{<AutoTerms text={c.commitmentDesc} />}</p>
-
-              <div className="space-y-3">
-                {contactRows.map(({ icon: Icon, label, value, accent }, index) => (
-                  <div
-                    key={label}
-                    className={`flex items-start gap-3 pt-3 ${index === 0 ? '' : 'border-t border-white/[0.08]'}`}
-                  >
-                    <div className="w-8 h-8 rounded-md bg-[#0b1018] border border-[#00e9fa]/30 flex items-center justify-center shrink-0">
-                      <Icon size={16} className={accent} />
-                    </div>
-                    <div>
-                      <span className="block text-[10px] font-mono uppercase tracking-[0.2em] text-gray-500">
-                        {label}
-                      </span>
-                      <span className="text-white text-sm">{value}</span>
-                    </div>
-                  </div>
-                ))}
-
-                <div className="flex items-start gap-3 pt-3 border-t border-white/[0.08]">
-                  <div className="w-8 h-8 rounded-md bg-[#050507] border border-white/[0.08] flex items-center justify-center shrink-0">
-                    <ShieldCheck size={16} className="text-[#00e9fa]" />
-                  </div>
-                  <div>
-                    <span className="block text-[10px] font-mono uppercase tracking-[0.2em] text-gray-500">
-                      {c.ndaLabel}
-                    </span>
-                    <span className="text-gray-400 text-sm leading-relaxed">{<AutoTerms text={c.ndaValue} />}</span>
-                  </div>
-                </div>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+        <div data-reveal className="stagger-1 lg:col-span-4 space-y-8">
+          <div className="bg-white/[0.02] border border-white/[0.12] rounded-2xl p-6 md:p-8 space-y-5">
+            <div className="flex items-center gap-3 mb-2">
+              <div className="w-10 h-10 rounded-lg bg-[#00e9fa]/[0.06] border border-[#00e9fa]/20 flex items-center justify-center shrink-0">
+                <ShieldCheck size={18} className="text-[#00e9fa]" />
               </div>
+              <h3 className="text-sm font-semibold text-white">{c.commitmentTitle}</h3>
             </div>
-
-            {/* Data protection notice */}
-            <div className="bg-[#050507] border border-white/[0.08] rounded-lg p-4 flex items-start gap-3">
-              <ShieldCheck size={16} className="text-[#00e9fa] shrink-0 mt-0.5" />
-              <span className="text-[11px] font-mono text-gray-400 leading-relaxed">
-                {c.legalNotice}
-              </span>
-            </div>
+            <p className="text-sm text-gray-400 leading-relaxed">{<AutoTerms text={c.commitmentDesc} />}</p>
           </div>
 
-          {/* Right column: evaluation form */}
-          <div data-reveal className="stagger-2">
+          <div className="space-y-5">
+            <div className="flex items-start gap-4">
+              <Mail size={16} className="text-[#00e9fa] mt-0.5 shrink-0" />
+              <div>
+                <span className="block text-[10px] font-mono uppercase tracking-[0.15em] text-gray-500 mb-1">{c.channelLabel}</span>
+                <a href={`mailto:${c.contactEmail}`} className="text-sm text-white hover:text-[#00e9fa] transition-colors">{c.contactEmail}</a>
+              </div>
+            </div>
+            <div className="flex items-start gap-4">
+              <MapPin size={16} className="text-[#00e9fa] mt-0.5 shrink-0" />
+              <div>
+                <span className="block text-[10px] font-mono uppercase tracking-[0.15em] text-gray-500 mb-1">{c.hqLabel}</span>
+                <span className="text-sm text-white">{c.contactLocation}</span>
+              </div>
+            </div>
+            <div className="flex items-start gap-4">
+              <Clock size={16} className="text-[#00e9fa] mt-0.5 shrink-0" />
+              <div>
+                <span className="block text-[10px] font-mono uppercase tracking-[0.15em] text-gray-500 mb-1">{c.slaLabel}</span>
+                <span className="text-sm text-white font-mono">{c.contactSla}</span>
+              </div>
+            </div>
+            <a href="https://wa.me/573054283052?text=Hola%20Xlerion%2C%20quiero%20hablar%20sobre%20un%20proyecto" target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-2 rounded-full border border-[#00e9fa]/60 text-[#00e9fa] px-5 py-3 text-sm hover:bg-[#00e9fa] hover:text-black transition-colors">
+              <MessageCircle size={16} /> {c.whatsapp}
+            </a>
+          </div>
+
+          <div className="pt-6 border-t border-white/[0.08] space-y-3">
+            <p className="text-[11px] text-gray-500 leading-relaxed"><strong className="text-gray-400">{c.ndaLabel}:</strong> {<AutoTerms text={c.ndaValue} />}</p>
+            <p className="text-[10px] font-mono uppercase tracking-[0.1em] text-gray-600 leading-relaxed">{c.legalNotice}</p>
+          </div>
+        </div>
+
+        <div data-reveal className="stagger-2 lg:col-span-8">
+          <div className="bg-white/[0.02] border border-white/[0.12] rounded-2xl p-6 md:p-10">
+            <div className="mb-8">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#00e9fa] mb-2">{c.formTitle}</p>
+              <p className="text-sm text-gray-500">{c.formSubtitle}</p>
+            </div>
+
             {isSuccess ? (
-              <div className="relative bg-white/[0.02] border border-white/[0.12] rounded-2xl p-6 md:p-8 backdrop-blur-sm glow-on-hover">
-                <div className="text-center">
-                  <div className="w-12 h-12 rounded-full bg-[#00e9fa]/20 flex items-center justify-center mx-auto mb-4">
-                    <Check size={24} className="text-[#00e9fa]" />
-                  </div>
-                  <h3 className="text-white text-lg font-semibold mb-2">{<AutoTerms text={c.successTitle} />}</h3>
-                  <p className="text-gray-400 text-sm mb-4">{c.successThanks} <span className="text-white font-mono">#{ticketId}</span></p>
-                  <p className="text-sm text-[#00e9fa] mb-6">{<AutoTerms text={c.successArchitect} />}</p>
-                  <button type="button" onClick={handleNewQuery} className="xl-btn-secondary text-xs">
-                    Nueva consulta
-                  </button>
-                </div>
+              <div className="py-10 text-center space-y-4">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#00e9fa]">{c.successTicket}: {ticketId}</p>
+                <h3 className="text-2xl font-semibold text-white">{c.successTitle}</h3>
+                <p className="text-gray-300">{c.successThanks} <span className="text-white font-medium">{formData.name}</span>.</p>
+                <p className="text-gray-400 max-w-xl mx-auto">{c.successArchitect}</p>
+                <button type="button" onClick={handleNewQuery} className="mt-4 inline-flex items-center justify-center rounded-full border border-[#00e9fa]/60 text-[#00e9fa] px-5 py-2.5 text-sm hover:bg-[#00e9fa] hover:text-black transition-colors">
+                  {lang === 'en' ? 'Send another message' : 'Enviar otro mensaje'}
+                </button>
               </div>
             ) : (
-              <div className="relative bg-white/[0.02] border border-white/[0.12] rounded-2xl p-6 md:p-8 backdrop-blur-sm glow-on-hover">
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="border-b border-white/[0.08] pb-4">
-                    <h3 className="text-white text-lg font-semibold">{<AutoTerms text={c.formTitle} />}</h3>
-                    <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-gray-500 mt-1">
-                      {c.formSubtitle}
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className={LABEL_CLASS} htmlFor="poc-name">
-                        <User size={12} className="inline text-[#00e9fa] mr-1.5" />
-                        {c.name} <span className="text-[#00e9fa]">*</span>
-                      </label>
-                      <input
-                        id="poc-name"
-                        type="text"
-                        required
-                        value={formData.name}
-                        onChange={setField('name')}
-                        placeholder={c.namePh}
-                        className={INPUT_CLASS}
-                      />
-                    </div>
-
-                    <div>
-                      <label className={LABEL_CLASS} htmlFor="poc-company">
-                        <Building2 size={12} className="inline text-[#00e9fa] mr-1.5" />
-                        {c.company} <span className="text-[#00e9fa]">*</span>
-                      </label>
-                      <input
-                        id="poc-company"
-                        type="text"
-                        required
-                        value={formData.company}
-                        onChange={setField('company')}
-                        placeholder={c.companyPh}
-                        className={INPUT_CLASS}
-                      />
-                    </div>
-
-                    <div>
-                      <label className={LABEL_CLASS} htmlFor="poc-email">
-                        <Mail size={12} className="inline text-[#00e9fa] mr-1.5" />
-                        {c.email} <span className="text-[#00e9fa]">*</span>
-                      </label>
-                      <input
-                        id="poc-email"
-                        type="email"
-                        required
-                        value={formData.email}
-                        onChange={setField('email')}
-                        placeholder={c.emailPh}
-                        className={INPUT_CLASS}
-                      />
-                    </div>
-
-                    <div>
-                      <label className={LABEL_CLASS} htmlFor="poc-role">
-                        <Briefcase size={12} className="inline text-[#00e9fa] mr-1.5" />
-                        {c.role}
-                      </label>
-                      <input
-                        id="poc-role"
-                        type="text"
-                        value={formData.role}
-                        onChange={setField('role')}
-                        placeholder={c.rolePh}
-                        className={INPUT_CLASS}
-                      />
-                    </div>
-
-                    <div>
-                      <label className={LABEL_CLASS} htmlFor="poc-sector">
-                        <Layers size={12} className="inline text-[#00e9fa] mr-1.5" />
-                        {c.sector}
-                      </label>
-                      <select
-                        id="poc-sector"
-                        value={formData.sector}
-                        onChange={setField('sector')}
-                        className={`${INPUT_CLASS} cursor-pointer font-mono text-sm`}
-                      >
-                        <option value="">Seleccionar sector</option>
-                        {sectors.map((option) => (
-                          <option key={option} value={option}>{option}</option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className={LABEL_CLASS} htmlFor="poc-interest">
-                        <Layers size={12} className="inline text-[#00e9fa] mr-1.5" />
-                        {c.interest}
-                      </label>
-                      <select
-                        id="poc-interest"
-                        value={formData.interest}
-                        onChange={setField('interest')}
-                        className={`${INPUT_CLASS} cursor-pointer font-mono text-sm`}
-                      >
-                        <option value="">Seleccionar línea de interés</option>
-                        {interests.map((option) => (
-                          <option key={option} value={option}>{option}</option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
+              <form className="space-y-6" onSubmit={handleSubmit}>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className={LABEL_CLASS} htmlFor="poc-challenge">
-                      <HelpCircle size={12} className="inline text-[#00e9fa] mr-1.5" />
-                      {c.challenge} <span className="text-[#00e9fa]">*</span>
-                    </label>
-                    <textarea
-                      id="poc-challenge"
-                      required
-                      rows={4}
-                      value={formData.challenge}
-                      onChange={setField('challenge')}
-                      placeholder={c.challengePh}
-                      className={`${INPUT_CLASS} resize-none`}
-                    />
+                    <label className={LABEL_CLASS}><User size={11} className="inline mr-2 -mt-0.5" />{c.name}</label>
+                    <input type="text" required value={formData.name} onChange={setField('name')} placeholder={c.namePh} className={INPUT_CLASS} />
                   </div>
-
-                  <div className="flex items-start gap-3">
-                    <input
-                      id="poc-consent"
-                      type="checkbox"
-                      required
-                      checked={formData.consent}
-                      onChange={setField('consent')}
-                      className="mt-0.5 accent-[#00e9fa]"
-                    />
-                    <p className="text-[11px] font-mono text-gray-400 leading-relaxed">
-                      <label htmlFor="poc-consent" className="cursor-pointer">
-                        {c.consent}
-                      </label>
-                    </p>
+                  <div>
+                    <label className={LABEL_CLASS}><Building2 size={11} className="inline mr-2 -mt-0.5" />{c.company}</label>
+                    <input type="text" value={formData.company} onChange={setField('company')} placeholder={c.companyPh} className={INPUT_CLASS} />
                   </div>
+                </div>
 
-                  {errorMessage && (
-                    <p
-                      role="alert"
-                      className="text-sm p-3 rounded-md border border-red-500/30 bg-red-500/10 text-red-400"
-                    >
-                      {errorMessage}
-                    </p>
-                  )}
+                <div>
+                  <label className={LABEL_CLASS}><Mail size={11} className="inline mr-2 -mt-0.5" />{c.email}</label>
+                  <input type="email" required value={formData.email} onChange={setField('email')} placeholder={c.emailPh} className={INPUT_CLASS} />
+                </div>
 
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="xl-btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        {c.submitting} <Send size={16} />
-                      </>
-                    ) : (
-                      <>
-                        {c.submit} <Send size={16} />
-                      </>
-                    )}
-                  </button>
-                </form>
-              </div>
+                <div>
+                  <label className={LABEL_CLASS}>{c.challenge}</label>
+                  <textarea rows={5} required value={formData.challenge} onChange={setField('challenge')} placeholder={c.challengePh} className={INPUT_CLASS + ' resize-y min-h-[140px]'} />
+                </div>
+
+                <div className="flex items-start gap-3 pt-2">
+                  <input id="poc-consent" type="checkbox" required checked={formData.consent} onChange={setField('consent')} className="mt-0.5 accent-[#00e9fa]" />
+                  <label htmlFor="poc-consent" className="text-[11px] font-mono text-gray-400 leading-relaxed cursor-pointer">
+                    {c.consent}{' '}
+                    <a href="/legal/privacidad" target="_blank" rel="noopener" className="text-[#00e9fa] underline underline-offset-2">
+                      {lang === 'en' ? 'View policy' : 'Ver política'}
+                    </a>
+                  </label>
+                </div>
+
+                {errorMessage && <p className="text-sm text-red-400">{errorMessage}</p>}
+
+                <button type="submit" disabled={isSubmitting} className="xl-btn-primary w-full flex justify-center items-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed">
+                  {isSubmitting ? c.submitting : c.submit} <Send size={16} />
+                </button>
+              </form>
             )}
           </div>
         </div>

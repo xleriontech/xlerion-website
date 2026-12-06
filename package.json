@@ -13,7 +13,9 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "test:contact": "php scripts/contact-endpoint-test.php",
     "check:sitemap": "node scripts/check-sitemap-drift.cjs",
-    "migrate:renders": "node ./scripts/migrate-filenames.js --apply --backup"
+    "migrate:renders": "node ./scripts/migrate-filenames.js --apply --backup",
+    "dev:api": "php -S localhost:8080 -t public",
+    "rag:prompt": "node scripts/build-rag-prompt.cjs"
   },
   "dependencies": {
     "canvg": "^4.0.3",

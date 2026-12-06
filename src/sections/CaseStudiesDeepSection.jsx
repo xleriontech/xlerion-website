@@ -9,7 +9,7 @@ const COPY = {
   es: {
     subtitle: 'Validación en Terreno & ROI Verificado',
     title: 'Proyectos Destacados',
-    intro: 'Cuatro arquitecturas DeepTech industriales con resultados medidos y auditados en producción.',
+    intro: 'Proyectos y demos técnicas de Xlerion. Los resultados se muestran solo cuando son verificables.',
     filterLabel: 'Filtrar por industria',
     filters: [
       { id: 'all', label: 'Todos' },

@@ -18,7 +18,7 @@ export default function FounderPage() {
         {
             id: 'pmp',
             icon: Award,
-            title: 'PMP® Project Management Professional',
+            title: 'Desarrollo de software y producto',
             issuer: 'PMI',
             year: '2020',
             description: lang === 'es'

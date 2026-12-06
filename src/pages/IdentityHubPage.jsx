@@ -8,7 +8,7 @@ import useScrollAnimation from '../hooks/useScrollAnimation';
 import usePageSEO from '../hooks/usePageSEO';
 
 /**
- * Hub /identidad — información legal y de contacto de Xlerion.
+ * Hub /identidad â€” información legal y de contacto de Xlerion.
  */
 export default function IdentityHubPage() {
   const { t, lang } = useLanguage();
@@ -38,7 +38,7 @@ export default function IdentityHubPage() {
         </p>
         <div className="flex flex-wrap gap-3 mt-8">
           <Link to="/" className="xl-btn-secondary">
-            ← {lang === 'es' ? 'Volver al inicio' : 'Back to home'}
+            â† {lang === 'es' ? 'Volver al inicio' : 'Back to home'}
           </Link>
           <Link to="/corporativo" className="xl-btn-secondary">
             {lang === 'es' ? 'Documento corporativo →' : 'Corporate document →'}
@@ -67,7 +67,7 @@ export default function IdentityHubPage() {
               <h3 className="text-white font-mono text-xs uppercase tracking-[0.2em] mb-3">Visión</h3>
               <p className="text-gray-400 text-sm leading-relaxed">
                 {lang === 'es'
-                  ? 'Para 2030, ser la empresa líder en Colombia y referente en Latinoamérica en el desarrollo de soluciones DeepTech industriales y videojuegos serios (Serious Games), reconocida por nuestra capacidad de implementar gemelos digitales 3D, sistemas de IA generativa controlada, redes IoT resilientes y simuladores de entrenamiento gamificados en sectores críticos como minería, manufactura, smart cities y educación corporativa, con presencia en al menos 5 países de la región y un portafolio de 50+ clientes empresariales activos.'
+                  ? 'Para 2030, ser un referente en Colombia por crear soluciones digitales claras y útiles: software web, automatización con IA y experiencias 3D que ayuden a empresas y organizaciones a trabajar mejor.'
                   : 'By 2030, to be the leading company in Colombia and a reference in Latin America for the development of industrial DeepTech solutions and serious games, recognized for our ability to implement 3D digital twins, controlled generative AI systems, resilient IoT networks and gamified training simulators in critical sectors such as mining, manufacturing, smart cities and corporate education, with presence in at least 5 countries in the region and a portfolio of 50+ active enterprise clients.'}
               </p>
             </div>
@@ -89,7 +89,7 @@ export default function IdentityHubPage() {
                   { t: 'Technical Excellence', d: 'Solutions built to the highest engineering standards and international best practices (ISO 27001, ISO 25010).' },
                   { t: 'Transparency & Ethics', d: 'Truthful communications and strict compliance with Colombian regulations (Law 1581 of 2012), with no misleading advertising.' },
                   { t: 'Responsible Innovation', d: 'Technology that solves real problems, with sustainability and positive social impact at its core.' },
-                  { t: 'Customer Orientation', d: 'Solutions adapted to each client’s pace of innovation: from 30-90 days to 6-18 month transformations.' },
+                  { t: 'Customer Orientation', d: 'Solutions adapted to each clientâ€™s pace of innovation: from 30-90 days to 6-18 month transformations.' },
                   { t: 'Security & Reliability', d: 'AES-256 encryption, TLS 1.3 and on-premise or private-cloud deployments, meeting banking-grade security standards.' },
                   { t: 'Collaboration & Learning', d: 'Continuous learning, multidisciplinary teams and alliances with the Colombian and international tech ecosystem.' },
                   { t: 'Gamified Creativity', d: 'Serious games, simulators and gamification that turn complex processes into memorable experiences.' },
@@ -108,41 +108,17 @@ export default function IdentityHubPage() {
         <section className="mb-16" data-reveal>
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 flex items-center gap-3">
             <span className="text-[#00e9fa] font-mono text-sm">02</span>
-            {lang === 'es' ? 'Certificaciones del Fundador' : "Founder's Certifications"}
+            {lang === 'es' ? 'Enfoque' : 'Focus'}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
-              {
-                icon: 'Award',
-                title: lang === 'es' ? 'PMP® Project Management Professional' : 'PMP® Project Management Professional',
-                issuer: 'PMI',
-                year: '2020',
-                tone: 'border-amber-500/30 bg-amber-500/[0.05] text-amber-300',
-              },
-              {
-                icon: 'GraduationCap',
-                title: lang === 'es' ? 'AI/GenAI Specialization (with Honors)' : 'AI/GenAI Specialization (with Honors)',
-                issuer: 'UC Irvine',
-                year: '2024',
-                tone: 'border-[#00e9fa]/30 bg-[#00e9fa]/[0.05] text-[#00e9fa]',
-              },
-              {
-                icon: 'Shield',
-                title: lang === 'es' ? 'AI Developer Professional' : 'AI Developer Professional',
-                issuer: 'IBM Watson',
-                year: '2018',
-                tone: 'border-blue-500/30 bg-blue-500/[0.05] text-blue-300',
-              },
-            ].map((cert, i) => (
-              <div key={i} className={`p-6 rounded-lg border ${cert.tone}`}>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] leading-tight">
-                    {cert.issuer} ({cert.year})
-                  </span>
-                </div>
-                <span className="block text-xs font-semibold text-white leading-snug">
-                  {cert.title}
-                </span>
+              { icon: 'Code', title: lang === 'es' ? 'Software y producto' : 'Software and product', desc: lang === 'es' ? 'Sitios web, aplicaciones y automatizaciones enfocadas en uso real.' : 'Websites, apps, and automations focused on real-world use.' , tone: 'border-[#00e9fa]/30 bg-[#00e9fa]/[0.05] text-[#00e9fa]' },
+              { icon: 'Box', title: lang === 'es' ? '3D e IA aplicada' : '3D and applied AI', desc: lang === 'es' ? 'Visualizacion 3D y asistentes con IA cuando aportan valor claro.' : '3D visualization and AI assistants when they add clear value.' , tone: 'border-amber-500/30 bg-amber-500/[0.05] text-amber-300' },
+              { icon: 'Shield', title: lang === 'es' ? 'Trabajo por etapas' : 'Staged delivery', desc: lang === 'es' ? 'Alcance definido, revisiones y entrega mantenible.' : 'Defined scope, reviews, and maintainable delivery.' , tone: 'border-blue-500/30 bg-blue-500/[0.05] text-blue-300' },
+            ].map((item, i) => (
+              <div key={i} className={`p-6 rounded-lg border ${item.tone}`}>
+                <span className="block text-xs font-semibold text-white leading-snug mb-2">{item.title}</span>
+                <span className="block text-sm text-gray-300 leading-relaxed">{item.desc}</span>
               </div>
             ))}
           </div>

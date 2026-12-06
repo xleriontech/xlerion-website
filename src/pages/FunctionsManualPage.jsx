@@ -127,7 +127,7 @@ export default function FunctionsManualPage() {
               <DocTable
                 head={['Marco', 'Requisito operativo']}
                 rows={[
-                  ['Seguridad de la Información (ISO/IEC 27001)', 'Cifrado de datos en reposo mediante AES-256 y cifrado en tránsito mediante TLS 1.3 con Perfect Forward Secrecy.'],
+                  ['Seguridad de la Información (buenas prácticas de seguridad)', 'Cifrado de datos en reposo mediante AES-256 y cifrado en tránsito mediante TLS 1.3 con Perfect Forward Secrecy.'],
                   ['Protección de Datos Personales (Ley 1581 de 2012 y Decreto 1377 de 2013)', 'Protocolos institucionales para el tratamiento de datos personales, garantizando los derechos ARCO (Acceso, Rectificación, Cancelación y Oposición) y el consentimiento expreso del usuario.'],
                   ['Gobernanza de Acceso (RBAC)', 'Control de acceso basado en roles impulsado por autenticación mediante JSON Web Tokens (JWT) bajo el principio de mínimo privilegio.'],
                   ['Trazabilidad Imputable', 'Registro de eventos en bitácoras inmutables y de solo lectura (append-only) para auditorías técnicas e institucionales.'],
@@ -276,9 +276,9 @@ export default function FunctionsManualPage() {
               <p>Xlerion respalda la entrega de sus servicios mediante Acuerdos de Nivel de Servicio (SLA) auditados y métricas cuantitativas comprobadas en entornos de producción:</p>
               <div className="grid sm:grid-cols-2 gap-4">
                 {[
-                  ['-60%', 'Reducción en el tiempo de toma de decisiones operativas en gestión pública.'],
-                  ['-40%', 'Reducción de costos operativos (OPEX) por prevención de paradas no programadas.'],
-                  ['-80%', 'Reducción en el tiempo de generación de reportes y exportación de pipelines 3D.'],
+                  ['(ejemplo interno)', 'Ejemplo interno de mejora en tiempos de decisión (no publicado como caso de cliente).'],
+                  ['(ejemplo interno)', 'Ejemplo interno de reducción de costos operativos (no publicado como caso de cliente).'],
+                  ['(ejemplo interno)', 'Ejemplo interno de reducción de tiempos en pipelines 3D (no publicado como caso de cliente).'],
                   ['99.9%', 'Disponibilidad del sistema (Uptime) en ingesta y procesamiento de telemetría.'],
                 ].map(([k, v]) => (
                   <div key={k} className="rounded-lg border border-white/[0.08] bg-white/[0.02] p-4">
@@ -294,7 +294,7 @@ export default function FunctionsManualPage() {
                 rows={[
                   ['Disponibilidad del Servicio', '99.9% de tiempo de actividad (Uptime) en servicios en la nube y colectores de telemetría.'],
                   ['Soporte Técnico de Mantenimiento', 'Cobertura 24/7 para incidencias de severidad crítica (Nivel 1) con tiempo de respuesta inicial inferior a 2 horas.'],
-                  ['Auditoría Normativa', 'Evaluaciones de cumplimiento bajo Ley 1581 de 2012 y estándares ISO/IEC 27001 incluidas en los informes de cierre de piloto.'],
+                  ['Auditoría Normativa', 'Evaluaciones de cumplimiento bajo Ley 1581 de 2012 y estándares buenas prácticas de seguridad incluidas en los informes de cierre de piloto.'],
                 ]}
               />
             </Section>

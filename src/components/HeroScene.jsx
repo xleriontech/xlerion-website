@@ -7,15 +7,15 @@ const WHITE = new THREE.Color('#ffffff');
 
 function makeBuildingMaterial(accent = false) {
   return new THREE.MeshPhysicalMaterial({
-    color: accent ? new THREE.Color('#0d2a30') : new THREE.Color('#0a1014'),
-    emissive: accent ? CYAN : new THREE.Color('#001318'),
-    emissiveIntensity: accent ? 0.35 : 0.08,
-    metalness: 0.55,
-    roughness: 0.28,
+    color: accent ? new THREE.Color('#10343a') : new THREE.Color('#121c22'),
+    emissive: accent ? CYAN : new THREE.Color('#00343d'),
+    emissiveIntensity: accent ? 0.7 : 0.22,
+    metalness: 0.45,
+    roughness: 0.24,
     clearcoat: 0.8,
     clearcoatRoughness: 0.2,
     transparent: true,
-    opacity: 0.96,
+    opacity: 0.98,
   });
 }
 
@@ -31,7 +31,7 @@ export default function HeroScene({ className = '' }) {
     let h = mount.clientHeight || window.innerHeight;
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x000000, 0.018);
+    scene.fog = new THREE.FogExp2(0x04141a, 0.008);
 
     const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 120);
     camera.position.set(0, 7.5, 14);
@@ -40,20 +40,21 @@ export default function HeroScene({ className = '' }) {
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setSize(w, h);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setClearColor(0x0a1f28, 1);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     mount.appendChild(renderer.domElement);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.35));
-    const key = new THREE.DirectionalLight(0xffffff, 1.8);
+    scene.add(new THREE.AmbientLight(0xdffcff, 0.7));
+    const key = new THREE.DirectionalLight(0xffffff, 2.4);
     key.position.set(6, 10, 6);
     scene.add(key);
-    const fill = new THREE.DirectionalLight(0x7fdfff, 0.9);
+    const fill = new THREE.DirectionalLight(0x7fdfff, 1.4);
     fill.position.set(-8, 4, -4);
     scene.add(fill);
-    const rim = new THREE.PointLight(0x00e9fa, 18, 30, 2);
+    const rim = new THREE.PointLight(0x00e9fa, 28, 35, 2);
     rim.position.set(0, 4, 0);
     scene.add(rim);
 
@@ -61,17 +62,17 @@ export default function HeroScene({ className = '' }) {
     scene.add(root);
 
     // Ground grid
-    const grid = new THREE.GridHelper(26, 26, 0x00e9fa, 0x0a2a2f);
+    const grid = new THREE.GridHelper(26, 26, 0x00e9fa, 0x0f4a55);
     grid.position.y = -2.2;
     if (grid.material) {
       grid.material.transparent = true;
-      grid.material.opacity = 0.25;
+      grid.material.opacity = 0.55;
     }
     root.add(grid);
 
     const plane = new THREE.Mesh(
       new THREE.PlaneGeometry(40, 40),
-      new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35 })
+      new THREE.MeshBasicMaterial({ color: 0x041216, transparent: true, opacity: 0.55 })
     );
     plane.rotation.x = -Math.PI / 2;
     plane.position.y = -2.21;
@@ -82,7 +83,7 @@ export default function HeroScene({ className = '' }) {
     root.add(city);
     const buildings = [];
     const boxGeo = new THREE.BoxGeometry(1, 1, 1);
-    const edgeMat = new THREE.LineBasicMaterial({ color: 0x00e9fa, transparent: true, opacity: 0.35 });
+    const edgeMat = new THREE.LineBasicMaterial({ color: 0x00e9fa, transparent: true, opacity: 0.72 });
 
     const layout = [];
     for (let x = -4; x <= 4; x++) {
@@ -115,7 +116,7 @@ export default function HeroScene({ className = '' }) {
     // IoT/network nodes and connections
     const nodes = [];
     const nodeGeo = new THREE.SphereGeometry(0.07, 16, 16);
-    const nodeMat = new THREE.MeshBasicMaterial({ color: 0x00e9fa });
+    const nodeMat = new THREE.MeshBasicMaterial({ color: 0x7ffcff });
     const nodePositions = [];
     for (let i = 0; i < 26; i++) {
       const a = (i / 26) * Math.PI * 2;
@@ -140,33 +141,33 @@ export default function HeroScene({ className = '' }) {
     }
     const linesGeo = new THREE.BufferGeometry();
     linesGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePts, 3));
-    const linesMat = new THREE.LineBasicMaterial({ color: 0x00e9fa, transparent: true, opacity: 0.12 });
+    const linesMat = new THREE.LineBasicMaterial({ color: 0x00e9fa, transparent: true, opacity: 0.28 });
     const netLines = new THREE.LineSegments(linesGeo, linesMat);
     root.add(netLines);
 
-    // Central digital twin core
+    // Central digital twin core (atom) - placed outside the data cluster
     const core = new THREE.Group();
-    core.position.y = 0.8;
+    core.position.set(5.2, 1.2, -1.5);
     root.add(core);
-    const coreMat = new THREE.MeshPhysicalMaterial({ color: 0x06161a, emissive: 0x00e9fa, emissiveIntensity: 0.45, metalness: 0.8, roughness: 0.15, wireframe: false, transparent: true, opacity: 0.9 });
+    const coreMat = new THREE.MeshPhysicalMaterial({ color: 0x0a2a30, emissive: 0x00e9fa, emissiveIntensity: 0.9, metalness: 0.7, roughness: 0.15, transparent: true, opacity: 0.95 });
     const coreMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(0.95, 1), coreMat);
     core.add(coreMesh);
-    const coreWire = new THREE.Mesh(new THREE.IcosahedronGeometry(1.08, 1), new THREE.MeshBasicMaterial({ color: 0x00e9fa, wireframe: true, transparent: true, opacity: 0.35 }));
+    const coreWire = new THREE.Mesh(new THREE.IcosahedronGeometry(1.08, 1), new THREE.MeshBasicMaterial({ color: 0x7ffcff, wireframe: true, transparent: true, opacity: 0.65 }));
     core.add(coreWire);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.7, 0.015, 16, 120), new THREE.MeshBasicMaterial({ color: 0x00e9fa, transparent: true, opacity: 0.55 }));
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.7, 0.015, 16, 120), new THREE.MeshBasicMaterial({ color: 0x00e9fa, transparent: true, opacity: 0.85 }));
     ring.rotation.x = Math.PI / 2;
     core.add(ring);
     const ring2 = ring.clone();
     ring2.rotation.y = Math.PI / 2;
     ring2.scale.setScalar(0.82);
     ring2.material = ring.material.clone();
-    ring2.material.opacity = 0.3;
+    ring2.material.opacity = 0.5;
     core.add(ring2);
 
     // Scanner plane
     const scan = new THREE.Mesh(
       new THREE.RingGeometry(0.8, 5.8, 80),
-      new THREE.MeshBasicMaterial({ color: 0x00e9fa, transparent: true, opacity: 0.05, side: THREE.DoubleSide })
+      new THREE.MeshBasicMaterial({ color: 0x00e9fa, transparent: true, opacity: 0.10, side: THREE.DoubleSide })
     );
     scan.rotation.x = -Math.PI / 2;
     scan.position.y = -1.2;
@@ -179,6 +180,27 @@ export default function HeroScene({ className = '' }) {
     };
     window.addEventListener('pointermove', onMove, { passive: true });
 
+    // Scroll-driven camera travel through hero graphics
+    const scrollState = { target: 0, current: 0 };
+    const getHeroProgress = () => {
+      const hero = mount.closest('#home') || mount.closest('section') || mount.parentElement;
+      const rect = hero.getBoundingClientRect();
+      const total = Math.max(1, rect.height - window.innerHeight);
+      const p = (-rect.top) / total;
+      return Math.max(0, Math.min(1, p));
+    };
+    const onScroll = () => { scrollState.target = getHeroProgress(); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Atom/core focus point (placed outside the data cluster)
+    const atomFocus = new THREE.Vector3(5.2, 1.2, -1.5);
+    const camBase = new THREE.Vector3(0, 7.5, 14);
+    const camMid = new THREE.Vector3(5.8, 1.8, 2.2); // arrives near atom (outside data cluster)
+    const lookBase = new THREE.Vector3(0, 0.2, 0);
+    const lookMid = new THREE.Vector3(2.5, 0.8, -0.5); // travel through graphics toward atom
+    const lookAtVec = new THREE.Vector3();
+
     let raf = 0;
     const clock = new THREE.Clock();
     const animate = () => {
@@ -186,11 +208,47 @@ export default function HeroScene({ className = '' }) {
       const t = clock.elapsedTime;
       pointer.x += (pointer.tx - pointer.x) * 0.05;
       pointer.y += (pointer.ty - pointer.y) * 0.05;
+      scrollState.current += (scrollState.target - scrollState.current) * 0.06;
+      const sp = scrollState.current;
 
-      const targetRY = pointer.x * 0.45;
-      const targetRX = pointer.y * -0.18;
-      root.rotation.y += (targetRY - root.rotation.y) * 0.04;
-      root.rotation.x += (targetRX - root.rotation.x) * 0.04;
+      // Keep scene gentle; camera does the travel
+      const targetRY = pointer.x * 0.18;
+      const targetRX = pointer.y * -0.06;
+      root.rotation.y += (targetRY - root.rotation.y) * 0.03;
+      root.rotation.x += (targetRX - root.rotation.x) * 0.03;
+      root.position.y = 0;
+
+      // Phase 1 (0..0.6): travel through graphics toward atom. Phase 2 (0.6..1): orbit atom.
+      const approach = Math.min(1, sp / 0.6);
+      const orbit = Math.max(0, (sp - 0.6) / 0.4);
+      const easeA = approach * approach * (3 - 2 * approach);
+      const easeO = orbit * orbit * (3 - 2 * orbit);
+
+      // Travel through the data graphics
+      camera.position.lerpVectors(camBase, camMid, easeA);
+      // gentle lateral travel through the scene
+      camera.position.x += Math.sin(easeA * Math.PI * 0.5) * 1.2 + pointer.x * 0.25;
+      camera.position.y += pointer.y * 0.1;
+
+      // Orbit around atom when in phase 2
+      if (orbit > 0) {
+        const orbitAngle = easeO * Math.PI * 1.2;
+        const radius = 3.8 - easeO * 0.8;
+        camera.position.x = atomFocus.x + Math.sin(orbitAngle) * radius + pointer.x * 0.1;
+        camera.position.z = atomFocus.z + Math.cos(orbitAngle) * radius;
+        camera.position.y = 1.6 + easeO * 0.5 + Math.sin(easeO * Math.PI) * 0.3 + pointer.y * 0.08;
+      }
+
+      // Look: base -> through graphics -> atom
+      if (orbit > 0) {
+        lookAtVec.copy(atomFocus);
+      } else {
+        lookAtVec.lerpVectors(lookBase, lookMid, easeA);
+        lookAtVec.lerp(atomFocus, easeA * easeA);
+      }
+      camera.lookAt(lookAtVec);
+      camera.fov = 42 - easeA * 5;
+      camera.updateProjectionMatrix();
 
       core.rotation.y = t * 0.35;
       core.rotation.x = Math.sin(t * 0.4) * 0.12;
@@ -245,6 +303,7 @@ export default function HeroScene({ className = '' }) {
       cancelAnimationFrame(raf);
       ro.disconnect();
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('pointermove', onMove);
       boxGeo.dispose();
       edgeMat.dispose();

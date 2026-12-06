@@ -8,44 +8,44 @@ import { useLanguage } from '../context/LanguageContext';
 const whyXlerion = [
     {
         icon: Rocket,
-        title: 'Entrega rápida',
-        text: 'Proyectos web desde 1 semana. Sin burocracia, sin intermediarios.',
+        title: 'Entrega rápida y sin enredos',
+        text: 'Te decimos qué vamos a hacer, cuánto tarda y cuánto cuesta. Sin vueltas técnicas innecesarias.',
     },
     {
         icon: Cpu,
-        title: 'Tecnología moderna',
-        text: 'React, Django, Three.js, IA integrada. Stack de nivel enterprise.',
+        title: 'Tecnología útil (no humo)',
+        text: 'Usamos web moderna, IA y 3D cuando realmente aportan valor a tu negocio.',
     },
     {
         icon: Sparkles,
-        title: 'Precios reales para tu etapa',
-        text: 'Sabemos lo que cuesta crecer. Por eso nuestros precios son honestos.',
+        title: 'Hecho para empresas en Colombia',
+        text: 'Estamos en Bogotá y entendemos la realidad de operar y vender en Colombia.',
     },
 ];
 
 const serviceCards = [
     {
         icon: Globe,
-        title: 'Sitios web y landing pages',
-        description: 'Webs orientadas a confianza, posicionamiento y conversiones.',
+        title: 'Páginas web que venden',
+        description: 'Sitios claros para que la gente entienda tu negocio, confíe y te contacte.',
         link: '/servicios',
     },
     {
         icon: Boxes,
-        title: 'Aplicaciones web (React + Django)',
-        description: 'Sistemas y plataformas a medida para operar y escalar.',
+        title: 'Aplicaciones y sistemas a medida',
+        description: 'Plataformas para ordenar tu operación: paneles, cotizadores, portales y más.',
         link: '/servicios',
     },
     {
         icon: Bot,
-        title: 'Automatización e integración IA',
-        description: 'Menos tareas manuales, más velocidad en tu operación.',
+        title: 'Automatización e IA',
+        description: 'Asistentes y flujos que reducen tareas manuales y responden con base en tu información.',
         link: '/servicios',
     },
     {
         icon: Cuboid,
-        title: 'Visualización 3D e interactividad',
-        description: 'Experiencias web impactantes para diferenciar tu marca.',
+        title: '3D y visualización interactiva',
+        description: 'Muestras productos, espacios o datos en 3D para explicar mejor y vender mejor.',
         link: '/servicios',
     },
 ];
@@ -53,20 +53,20 @@ const serviceCards = [
 const projects = [
     {
         name: 'Redemthor',
-        stack: 'HTML · CSS · JavaScript',
-        problem: 'Presentar una propuesta visual sólida para comunicar un concepto creativo.',
+        stack: 'Web corporativa',
+        problem: 'Hicimos una presencia web clara para mostrar su propuesta y generar confianza.',
         link: '/redemthor',
     },
     {
         name: 'Turismo Incluyente',
-        stack: 'React · Tailwind · Router',
-        problem: 'Convertir interés en solicitudes con una experiencia clara para el usuario.',
+        stack: 'Aplicación web (React)',
+        problem: 'Convertimos interés en solicitudes con una experiencia fácil de entender y usar.',
         link: '/servicios/turismo-incluyente',
     },
     {
         name: 'Portafolio 3D',
-        stack: 'Three.js · WebGL · React',
-        problem: 'Mostrar capacidades técnicas de alto impacto en formato web comercial.',
+        stack: 'Experiencia 3D en web',
+        problem: 'Mostramos capacidades técnicas en una demo visual que un cliente puede entender en segundos.',
         link: '/portfolio/renders-3d',
     },
 ];
@@ -113,11 +113,11 @@ function ShowcaseSection({
                         {showTopBar && (
                             <div className="mb-8 flex items-center justify-between gap-4 border-b border-[#00e9fa]/20 pb-4">
                                 <nav className="hidden md:flex items-center gap-6 text-sm text-white/80">
-                                    <a href="#identidad" className="text-[#00e9fa]">Home</a>
-                                    <a href="#filosofia" className="hover:text-[#00e9fa] transition-colors">About</a>
-                                    <a href="#proyectos" className="hover:text-[#00e9fa] transition-colors">Gallery</a>
-                                    <a href="#blog" className="hover:text-[#00e9fa] transition-colors">Blog</a>
-                                    <a href="#contacto" className="hover:text-[#00e9fa] transition-colors">Contact</a>
+                                    <a href="#home" className="text-[#00e9fa]">Inicio</a>
+                                    <a href="#soluciones" className="hover:text-[#00e9fa] transition-colors">Servicios</a>
+                                    <a href="#impacto" className="hover:text-[#00e9fa] transition-colors">Proyectos</a>
+                                    <a href="#liderazgo" className="hover:text-[#00e9fa] transition-colors">Equipo</a>
+                                    <a href="#contacto" className="hover:text-[#00e9fa] transition-colors">Contacto</a>
                                 </nav>
                                 <div className="hidden md:flex items-center gap-2 border border-[#00e9fa]/30 px-3 py-2 min-w-52 text-sm text-white/70 rounded-sm">
                                     <Search size={14} className="text-[#00e9fa]" />
@@ -201,38 +201,55 @@ export default function Home() {
         <Layout>
             <div className="bg-void text-white">
                 <ShowcaseSection
-                    id="identidad"
+                    id="home"
                     index={1}
-                    label="Home"
-                    title="Desarrollamos tu web, app o producto digital — moderno, rápido y a tu medida"
-                    description="Somos Xlerion TechLab, un estudio tecnológico en Bogotá especializado en desarrollo web, aplicaciones React/Django, visualización 3D e integración de IA para negocios en crecimiento."
-                    rightTitle="Desarrollo digital a medida"
-                    rightText="Diseño, desarrollo e implementación con foco en resultados de negocio."
+                    label="Bogotá, Colombia · Software · IA · 3D"
+                    title="Tecnología que tu empresa sí entiende: web, apps e IA para vender más y operar mejor."
+                    description="En Xlerion (Bogotá, Colombia) diseñamos y construimos sitios web, aplicaciones a medida, automatizaciones con IA y visualización 3D. Hablamos claro, cotizamos rápido y entregamos un producto que funciona."
+                    rightTitle="¿Qué hacemos?"
+                    rightText="Ayudamos a empresas en Colombia a convertir ideas y procesos en productos digitales claros: páginas que venden, sistemas que ordenan la operación y herramientas con IA que ahorran tiempo."
                     ctaTo="/contacto"
-                    ctaText="Cotiza tu proyecto"
+                    ctaText="Agendar diagnóstico"
                     withParallax
                     showTopBar
                 >
                     <div className="flex flex-wrap gap-4">
                         <Link to="/contacto" className="rounded-lg bg-[#00e9fa] text-black font-medium px-6 py-3 hover:opacity-90 transition-opacity">
-                            Cotiza tu proyecto
+                            Agendar diagnóstico gratuito
                         </Link>
-                        <Link to="/portfolio" className="rounded-lg border border-[#00e9fa] text-[#00e9fa] px-6 py-3 hover:bg-[#00e9fa] hover:text-black transition-colors">
-                            Ver portafolio
+                        <a href="https://wa.me/573054283052?text=Hola%20Xlerion%2C%20quiero%20hablar%20sobre%20un%20proyecto" target="_blank" rel="noreferrer noopener" className="rounded-lg border border-[#00e9fa] text-[#00e9fa] px-6 py-3 hover:bg-[#00e9fa] hover:text-black transition-colors">
+                            Hablar por WhatsApp
+                        </a>
+                        <Link to="/portfolio" className="rounded-lg border border-white/20 text-white/85 px-6 py-3 hover:border-[#00e9fa]/60 hover:text-[#00e9fa] transition-colors">
+                            Ver proyectos reales
                         </Link>
+                    </div>
+                    <div className="mt-8 grid sm:grid-cols-3 gap-3 text-sm">
+                        <div className="border border-white/10 rounded-sm px-4 py-3 bg-void/35">
+                            <p className="text-[#00e9fa] font-semibold mb-1">Dónde estamos</p>
+                            <p className="text-white/75">Bogotá, Colombia. Atención en todo el país y remoto.</p>
+                        </div>
+                        <div className="border border-white/10 rounded-sm px-4 py-3 bg-void/35">
+                            <p className="text-[#00e9fa] font-semibold mb-1">Qué resolvemos</p>
+                            <p className="text-white/75">Webs que convierten, sistemas internos, IA aplicada y 3D interactivo.</p>
+                        </div>
+                        <div className="border border-white/10 rounded-sm px-4 py-3 bg-void/35">
+                            <p className="text-[#00e9fa] font-semibold mb-1">Cómo empezamos</p>
+                            <p className="text-white/75">Una llamada de 20 minutos para entender tu caso y proponerte el siguiente paso.</p>
+                        </div>
                     </div>
                 </ShowcaseSection>
 
                 <ShowcaseSection
-                    id="filosofia"
+                    id="por-que"
                     index={2}
-                    label="Filosofía"
-                    title="Por qué Xlerion"
-                    description="Un enfoque práctico para construir más rápido, con calidad técnica y visión de negocio."
-                    rightTitle="Valor diferencial"
-                    rightText="Velocidad, claridad y ejecución técnica para crecer sin fricción."
+                    label="Por qué trabajar con nosotros"
+                    title="Claro para ti. Sólido por dentro."
+                    description="No necesitas entender de tecnología para tomar una buena decisión. Te explicamos las opciones en lenguaje simple y construimos con buen nivel técnico."
+                    rightTitle="Lo que nos diferencia"
+                    rightText="Cercanía, claridad y ejecución real desde Bogotá para negocios en Colombia."
                     ctaTo="/servicios"
-                    ctaText="Ver enfoque"
+                    ctaText="Ver servicios"
                 >
                     <div className="grid md:grid-cols-3 gap-5">
                         {whyXlerion.map(item => {
@@ -249,15 +266,15 @@ export default function Home() {
                 </ShowcaseSection>
 
                 <ShowcaseSection
-                    id="servicios"
+                    id="soluciones"
                     index={3}
                     label="Servicios"
-                    title="Servicios principales"
-                    description="Bloques de servicio listos para combinarse según tu etapa de crecimiento."
-                    rightTitle="Construcción modular"
-                    rightText="Selecciona solo los bloques que necesitas hoy y escala mañana."
+                    title="Qué podemos construir para tu negocio"
+                    description="Elige lo que necesitas hoy. Podemos empezar pequeño y escalar después."
+                    rightTitle="Servicios claros"
+                    rightText="Web, sistemas, IA y 3D explicados en términos de resultado."
                     ctaTo="/servicios"
-                    ctaText="Explorar"
+                    ctaText="Ver todos los servicios"
                 >
                     <div className="grid md:grid-cols-2 gap-5">
                         {serviceCards.map(item => {
@@ -271,7 +288,7 @@ export default function Home() {
                                         to={item.link}
                                         className="inline-flex items-center rounded-sm border border-[#00e9fa]/60 text-[#00e9fa] px-4 py-2 hover:bg-[#00e9fa] hover:text-black transition-colors"
                                     >
-                                        Ver más →
+                                        Ver más
                                     </Link>
                                 </article>
                             );
@@ -280,15 +297,15 @@ export default function Home() {
                 </ShowcaseSection>
 
                 <ShowcaseSection
-                    id="proyectos"
+                    id="impacto"
                     index={4}
-                    label="Proyectos"
-                    title="Proyectos recientes"
-                    description="Casos reales con foco en experiencia, conversión y robustez técnica."
-                    rightTitle="Resultados"
-                    rightText="Cada proyecto se diseña para resolver un objetivo de negocio claro."
+                    label="Proyectos reales"
+                    title="Trabajo real, no solo promesas"
+                    description="Algunos proyectos y demos que muestran cómo se ve nuestro trabajo en la práctica."
+                    rightTitle="Ejemplos"
+                    rightText="Casos web, producto y visualización 3D."
                     ctaTo="/portfolio"
-                    ctaText="Portafolio"
+                    ctaText="Ver portafolio"
                 >
                     <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-5">
                         {projects.map(project => (
@@ -300,7 +317,7 @@ export default function Home() {
                                     to={project.link}
                                     className="inline-flex items-center rounded-sm border border-[#00e9fa]/60 text-[#00e9fa] px-4 py-2 hover:bg-[#00e9fa] hover:text-black transition-colors"
                                 >
-                                    Ver caso →
+                                    Ver proyecto
                                 </Link>
                             </article>
                         ))}
@@ -309,9 +326,9 @@ export default function Home() {
                                 <Lock size={16} className="text-[#00C9A7]" />
                                 <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#00C9A7]">Acceso restringido</span>
                             </div>
-                            <h3 className="text-xl font-semibold">Biohostels · Terravista</h3>
-                            <p className="text-[#00e9fa] text-sm mt-2">Documentación completa · IoT · Blockchain</p>
-                            <p className="text-gray-300 mt-3 mb-4">Micro-secciones del proyecto, 10 negocios/nichos, modelo de inversión, BioCoin, marco legal y documentos descargables.</p>
+                            <h3 className="text-xl font-semibold">Biohostels — Terravista</h3>
+                            <p className="text-[#00e9fa] text-sm mt-2">Documentación de proyecto (privado)</p>
+                            <p className="text-gray-300 mt-3 mb-4">Documentación interna del proyecto: modelo de negocio, operación, finanzas y material de trabajo.</p>
                             {!bioUnlocked ? (
                                 <form onSubmit={unlockBiohostels} className="space-y-2">
                                     <label htmlFor="biohome-key" className="block text-[11px] font-mono uppercase tracking-wider text-gray-500">Clave de acceso</label>
@@ -342,67 +359,120 @@ export default function Home() {
                 </ShowcaseSection>
 
                 <ShowcaseSection
-                    id="toolkit"
+                    id="arquitectura"
                     index={5}
-                    label="Toolkit"
-                    title="Toolkit e integración técnica"
-                    description="Frontend moderno, backend robusto y módulos de IA en una sola arquitectura por etapas."
-                    rightTitle="Arquitectura sólida"
-                    rightText="Módulos listos para integrarse con tu operación actual."
-                    ctaTo="/servicios"
-                    ctaText="Ver toolkit"
-                />
+                    label="Cómo trabajamos"
+                    title="Un proceso simple, con entregas claras"
+                    description="No te dejamos con un enredo técnico. Trabajamos por etapas: entender, proponer, construir y entregar."
+                    rightTitle="Proceso"
+                    rightText="Alcance claro, avances visibles y entrega lista para usar."
+                    ctaTo="/contacto"
+                    ctaText="Quiero una propuesta"
+                >
+                    <div className="grid md:grid-cols-3 gap-5">
+                        {[
+                            { n: '1', t: 'Diagnóstico', d: 'Escuchamos tu necesidad y te decimos la opción más práctica (sin sobrecostos innecesarios).' },
+                            { n: '2', t: 'Propuesta clara', d: 'Recibes alcance, tiempos y precio antes de empezar.' },
+                            { n: '3', t: 'Construcción y entrega', d: 'Desarrollamos, revisamos contigo y entregamos funcionando, con soporte.' },
+                        ].map(step => (
+                            <article key={step.n} className={tileClass}>
+                                <p className="text-[#00e9fa] font-mono text-sm mb-2">Paso {step.n}</p>
+                                <h3 className="text-xl font-semibold mb-2">{step.t}</h3>
+                                <p className="text-gray-300">{step.d}</p>
+                            </article>
+                        ))}
+                    </div>
+                </ShowcaseSection>
 
                 <ShowcaseSection
                     id="documentacion"
                     index={6}
-                    label="Documentación"
-                    title="Documentación y recursos"
-                    description="Entregamos proyectos con guías claras para operar, escalar y mantener sin fricción."
-                    rightTitle="Entrega mantenible"
-                    rightText="Código entendible, guías claras y autonomía para tu equipo."
-                    ctaTo="/documentacion"
-                    ctaText="Ver documentación"
-                />
+                    label="Qué recibes"
+                    title="Entregas que tu equipo puede usar"
+                    description="El objetivo no es solo “hacer la web”, sino dejarte una herramienta útil."
+                    rightTitle="Entrega completa"
+                    rightText="Producto funcionando + acceso + guía básica."
+                    ctaTo="/servicios"
+                    ctaText="Ver servicios"
+                >
+                    <div className="grid md:grid-cols-3 gap-5">
+                        {[
+                            { t: 'Producto funcionando', d: 'Web, app o automatización lista para usar en el mundo real.' },
+                            { t: 'Accesos y propiedad', d: 'Tu proyecto y tus accesos quedan en tus manos.' },
+                            { t: 'Soporte y guía', d: 'Te explicamos cómo usarlo y te acompañamos después de la entrega.' },
+                        ].map(item => (
+                            <article key={item.t} className={tileClass}>
+                                <h3 className="text-xl font-semibold mb-2">{item.t}</h3>
+                                <p className="text-gray-300">{item.d}</p>
+                            </article>
+                        ))}
+                    </div>
+                </ShowcaseSection>
 
                 <ShowcaseSection
-                    id="blog"
+                    id="confianza"
                     index={7}
-                    label="Bitácora"
-                    title="Bitácora técnica"
-                    description="Aprendizajes, casos y decisiones técnicas para startups, PYMEs y agencias."
-                    rightTitle="Aprendizaje continuo"
-                    rightText="Contenido técnico útil para tomar mejores decisiones de producto."
-                    ctaTo="/documentacion"
-                    ctaText="Leer recursos"
-                />
+                    label="Confianza"
+                    title="Una empresa real, en Colombia"
+                    description="Xlerion es un estudio de tecnología en Bogotá, Colombia. Trabajamos con empresas que necesitan soluciones claras, no discursos complicados."
+                    rightTitle="Datos rápidos"
+                    rightText="Bogotá, Colombia · Español / Inglés · Atención remota en todo el país."
+                    ctaTo="/contacto"
+                    ctaText="Contactar"
+                >
+                    <div className="grid md:grid-cols-3 gap-5">
+                        {[
+                            { t: 'Ubicación', d: 'Bogotá, Colombia. Trabajamos con clientes en todo el país.' },
+                            { t: 'Equipo', d: 'Liderado por Miguel Rodríguez (arquitectura técnica) y Juliette González (estrategia y negocio).' },
+                            { t: 'Contacto directo', d: 'WhatsApp y correo. Respondemos con una propuesta clara, no con tecnicismos.' },
+                        ].map(item => (
+                            <article key={item.t} className={tileClass}>
+                                <h3 className="text-xl font-semibold mb-2">{item.t}</h3>
+                                <p className="text-gray-300">{item.d}</p>
+                            </article>
+                        ))}
+                    </div>
+                </ShowcaseSection>
 
                 <ShowcaseSection
-                    id="fundador"
+                    id="liderazgo"
                     index={8}
                     label="Equipo"
-                    title="Fundadores"
-                    description="Miguel Rodríguez Martínez (Lead Technical Architect) y Juliette González Torres (Co-Founder & Business Strategy) lideran Xlerion combinando ejecución técnica y visión de negocio."
-                    rightTitle="Liderazgo técnico y de negocio"
-                    rightText="Arquitectura, producto y estrategia comercial para llevar PoCs a producción."
+                    title="Quiénes están detrás de Xlerion"
+                    description="Un equipo pequeño, técnico y cercano. Combinamos ingeniería, producto y estrategia para que tu proyecto sí llegue a producción."
+                    rightTitle="Liderazgo"
+                    rightText="Arquitectura técnica + estrategia de negocio."
                     ctaTo="/fundador"
-                    ctaText="Ver equipo"
-                />
+                    ctaText="Conocer al equipo"
+                >
+                    <div className="grid md:grid-cols-2 gap-5">
+                        <article className={tileClass}>
+                            <h3 className="text-xl font-semibold mb-1">Miguel Rodríguez Martínez</h3>
+                            <p className="text-[#00e9fa] text-sm mb-3">Fundador · Arquitectura técnica</p>
+                            <p className="text-gray-300">Ingeniería de software, IA, datos y productos digitales.</p>
+                        </article>
+                        <article className={tileClass}>
+                            <h3 className="text-xl font-semibold mb-1">Juliette González Torres</h3>
+                            <p className="text-[#00e9fa] text-sm mb-3">Cofundadora · Estrategia y negocio</p>
+                            <p className="text-gray-300">Estrategia comercial, operación y viabilidad para que la tecnología se convierta en resultados reales.</p>
+                        </article>
+                    </div>
+                </ShowcaseSection>
 
                 <ShowcaseSection
                     id="legal"
                     index={9}
                     label="Legal"
-                    title="Legal y privacidad"
-                    description="Políticas claras para operar con seguridad jurídica y transparencia técnica."
-                    rightTitle="Confianza"
-                    rightText="Compromiso con buenas prácticas de privacidad y uso de datos."
+                    title="Datos y privacidad claros"
+                    description="Tratamos tus datos con cuidado y solo para responderte sobre tu proyecto."
+                    rightTitle="Transparencia"
+                    rightText="Políticas claras y contacto directo."
                     ctaTo="/legal/privacidad"
-                    ctaText="Ver políticas"
+                    ctaText="Ver política de datos"
                 >
                     <div className="flex flex-wrap gap-4">
                         <Link to="/legal/privacidad" className="inline-flex items-center rounded-sm border border-[#00e9fa]/60 text-[#00e9fa] px-4 py-2 hover:bg-[#00e9fa] hover:text-black transition-colors">
-                            Política de privacidad
+                            Política de tratamiento de datos
                         </Link>
                         <Link to="/legal/terminos" className="inline-flex items-center rounded-sm border border-[#00e9fa]/60 text-[#00e9fa] px-4 py-2 hover:bg-[#00e9fa] hover:text-black transition-colors">
                             Términos de uso
@@ -414,13 +484,24 @@ export default function Home() {
                     id="contacto"
                     index={10}
                     label="Contacto"
-                    title="¿Tienes un proyecto en mente?"
-                    description="Construyamos una versión sólida, rápida y comercialmente efectiva de tu producto digital."
+                    title="¿Tienes una idea o un problema que resolver?"
+                    description="Cuéntanos qué necesitas. Te respondemos en lenguaje claro con una propuesta, tiempos y costo estimado."
                     rightTitle="Siguiente paso"
-                    rightText="Te respondemos con propuesta, tiempos y alcance inicial."
+                    rightText="Diagnóstico inicial sin costo. Respuesta por WhatsApp o correo."
                     ctaTo="/contacto"
-                    ctaText="Hablemos"
-                />
+                    ctaText="Hablar con Xlerion"
+                >
+                    <div className="flex flex-wrap gap-4">
+                        <Link to="/contacto" className="rounded-lg bg-[#00e9fa] text-black font-medium px-6 py-3 hover:opacity-90 transition-opacity">
+                            Agendar diagnóstico gratuito
+                        </Link>
+                        <a href="https://wa.me/573054283052?text=Hola%20Xlerion%2C%20quiero%20hablar%20sobre%20un%20proyecto" target="_blank" rel="noreferrer noopener" className="rounded-lg border border-[#00e9fa] text-[#00e9fa] px-6 py-3 hover:bg-[#00e9fa] hover:text-black transition-colors">
+                            Escribir por WhatsApp
+                        </a>
+                    </div>
+                    <p className="mt-6 text-sm text-white/60">Xlerion · Bogotá, Colombia · contacto@xlerion.com.co · +57 305 428 3052</p>
+                </ShowcaseSection>
+
             </div>
         </Layout>
     );

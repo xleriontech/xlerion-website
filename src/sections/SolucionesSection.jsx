@@ -1,5 +1,5 @@
 import React from 'react';
-import { Monitor, Database, Activity, Gamepad2, Briefcase } from 'lucide-react';
+import { Monitor, Database, Activity, Gamepad2, Briefcase, Globe, Bot, Boxes } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
@@ -9,182 +9,109 @@ import { AutoTerms } from '../components/Term';
 
 const SOLUTIONS_ES = [
   {
-    id: 'smartfactory',
+    id: 'web',
     number: '01',
-    icon: Monitor,
-    title: 'Gemelos Digitales 3D',
-    subtitle: 'SmartFactory',
-    desc: 'Una réplica digital de su máquina, planta o proceso que se ve en el navegador y se actualiza con datos reales.',
-    idealFor: 'Manufactura, minería, energía, operaciones con activos críticos.',
+    icon: Globe,
+    title: 'Página web profesional',
+    subtitle: 'Para que te entiendan y te contacten',
+    desc: 'Diseñamos y desarrollamos un sitio web claro, rápido y fácil de usar, enfocado en que tus clientes entiendan tu oferta y te escriban.',
+    idealFor: 'Negocios, emprendimientos, marcas personales y empresas que necesitan presencia digital seria.',
     benefits: [
-      'Ver el estado de equipos y procesos en tiempo real, sin estar en sitio.',
-      'Detectar anomalías antes de que se vuelvan paradas costosas.',
-      'Entrenar personal y simular cambios sin riesgo operativo.',
+      'Tu negocio se entiende en segundos (qué haces, dónde estás, cómo contactarte).',
+      'Diseño moderno que funciona bien en celular y computador.',
+      'Base lista para SEO y para medir visitas/contactos.',
     ],
-    deliverables: 'Modelo 3D navegable, conexión a datos/sensores, panel de alertas y entrenamiento inicial.',
-    metrics: [
-      { label: 'Actualización de datos', value: 'Tiempo real' },
-      { label: 'Visualización 3D', value: 'En navegador' },
-      { label: 'Detección temprana', value: 'Alertas' },
-    ],
-    cta: 'Solicitar PoC',
+    deliverables: 'Sitio web publicado, diseño responsive, formulario/WhatsApp, configuración básica de analítica y entrega guiada.',
+    price: 'Cotización según alcance',
+    cta: 'Cotizar mi web',
   },
   {
-    id: 'enterprise-rag',
+    id: 'app',
     number: '02',
-    icon: Database,
-    title: 'Asistentes IA Empresariales',
-    subtitle: 'RAG / Knowledge AI',
-    desc: 'Un asistente que responde preguntas usando los documentos internos de su empresa, con trazabilidad de la fuente.',
-    idealFor: 'Equipos legales, operaciones, soporte técnico, cumplimiento y gestión documental.',
+    icon: Boxes,
+    title: 'Aplicación o sistema a medida',
+    subtitle: 'Para ordenar y escalar tu operación',
+    desc: 'Construimos plataformas web para trabajar mejor: paneles, cotizadores, portales, automatización de procesos y sistemas internos.',
+    idealFor: 'Empresas con procesos manuales, hojas de cálculo dispersas o necesidad de un producto digital propio.',
     benefits: [
-      'Encontrar respuestas en manuales, políticas y contratos en segundos.',
-      'Reducir errores por información desactualizada o dispersa.',
-      'Controlar acceso por roles y saber de qué documento salió cada respuesta.',
+      'Menos trabajo manual y menos errores operativos.',
+      'Información centralizada y accesible para tu equipo.',
+      'Un sistema que puede crecer por etapas (no todo de golpe).',
     ],
-    deliverables: 'Asistente privado, ingestión de documentos, permisos por rol y panel de uso.',
-    metrics: [
-      { label: 'Respuestas con fuente', value: 'Trazables' },
-      { label: 'Búsqueda', value: 'Lenguaje natural' },
-      { label: 'Despliegue', value: 'Privado/Cloud' },
-    ],
-    cta: 'Solicitar diagnóstico',
+    deliverables: 'Diagnóstico, prototipo/alcance, desarrollo por etapas, pruebas, despliegue y acompañamiento inicial.',
+    price: 'A medida (por etapas)',
+    cta: 'Agendar diagnóstico',
   },
   {
-    id: 'iot-resilient',
+    id: 'ia-3d',
     number: '03',
-    icon: Activity,
-    title: 'Telemetría IoT Resiliente',
-    subtitle: 'Operación en campo',
-    desc: 'Captura y resguarda datos de sensores incluso cuando la conectividad es inestable, para que la operación no pierda información.',
-    idealFor: 'Campo, agroindustria, logística, plantas remotas y monitoreo ambiental.',
+    icon: Bot,
+    title: 'IA y automatización / 3D interactivo',
+    subtitle: 'Cuando necesitas algo más potente',
+    desc: 'Implementamos asistentes con IA sobre tus documentos y experiencias 3D/visuales para explicar, vender o capacitar mejor.',
+    idealFor: 'Equipos con mucha información, operaciones técnicas, ventas complejas o productos que se entienden mejor en 3D.',
     benefits: [
-      'No perder datos cuando falla internet o la red móvil.',
-      'Sincronizar automáticamente cuando vuelve la conectividad.',
-      'Tener información confiable para mantenimiento y decisiones operativas.',
+      'Respuestas rápidas basadas en la información de tu empresa (con control).',
+      'Automatización de tareas repetitivas.',
+      'Visualización 3D para mostrar productos, espacios o procesos de forma clara.',
     ],
-    deliverables: 'Gateway/edge, buffering local, sincronización segura y tablero de estado.',
-    metrics: [
-      { label: 'Continuidad', value: 'Sin pérdida' },
-      { label: 'Conectividad', value: 'Intermitente OK' },
-      { label: 'Sincronización', value: 'Automática' },
-    ],
-    cta: 'Evaluar mi operación',
-  },
-  {
-    id: 'advisory',
-    number: '04',
-    icon: Briefcase,
-    title: 'Xlerion Advisory',
-    subtitle: 'Estructuración Corporativa Integral',
-    desc: 'Acompañamiento para convertir una idea en una empresa formal, operable y tecnológicamente competitiva.',
-    idealFor: 'Emprendedores, empresas nuevas, PyMEs y equipos que necesitan formalizar y lanzar con orden.',
-    benefits: [
-      'Salir con empresa, marca y base tecnológica listas para operar.',
-      'Reducir riesgos legales y técnicos desde el inicio.',
-      'Tomar decisiones con acompañamiento directo de los fundadores de Xlerion.',
-    ],
-    deliverables: 'Ruta legal, identidad corporativa, MVP/plataforma y plan de cumplimiento.',
-    tech: 'MVP, Cloud, SEO, analítica, cumplimiento ISO 27001 y Ley 1581.',
-    phases: [
-      { title: 'Estructuración Legal', detail: 'Constitución S.A.S., estatutos, Cámara de Comercio, RUT y marca ante la SIC.' },
-      { title: 'Arquitectura de Identidad', detail: 'Naming, identidad visual, manual de marca y posicionamiento B2B.' },
-      { title: 'Habilitación Tecnológica', detail: 'MVP, plataforma web, cloud, ISO 27001 y Ley 1581.' },
-    ],
-    timeline: 'Programa de 60 a 90 días',
-    cta: 'Solicitar Xlerion Advisory',
+    deliverables: 'Prueba de concepto (PoC) o implementación por fases, con objetivos y métricas claras.',
+    price: 'PoC / a medida',
+    cta: 'Evaluar mi caso',
   },
 ];
 
 const SOLUTIONS_EN = [
   {
-    id: 'smartfactory',
+    id: 'web',
     number: '01',
-    icon: Monitor,
-    title: '3D Digital Twins',
-    subtitle: 'SmartFactory',
-    desc: 'A digital replica of your machine, plant, or process that runs in the browser and updates with real data.',
-    idealFor: 'Manufacturing, mining, energy, and critical-asset operations.',
+    icon: Globe,
+    title: 'Professional website',
+    subtitle: 'So people understand you and reach out',
+    desc: 'We design and build a clear, fast, easy-to-use website focused on helping customers understand your offer and contact you.',
+    idealFor: 'Businesses, startups, personal brands, and companies that need a solid online presence.',
     benefits: [
-      'See equipment and process status in real time, without being on site.',
-      'Detect anomalies before they become costly downtime.',
-      'Train staff and simulate changes with no operational risk.',
+      'Your business is understood in seconds (what you do, where you are, how to contact you).',
+      'Modern design that works on mobile and desktop.',
+      'Ready for basic SEO and contact/visit tracking.',
     ],
-    deliverables: 'Navigable 3D model, data/sensor connection, alert panel, and onboarding.',
-    tech: 'Three.js, WebGL, IoT, MQTT, WebSockets, REST API, real-time dashboard.',
-    metrics: [
-      { label: 'Data updates', value: 'Real time' },
-      { label: '3D visualization', value: 'In browser' },
-      { label: 'Early detection', value: 'Alerts' },
-    ],
-    cta: 'Request a PoC',
+    deliverables: 'Published website, responsive design, form/WhatsApp, basic analytics setup, and guided handoff.',
+    price: 'Quoted by scope',
+    cta: 'Get a website quote',
   },
   {
-    id: 'enterprise-rag',
+    id: 'app',
     number: '02',
-    icon: Database,
-    title: 'Enterprise AI Assistants',
-    subtitle: 'RAG / Knowledge AI',
-    desc: 'An assistant that answers questions using your company’s internal documents, with source traceability.',
-    idealFor: 'Legal, operations, technical support, compliance, and document-heavy teams.',
+    icon: Boxes,
+    title: 'Custom app or system',
+    subtitle: 'To organize and scale your operation',
+    desc: 'We build web platforms to work better: dashboards, quoting tools, portals, process automation, and internal systems.',
+    idealFor: 'Companies with manual processes, scattered spreadsheets, or the need for their own digital product.',
     benefits: [
-      'Find answers in manuals, policies, and contracts in seconds.',
-      'Reduce errors caused by outdated or scattered information.',
-      'Control access by role and see which document each answer came from.',
+      'Less manual work and fewer operational errors.',
+      'Centralized information your team can access.',
+      'A system that can grow in stages (not all at once).',
     ],
-    deliverables: 'Private assistant, document ingestion, role permissions, and usage dashboard.',
-    tech: 'RAG, LLM, embeddings, PostgreSQL, secure API, RBAC, and source traceability.',
-    metrics: [
-      { label: 'Source-backed answers', value: 'Traceable' },
-      { label: 'Search', value: 'Natural language' },
-      { label: 'Deployment', value: 'Private/Cloud' },
-    ],
-    cta: 'Request assessment',
+    deliverables: 'Discovery, scope/prototype, staged development, testing, deployment, and initial support.',
+    price: 'Custom (staged)',
+    cta: 'Book a diagnostic',
   },
   {
-    id: 'iot-resilient',
+    id: 'ia-3d',
     number: '03',
-    icon: Activity,
-    title: 'Resilient IoT Telemetry',
-    subtitle: 'Field operations',
-    desc: 'Captures and preserves sensor data even when connectivity is unstable, so operations don’t lose information.',
-    idealFor: 'Field operations, agribusiness, logistics, remote plants, and environmental monitoring.',
+    icon: Bot,
+    title: 'AI automation / Interactive 3D',
+    subtitle: 'When you need something more powerful',
+    desc: 'We implement AI assistants over your documents and 3D/visual experiences to explain, sell, or train better.',
+    idealFor: 'Teams with lots of information, technical operations, complex sales, or products better explained in 3D.',
     benefits: [
-      'Avoid data loss when internet or mobile networks fail.',
-      'Sync automatically when connectivity returns.',
-      'Get reliable data for maintenance and operational decisions.',
+      'Fast answers based on your company information (with control).',
+      'Automation of repetitive tasks.',
+      '3D visualization to show products, spaces, or processes clearly.',
     ],
-    deliverables: 'Edge gateway, local buffering, secure sync, and status dashboard.',
-    tech: 'IoT, Edge Computing, MQTT, offline buffer, sync, TLS, and telemetry.',
-    metrics: [
-      { label: 'Continuity', value: 'No data loss' },
-      { label: 'Connectivity', value: 'Intermittent OK' },
-      { label: 'Sync', value: 'Automatic' },
-    ],
-    cta: 'Evaluate my operation',
-  },
-  {
-    id: 'advisory',
-    number: '04',
-    icon: Briefcase,
-    title: 'Xlerion Advisory',
-    subtitle: 'Corporate Structuring Program',
-    desc: 'Support to turn an idea into a formal, operational, and technologically competitive company.',
-    idealFor: 'Entrepreneurs, new companies, SMBs, and teams that need to formalize and launch with structure.',
-    benefits: [
-      'Leave with company, brand, and technology foundation ready to operate.',
-      'Reduce legal and technical risks from day one.',
-      'Make decisions with direct guidance from Xlerion founders.',
-    ],
-    deliverables: 'Legal roadmap, corporate identity, MVP/platform, and compliance plan.',
-    tech: 'MVP, Cloud, SEO, analytics, ISO 27001 and Law 1581 compliance.',
-    phases: [
-      { title: 'Legal Structuring', detail: 'S.A.S. incorporation, bylaws, Chamber of Commerce, RUT, trademark before SIC.' },
-      { title: 'Identity Architecture', detail: 'Naming, visual identity, brand manual, and B2B positioning.' },
-      { title: 'Technology Enablement', detail: 'MVP, web platform, cloud, ISO 27001 and Law 1581 compliance.' },
-    ],
-    timeline: '60 to 90 day program',
-    cta: 'Request Xlerion Advisory',
+    deliverables: 'Proof of concept (PoC) or phased implementation with clear goals and metrics.',
+    price: 'PoC / custom',
+    cta: 'Evaluate my case',
   },
 ];
 
@@ -192,18 +119,23 @@ export default function SolucionesSection() {
   const { lang } = useLanguage();
   const solutions = lang === 'en' ? SOLUTIONS_EN : SOLUTIONS_ES;
 
-  const titles = {
-    es: {
-      title: 'Soluciones DeepTech de Punta a Punta',
-      subtitle: 'Gemelos digitales, asistentes RAG, telemetría IoT y Xlerion Advisory para estructuración corporativa integral. Disponibles a medida (6 a 18 meses) o empaquetados para validación rápida (30 a 90 días), más la división Xlerion Game Studio.',
-    },
-    en: {
-      title: 'End-to-End DeepTech Solutions',
-      subtitle: 'Digital twins, RAG assistants, IoT telemetry, and Xlerion Advisory for corporate structuring. Available tailored (6 to 18 months) or packaged for rapid validation (30 to 90 days), plus the Xlerion Game Studio division.',
-    },
+  const t = lang === 'en' ? {
+    title: 'What we can build for you',
+    subtitle: 'Clear services with a clear next step. Start small and scale when it makes sense.',
+    ideal: 'Ideal for',
+    gets: 'What you get',
+    deliverables: 'What you receive',
+    price: 'Pricing',
+    more: 'Need something more specific? We can scope it in a 20-minute call.',
+  } : {
+    title: 'Qué podemos construir para ti',
+    subtitle: 'Servicios claros, con un siguiente paso simple. Puedes empezar pequeño y escalar cuando tenga sentido.',
+    ideal: 'Ideal para',
+    gets: 'Qué logras',
+    deliverables: 'Qué recibes',
+    price: 'Precio',
+    more: '¿Necesitas algo más específico? Lo definimos en una llamada de 20 minutos.',
   };
-
-  const t = titles[lang] || titles.es;
 
   return (
     <section
@@ -214,7 +146,7 @@ export default function SolucionesSection() {
         <SectionHeader title={t.title} subtitle={t.subtitle} />
       </FadeUp>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6 mt-12">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 mt-12">
         {solutions.map((sol, index) => {
           const Icon = sol.icon;
           return (
@@ -223,29 +155,26 @@ export default function SolucionesSection() {
                 whileHover={{ y: -6, transition: { duration: 0.35 } }}
                 className="group relative h-full flex flex-col bg-white/[0.02] border border-white/[0.12] rounded-2xl p-7 md:p-8 hover:border-[#00e9fa]/35 hover:bg-white/[0.03] transition-colors duration-400"
               >
-              <div className="flex items-center justify-between mb-6">
-                <div className="w-10 h-10 rounded-lg bg-[#00e9fa]/[0.06] border border-[#00e9fa]/20 flex items-center justify-center shrink-0">
-                  <Icon size={18} className="text-[#00e9fa]" />
+                <div className="flex items-center justify-between mb-6">
+                  <div className="w-10 h-10 rounded-lg bg-[#00e9fa]/[0.06] border border-[#00e9fa]/20 flex items-center justify-center shrink-0">
+                    <Icon size={18} className="text-[#00e9fa]" />
+                  </div>
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#00e9fa]">
+                    {sol.number}
+                  </span>
                 </div>
-                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#00e9fa]">
-                  {sol.number}
-                </span>
-              </div>
 
-              <h3 className="text-lg font-semibold text-white mb-1">{sol.title}</h3>
-              {sol.subtitle && <p className="text-xs font-mono uppercase tracking-[0.15em] text-[#00e9fa]/80 mb-3">{sol.subtitle}</p>}
-              <p className="text-sm text-gray-300 leading-relaxed mb-4"><AutoTerms text={sol.desc} /></p>
+                <h3 className="text-lg font-semibold text-white mb-1">{sol.title}</h3>
+                {sol.subtitle && <p className="text-xs font-mono uppercase tracking-[0.15em] text-[#00e9fa]/80 mb-3">{sol.subtitle}</p>}
+                <p className="text-sm text-gray-300 leading-relaxed mb-4"><AutoTerms text={sol.desc} /></p>
 
-              {sol.idealFor && (
                 <div className="mb-4 rounded-md bg-white/[0.03] border border-white/[0.06] p-3">
-                  <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-[#00e9fa] block mb-1">{lang === 'es' ? 'Ideal para' : 'Ideal for'}</span>
+                  <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-[#00e9fa] block mb-1">{t.ideal}</span>
                   <p className="text-xs text-gray-400 leading-relaxed"><AutoTerms text={sol.idealFor} /></p>
                 </div>
-              )}
 
-              {sol.benefits && (
                 <div className="mb-5">
-                  <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-gray-500 block mb-2">{lang === 'es' ? 'Qué obtienes' : 'What you get'}</span>
+                  <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-gray-500 block mb-2">{t.gets}</span>
                   <ul className="space-y-2">
                     {sol.benefits.map((b) => (
                       <li key={b} className="flex gap-2 text-xs text-gray-400 leading-relaxed">
@@ -255,110 +184,68 @@ export default function SolucionesSection() {
                     ))}
                   </ul>
                 </div>
-              )}
 
-              {sol.phases ? (
-                <div className="space-y-3 mb-5">
-                  <h4 className="font-mono text-[10px] uppercase tracking-[0.2em] text-gray-500 mb-3">{lang === 'es' ? 'Programa en 3 fases' : '3-phase program'}</h4>
-                  {sol.phases.map((p, i) => (
-                    <div key={p.title} className="py-2 border-b border-white/[0.05] last:border-0">
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="text-[10px] font-mono text-[#00e9fa]">0{i + 1}</span>
-                        <span className="text-sm text-white font-medium">{p.title}</span>
-                      </div>
-                      <p className="text-xs text-gray-400 leading-relaxed"><AutoTerms text={p.detail} /></p>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="space-y-2 mb-5">
-                  <h4 className="font-mono text-[10px] uppercase tracking-[0.2em] text-gray-500 mb-2">{lang === 'es' ? 'En resumen' : 'At a glance'}</h4>
-                  {sol.metrics?.map((m) => (
-                    <div key={m.label} className="flex justify-between items-center gap-3 py-1.5 border-b border-white/[0.05] last:border-0">
-                      <span className="text-xs text-gray-400"><AutoTerms text={m.label} /></span>
-                      <span className="text-xs font-semibold text-[#00e9fa] font-mono text-right"><AutoTerms text={m.value} /></span>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              <div className="pt-5 border-t border-white/[0.12] mt-auto">
-                {sol.tech && (
-                  <div className="mb-4">
-                    <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-[#00e9fa] block mb-1">{lang === 'es' ? 'Tecnologías' : 'Technologies'}</span>
-                    <p className="text-xs text-gray-400 leading-relaxed"><AutoTerms text={sol.tech} /></p>
-                  </div>
-                )}
-                {sol.deliverables && (
-                  <div className="mb-4">
-                    <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-[#00e9fa] block mb-1">{lang === 'es' ? 'Entregables' : 'Deliverables'}</span>
+                <div className="pt-5 border-t border-white/[0.12] mt-auto space-y-4">
+                  <div>
+                    <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-[#00e9fa] block mb-1">{t.deliverables}</span>
                     <p className="text-xs text-gray-400 leading-relaxed"><AutoTerms text={sol.deliverables} /></p>
                   </div>
-                )}
-                {sol.timeline && (
-                  <p className="text-xs text-gray-400 mb-3"><span className="text-[#00e9fa] font-mono text-[9px] uppercase tracking-[0.15em] mr-2">{lang === 'es' ? 'Duración' : 'Timeline'}</span>{sol.timeline}</p>
-                )}
-                <a href="#contacto" className="inline-flex items-center text-xs font-mono uppercase tracking-wider text-[#00e9fa] hover:text-white transition-colors">{sol.cta || (lang === 'es' ? 'Hablar con un experto' : 'Talk to an expert')} →</a>
-              </div>
-            </motion.div>
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-gray-500 block mb-1">{t.price}</span>
+                      <p className="text-sm text-white font-medium">{sol.price}</p>
+                    </div>
+                    <a href="#contacto" className="inline-flex items-center justify-center rounded-full bg-[#00e9fa] text-black px-4 py-2 text-xs font-semibold hover:bg-white transition-colors">
+                      {sol.cta}
+                    </a>
+                  </div>
+                </div>
+              </motion.div>
             </FadeUp>
           );
         })}
       </div>
 
+      <FadeUp delay={0.1}>
+        <div className="mt-6 lg:mt-8 relative bg-white/[0.02] border border-white/[0.12] rounded-2xl p-7 md:p-8">
+          <p className="text-sm text-gray-300">{t.more}</p>
+          <div className="mt-4 flex flex-wrap gap-4">
+            <a href="#contacto" className="inline-flex items-center justify-center rounded-full border border-[#00e9fa]/60 text-[#00e9fa] px-5 py-2.5 text-sm hover:bg-[#00e9fa] hover:text-black transition-colors">Agendar diagnóstico</a>
+            <a href="https://wa.me/573054283052?text=Hola%20Xlerion%2C%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noreferrer noopener" className="inline-flex items-center justify-center rounded-full border border-white/20 text-white/85 px-5 py-2.5 text-sm hover:border-[#00e9fa]/60 hover:text-[#00e9fa] transition-colors">Hablar por WhatsApp</a>
+          </div>
+        </div>
+      </FadeUp>
+
       {/* División Xlerion Game Studio */}
       <FadeUp delay={0.1}>
-      <div className="mt-6 lg:mt-8 relative bg-white/[0.02] border border-white/[0.12] rounded-2xl p-7 md:p-8 hover:border-[#00e9fa]/30 transition-colors duration-300">
-        <div className="flex flex-col lg:flex-row lg:items-start gap-6 lg:gap-10">
-          <div className="flex-1">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-lg bg-[#00e9fa]/[0.06] border border-[#00e9fa]/20 flex items-center justify-center shrink-0">
-                <Gamepad2 size={18} className="text-[#00e9fa]" />
+        <div className="mt-6 lg:mt-8 relative bg-white/[0.02] border border-white/[0.12] rounded-2xl p-7 md:p-8 hover:border-[#00e9fa]/30 transition-colors duration-300">
+          <div className="flex flex-col lg:flex-row lg:items-start gap-6 lg:gap-10">
+            <div className="flex-1">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-lg bg-[#00e9fa]/[0.06] border border-[#00e9fa]/20 flex items-center justify-center shrink-0">
+                  <Gamepad2 size={18} className="text-[#00e9fa]" />
+                </div>
+                <h3 className="text-lg font-semibold text-white">
+                  Xlerion Game Studio
+                </h3>
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#00e9fa] border border-[#00e9fa]/30 rounded px-2 py-1">
+                  {lang === 'es' ? 'División' : 'Division'}
+                </span>
               </div>
-              <h3 className="text-lg font-semibold text-white">
-                {lang === 'es' ? 'Xlerion Game Studio' : 'Xlerion Game Studio'}
-              </h3>
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#00e9fa] border border-[#00e9fa]/30 rounded px-2 py-1">
-                {lang === 'es' ? 'División' : 'Division'}
-              </span>
-            </div>
-            <p className="text-sm text-gray-400 leading-relaxed mb-4">
-              {lang === 'es'
-                ? 'Nuestra división de videojuegos serios y simuladores: formación de operarios en minería, manufactura y seguridad industrial (SST) sin riesgos reales, con la misma tecnología de los gemelos digitales, más experiencias interactivas 3D que demuestran nuestras capacidades de motor.'
-                : 'Our serious games and simulators division: training for operators in mining, manufacturing and industrial safety (OSH) with no real-world risk, built on the same digital-twin technology, plus interactive 3D experiences that showcase our engine capabilities.'}
-            </p>
-            <Link
-              to="/game-studio"
-              className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#00e9fa] hover:text-white transition-colors"
-            >
-              {lang === 'es' ? 'Ver el pipeline y el modelo de negocio →' : 'See the pipeline and business model →'}
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:w-[46%] shrink-0">
-            <div className="bg-white/[0.02] border border-white/[0.08] rounded-lg p-4">
-              <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-[#00e9fa] block mb-2">
-                {lang === 'es' ? 'Línea B2B · Alto margen' : 'B2B line · High margin'}
-              </span>
-              <p className="text-xs text-gray-400 leading-relaxed">
+              <p className="text-sm text-gray-400 leading-relaxed mb-4">
                 {lang === 'es'
-                  ? 'Simuladores de entrenamiento y gamificación de procesos: licencia anual por usuario, pago por proyecto o suscripción SaaS (ciclos de venta de 1 a 6 meses).'
-                  : 'Training simulators and process gamification: annual license per user, project-based payment or SaaS subscription (sales cycles of 1 to 6 months).'}
+                  ? 'División de videojuegos serios y simuladores para entrenamiento (minería, manufactura, seguridad) y experiencias 3D interactivas. Misma capacidad técnica, aplicada a aprendizaje y simulación.'
+                  : 'Serious games and simulator division for training (mining, manufacturing, safety) and interactive 3D experiences. Same technical capability, applied to learning and simulation.'}
               </p>
-            </div>
-            <div className="bg-white/[0.02] border border-white/[0.08] rounded-lg p-4">
-              <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-[#00e9fa] block mb-2">
-                {lang === 'es' ? 'Línea B2C · Marca y portafolio' : 'B2C line · Brand & portfolio'}
-              </span>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                {lang === 'es'
-                  ? 'Juegos indie y experiencias interactivas 3D (walking simulator, VR/AR) como demostración de capacidades gráficas y de motor.'
-                  : 'Indie games and interactive 3D experiences (walking simulator, VR/AR) as a demonstration of graphics and engine capabilities.'}
-              </p>
+              <Link
+                to="/game-studio"
+                className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#00e9fa] hover:text-white transition-colors"
+              >
+                {lang === 'es' ? 'Ver Game Studio →' : 'See Game Studio →'}
+              </Link>
             </div>
           </div>
         </div>
-      </div>
       </FadeUp>
     </section>
   );

@@ -139,7 +139,7 @@ const COVER = [
   { es: 'NIT', en: 'Tax ID', v: '817.201.64' },
   { es: 'Domicilio', en: 'Domicile', v: 'Cundinamarca, Colombia' },
   { es: 'Naturaleza Jurídica', en: 'Legal Nature', v: 'Sociedad por Acciones Simplificada (S.A.S.)' },
-  { es: 'Objeto Principal', en: 'Core Purpose', v: 'Soluciones DeepTech industriales y videojuegos serios (Serious Games)' },
+  { es: 'Objeto Principal', en: 'Core Purpose', v: 'Soluciones tecnología digital, software y experiencias 3D/IA' },
   { es: 'Constitución', en: 'Incorporated', v: '2023' },
   { es: 'División Especial', en: 'Special Division', v: 'Xlerion Game Studio — Videojuegos y simuladores' },
 ];
@@ -262,7 +262,7 @@ const NORMATIVA = [
   ['Ley 23 de 1982', 'Derechos de Autor', 'Protección de software, videojuegos y creaciones intelectuales'],
   ['Decisión 351 de la CAN', 'Régimen Común sobre Derecho de Autor', 'Protección de obras en países andinos'],
   ['Ley 1493 de 2011', 'Ley de Cinematografía Colombiana', 'Aplicable para contenido audiovisual de videojuegos (cutscenes, trailers)'],
-  ['ISO/IEC 27001', 'Sistema de Gestión de Seguridad de la Información', 'Estándar de seguridad implementado'],
+  ['buenas prácticas de seguridad', 'Buenas prácticas de seguridad de la información', 'Referencia de buenas prácticas (no certificación)'],
   ['ISO/IEC 25010', 'Calidad de Productos de Software', 'Estándar de calidad de software y videojuegos'],
   ['Ley 527 de 1999', 'Comercio Electrónico y Firma Digital', 'Validez de contratos y firmas electrónicas'],
   ['Estatuto Tributario', 'Normas tributarias colombianas', 'Obligaciones fiscales, IVA, renta'],
@@ -392,7 +392,7 @@ export default function CorporatePage() {
             <div className="corp-box bg-[#0a0a0b]/80 border-t-2 border-t-white/40 border border-white/[0.08] rounded-lg p-6">
               <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-white mb-4">Visión</h3>
               <p className="text-sm leading-relaxed text-gray-400">
-                Para 2030, ser la empresa líder en Colombia y referente en Latinoamérica en el desarrollo de soluciones DeepTech industriales y videojuegos serios (Serious Games), reconocida por nuestra capacidad de implementar gemelos digitales 3D, sistemas de IA generativa controlada, redes IoT resilientes y simuladores de entrenamiento gamificados en sectores críticos como minería, manufactura, smart cities y educación corporativa, con presencia en al menos 5 países de la región y un portafolio de 50+ clientes empresariales activos.
+                Para 2030, ser la empresa líder en Colombia y referente en Latinoamérica en el desarrollo de soluciones tecnología digital, software y experiencias 3D/IA, reconocida por nuestra capacidad de implementar gemelos digitales 3D, sistemas de IA generativa controlada, redes IoT resilientes y simuladores de entrenamiento gamificados en sectores críticos como minería, manufactura, smart cities y educación corporativa, con presencia en al menos 5 países de la región y un portafolio de 50+ clientes empresariales activos.
               </p>
             </div>
           </div>
@@ -616,7 +616,7 @@ export default function CorporatePage() {
           </Art>
           <Art n="18" title="Seguridad de la Información">
             <p>
-              La sociedad implementará y mantendrá un Sistema de Gestión de Seguridad de la Información (SGSI) alineado con la norma ISO/IEC 27001, garantizando la confidencialidad, integridad y disponibilidad de la información de la sociedad y sus clientes.
+              La sociedad implementará y mantendrá un Buenas prácticas de seguridad de la información (SGSI) alineado con la norma buenas prácticas de seguridad, garantizando la confidencialidad, integridad y disponibilidad de la información de la sociedad y sus clientes.
             </p>
           </Art>
           <Art n="19" title="Propiedad Intelectual">
@@ -700,7 +700,7 @@ export default function CorporatePage() {
           </Box>
 
           <Box title="Política 002 — Seguridad de la Información">
-            <p><strong className="text-white">Objetivo:</strong> Proteger la información de la sociedad contra accesos no autorizados, uso indebido, divulgación, interrupción, modificación o destrucción, alineado con ISO/IEC 27001.</p>
+            <p><strong className="text-white">Objetivo:</strong> Proteger la información de la sociedad contra accesos no autorizados, uso indebido, divulgación, interrupción, modificación o destrucción, basado en buenas prácticas de seguridad de la información.</p>
             <p><strong className="text-white">Controles implementados:</strong></p>
             <ul className="list-disc pl-5 space-y-2 marker:text-[#00e9fa]">
               <li>Cifrado AES-256 para datos en reposo.</li>
