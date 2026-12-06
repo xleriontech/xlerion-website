@@ -66,7 +66,7 @@
       'input{cursor:text}',
       '.fab-icon{width:32px;height:32px;object-fit:contain;display:block}',
       '.fab:focus-visible{outline:2px solid #00e9fa;outline-offset:3px}',
-      '.panel{position:fixed;right:20px;bottom:88px;z-index:2147483000;display:none;flex-direction:column;width:min(380px,calc(100vw - 40px));height:min(560px,calc(100vh - 120px));border-radius:16px;background:#0a0a12;color:#e8eaf2;border:1px solid rgba(0,233,250,.25);overflow:hidden;font:14px/1.5 Inter,system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.55);overscroll-behavior:contain;cursor:auto}',
+      '.panel{position:fixed;right:20px;bottom:88px;z-index:2147483000;display:none;flex-direction:column;width:min(380px,calc(100vw - 40px));height:min(560px,calc(100vh - 120px));border-radius:16px;background:#0a0a12;color:#e8eaf2;border:1px solid rgba(0,233,250,.25);overflow:hidden;font:14px/1.5 \'Noto Sans\',\'Segoe UI\',system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.55);overscroll-behavior:contain;cursor:auto}',
       '.panel.open{display:flex}',
       'header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px;background:linear-gradient(135deg,rgba(0,233,250,.12),rgba(124,58,237,.16));border-bottom:1px solid rgba(255,255,255,.08)}',
       'header strong{display:block;font-size:14px;letter-spacing:.04em}',
@@ -139,10 +139,10 @@
     gateText.appendChild(el('strong', null, 'Aviso de privacidad. '));
     gateText.appendChild(document.createTextNode(
       'Tus mensajes se tratan conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013. ' +
-      'En este sitio no se almacena el texto de la conversaciÃ³n, solo un hash tÃ©cnico para ' +
-      'auditorÃ­a; el procesamiento se realiza con un proveedor de IA externo. '
+      'En este sitio no se almacena el texto de la conversación, solo un hash técnico para ' +
+      'auditoría; el procesamiento se realiza con un proveedor de IA externo. '
     ));
-    var privacyLink = el('a', null, 'PolÃ­tica de tratamiento');
+    var privacyLink = el('a', null, 'Política de tratamiento');
     privacyLink.href = PRIVACY_URL;
     privacyLink.target = '_blank';
     privacyLink.rel = 'noopener';
@@ -209,8 +209,8 @@
 
       var msg = el('div', 'msg bot');
       msg.appendChild(el('p', null,
-        '\u26a0\ufe0f Nuestro asistente de IA no estÃ¡ disponible en este momento. ' +
-        'Para atenderte rÃ¡pido, te ofrecemos estas opciones:'));
+        '\u26a0\ufe0f Nuestro asistente de IA no está disponible en este momento. ' +
+        'Para atenderte rápido, te ofrecemos estas opciones:'));
 
       msg.appendChild(el('span', 'sec', '\ud83d\udcde Contacto directo con especialistas'));
       var contacts = el('ul');
@@ -230,12 +230,12 @@
 
       msg.appendChild(el('span', 'sec', '\ud83d\udccb Mientras tanto, informaci\u00f3n b\u00e1sica sobre nuestros servicios'));
       var faq = el('ul');
-      addListItem(faq, 'PÃ¡gina web profesional.',
-        'Sitio claro y rÃ¡pido para que tu negocio se entienda y te contacten (diseÃ±o responsive, WhatsApp/formulario, analÃ­tica bÃ¡sica).');
-      addListItem(faq, 'AplicaciÃ³n o sistema a medida.',
-        'Paneles, portales y automatizaciÃ³n de procesos para ordenar tu operaciÃ³n y escalar por etapas.');
-      addListItem(faq, 'IA y automatizaciÃ³n / 3D interactivo.',
-        'Asistentes con IA sobre tu informaciÃ³n y experiencias 3D para explicar, vender o capacitar mejor.');
+      addListItem(faq, 'Página web profesional.',
+        'Sitio claro y rápido para que tu negocio se entienda y te contacten (diseño responsive, WhatsApp/formulario, analítica básica).');
+      addListItem(faq, 'Aplicación o sistema a medida.',
+        'Paneles, portales y automatización de procesos para ordenar tu operación y escalar por etapas.');
+      addListItem(faq, 'IA y automatización / 3D interactivo.',
+        'Asistentes con IA sobre tu información y experiencias 3D para explicar, vender o capacitar mejor.');
       msg.appendChild(faq);
 
       msg.appendChild(el('p', null,
@@ -252,7 +252,7 @@
 
     function greet() {
       if (log.children.length) return;
-      addMessage('bot', 'Hola. Soy el asistente de Xlerion. Puedo contarte quÃ© hacemos, nuestros servicios, casos reales y cÃ³mo empezar. Â¿QuÃ© necesitas?');
+      addMessage('bot', 'Hola. Soy el asistente de Xlerion. Puedo contarte qué hacemos, nuestros servicios, casos reales y cómo empezar. ¿Qué necesitas?');
     }
 
     function applyMode() {
@@ -351,7 +351,7 @@
           pending.remove();
           if (!result.ok || !result.body.answer) {
             if (result.status === 429) {
-              addMessage('bot', 'Has alcanzado el lÃ­mite de consultas por minuto. Espera un momento e intenta de nuevo.');
+              addMessage('bot', 'Has alcanzado el límite de consultas por minuto. Espera un momento e intenta de nuevo.');
             } else {
               addFallback();
             }

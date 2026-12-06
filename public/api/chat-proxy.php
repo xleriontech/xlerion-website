@@ -28,7 +28,7 @@ const RATE_WINDOW     = 60;
 const TIMEOUT         = 25;
 const MIN_CONFIDENCE  = 0.75;
 
-const REFUSAL_TEXT = 'No cuento con información verificable sobre ese tema en las fuentes oficiales de Xlerion. Para brindarte una respuesta precisa, te recomiendo contactar directamente a nuestro equipo en contacto@xlerion.com.co o al WhatsApp +57 313 226 3265.';
+const REFUSAL_TEXT = 'No cuento con informaci??n verificable sobre ese tema en las fuentes oficiales de Xlerion. Para brindarte una respuesta precisa, te recomiendo contactar directamente a nuestro equipo en contacto@xlerion.com.co o al WhatsApp +57 313 226 3265.';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -75,12 +75,9 @@ function proxy_enabled(?array $config, string $path): bool
     if ($config === null || ($config['enabled'] ?? false) !== true) {
         return false;
     }
-    $devNoDb = ($config['dev_no_db'] ?? false) === true;
-    if (!$devNoDb) {
-        foreach (['db_dsn', 'db_user', 'db_pass', 'ip_pepper'] as $key) {
-            if (!isset($config[$key]) || !is_string($config[$key]) || $config[$key] === '') {
-                return false;
-            }
+    foreach (['db_dsn', 'db_user', 'db_pass', 'ip_pepper'] as $key) {
+        if (!isset($config[$key]) || !is_string($config[$key]) || $config[$key] === '') {
+            return false;
         }
     }
     if (!is_file($path . '.prompt')) {
@@ -239,28 +236,25 @@ if (isset($input['history']) && is_array($input['history'])) {
 }
 
 /* ---- Rate limit por IP (hash con pepper, sin guardar la IP) ---- */
-$devNoDb = ($config['dev_no_db'] ?? false) === true;
-$pepper = (string)($config['ip_pepper'] ?? 'dev-local-pepper');
+$pepper = $config['ip_pepper'];
 $ipHash = text_hash($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0', $pepper);
 
-if (!$devNoDb) {
-    try {
-        $pdo = db($config);
-        $pdo->prepare(
-            'INSERT INTO chat_rate (ip_hash, window_start, hits) VALUES (?, NOW(), 1)
-             ON DUPLICATE KEY UPDATE
-                hits = IF(window_start < NOW() - INTERVAL ' . RATE_WINDOW . ' SECOND, 1, hits + 1),
-                window_start = IF(window_start < NOW() - INTERVAL ' . RATE_WINDOW . ' SECOND, NOW(), window_start)'
-        )->execute([$ipHash]);
+try {
+    $pdo = db($config);
+    $pdo->prepare(
+        'INSERT INTO chat_rate (ip_hash, window_start, hits) VALUES (?, NOW(), 1)
+         ON DUPLICATE KEY UPDATE
+            hits = IF(window_start < NOW() - INTERVAL ' . RATE_WINDOW . ' SECOND, 1, hits + 1),
+            window_start = IF(window_start < NOW() - INTERVAL ' . RATE_WINDOW . ' SECOND, NOW(), window_start)'
+    )->execute([$ipHash]);
 
-        $stmt = $pdo->prepare('SELECT hits FROM chat_rate WHERE ip_hash = ?');
-        $stmt->execute([$ipHash]);
-        if ((int)$stmt->fetchColumn() > RATE_LIMIT) {
-            respond(429, ['error' => 'rate_limit']);
-        }
-    } catch (Throwable $e) {
-        respond(503, ['error' => 'database']);
+    $stmt = $pdo->prepare('SELECT hits FROM chat_rate WHERE ip_hash = ?');
+    $stmt->execute([$ipHash]);
+    if ((int)$stmt->fetchColumn() > RATE_LIMIT) {
+        respond(429, ['error' => 'rate_limit']);
     }
+} catch (Throwable $e) {
+    respond(503, ['error' => 'database']);
 }
 
 $promptPath = $configPath . '.prompt';
@@ -373,25 +367,23 @@ if ($refused || has_forbidden_claim($answer)) {
 }
 
 /* ---- Auditoria: solo hashes, nunca el texto ni la IP ---- */
-if (!$devNoDb) {
-    try {
-        $pdo->prepare(
-            'INSERT INTO chat_audit
-                (question_hash, answer_hash, ip_hash, confidence, sources_count, refused, consent_version, latency_ms)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-        )->execute([
-            text_hash($question, $pepper),
-            text_hash($answer, $pepper),
-            $ipHash,
-            $confidence,
-            count($sources),
-            $refused ? 1 : 0,
-            CONSENT_VERSION,
-            $latencyMs,
-        ]);
-    } catch (Throwable $e) {
-        /* un fallo de auditoria no debe romper la respuesta */
-    }
+try {
+    $pdo->prepare(
+        'INSERT INTO chat_audit
+            (question_hash, answer_hash, ip_hash, confidence, sources_count, refused, consent_version, latency_ms)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+    )->execute([
+        text_hash($question, $pepper),
+        text_hash($answer, $pepper),
+        $ipHash,
+        $confidence,
+        count($sources),
+        $refused ? 1 : 0,
+        CONSENT_VERSION,
+        $latencyMs,
+    ]);
+} catch (Throwable $e) {
+    /* un fallo de auditoria no debe romper la respuesta */
 }
 
 respond(200, [

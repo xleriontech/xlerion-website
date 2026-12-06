@@ -163,6 +163,21 @@ function StarScanViewer({ lang = 'es' }) {
   const top = Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0, 12);
   const recent = data.findings.slice(-15).reverse();
   const exportJson = () => { const blob = new Blob([JSON.stringify(data.findings, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'xlerion-star-scan-findings.json'; a.click(); URL.revokeObjectURL(url); };
+  const localInterpretation = (items, location) => {
+    const sample = (items || []).slice(-12);
+    const city = (location||loc||{}).city || 'tu ubicación';
+    const glyphs = [...new Set(sample.map(f=>f.glyph))].slice(0,6).join(', ');
+    const stars = [...new Set(sample.flatMap(f=>f.stars||[]))].slice(0,6).join(', ');
+    return [
+      `1) Interpretación simbólica breve: en el cielo visible sobre ${city}, el escaneo encontró coincidencias heurísticas con ${glyphs || 'patrones variados'}.`,
+      `2) Patrones observados: se repiten formas tipo ${glyphs || 'mixtas'} en grupos de estrellas como ${stars || 'las estrellas visibles'}.`,
+      '3) Significado (narrativa creativa/experimental): puede leerse como una "firma" visual del cielo de este momento y lugar: no es un mensaje real, sino un juego de patrones que conecta astronomía, ubicación y curiosidad.',
+      '4) Siguiente paso: ejecuta otro escaneo a distinta hora o desde otra ciudad y compara qué símbolos cambian.',
+      '',
+      'Nota: interpretación especulativa/experimental. No es evidencia astronómica ni científica.'
+    ].join('\n');
+  };
+
   const interpretFindings = async (items, location) => {
     const sample = (items || []).slice(-12);
     if (!sample.length) { setPrediction(W('No hay hallazgos para interpretar todavía.', 'No findings to interpret yet.')); return; }
@@ -170,16 +185,22 @@ function StarScanViewer({ lang = 'es' }) {
     setPrediction('');
     try {
       const summary = sample.map((f) => `${f.glyph} (${Math.round((f.score||0)*100)}%) [${(f.stars||[]).join(', ')}]`).join('; ');
-      const question = `Actúa como analista del experimento Star Scan de Xlerion. Ubicación: ${(location||loc||{}).city || 'desconocida'}, ${(location||loc||{}).country || ''}. Hallazgos detectados (heurísticos): ${summary}. Entrega: 1) interpretación simbólica breve, 2) patrones observados, 3) qué podría significar como narrativa creativa/experimental (aclara que es una interpretación especulativa, no evidencia astronómica), 4) siguiente paso sugerido. Responde en español, claro y corto.`;
+      const question = `Interpreta estos hallazgos experimentales de Star Scan de Xlerion. Ubicación: ${(location||loc||{}).city || 'desconocida'}, ${(location||loc||{}).country || ''}. Hallazgos: ${summary}. Da una interpretación creativa breve y aclara que es especulativa, no evidencia astronómica.`;
       const res = await fetch('/api/chat-proxy.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question, consent: true, consent_version: '2026-11' })
       });
       const json = await res.json();
-      setPrediction(json?.answer || json?.error || W('No se pudo obtener interpretación.', 'Could not get interpretation.'));
+      const answer = json?.answer || '';
+      const refused = json?.refused === true || /No cuento con informaci/i.test(answer);
+      if (answer && !refused) {
+        setPrediction(answer);
+      } else {
+        setPrediction(localInterpretation(sample, location));
+      }
     } catch (e) {
-      setPrediction(W('No se pudo conectar con la API de IA. Verifica el proxy/chat API.', 'Could not connect to AI API. Check proxy/chat API.'));
+      setPrediction(localInterpretation(sample, location));
     } finally {
       setPredicting(false);
     }
