@@ -187,22 +187,37 @@ function saveFindings(findings) {
 export function ParticlesBackground() {
   const canvasRef = useRef(null);
   const [loc, setLoc] = useState({ lat: 4.711, lon: -74.0721, city: 'Bogota', country: 'Colombia' });
+  const [locReady, setLocReady] = useState(false);
+  const locReadyRef = useRef(false);
   const [scanInfo, setScanInfo] = useState({ count: 0, last: null });
   const scanStateRef = useRef({ running:false, progress:0, current:null, speed:50, hit:null, done:false });
   const camRef = useRef({ x:0, y:0, zoom:1, tx:0, ty:0, tzoom:1, targetName:null });
   const sectionTargetRef = useRef('home');
+  const viewRef = useRef({ phase: 'overview', travel: 0, fromLat: 0, fromLon: 0, toLat: 4.711, toLon: -74.0721 });
 
   useEffect(() => {
     let cancelled = false;
+    const startTravel = (nextLoc) => {
+      const v = viewRef.current;
+      v.toLat = nextLoc.lat; v.toLon = nextLoc.lon;
+      v.phase = 'travel'; v.travel = 0;
+      setLoc(nextLoc);
+      locReadyRef.current = true;
+      setLocReady(true);
+    };
+    const timer = setTimeout(() => { if (!cancelled && !locReady) startTravel({ lat: 4.711, lon: -74.0721, city: 'Bogota', country: 'Colombia' }); }, 3500);
     fetch('https://ipwho.is/?fields=success,latitude,longitude,city,country')
       .then(r => r.json())
       .then(d => {
-        if (!cancelled && d && d.success && typeof d.latitude === 'number') {
-          setLoc({ lat: d.latitude, lon: d.longitude, city: d.city || '' , country: d.country || '' });
+        if (cancelled) return;
+        if (d && d.success && typeof d.latitude === 'number') {
+          startTravel({ lat: d.latitude, lon: d.longitude, city: d.city || '' , country: d.country || '' });
+        } else {
+          startTravel({ lat: 4.711, lon: -74.0721, city: 'Bogota', country: 'Colombia' });
         }
       })
-      .catch(() => {});
-    return () => { cancelled = true; };
+      .catch(() => { if (!cancelled) startTravel({ lat: 4.711, lon: -74.0721, city: 'Bogota', country: 'Colombia' }); });
+    return () => { cancelled = true; clearTimeout(timer); };
   }, []);
 
   useEffect(() => {
@@ -268,6 +283,74 @@ export function ParticlesBackground() {
       ctx.fillStyle = g; ctx.fillRect(0,0,width,height);
 
       const now = new Date();
+      const view = viewRef.current;
+      if (view.phase === 'travel') {
+        view.travel = Math.min(1, view.travel + 0.004); // visible travel speed
+        if (view.travel >= 1) view.phase = 'local';
+      }
+      const travel = view.phase === 'local' ? 1 : view.travel;
+      const phase = view.phase;
+
+      const projectOverview = (raHours, decDeg) => {
+        // full celestial sphere map around Earth
+        const x = ((raHours / 24) * width);
+        const y = height * 0.5 - (decDeg / 90) * (height * 0.38);
+        return { x, y, alt: 1 };
+      };
+
+      const drawOverview = (alpha=1) => {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        // subtle earth/globe
+        const cx = width*0.5, cy = height*0.52;
+        const R = Math.min(width,height)*0.22;
+        const earthGrad = ctx.createRadialGradient(cx-R*0.3, cy-R*0.3, R*0.2, cx, cy, R);
+        earthGrad.addColorStop(0,'rgba(40,120,180,0.18)');
+        earthGrad.addColorStop(1,'rgba(0,30,60,0.05)');
+        ctx.beginPath(); ctx.arc(cx,cy,R,0,Math.PI*2); ctx.fillStyle = earthGrad; ctx.fill();
+        ctx.strokeStyle = 'rgba(0,233,250,0.12)'; ctx.lineWidth = 1; ctx.stroke();
+        // latitude/longitude lines
+        ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+        for (let lat=-60; lat<=60; lat+=30) { ctx.beginPath(); ctx.ellipse(cx,cy + (lat/90)*R*0.95, R*Math.cos(toRad(lat))*0.98, R*0.18*Math.cos(toRad(lat)), 0, 0, Math.PI*2); ctx.stroke(); }
+        for (let i=0;i<6;i++){ const a=(i/6)*Math.PI; ctx.beginPath(); ctx.ellipse(cx,cy,R*0.15,R, a,0,Math.PI*2); ctx.stroke(); }
+
+        // stars around earth
+        for (const [name, ra, dec, mag] of STARS) {
+          const p = projectOverview(ra, dec);
+          // push stars outside globe center area a bit for readability
+          const dx = p.x - cx, dy = p.y - cy;
+          const dist = Math.sqrt(dx*dx+dy*dy) || 1;
+          const minDist = R*1.25;
+          const px = dist < minDist ? cx + (dx/dist)*minDist : p.x;
+          const py = dist < minDist ? cy + (dy/dist)*minDist : p.y;
+          const bright = Math.max(0.25, 1.2 - mag*0.25);
+          const r = Math.max(0.7, 2.0 - mag*0.3);
+          ctx.beginPath(); ctx.arc(px, py, r*2.2, 0, Math.PI*2);
+          ctx.fillStyle = `rgba(140,245,255,${0.08*bright})`; ctx.fill();
+          ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI*2);
+          ctx.fillStyle = `rgba(220,250,255,${0.45 + 0.35*bright})`; ctx.fill();
+        }
+
+        // target location marker on earth
+        const lat = view.toLat, lon = view.toLon;
+        const markerX = cx + (lon/180) * R * 0.85;
+        const markerY = cy - (lat/90) * R * 0.85;
+        const pulse = 6 + Math.sin(Date.now()/220)*2;
+        ctx.beginPath(); ctx.arc(markerX, markerY, pulse, 0, Math.PI*2);
+        ctx.strokeStyle = 'rgba(0,233,250,0.8)'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.beginPath(); ctx.arc(markerX, markerY, 2.5, 0, Math.PI*2);
+        ctx.fillStyle = 'rgba(0,233,250,0.95)'; ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.7)';
+        ctx.font = '11px Segoe UI, Noto Sans, sans-serif';
+        ctx.fillText(locReadyRef.current ? (loc.city || 'Ubicación') : 'Buscando ubicación...', markerX + 10, markerY - 10);
+
+        // status text
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.fillText(locReadyRef.current ? 'Ubicación detectada. Viajando al cielo local...' : 'Buscando ubicación y mapa estelar...', 14, height - 86);
+        ctx.restore();
+      };
+
+      // local sky calculation (existing)
       const basePoints = new Map();
       const visible = [];
       for (const [name, ra, dec, mag] of STARS) {
@@ -276,26 +359,23 @@ export function ParticlesBackground() {
         basePoints.set(name, { ...p, mag });
         visible.push({ name, x: p.x, y: p.y, mag });
       }
-
-      // camera target from section / scan findings
       const cam = camRef.current;
       const section = sectionTargetRef.current || 'home';
       let targets = (cam.targetNames || []).map(n => basePoints.get(n)).filter(Boolean);
       if (!targets.length) {
-        // fallback: pick a visible group deterministically by section
         const visibleList = Array.from(basePoints.values());
         if (visibleList.length) {
           const seed = (sectionTargetRef.current || 'home').split('').reduce((a,c)=>a+c.charCodeAt(0),0);
-          const start = seed % visibleList.length;
-          targets = [visibleList[start], visibleList[(start+3)%visibleList.length], visibleList[(start+7)%visibleList.length]].filter(Boolean);
+          const startIdx = seed % visibleList.length;
+          targets = [visibleList[startIdx], visibleList[(startIdx+3)%visibleList.length], visibleList[(startIdx+7)%visibleList.length]].filter(Boolean);
         }
       }
       const zoomMap = { home:1.08, soluciones:1.16, casos:1.24, impacto:1.32, arquitectura:1.2, liderazgo:1.28, contacto:1.12, 'star-scan':1.4, 'game-studio':1.18 };
       if (targets.length) {
-        const cx = targets.reduce((a,p)=>a+p.x,0)/targets.length;
-        const cy = targets.reduce((a,p)=>a+p.y,0)/targets.length;
-        cam.tx = (width/2 - cx) * 0.45;
-        cam.ty = (height*0.52 - cy) * 0.45;
+        const cxT = targets.reduce((a,p)=>a+p.x,0)/targets.length;
+        const cyT = targets.reduce((a,p)=>a+p.y,0)/targets.length;
+        cam.tx = (width/2 - cxT) * 0.45;
+        cam.ty = (height*0.52 - cyT) * 0.45;
         cam.tzoom = zoomMap[section] || 1.15;
       } else {
         cam.tx = 0; cam.ty = 0; cam.tzoom = zoomMap[section] || 1.05;
@@ -303,78 +383,72 @@ export function ParticlesBackground() {
       cam.x += (cam.tx - cam.x) * 0.05;
       cam.y += (cam.ty - cam.y) * 0.05;
       cam.zoom += (cam.tzoom - cam.zoom) * 0.05;
-
       const points = new Map();
-      const transform = (p) => ({
-        x: (p.x - width/2) * cam.zoom + width/2 + cam.x,
-        y: (p.y - height*0.52) * cam.zoom + height*0.52 + cam.y,
-      });
-      for (const [name, p] of basePoints.entries()) {
-        points.set(name, { ...transform(p), mag: p.mag });
-      }
-      // redraw visible with transformed coords
-      for (let i=0;i<visible.length;i++) {
-        const t = transform(visible[i]);
-        visible[i].x = t.x; visible[i].y = t.y;
-      }
+      const transform = (p) => ({ x: (p.x - width/2) * cam.zoom + width/2 + cam.x, y: (p.y - height*0.52) * cam.zoom + height*0.52 + cam.y });
+      for (const [name, p] of basePoints.entries()) points.set(name, { ...transform(p), mag: p.mag });
+      for (let i=0;i<visible.length;i++) { const t = transform(visible[i]); visible[i].x = t.x; visible[i].y = t.y; }
 
-      for (const [name, p] of points.entries()) {
-        const mag = p.mag ?? 2;
-        const bright = Math.max(0.25, 1.2 - mag*0.25);
-        const r = Math.max(0.7, 2.2 - mag*0.35) * (1 + (cam.zoom-1)*0.2);
-        ctx.beginPath(); ctx.arc(p.x, p.y, r*2.6, 0, Math.PI*2);
-        ctx.fillStyle = `rgba(140, 245, 255, ${0.10*bright})`; ctx.fill();
-        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI*2);
-        ctx.fillStyle = `rgba(220, 250, 255, ${0.55 + 0.35*bright})`; ctx.fill();
+      if (phase !== 'local') {
+        drawOverview(1 - travel*0.85);
       }
-      ctx.lineWidth = 0.8;
-      for (const [a,b] of LINES) {
-        const p1 = points.get(a), p2 = points.get(b);
-        if (!p1 || !p2) continue;
-        ctx.beginPath(); ctx.moveTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y);
-        ctx.strokeStyle = 'rgba(0, 233, 250, 0.28)'; ctx.stroke();
-      }
-
-      // highlight target constellation
-      const tnames = cam.targetNames || [];
-      if (tnames.length) {
-        const tpts = tnames.map(n => points.get(n)).filter(Boolean);
-        if (tpts.length > 1) {
-          ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(tpts[0].x, tpts[0].y);
-          for (let i=1;i<tpts.length;i++) ctx.lineTo(tpts[i].x, tpts[i].y);
-          ctx.stroke();
+      if (travel > 0) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, travel*1.2);
+        for (const [name, p] of points.entries()) {
+          const mag = p.mag ?? 2;
+          const bright = Math.max(0.25, 1.2 - mag*0.25);
+          const r = Math.max(0.7, 2.2 - mag*0.35) * (1 + (cam.zoom-1)*0.2);
+          ctx.beginPath(); ctx.arc(p.x, p.y, r*2.6, 0, Math.PI*2);
+          ctx.fillStyle = `rgba(140, 245, 255, ${0.10*bright})`; ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI*2);
+          ctx.fillStyle = `rgba(220, 250, 255, ${0.55 + 0.35*bright})`; ctx.fill();
         }
-        for (const n of tnames) {
-          const p = points.get(n); if (!p) continue;
-          ctx.beginPath(); ctx.arc(p.x,p.y,8,0,Math.PI*2);
-          ctx.strokeStyle='rgba(0,233,250,0.55)'; ctx.stroke();
-          ctx.fillStyle='rgba(255,255,255,0.75)'; ctx.font='10px Segoe UI, Noto Sans, sans-serif';
-          ctx.fillText(n, p.x+8, p.y-8);
+        ctx.lineWidth = 0.8;
+        for (const [a,b] of LINES) {
+          const p1 = points.get(a), p2 = points.get(b);
+          if (!p1 || !p2) continue;
+          ctx.beginPath(); ctx.moveTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y);
+          ctx.strokeStyle = 'rgba(0, 233, 250, 0.28)'; ctx.stroke();
         }
+        const tnames = cam.targetNames || [];
+        if (tnames.length) {
+          const tpts = tnames.map(n => points.get(n)).filter(Boolean);
+          if (tpts.length > 1) {
+            ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(tpts[0].x, tpts[0].y);
+            for (let i=1;i<tpts.length;i++) ctx.lineTo(tpts[i].x, tpts[i].y);
+            ctx.stroke();
+          }
+          for (const n of tnames) {
+            const pnt = points.get(n); if (!pnt) continue;
+            ctx.beginPath(); ctx.arc(pnt.x,pnt.y,8,0,Math.PI*2);
+            ctx.strokeStyle='rgba(0,233,250,0.55)'; ctx.stroke();
+            ctx.fillStyle='rgba(255,255,255,0.75)'; ctx.font='10px Segoe UI, Noto Sans, sans-serif';
+            ctx.fillText(n, pnt.x+8, pnt.y-8);
+          }
+        }
+        ctx.beginPath();
+        ctx.ellipse(width/2, height*0.52, Math.min(width,height)*0.52, Math.min(width,height)*0.52, 0, 0, Math.PI*2);
+        ctx.strokeStyle = 'rgba(255,255,255,0.04)'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.restore();
       }
-      ctx.beginPath();
-      ctx.ellipse(width/2, height*0.52, Math.min(width,height)*0.52, Math.min(width,height)*0.52, 0, 0, Math.PI*2);
-      ctx.strokeStyle = 'rgba(255,255,255,0.04)'; ctx.lineWidth = 1; ctx.stroke();
 
       ctx.font = '11px Segoe UI, Noto Sans, sans-serif';
       ctx.fillStyle = 'rgba(255,255,255,0.35)';
-      const label = (loc.city ? `Cielo sobre ${loc.city}${loc.country ? ', '+loc.country : ''}` : 'Mapa estelar') + ' - ' + section;
+      const label = (phase === 'local' ? (loc.city ? `Cielo sobre ${loc.city}${loc.country ? ', '+loc.country : ''}` : 'Mapa estelar') : (locReadyRef.current ? 'Acercando a tu ubicación...' : 'Mapa estelar global')) + ' - ' + section;
       ctx.fillText(label, 14, height - 86);
 
       // live algorithm visualization
       const scan = scanStateRef.current;
       if (scan && (scan.running || scan.done)) {
         const t = Date.now() / 1000;
-        const sweepY = ((t * (20 + (scan.speed||50) * 1.2)) % (height + 120)) - 60;
-        const grad = ctx.createLinearGradient(0, sweepY-40, 0, sweepY+40);
-        grad.addColorStop(0,'rgba(0,233,250,0)');
-        grad.addColorStop(0.5,'rgba(0,233,250,0.10)');
-        grad.addColorStop(1,'rgba(0,233,250,0)');
-        ctx.fillStyle = grad;
+        const sweepY = ((t * (12 + (scan.speed||50) * 0.8)) % (height + 120)) - 60; // slower/visible
+        const grad2 = ctx.createLinearGradient(0, sweepY-40, 0, sweepY+40);
+        grad2.addColorStop(0,'rgba(0,233,250,0)');
+        grad2.addColorStop(0.5,'rgba(0,233,250,0.10)');
+        grad2.addColorStop(1,'rgba(0,233,250,0)');
+        ctx.fillStyle = grad2;
         ctx.fillRect(0, sweepY-40, width, 80);
-
-        // highlight current star
         let currentPt = null;
         if (scan.current && points.get(scan.current)) currentPt = points.get(scan.current);
         if (currentPt) {
@@ -386,8 +460,6 @@ export function ParticlesBackground() {
           ctx.fillStyle = 'rgba(0,233,250,0.9)';
           ctx.fillText('SCAN: ' + scan.current, currentPt.x + 10, currentPt.y - 10);
         }
-
-        // draw match connections
         if (scan.hit && Array.isArray(scan.hit.stars)) {
           const pts = scan.hit.stars.map(n => points.get(n)).filter(Boolean);
           if (pts.length >= 2) {
@@ -395,13 +467,11 @@ export function ParticlesBackground() {
             ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
             for (let i=1;i<pts.length;i++) ctx.lineTo(pts[i].x, pts[i].y);
             ctx.stroke();
-            for (const p of pts) { ctx.beginPath(); ctx.arc(p.x,p.y,6,0,Math.PI*2); ctx.strokeStyle='rgba(168,85,247,0.9)'; ctx.stroke(); }
+            for (const pnt of pts) { ctx.beginPath(); ctx.arc(pnt.x,pnt.y,6,0,Math.PI*2); ctx.strokeStyle='rgba(168,85,247,0.9)'; ctx.stroke(); }
             ctx.fillStyle = 'rgba(216,180,254,0.95)';
             ctx.fillText('MATCH ' + (scan.hit.glyph||'?') + ' ' + Math.round((scan.hit.score||0)*100) + '%', 14, height - 66);
           }
         }
-
-        // status
         ctx.fillStyle = 'rgba(255,255,255,0.55)';
         ctx.fillText((scan.running ? 'Escaneando...' : 'Escaneo completo') + ' ' + (scan.progress||0) + '%  |  velocidad ' + (scan.speed||50) + '%', 14, height - 46);
       }

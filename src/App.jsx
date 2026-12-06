@@ -324,7 +324,7 @@ export default function App() {
   const clock = useClock();
   const isMobile = useIsMobile();
   const [startOpen, setStartOpen] = useState(false);
-  const [booted, setBooted] = useState(() => { try { return sessionStorage.getItem('xlerion.booted') === '1'; } catch { return false; } });
+  const [booted, setBooted] = useState(() => { try { if (window.self !== window.top) return true; return sessionStorage.getItem('xlerion.booted') === '1'; } catch { return false; } });
   const [windows, setWindows] = useState([]);
   const [activeId, setActiveId] = useState(null);
   const [zCounter, setZCounter] = useState(10);
@@ -669,7 +669,7 @@ export default function App() {
         const mobile = vw < 768;
         const baseX = mobile ? 8 : 120;
         const baseY = mobile ? 8 : 24;
-        return [...ws, { id, url, title: title || url, icon: 'work', minimized: false, maximized: mobile, z: nz, x: baseX + offset, y: baseY + offset }];
+        return [...ws, { id, url, title: title || url, icon: 'work', minimized: false, maximized: true, z: nz, x: baseX + offset, y: baseY + offset }];
       });
       setActiveId(id);
       return nz;
