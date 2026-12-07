@@ -27,7 +27,7 @@
 
 declare(strict_types=1);
 
-mb_internal_encoding('UTF-8');
+if (function_exists('mb_internal_encoding')) { mb_internal_encoding('UTF-8'); }
 
 const ANALYTICS_MAX_BODY = 32768;
 

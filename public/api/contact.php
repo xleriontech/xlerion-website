@@ -8,7 +8,9 @@
 
 declare(strict_types=1);
 
-mb_internal_encoding('UTF-8');
+if (function_exists('mb_internal_encoding')) {
+    mb_internal_encoding('UTF-8');
+}
 
 const MAX_BODY_BYTES = 32768;
 const MAX_TEXT_LEN   = 5000;
@@ -249,20 +251,31 @@ function send_via_resend(array $config, string $subject, string $html, string $r
  */
 function send_via_mail(array $config, string $subject, string $html, string $replyTo): array
 {
-    $fromHost = parse_url($config['email_from'], PHP_URL_HOST);
-    $from = is_string($fromHost) && $fromHost !== ''
-        ? 'no-reply@' . $fromHost
-        : $config['email_to'];
+    $fromRaw = trim((string) ($config['email_from'] ?? ''));
+    $fromAddr = $config['email_to'];
+    if ($fromRaw !== '' && preg_match('/<([^>]+)>/', $fromRaw, $m) && valid_email($m[1])) {
+        $fromAddr = $m[1];
+        $fromHeader = $fromRaw;
+    } elseif (valid_email($fromRaw)) {
+        $fromAddr = $fromRaw;
+        $fromHeader = $fromRaw;
+    } else {
+        $host = preg_replace('/^[^@]+@/', '', (string) $config['email_to']);
+        $fromAddr = $host !== '' ? 'no-reply@' . $host : $config['email_to'];
+        $fromHeader = 'Xlerion <' . $fromAddr . '>';
+    }
 
     $headers = [
-        'From: ' . $from,
+        'MIME-Version: 1.0',
+        'From: ' . $fromHeader,
         'Reply-To: ' . $replyTo,
         'Content-Type: text/html; charset=UTF-8',
+        'Content-Transfer-Encoding: 8bit',
         'X-Mailer: Xlerion-ContactForm',
     ];
 
-    $sent = @mail($config['email_to'], single_line($subject), $html, implode(PHP_EOL, $headers));
-    return [$sent, $sent ? 'mail() OK' : 'mail() devolvió false (revisa el SMTP del hosting)'];
+    $sent = @mail($config['email_to'], single_line($subject), $html, implode("\r\n", $headers), '-f ' . $fromAddr);
+    return [$sent, $sent ? 'mail() OK' : 'mail() devolvió false (revisa el SMTP/logs del hosting)'];
 }
 
 // --------------------------------------------------------------------------
