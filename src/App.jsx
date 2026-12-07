@@ -1591,7 +1591,7 @@ export default function App() {
       )}
 
       {isMobile && noticeCenterOpen && (
-        <div className="fixed top-14 right-3 z-[85] w-[min(340px,calc(100vw-1.5rem))] max-h-[420px] overflow-hidden rounded-2xl border border-white/15 bg-[#12161a]/96 backdrop-blur-xl shadow-2xl">
+        <div className="fixed top-14 right-3 z-[85] w-[min(340px,calc(100vw-1.5rem))] max-h-[420px] overflow-hidden rounded-2xl border border-white/15 bg-[#12161a] shadow-2xl">
           <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
             <span className="text-sm font-medium text-white/90">{lang==='en'?'Notification center':'Centro de notificaciones'}</span>
             {noticeHistory.length > 0 && <button onClick={() => setNoticeHistory([])} className="text-[11px] text-white/45 hover:text-red-300">{lang==='en'?'Clear all':'Borrar todo'}</button>}
@@ -1600,7 +1600,7 @@ export default function App() {
             {noticeHistory.length === 0 ? (
               <div className="px-3 py-8 text-center text-sm text-white/35">{lang==='en'?'No notifications':'No hay notificaciones'}</div>
             ) : noticeHistory.map((n) => (
-              <div key={n.id} className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+              <div key={n.id} className="rounded-xl border border-white/10 bg-[#1a1f24] p-3">
                 <button onClick={() => { setActiveNotice(n); setNoticeCenterOpen(false); openApp('notification-view'); }} className="w-full text-left">
                   <p className="text-[12px] font-semibold text-white/90">{n.title}</p>
                   <p className="mt-1 text-[11px] text-white/55 line-clamp-2">{n.body}</p>
@@ -1763,7 +1763,7 @@ export default function App() {
                     {noticeHistory.length > 0 && <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#00e9fa]" />}
                   </button>
                   {noticeCenterOpen && (
-                    <div className="absolute bottom-12 right-0 w-[340px] max-h-[420px] overflow-hidden rounded-2xl border border-white/15 bg-[#12161a]/96 backdrop-blur-xl shadow-2xl z-20">
+                    <div className="absolute bottom-12 right-0 w-[340px] max-h-[420px] overflow-hidden rounded-2xl border border-white/15 bg-[#12161a] shadow-2xl z-20">
                       <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
                         <span className="text-sm font-medium text-white/90">{lang==='en'?'Notification center':'Centro de notificaciones'}</span>
                         {noticeHistory.length > 0 && <button onClick={() => setNoticeHistory([])} className="text-[11px] text-white/45 hover:text-red-300">{lang==='en'?'Clear all':'Borrar todo'}</button>}
@@ -1772,7 +1772,7 @@ export default function App() {
                         {noticeHistory.length === 0 ? (
                           <div className="px-3 py-8 text-center text-sm text-white/35">{lang==='en'?'No notifications':'No hay notificaciones'}</div>
                         ) : noticeHistory.map((n) => (
-                          <div key={n.id} className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                          <div key={n.id} className="rounded-xl border border-white/10 bg-[#1a1f24] p-3">
                             <button onClick={() => { setActiveNotice(n); setNoticeCenterOpen(false); openApp('notification-view'); }} className="w-full text-left">
                               <p className="text-[12px] font-semibold text-white/90">{n.title}</p>
                               <p className="mt-1 text-[11px] text-white/55 line-clamp-2">{n.body}</p>
