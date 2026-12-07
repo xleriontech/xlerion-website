@@ -54,8 +54,8 @@ function load_config(): array
 
     return $config + [
         'resend_key'   => '',
-        'email_from'   => '',
-        'email_to'     => '',
+        'email_from'   => 'Xlerion <contacto@xlerion.com.co>',
+        'email_to'     => 'contacto@xlerion.com.co',
         'log_path'     => __DIR__ . '/logs/contact.log',
         'rate_store'   => __DIR__ . '/logs/.ratelimit',
         'rate_max'     => 5,
