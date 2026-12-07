@@ -61,24 +61,33 @@ function uploadStarScan(payload) {
 
 function buildStarStory(findings, location) {
   const city = location?.city || 'tu ubicación';
-  const glyphs = [...new Set(findings.map(f=>f.glyph))];
-  const stars = [...new Set(findings.flatMap(f=>f.stars||[]))];
-  const top = glyphs.slice(0,4).join(' · ');
-  const now = new Date().toISOString();
+  const now = new Date();
+  const iso = now.toISOString();
+  const glyphs = [...new Set((findings||[]).map(f=>f.glyph).filter(Boolean))];
+  const stars = [...new Set((findings||[]).flatMap(f=>f.stars||[]).filter(Boolean))];
+  const topGlyphs = glyphs.slice(0,5);
+  const topStars = stars.slice(0,5);
+  const avgScore = findings && findings.length ? (findings.reduce((a,f)=>a+(Number(f.score)||0),0)/findings.length) : 0;
+  const pcbMap = { RES:'resistencia', CAP:'capacitor', DIO:'diodo', GND:'tierra', COIL:'bobina', IC:'chip', TRACE:'traza', ANT:'antena' };
+  const pcbHits = topGlyphs.filter(g => pcbMap[g]).map(g => pcbMap[g]);
+  const tone = avgScore > 0.9 ? 'una coincidencia visual fuerte' : avgScore > 0.82 ? 'una coincidencia visual clara' : 'una coincidencia visual sutil';
+  const hour = now.getHours();
+  const moment = hour < 6 ? 'madrugada' : hour < 12 ? 'mañana' : hour < 18 ? 'tarde' : 'noche';
+  const figure = topStars.length >= 3 ? topStars[0] + ' -> ' + topStars[1] + ' -> ' + topStars[2] : (topStars.join(' -> ') || 'patrón abierto');
   const base = [
-    { title: 'Escaneo estelar completado', body: `Xlerion OS escaneó el cielo visible sobre ${city}. Se detectaron ${findings.length} coincidencias heurísticas.` },
-    { title: 'Símbolos detectados', body: `Los símbolos más repetidos fueron: ${top || 'patrones mixtos'}. Cada uno surge de alineaciones visuales entre estrellas.` },
-    { title: 'Figura interpretada', body: `Las estrellas ${stars.slice(0,3).join(', ')} formaron la figura principal del escaneo de hoy sobre ${city}.` },
-    { title: 'Interpretación', body: `Lectura creativa: el patrón sugiere una señal de exploración y conexión. Es una interpretación especulativa/experimental, no evidencia astronómica.` },
+    { title: 'Escaneo estelar completado', body: 'Xlerion OS escaneó el cielo sobre ' + city + ' en la ' + moment + '. Detectó ' + ((findings||[]).length) + ' coincidencias heurísticas con puntaje promedio ' + Math.round(avgScore*100) + '%.' },
+    { title: 'Símbolos detectados', body: topGlyphs.length ? ('Los símbolos con más presencia fueron: ' + topGlyphs.join(', ') + '. ' + (pcbHits.length ? 'También aparecieron formas tipo electrónica: ' + pcbHits.join(', ') + '.' : 'Predominaron formas tipo letra/número.')) : 'No hubo símbolos dominantes; apareció un patrón mixto.' },
+    { title: 'Figura interpretada', body: 'La figura principal conectó ' + figure + '. Esta lectura usa la posición visible del cielo y la secuencia de estrellas detectadas.' },
+    { title: 'Interpretación', body: 'Lectura creativa: sobre ' + city + ' aparece ' + tone + ', como si el cielo dibujara una ruta de ' + (pcbHits.length ? 'conexión y energía' : 'búsqueda y decisión') + '. Es una interpretación especulativa/experimental, no evidencia astronómica.' },
   ];
   return {
     id: 'story-' + Date.now(),
-    createdAt: now,
+    createdAt: iso,
     location,
-    findingsCount: findings.length,
-    glyphs,
-    stars: stars.slice(0,8),
-    messages: base.map((m, i) => ({ id: now + '-' + i, order: i, ...m, shown: false })),
+    findingsCount: (findings||[]).length,
+    glyphs: topGlyphs,
+    stars: topStars,
+    messages: base.map((m, i) => ({ id: iso + '-' + i, order: i, ...m, shown: false })),
   };
 }
 
