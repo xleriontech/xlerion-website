@@ -40,7 +40,7 @@ export const TRACKED_SECTIONS = [
 ];
 
 export const SECTION_LABELS = {estudio: "Estudio",
-  aetherfall: "AETHERFALL",
+  aetherfall: "TOTAL DARKNESS",
   juegos: "Juegos",
   pilares: "Enfoque",
   tecnologia: "Tecnología",

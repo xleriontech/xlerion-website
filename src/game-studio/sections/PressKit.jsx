@@ -16,24 +16,24 @@ const factSheet = () =>
     ...FACTS.map(([k, v]) => `${k}: ${v}`),
     "",
     "Juegos",
-    "- AETHERFALL (20 de mayo de 2027) · RPG de acción, mundo abierto · PS5, Xbox Series X|S, PC",
+    "- TOTAL DARKNESS (20 de mayo de 2027) · RPG de acción, mundo abierto · PS5, Xbox Series X|S, PC",
     "- Velocity Rift (2025) · Carreras antigravedad · PS5, Xbox Series X|S, PC, Switch 2",
     "- Hollow Lantern (2023) · Metroidvania · PC, PS5, Switch",
     "- Tiny Orbits (2021) · Puzles cozy · PC, Switch, iOS, Android",
     "",
     "Premios destacados",
-    "- Gamescom Awards 2026 · Mejor juego de la feria (AETHERFALL)",
+    "- Gamescom Awards 2026 · Mejor juego de la feria (TOTAL DARKNESS)",
     "- The Game Awards 2025 · Mejor juego de carreras (Velocity Rift)",
     "- BAFTA Games Awards 2024 · Logro artístico (Hollow Lantern)",
     "- IGF 2022 · Excelencia en diseño (Tiny Orbits)",
     "",
-    "Contacto de prensa: press@xlerion.com",
+    "Contacto de prensa: press@xlerion.com.co",
   ].join("\n");
 
 const DOWNLOADS = [
   {id: "logo", title: "Logotipos XLERION", meta: "SVG · Vectorial", action: "download" },
   {id: "facts", title: "Hoja de datos del estudio", meta: "TXT · 1 KB", action: "download" },
-  {id: "kit-aetherfall", title: "Kit de prensa AETHERFALL", meta: "ZIP · 148 MB · Con embargo", action: "request" },
+  {id: "kit-aetherfall", title: "Kit de prensa TOTAL DARKNESS", meta: "ZIP · 148 MB · Con embargo", action: "request" },
   {id: "kit-velocity", title: "Kit de prensa Velocity Rift", meta: "ZIP · 212 MB", action: "request" },
   {id: "team", title: "Fotos del equipo directivo", meta: "JPG · 36 MB", action: "request" },
 ];
@@ -130,8 +130,8 @@ export function PressKit() {const [copied, setCopied] = useState(null);
             </ul>
             <p className="mt-6 text-sm text-[var(--ink-soft)]">
               Contacto de prensa:{" "}
-              <a href="mailto:press@xlerion.com" className="text-[var(--ink)] underline underline-offset-4 hover:text-[#7b5cff]">
-                press@xlerion.com
+              <a href="mailto:press@xlerion.com.co" className="text-[var(--ink)] underline underline-offset-4 hover:text-[#7b5cff]">
+                press@xlerion.com.co
               </a>{" "}
               · Respondemos en 24 h laborables.
             </p>

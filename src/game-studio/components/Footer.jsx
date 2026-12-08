@@ -9,7 +9,7 @@ const LEGAL = {privacidad: {
     body: [
       "XLERION Interactive S.L. (Calle de Alcalá 120, 28009 Madrid) es responsable del tratamiento de los datos que nos facilitas a través de esta web.",
       "Solo usamos tu email para enviarte el boletín o responder a tus mensajes, y nunca lo vendemos ni lo cedemos a terceros. Tus logros, récords y preferencias se guardan únicamente en el almacenamiento local de tu navegador.",
-      "Puedes ejercer tus derechos de acceso, rectificación, supresión y portabilidad escribiendo a privacy@xlerion.com.",
+      "Puedes ejercer tus derechos de acceso, rectificación, supresión y portabilidad escribiendo a privacy@xlerion.com.co.",
     ] },
   terminos: {title: "Términos de uso",
     body: [
@@ -21,7 +21,7 @@ const LEGAL = {privacidad: {
     body: [
       "Queremos que todo el mundo pueda disfrutar de nuestros juegos y de esta web. Seguimos las pautas WCAG 2.2 de nivel AA.",
       "La web respeta la preferencia de movimiento reducido de tu sistema, se puede recorrer por completo con el teclado y el sonido está desactivado por defecto.",
-      "Si encuentras alguna barrera, escríbenos a accessibility@xlerion.com y la resolveremos.",
+      "Si encuentras alguna barrera, escríbenos a accessibility@xlerion.com.co y la resolveremos.",
     ] } };
 
 export function Footer() {const { setCabinetOpen, unlocked, sfx } = useGame();
@@ -36,7 +36,7 @@ export function Footer() {const { setCabinetOpen, unlocked, sfx } = useGame();
   const cols = [
     {title: "Juegos",
       links: [
-        { label: "AETHERFALL", action: go("aetherfall") },
+        { label: "TOTAL DARKNESS", action: go("aetherfall") },
         {label: "Velocity Rift", action: go("juegos") },
         {label: "Hollow Lantern", action: go("juegos") },
         {label: "Tiny Orbits", action: go("juegos") },

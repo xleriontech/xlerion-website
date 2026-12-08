@@ -51,13 +51,13 @@ export function TrailerModal() {const { trailerOpen, closeTrailer, unlock } = us
   const years = Array.from({length: 90 }, (_, i) => new Date().getFullYear() - i);
 
   return (
-    <Modal open={trailerOpen} onClose={closeTrailer} className="max-w-6xl" label="Tráiler de AETHERFALL">
+    <Modal open={trailerOpen} onClose={closeTrailer} className="max-w-6xl" label="Tráiler de TOTAL DARKNESS">
       <div className="overflow-hidden rounded-[1.25rem] border border-white/10 bg-black text-white">
         <div className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3 md:px-5">
           <div className="flex min-w-0 items-center gap-3">
             <XMark className="size-5 shrink-0 text-[#00e9fa]" />
             <p className="truncate text-sm font-medium tracking-tight">
-              AETHERFALL <span className="text-white/50">— Tráiler de anuncio</span>
+              TOTAL DARKNESS <span className="text-white/50">— Tráiler de anuncio</span>
             </p>
             <span className="hidden rounded border border-white/30 px-1.5 py-0.5 font-['JetBrains_Mono',ui-monospace,monospace] text-[10px] sm:inline">PEGI 16</span>
           </div>
@@ -80,7 +80,7 @@ export function TrailerModal() {const { trailerOpen, closeTrailer, unlock } = us
             />
             <div className="pointer-events-none absolute left-4 top-4 md:left-6 md:top-6">
               <p className="font-['JetBrains_Mono',ui-monospace,monospace] text-[10px] uppercase tracking-[0.2em] text-white/70">XLERION presenta</p>
-              <p className="text-2xl font-semibold tracking-[-0.05em] md:text-4xl">AETHERFALL</p>
+              <p className="text-2xl font-semibold tracking-[-0.05em] md:text-4xl">TOTAL DARKNESS</p>
               <p className="font-['JetBrains_Mono',ui-monospace,monospace] text-[10px] uppercase tracking-[0.2em] text-[#00e9fa]">20 · 05 · 2027</p>
             </div>
           </div>
@@ -92,7 +92,7 @@ export function TrailerModal() {const { trailerOpen, closeTrailer, unlock } = us
               <div className="relative max-w-md text-center">
                 <p className="font-['JetBrains_Mono',ui-monospace,monospace] text-[11px] uppercase tracking-[0.16em] text-[#ff5a36]">Contenido restringido</p>
                 <p className="mt-3 text-2xl font-semibold tracking-tight">Lo sentimos, no puedes ver este contenido.</p>
-                <p className="mt-3 text-white/60">AETHERFALL está clasificado PEGI 16. Echa un vistazo a Tiny Orbits, apto para todas las edades.</p>
+                <p className="mt-3 text-white/60">TOTAL DARKNESS está clasificado PEGI 16. Echa un vistazo a Tiny Orbits, apto para todas las edades.</p>
                 <button onClick={closeTrailer} className="mt-6 rounded-full bg-white px-5 py-3 text-sm font-medium text-[#0c0c0e]">
                   Volver
                 </button>
@@ -168,7 +168,7 @@ export function WishlistModal() {const { wishlist, closeWishlist, unlock, setWis
   };
 
   return (
-    <Modal open={wishlist.open} onClose={closeWishlist} className="max-w-2xl" label="Añadir AETHERFALL a la lista de deseos">
+    <Modal open={wishlist.open} onClose={closeWishlist} className="max-w-2xl" label="Añadir TOTAL DARKNESS a la lista de deseos">
       <div className="surface-coal overflow-hidden rounded-[1.5rem] border border-white/10 bg-[var(--canvas)]">
         <div className="relative h-40 overflow-hidden md:h-48">
           <img src={IMG.aetherfallKey} alt="" className="h-full w-full object-cover" />
@@ -178,7 +178,7 @@ export function WishlistModal() {const { wishlist, closeWishlist, unlock, setWis
           </button>
           <div className="absolute bottom-4 left-6">
             <p className="font-['JetBrains_Mono',ui-monospace,monospace] text-[10px] uppercase tracking-[0.16em] text-[#00e9fa]">{wishlist.edition ? `Reserva · Edición ${wishlist.edition}` : "Lista de deseos"}</p>
-            <p className="text-3xl font-semibold tracking-[-0.05em]">AETHERFALL</p>
+            <p className="text-3xl font-semibold tracking-[-0.05em]">TOTAL DARKNESS</p>
           </div>
         </div>
 
@@ -225,7 +225,7 @@ export function WishlistModal() {const { wishlist, closeWishlist, unlock, setWis
             </span>
             <p className="mt-5 text-2xl font-semibold tracking-tight">¡Hecho! Nos vemos en el cielo.</p>
             <p className="mx-auto mt-2 max-w-sm text-[var(--ink-soft)]">
-              AETHERFALL está en tu lista de {chosen?.name}
+              TOTAL DARKNESS está en tu lista de {chosen?.name}
               {wishlist.edition ? ` (edición ${wishlist.edition})` : ""}. Te avisaremos el día del lanzamiento.
             </p>
             <button onClick={closeWishlist} className="mt-6 rounded-full border border-[var(--rule)] px-6 py-3 text-sm transition-colors hover:border-white hover:text-white">

@@ -69,6 +69,15 @@ export function Header() {const [hidden, setHidden] = useState(false);
           </nav>
 
           <div className="flex items-center gap-1.5">
+            <a
+              href="/"
+              className="flex h-10 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 text-xs text-white/75 transition-colors hover:bg-white/[0.08] hover:text-white"
+              aria-label="Volver a Xlerion"
+              title="Volver a Xlerion"
+            >
+              <span aria-hidden="true">←</span>
+              <span className="hidden sm:inline">Xlerion</span>
+            </a>
             <button
               onClick={() => openWishlist()}
               className="hidden h-11 items-center gap-2 rounded-full bg-[#00e9fa] px-4 text-sm font-medium text-[#0c0c0e] transition-colors hover:bg-white sm:flex"
@@ -182,8 +191,8 @@ function MenuOverlay({open, onNavigate, onClose }) {const [hover, setHover] = us
                 {s.name}
               </a>
             ))}
-            <a href="mailto:hola@xlerion.com" className="text-[var(--ink)] transition-colors hover:text-[#00e9fa]">
-              hola@xlerion.com
+            <a href="mailto:hola@xlerion.com.co" className="text-[var(--ink)] transition-colors hover:text-[#00e9fa]">
+              hola@xlerion.com.co
             </a>
           </span>
         </div>

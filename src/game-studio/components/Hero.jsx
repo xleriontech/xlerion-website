@@ -12,7 +12,7 @@ export function Hero() {const sectionRef = useRef(null);
   const [progress, setProgress] = useState(0);
   const { booted, unlock, openTrailer } = useGame();
   const unlockRef = useRef(unlock);
-  const time = useLocalTime("Europe/Madrid");
+  const time = useLocalTime("America/Bogota");
   const reduced = usePrefersReducedMotion();
 
   useEffect(() => {unlockRef.current = unlock;
@@ -260,24 +260,24 @@ export function Hero() {const sectionRef = useRef(null);
           <div className="max-w-[46rem]">
             <p className="flex flex-wrap items-center gap-x-5 gap-y-2 font-['JetBrains_Mono',ui-monospace,monospace] text-[11px] uppercase tracking-[0.14em] text-[var(--ink-soft)]">
               <span className="flex items-center gap-2 text-[var(--ink)]">
-                <LiveDot /> Desarrollando AETHERFALL
+                <LiveDot /> Desarrollando Total Darkness
               </span>
-              <span className="hidden sm:inline">Madrid · Montréal · Tokio</span>
+              <span className="hidden sm:inline">Bogotá, Colombia</span>
               <span>
-                <time>{time}</time> en Madrid
+                <time>{time}</time> en Bogotá
               </span>
             </p>
             <h1 className="mt-6 text-[clamp(3.3rem,1.4rem_+_8vw,9.5rem)] font-semibold leading-[0.86] tracking-[-0.055em]">
-              <span className="block">Aceleramos</span>
+              <span className="block">Creamos mundos</span>
               <span className="block">
-                lo <Em className="pr-2 text-[#00e9fa]">imposible.</Em>
+                que nacen <Em className="pr-2 text-[#00e9fa]">libres.</Em>
               </span>
             </h1>
             <p className="mt-7 max-w-xl text-[clamp(1.05rem,0.95rem_+_0.4vw,1.35rem)] leading-snug tracking-[-0.015em]">
-              Estudio de videojuegos independiente. <span className="sheen">Mundos de escala AAA, hechos a mano con alma de autor.</span>
+              Estudio independiente desde Bogotá. <span className="sheen">Creatividad, código y arte para convertir ideas en experiencias jugables.</span>
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Button label="Ver tráiler" caption="AETHERFALL · 2:14" onClick={openTrailer} icon={<Icon.play className="size-3.5" />} cursor="Play" />
+              <Button label="Ver tráiler" caption="TOTAL DARKNESS · 2:14" onClick={openTrailer} icon={<Icon.play className="size-3.5" />} cursor="Play" />
               <Button label="Explorar juegos" caption="4 lanzados · 2 en camino" variant="secondary" onClick={() => scrollToId("juegos")} />
             </div>
           </div>

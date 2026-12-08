@@ -312,6 +312,7 @@ $data = [
     'role'    => clean_text($decoded['role'] ?? '', 120),
     'sector'  => clean_text($decoded['sector'] ?? '', 120),
     'interest'=> clean_text($decoded['interest'] ?? '', 120),
+    'source'  => clean_text($decoded['source'] ?? '', 80),
     'message' => $isPoc
         ? clean_text($decoded['challenge'] ?? '', MAX_TEXT_LEN)
         : clean_text($decoded['message'] ?? '', MAX_TEXT_LEN),
@@ -342,6 +343,11 @@ $subject  = single_line(
     . ($data['company'] !== '' ? ' - ' . $data['company'] : '')
 );
 $html     = build_email_html($data, $ticketId, $isPoc);
+
+// Allowlist routing for internal site forms.
+if (($data['source'] ?? '') === 'game-studio') {
+    $config['email_to'] = 'games@xlerion.com.co';
+}
 
 $logLine = implode(' | ', [
     'Ticket: ' . $ticketId,

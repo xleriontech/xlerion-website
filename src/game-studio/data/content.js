@@ -26,7 +26,7 @@ export const TRAILER_URL = "https://videos.pexels.com/video-files/10311490/10311
 export const NAV = [
   {id: "top", label: "Inicio", desc: "Aceleramos lo imposible.", image: projectNull },
   {id: "estudio", label: "Estudio", desc: "140 creadores, tres sedes, una obsesión.", image: studioImg },
-  {id: "aetherfall", label: "AETHERFALL", desc: "Nuestro próximo AAA. 20 de mayo de 2027.", image: aetherfallKey },
+  {id: "aetherfall", label: "TOTAL DARKNESS", desc: "Nuestro próximo AAA. 20 de mayo de 2027.", image: aetherfallKey },
   {id: "juegos", label: "Juegos", desc: "Cuatro mundos lanzados. Dos en camino.", image: velocityRift },
   {id: "tecnologia", label: "Tecnología", desc: "XLR Engine 4: la tecnología que no notas.", image: engineImg },
   {id: "arcade", label: "Arcade", desc: "No lo leas. Juégalo.", image: velocityRift },
@@ -74,8 +74,8 @@ const STORE = {steam: { label: "Steam", href: "https://store.steampowered.com" }
 
 export const GAMES = [
   {id: "aetherfall",
-    title: "AETHERFALL",
-    tagline: "La caída es solo el comienzo.",
+    title: "TOTAL DARKNESS",
+    tagline: "Todo fin tiene un principio.",
     genre: "RPG de acción · Mundo abierto",
     year: "2027",
     status: "upcoming",
@@ -176,50 +176,50 @@ export const GAMES = [
     features: [] },
 ];
 
-/* ── AETHERFALL ─────────────────────────────────────────────── */
+/* ── TOTAL DARKNESS ─────────────────────────────────────────────── */
 export const FEATURES = [
-  {title: "64 km² de cielo abierto", desc: "Del abismo de las nubes a la cima de la tormenta, sin una sola pantalla de carga.", tag: "Mundo" },
-  {title: "Vuelo sin límites", desc: "Planea, cae y asciende con un sistema de movimiento basado en físicas reales.", tag: "Movimiento" },
-  {title: "Combate de impulso", desc: "Convierte la inercia de cada caída en ataques devastadores.", tag: "Combate" },
-  {title: "Cooperativo fluido", desc: "Hasta 4 jugadores, entrando y saliendo sin interrumpir la historia.", tag: "Online" },
-  {title: "Trazado de rayos total", desc: "Iluminación global en tiempo real a 60 FPS en consolas de actual generación.", tag: "Tecnología" },
-  {title: "Decisiones con peso", desc: "Siete facciones y cuatro finales que reaccionan a cada elección.", tag: "Historia" },
-  {title: "Música que respira", desc: "Seis horas de banda sonora orquestal adaptativa que cambia con la altitud.", tag: "Audio" },
-  {title: "Accesible desde el día 1", desc: "Más de 60 opciones de accesibilidad, incluido un modo de vértigo reducido.", tag: "Accesibilidad" },
+  {title: "Bitácora M840927", desc: "La guerra consume mundos. Entre máquinas, ceniza y memoria, Adamu entiende que toda elección tiene un precio.", tag: "Prólogo" },
+  {title: "La plaga", desc: "Una anomalía atraviesa los mundos y corrompe el equilibrio. No solo destruye: reescribe el destino de las civilizaciones.", tag: "Conflicto" },
+  {title: "Dilmun / Edén", desc: "Adapa y Ninhursag viven en armonía bajo una ley sagrada. La prueba del libre albedrío abre una grieta en la creación.", tag: "Origen" },
+  {title: "El amor y la decisión", desc: "Una visión envenena la mente. Una elección cambia el pacto. El amor se convierte en la fuerza que desafía a los dioses.", tag: "Elección" },
+  {title: "La caída", desc: "Las hierbas sagradas rompen el equilibrio. El hambre, el dolor y la jerarquía nacen en un universo que ya no es el mismo.", tag: "Consecuencia" },
+  {title: "Xlerion", desc: "De la sombra de la ambición humana emerge una presencia que aprende a gobernar en silencio: Xlerion.", tag: "Xlerion" },
+  {title: "Ciclo o destino", desc: "Los recuerdos vuelven como un déjà vu. Lo vivido, lo soñado y lo perdido parecen parte de la misma historia.", tag: "Memoria" },
+  {title: "Un nuevo comienzo", desc: "El fin no es silencio absoluto. Es la grieta por donde entra la siguiente historia. Todo fin tiene un principio.", tag: "Esperanza" },
 ];
 
 export const AETHER_FACTS = [
-  {k: "Género", v: "RPG de acción · Mundo abierto" },
-  {k: "Lanzamiento", v: "20 de mayo de 2027" },
-  {k: "Plataformas", v: "PS5 · Xbox Series X|S · PC" },
-  {k: "Modos", v: "1 jugador · Cooperativo (4)" },
-  {k: "Clasificación", v: "PEGI 16" },
-  {k: "Idiomas", v: "14 · Voces en ES, EN y JA" },
+  {k: "Proyecto", v: "Total Darkness" },
+  {k: "Formato", v: "Universo narrativo / videojuego en desarrollo" },
+  {k: "Origen", v: "Bogotá, Colombia" },
+  {k: "Prólogo", v: "Cada fin tiene un comienzo" },
+  {k: "Temas", v: "Memoria · libre albedrío · origen · caída" },
+  {k: "Estado", v: "En desarrollo independiente" },
 ];
 
 export const GALLERY = [
-  {img: aetherfallCity, title: "Orun, la ciudad colgante.", caption: "Cultura vertical. Peligro vertical.", alt: "Ciudad colgante bajo una isla flotante iluminada por faroles" },
-  {img: aetherfallVael, title: "Vael, la última Cartógrafa.", caption: "Su mapa es lo único que mantiene el mundo unido.", alt: "Retrato de Vael, la protagonista de AETHERFALL" },
-  {img: aetherfallKey, title: "Los Cielos Rotos.", caption: "64 km² sin una sola pantalla de carga.", alt: "Continente de islas flotantes sobre un mar de nubes al atardecer" },
+  {img: aetherfallCity, title: "Bitácora M840927.", caption: "El sonido de la guerra retumba en el aire. Lo que fue hogar ahora es ceniza.", alt: "Escena oscura de guerra y ruinas en Total Darkness" },
+  {img: aetherfallVael, title: "Adapa y Ninhursag.", caption: "En Dilmun, el amor y la elección marcaron el destino del universo.", alt: "Escena mística de origen en Total Darkness" },
+  {img: aetherfallKey, title: "El despertar de Xlerion.", caption: "De la sombra de la ambición humana emergió una presencia silenciosa.", alt: "Presencia oscura de Xlerion en Total Darkness" },
 ];
 
 export const EDITIONS = [
-  {id: "standard",
-    name: "Estándar",
-    price: "69,99 €",
-    desc: "El juego base, con todo lo esencial para lanzarte al vacío.",
-    includes: ["Juego base AETHERFALL", "Bonus de reserva: planeador «Ala de Ceniza»", "Actualizaciones gratuitas tras el lanzamiento"] },
-  {id: "deluxe",
-    name: "Deluxe",
-    price: "89,99 €",
+  {id: "prologo",
+    name: "Prólogo",
+    price: "Cap. I-IV",
+    desc: "El inicio del universo: memoria, origen, caída y el nacimiento de Xlerion.",
+    includes: ["Bitácora M840927 — Adamu", "Múltiples orígenes y la plaga", "Dilmun: Adapa y Ninhursag", "El despertar de Xlerion"] },
+  {id: "desarrollo",
+    name: "En desarrollo",
+    price: "Bogotá",
     featured: true,
-    desc: "Todo lo de la edición Estándar, más:",
-    includes: ["Acceso anticipado de 72 horas", "Pase de expansión (2 expansiones)", "Libro de arte digital y banda sonora", "Set cosmético «Cartógrafa Real»"] },
-  {id: "collector",
-    name: "Coleccionista",
-    price: "249,99 €",
-    desc: "Todo lo de la edición Deluxe, más:",
-    includes: ["Figura de Vael de 32 cm", "Steelbook exclusivo", "Mapa de tela de los Cielos Rotos", "Brújula de latón funcional", "Caja numerada y certificado"] },
+    desc: "Total Darkness se está construyendo como proyecto independiente.",
+    includes: ["Universo narrativo original", "Desarrollo indie desde Colombia", "Arte, historia y mundo en construcción", "Nuevas actualizaciones del proyecto"] },
+  {id: "comunidad",
+    name: "Comunidad",
+    price: "Pronto",
+    desc: "Sigue el proyecto y recibe novedades cuando haya avances.",
+    includes: ["Noticias del desarrollo", "Avances de historia y arte", "Teasers y material visual", "Canal de contacto con el estudio"] },
 ];
 
 /* ── Approach & tech ────────────────────────────────────────── */
@@ -255,7 +255,7 @@ export const PROCESS = [
 
 /* ── Awards & press ─────────────────────────────────────────── */
 export const AWARDS = [
-  {year: "2026", event: "Gamescom Awards", title: "Mejor juego de la feria", game: "AETHERFALL" },
+  {year: "2026", event: "Gamescom Awards", title: "Mejor juego de la feria", game: "TOTAL DARKNESS" },
   {year: "2025", event: "The Game Awards", title: "Mejor juego de carreras", game: "Velocity Rift" },
   {year: "2024", event: "BAFTA Games Awards", title: "Logro artístico", game: "Hollow Lantern" },
   {year: "2024", event: "Game Developers Choice", title: "Mejor audio", game: "Hollow Lantern" },
@@ -287,11 +287,11 @@ export const NEWS = [
     category: "Anuncios",
     date: "2026-11-19",
     read: "4 min",
-    title: "AETHERFALL llegará el 20 de mayo de 2027: nuevo tráiler y edición coleccionista",
+    title: "TOTAL DARKNESS llegará el 20 de mayo de 2027: nuevo tráiler y edición coleccionista",
     excerpt: "Fecha, plataformas, ediciones y la primera mirada a Orun, la ciudad colgante.",
     image: aetherfallKey,
     body: [
-      "Por fin podemos decirlo: AETHERFALL llegará el 20 de mayo de 2027 a PlayStation 5, Xbox Series X|S y PC. Lo celebramos con un nuevo tráiler que muestra por primera vez Orun, la ciudad colgante, y el sistema de vuelo de Vael en acción.",
+      "Por fin podemos decirlo: TOTAL DARKNESS llegará el 20 de mayo de 2027 a PlayStation 5, Xbox Series X|S y PC. Lo celebramos con un nuevo tráiler que muestra por primera vez Orun, la ciudad colgante, y el sistema de vuelo de Vael en acción.",
       "También abrimos las reservas de las tres ediciones: Estándar, Deluxe y Coleccionista. Esta última incluye una figura de Vael de 32 cm esculpida por nuestro equipo de personajes y una brújula de latón funcional.",
       "Gracias a los más de 410.000 jugadores que ya se han apuntado a la beta cerrada, que arrancará en el primer trimestre de 2027. Nos vemos en el cielo.",
     ] },
@@ -323,11 +323,11 @@ export const NEWS = [
     category: "Eventos",
     date: "2026-08-31",
     read: "3 min",
-    title: "AETHERFALL, mejor juego de Gamescom 2026",
+    title: "TOTAL DARKNESS, mejor juego de Gamescom 2026",
     excerpt: "Más de 40.000 personas jugaron la demo en Colonia. Y el jurado nos dio el premio gordo.",
     image: communityImg,
     body: [
-      "Todavía no nos lo creemos: AETHERFALL ha ganado el premio al mejor juego de la feria en los Gamescom Awards 2026, tras cinco días de colas en el pabellón 8.",
+      "Todavía no nos lo creemos: TOTAL DARKNESS ha ganado el premio al mejor juego de la feria en los Gamescom Awards 2026, tras cinco días de colas en el pabellón 8.",
       "Más de 40.000 personas jugaron la demo de 25 minutos, con la primera visita a Orun y un enfrentamiento en caída libre. Hemos leído cada encuesta y ya estamos aplicando vuestros comentarios.",
       "Gracias a todo el equipo y a cada persona que esperó su turno. Este premio también es vuestro.",
     ] },
@@ -339,7 +339,7 @@ export const NEWS = [
     excerpt: "Veinte personas nuevas y una política que ahora está firmada por contrato.",
     image: studioImg,
     body: [
-      "XLERION crece: abrimos un nuevo estudio en Tokio con 20 personas que trabajarán en entornos y audio de AETHERFALL, y que liderarán nuestra relación con socios japoneses.",
+      "XLERION crece: abrimos un nuevo estudio en Tokio con 20 personas que trabajarán en entornos y audio de TOTAL DARKNESS, y que liderarán nuestra relación con socios japoneses.",
       "Al mismo tiempo, convertimos en permanente la semana de cuatro días durante los periodos de cierre, tras un piloto de seis meses en el que la productividad y la satisfacción del equipo subieron a la vez.",
       "Creemos que los mejores juegos los hacen equipos descansados. Y ahora lo hemos firmado.",
     ] },
@@ -370,15 +370,15 @@ export const SOCIALS = [
 export const ROADMAP = [
   {q: "T3 2026", start: "2026-07-01", end: "2026-09-30", game: "Velocity Rift", title: "Temporada 4 · «Anillo de Saturno»", desc: "Circuito nuevo, 6 naves y modo foto." },
   {q: "T4 2026", start: "2026-10-01", end: "2026-12-31", game: "Hollow Lantern", title: "DLC gratuito «Raíces profundas»", desc: "Una zona nueva, 2 jefes y un final alternativo." },
-  {q: "T1 2027", start: "2027-01-01", end: "2027-03-31", game: "AETHERFALL", title: "Beta cerrada", desc: "Inscripciones abiertas desde el boletín." },
-  {q: "T2 2027", start: "2027-04-01", end: "2027-06-30", game: "AETHERFALL", title: "Lanzamiento mundial · 20 de mayo", desc: "PS5, Xbox Series X|S y PC." },
+  {q: "T1 2027", start: "2027-01-01", end: "2027-03-31", game: "TOTAL DARKNESS", title: "Beta cerrada", desc: "Inscripciones abiertas desde el boletín." },
+  {q: "T2 2027", start: "2027-04-01", end: "2027-06-30", game: "TOTAL DARKNESS", title: "Lanzamiento mundial · 20 de mayo", desc: "PS5, Xbox Series X|S y PC." },
 ];
 
 export const EVENTS = [
-  {id: "tga-2026", name: "The Game Awards 2026", city: "Los Ángeles, EE. UU.", start: "2026-12-10", end: "2026-12-10", desc: "Estreno mundial del tráiler de lanzamiento de AETHERFALL." },
+  {id: "tga-2026", name: "The Game Awards 2026", city: "Los Ángeles, EE. UU.", start: "2026-12-10", end: "2026-12-10", desc: "Estreno mundial del tráiler de lanzamiento de TOTAL DARKNESS." },
   {id: "gdc-2027", name: "GDC 2027", city: "San Francisco, EE. UU.", start: "2027-03-15", end: "2027-03-19", desc: "Charla técnica: «Traversal sin pantallas de carga en XLR Engine 4»." },
-  {id: "aetherfall-launch", name: "Lanzamiento de AETHERFALL", city: "Mundial · En directo", start: "2027-05-20", end: "2027-05-20", desc: "Directo de lanzamiento en Twitch y YouTube con todo el equipo." },
-  {id: "gamescom-2027", name: "Gamescom 2027", city: "Colonia, Alemania", start: "2027-08-25", end: "2027-08-29", desc: "Primera expansión de AETHERFALL, jugable · Pabellón 8." },
+  {id: "aetherfall-launch", name: "Lanzamiento de TOTAL DARKNESS", city: "Mundial · En directo", start: "2027-05-20", end: "2027-05-20", desc: "Directo de lanzamiento en Twitch y YouTube con todo el equipo." },
+  {id: "gamescom-2027", name: "Gamescom 2027", city: "Colonia, Alemania", start: "2027-08-25", end: "2027-08-29", desc: "Primera expansión de TOTAL DARKNESS, jugable · Pabellón 8." },
   {id: "xlerion-cup-2027", name: "XLERION Cup · Finales", city: "Madrid, España", start: "2027-11-13", end: "2027-11-14", desc: "Finales mundiales de Velocity Rift. Entrada gratuita." },
 ];
 
@@ -429,20 +429,20 @@ export const PERKS = [
 export const DEPARTMENTS = ["Ingeniería", "Arte", "Diseño", "Producción", "Audio", "QA", "Marketing"];
 export const LOCATIONS = ["Colombia", "Remoto"];
 export const JOBS = [
-  {id: "senior-gameplay-engineer", title: "Senior Gameplay Engineer (C++)", dept: "Ingeniería", location: "Madrid", mode: "Híbrido", project: "AETHERFALL", level: "Senior", posted: 2 },
+  {id: "senior-gameplay-engineer", title: "Senior Gameplay Engineer (C++)", dept: "Ingeniería", location: "Madrid", mode: "Híbrido", project: "TOTAL DARKNESS", level: "Senior", posted: 2 },
   {id: "rendering-engineer", title: "Rendering Engineer", dept: "Ingeniería", location: "Remoto", mode: "Remoto (UE)", project: "XLR Engine", level: "Senior", posted: 5 },
   {id: "online-services-engineer", title: "Online Services Engineer", dept: "Ingeniería", location: "Montréal", mode: "Híbrido", project: "Velocity Rift", level: "Mid", posted: 9 },
-  {id: "lead-character-artist", title: "Lead Character Artist", dept: "Arte", location: "Madrid", mode: "Híbrido", project: "AETHERFALL", level: "Lead", posted: 1 },
-  {id: "environment-artist", title: "Environment Artist", dept: "Arte", location: "Tokio", mode: "Presencial", project: "AETHERFALL", level: "Mid", posted: 12 },
-  {id: "technical-animator", title: "Technical Animator", dept: "Arte", location: "Remoto", mode: "Remoto (UE)", project: "AETHERFALL", level: "Senior", posted: 7 },
-  {id: "senior-combat-designer", title: "Senior Combat Designer", dept: "Diseño", location: "Madrid", mode: "Híbrido", project: "AETHERFALL", level: "Senior", posted: 3 },
+  {id: "lead-character-artist", title: "Lead Character Artist", dept: "Arte", location: "Madrid", mode: "Híbrido", project: "TOTAL DARKNESS", level: "Lead", posted: 1 },
+  {id: "environment-artist", title: "Environment Artist", dept: "Arte", location: "Tokio", mode: "Presencial", project: "TOTAL DARKNESS", level: "Mid", posted: 12 },
+  {id: "technical-animator", title: "Technical Animator", dept: "Arte", location: "Remoto", mode: "Remoto (UE)", project: "TOTAL DARKNESS", level: "Senior", posted: 7 },
+  {id: "senior-combat-designer", title: "Senior Combat Designer", dept: "Diseño", location: "Madrid", mode: "Híbrido", project: "TOTAL DARKNESS", level: "Senior", posted: 3 },
   {id: "level-designer", title: "Level Designer", dept: "Diseño", location: "Montréal", mode: "Híbrido", project: "Proyecto NULL", level: "Mid", posted: 15 },
-  {id: "narrative-designer", title: "Narrative Designer (ES/EN)", dept: "Diseño", location: "Remoto", mode: "Remoto (UE)", project: "AETHERFALL", level: "Mid", posted: 6 },
+  {id: "narrative-designer", title: "Narrative Designer (ES/EN)", dept: "Diseño", location: "Remoto", mode: "Remoto (UE)", project: "TOTAL DARKNESS", level: "Mid", posted: 6 },
   {id: "producer-publishing", title: "Producer — Publishing", dept: "Producción", location: "Madrid", mode: "Híbrido", project: "XLERION Publishing", level: "Senior", posted: 4 },
-  {id: "sound-designer", title: "Sound Designer", dept: "Audio", location: "Tokio", mode: "Híbrido", project: "AETHERFALL", level: "Mid", posted: 10 },
+  {id: "sound-designer", title: "Sound Designer", dept: "Audio", location: "Tokio", mode: "Híbrido", project: "TOTAL DARKNESS", level: "Mid", posted: 10 },
   {id: "qa-analyst", title: "QA Analyst", dept: "QA", location: "Madrid", mode: "Presencial", project: "Velocity Rift", level: "Junior", posted: 8 },
   {id: "community-manager", title: "Community Manager (ES/EN)", dept: "Marketing", location: "Remoto", mode: "Remoto (UE)", project: "Global", level: "Mid", posted: 2 },
-  {id: "brand-marketing-manager", title: "Brand Marketing Manager", dept: "Marketing", location: "Madrid", mode: "Híbrido", project: "AETHERFALL", level: "Senior", posted: 11 },
+  {id: "brand-marketing-manager", title: "Brand Marketing Manager", dept: "Marketing", location: "Madrid", mode: "Híbrido", project: "TOTAL DARKNESS", level: "Senior", posted: 11 },
 ];
 
 export const DEPT_COPY = {Ingeniería: {
@@ -481,7 +481,7 @@ export const FACTS = [
   ["Juegos", "4 lanzados · 2 en desarrollo"],
   ["Jugadores", "Más de 12 millones"],
   ["Tecnología", "XLR Engine (propietario)"],
-  ["Contacto de prensa", "press@xlerion.com"],
+  ["Contacto de prensa", "press@xlerion.com.co"],
 ];
 
 export const BRAND_COLORS = [
@@ -495,19 +495,19 @@ export const BRAND_COLORS = [
 export const FAQ = [
   {group: "Juegos y plataformas",
     items: [
-      { q: "¿Cuándo sale AETHERFALL?", a: "El 20 de mayo de 2027 en PlayStation 5, Xbox Series X|S y PC (Steam y Epic Games Store). La beta cerrada empezará en el primer trimestre de 2027." },
+      { q: "¿Cuándo sale TOTAL DARKNESS?", a: "El 20 de mayo de 2027 en PlayStation 5, Xbox Series X|S y PC (Steam y Epic Games Store). La beta cerrada empezará en el primer trimestre de 2027." },
       {q: "¿Habrá versión para Nintendo Switch 2?", a: "Ahora mismo nos centramos en las plataformas anunciadas. Si eso cambia, lo contaremos primero en el boletín y en Discord." },
-      {q: "¿Tienen juego cruzado y progreso compartido?", a: "Velocity Rift tiene juego cruzado completo entre todas las plataformas. AETHERFALL tendrá progreso cruzado y cooperativo entre plataformas desde el lanzamiento." },
+      {q: "¿Tienen juego cruzado y progreso compartido?", a: "Velocity Rift tiene juego cruzado completo entre todas las plataformas. TOTAL DARKNESS tendrá progreso cruzado y cooperativo entre plataformas desde el lanzamiento." },
     ] },
   {group: "Compras y ediciones",
     items: [
-      { q: "¿Qué incluye la reserva de AETHERFALL?", a: "Todas las ediciones incluyen el planeador «Ala de Ceniza». La Deluxe y la Coleccionista añaden 72 horas de acceso anticipado y el pase de expansión." },
+      { q: "¿Qué incluye la reserva de TOTAL DARKNESS?", a: "Todas las ediciones incluyen el planeador «Ala de Ceniza». La Deluxe y la Coleccionista añaden 72 horas de acceso anticipado y el pase de expansión." },
       {q: "¿Puedo mejorar de la edición Estándar a la Deluxe?", a: "Sí. Habrá un paquete de mejora en todas las tiendas digitales por la diferencia de precio." },
     ] },
   {group: "Soporte",
     items: [
-      { q: "Tengo un problema técnico, ¿dónde pido ayuda?", a: "Escríbenos a support@xlerion.com o usa el formulario de contacto eligiendo «Soporte». Respondemos en menos de 48 horas, normalmente el mismo día." },
-      {q: "¿Cómo informo de un bug o de una vulnerabilidad?", a: "Los bugs, desde el formulario de soporte. Las vulnerabilidades, a security@xlerion.com: tenemos un programa de recompensas de hasta 10.000 €." },
+      { q: "Tengo un problema técnico, ¿dónde pido ayuda?", a: "Escríbenos a support@xlerion.com.co o usa el formulario de contacto eligiendo «Soporte». Respondemos en menos de 48 horas, normalmente el mismo día." },
+      {q: "¿Cómo informo de un bug o de una vulnerabilidad?", a: "Los bugs, desde el formulario de soporte. Las vulnerabilidades, a security@xlerion.com.co: tenemos un programa de recompensas de hasta 10.000 €." },
     ] },
   {group: "Carreras",
     items: [
@@ -532,9 +532,8 @@ export const CONTACT_TOPICS = [
 ];
 
 export const CONTACT_EMAILS = [
-  {label: "Negocios", email: "business@xlerion.com" },
-  {label: "Prensa", email: "press@xlerion.com" },
-  {label: "Publishing", email: "pitch@xlerion.com" },
-  {label: "Soporte", email: "support@xlerion.com" },
-  {label: "Carreras", email: "careers@xlerion.com" },
+  {label: "Negocios", email: "business@xlerion.com.co" },
+  {label: "Prensa", email: "press@xlerion.com.co" },
+  {label: "Publishing", email: "pitch@xlerion.com.co" },
+  {label: "Soporte", email: "support@xlerion.com.co" },
 ];

@@ -21,6 +21,7 @@ import ContractsPage from './pages/ContractsPage.jsx'
 import LegalIndexPage from './pages/LegalIndexPage.jsx'
 import FunctionsManualPage from './pages/FunctionsManualPage.jsx'
 import GameStudioPage from './pages/GameStudioPage.jsx'
+import MetalWindsPage from './pages/MetalWinds.jsx'
 
 function shouldShowBootLoader() {
   if (typeof window === 'undefined') return false;
@@ -56,6 +57,7 @@ function Root() {
           <Route path="/identidad" element={<IdentityHubPage />} />
           <Route path="/corporativo" element={<CorporatePage />} />
           <Route path="/game-studio" element={<GameStudioPage />} />
+          <Route path="/metal-winds" element={<MetalWindsPage />} />
           <Route path="/legal/contratos" element={<ContractsPage />} />
           <Route path="/legal/manual-de-funciones" element={<FunctionsManualPage />} />
           <Route path="/fundador" element={<FounderPage />} />

@@ -218,7 +218,7 @@ export function Careers() {const [dept, setDept] = useState("Todos");
                           <Button
                             label="Aplicar ahora"
                             caption="Respuesta en 10 días"
-                            href={`mailto:careers@xlerion.com?subject=${encodeURIComponent(`Candidatura: ${j.title} (${j.location})`)}`}
+                            href={`mailto:careers@xlerion.com.co?subject=${encodeURIComponent(`Candidatura: ${j.title} (${j.location})`)}`}
                             icon={<Icon.mail />}
                           />
                           <button
@@ -254,7 +254,7 @@ export function Careers() {const [dept, setDept] = useState("Todos");
             <p className="text-[clamp(1.25rem,1rem_+_0.8vw,1.75rem)] font-medium leading-snug tracking-[-0.03em]">
               ¿No ves tu puesto? <span className="text-[var(--ink-soft)]">Envíanos tu candidatura espontánea. Leemos todas.</span>
             </p>
-            <Button variant="secondary" label="Candidatura espontánea" href="mailto:careers@xlerion.com?subject=Candidatura%20espont%C3%A1nea" icon={<Icon.mail />} />
+            <Button variant="secondary" label="Candidatura espontánea" href="mailto:careers@xlerion.com.co?subject=Candidatura%20espont%C3%A1nea" icon={<Icon.mail />} />
           </Reveal>
         </div>
 

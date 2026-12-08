@@ -165,7 +165,7 @@ function downloadIcs(ev) {const [y, m, d] = ev.end.split("-").map(Number);
     "PRODID:-//XLERION//Eventos//ES",
     "CALSCALE:GREGORIAN",
     "BEGIN:VEVENT",
-    `UID:${ev.id}@xlerion.com`,
+    `UID:${ev.id}@xlerion.com.co`,
     `DTSTAMP:${stamp}`,
     `DTSTART;VALUE=DATE:${ev.start.replace(/-/g, "")}`,
     `DTEND;VALUE=DATE:${endExclusive}`,

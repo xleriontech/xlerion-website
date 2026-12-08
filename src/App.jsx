@@ -39,6 +39,28 @@ async function getStarLocation() {
   return { lat: 4.711, lon: -74.0721, city: 'Bogota', country: 'Colombia', source: 'fallback' };
 }
 
+function gmstDeg(date) {
+  const d = date instanceof Date ? date : new Date(date || Date.now());
+  const jd = d.getTime()/86400000 + 2440587.5;
+  const T = (jd - 2451545.0) / 36525;
+  let g = 280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933*T*T - (T*T*T)/38710000;
+  g = ((g % 360) + 360) % 360;
+  return g;
+}
+function starToEarthPoint(starName, date) {
+  const item = STAR_CATALOG.find(s => s[0] === starName);
+  if (!item) return null;
+  const [, raH, dec] = item;
+  const lst = gmstDeg(date);
+  let lon = (raH * 15 - lst);
+  lon = ((lon + 540) % 360) - 180;
+  return { name: starName, lat: dec, lon };
+}
+function buildStarMapPoints(findings, date) {
+  const names = [...new Set((findings||[]).flatMap(f => f.stars || []))].slice(0, 12);
+  return names.map(n => starToEarthPoint(n, date)).filter(Boolean);
+}
+
 function runAutoStarScan(location) {
   const glyphs = ['A','E','H','M','N','O','V','X','1','2','3','7','+','?','RES','CAP','DIO','GND','COIL','IC','TRACE','ANT'];
   const found = [];
@@ -115,8 +137,10 @@ const APP_DEFS = [
     { es: 'Daniel Cardona', en: 'Daniel Cardona' },
   ] },
   { id: 'contacto', icon: 'mail', es: 'Contacto', en: 'Contact' },
+  { id: 'proyectos-folder', icon: 'folder', es: 'Proyectos', en: 'Projects' },
   { id: 'star-scan', icon: 'scan', es: 'Star Scan', en: 'Star Scan' },
   { id: 'game-studio', icon: 'game', es: 'Game Studio', en: 'Game Studio', href: '/game-studio', external: true },
+  { id: 'metal-winds', icon: 'game', es: 'Metal Winds', en: 'Metal Winds', href: '/metal-winds', external: true },
 ];
 
 function useClock() {
@@ -376,6 +400,38 @@ function StarScanViewer({ lang = 'es' }) {
         </div>
       </div>
 
+      {(() => {
+        const loc0 = data.findings.at(-1)?.location || null;
+        const points = buildStarMapPoints(data.findings.slice(-12), data.last?.at || new Date().toISOString());
+        const w=720,h=360;
+        const proj = (lat,lon)=>[( (lon+180)/360)*w, ((90-lat)/180)*h];
+        const path = points.map((p,i)=>{const [x,y]=proj(p.lat,p.lon); return (i===0?'M':'L')+x.toFixed(1)+','+y.toFixed(1);}).join(' ');
+        const user = loc0 ? proj(loc0.lat, loc0.lon) : null;
+        return (
+          <div className="mt-6 rounded-xl border border-white/10 bg-black/25 p-4">
+            <div className="flex items-center justify-between gap-3 mb-3">
+              <p className="text-sm font-medium text-white/90">{W('Mapa geo-estelar (rutas sobre la Tierra)', 'Geo-stellar map (routes over Earth)')}</p>
+              <span className="text-[11px] text-white/40">{W('Proyección equirectangular · experimental', 'Equirectangular projection · experimental')}</span>
+            </div>
+            <div className="rounded-lg overflow-hidden border border-white/10 bg-[#071018]">
+              <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-auto block">
+                <defs>
+                  <pattern id="gridMap" width="60" height="30" patternUnits="userSpaceOnUse"><path d="M 60 0 L 0 0 0 30" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="1"/></pattern>
+                </defs>
+                <rect x="0" y="0" width={w} height={h} fill="#08131c" />
+                <rect x="0" y="0" width={w} height={h} fill="url(#gridMap)" />
+                {[...Array(11)].map((_,i)=><line key={'lat'+i} x1="0" x2={w} y1={(i/10)*h} y2={(i/10)*h} stroke="rgba(0,233,250,0.07)" strokeWidth="1" />)}
+                {[...Array(13)].map((_,i)=><line key={'lon'+i} y1="0" y2={h} x1={(i/12)*w} x2={(i/12)*w} stroke="rgba(0,233,250,0.07)" strokeWidth="1" />)}
+                <path d="M85 95 L130 80 L185 78 L235 95 L280 120 L270 165 L230 200 L170 210 L120 190 L95 145 Z M300 90 L360 75 L430 80 L470 120 L455 185 L400 235 L340 250 L300 220 L285 150 Z M500 110 L560 95 L620 110 L650 150 L620 200 L560 220 L510 190 Z M560 245 L610 255 L640 300 L610 330 L560 320 L535 285 Z M190 250 L240 255 L255 300 L220 330 L185 305 Z M455 70 L500 70 L520 95 L500 115 L455 110 Z" fill="rgba(120,180,140,0.16)" stroke="rgba(160,220,170,0.20)" />
+                {path && <path d={path} fill="none" stroke="#00e9fa" strokeWidth="2" strokeDasharray="6 4" opacity="0.9" />}
+                {points.map((p,i)=>{const [x,y]=proj(p.lat,p.lon); return <g key={p.name+i}><circle cx={x} cy={y} r="4" fill="#c084fc" /><circle cx={x} cy={y} r="9" fill="none" stroke="rgba(192,132,252,0.35)" /><text x={x+6} y={y-6} fontSize="9" fill="#e9d5ff">{p.name}</text></g>;})}
+                {user && <g><circle cx={user[0]} cy={user[1]} r="5" fill="#00e9fa" /><circle cx={user[0]} cy={user[1]} r="11" fill="none" stroke="rgba(0,233,250,0.45)" /><text x={user[0]+7} y={user[1]+12} fontSize="10" fill="#9ff7ff">{W('Tu ubicación','Your location')}</text></g>}
+              </svg>
+            </div>
+            <p className="mt-2 text-[11px] text-white/40">{W('Visualización experimental: conecta puntos terrestres aproximados asociados a las estrellas detectadas en el momento del escaneo y los traza como rutas sobre el mapa.', 'Experimental visualization: connects approximate Earth points associated with detected stars at scan time and draws them as routes on the map.')}</p>
+          </div>
+        );
+      })()}
       <div className="mt-6 rounded-xl border border-[#a855f7]/20 bg-[#a855f7]/[0.05] p-4">
         <div className="flex items-center justify-between gap-3 mb-2">
           <p className="text-sm font-medium text-[#e9d5ff]">{W('Predicción / interpretación IA (Groq)', 'AI prediction / interpretation (Groq)')}</p>
@@ -394,6 +450,7 @@ export default function App() {
   const clock = useClock();
   const isMobile = useIsMobile();
   const [startOpen, setStartOpen] = useState(false);
+  const [gameLaunch, setGameLaunch] = useState(null);
   const [booted, setBooted] = useState(() => { try { if (window.self !== window.top) return true; return sessionStorage.getItem('xlerion.booted') === '1'; } catch { return false; } });
   const [windows, setWindows] = useState([]);
   const [activeId, setActiveId] = useState(null);
@@ -402,6 +459,13 @@ export default function App() {
   const [contactPrefill, setContactPrefill] = useState(null);
   const [showWelcome, setShowWelcome] = useState(true);
   const [osTheme, setOsTheme] = useState(() => { try { return localStorage.getItem('xlerion.os-theme') || 'windows'; } catch { return 'windows'; } });
+
+  const [interactiveMode, setInteractiveMode] = useState(false);
+  useEffect(() => {
+    const on = (e) => setInteractiveMode(!!e?.detail?.on);
+    window.addEventListener('xlerion:interactive-mode', on);
+    return () => window.removeEventListener('xlerion:interactive-mode', on);
+  }, []);
 
   useEffect(() => { try { localStorage.setItem('xlerion.os-theme', osTheme); } catch {} document.documentElement.setAttribute('data-os-theme', osTheme); }, [osTheme]);
   useEffect(() => {
@@ -549,6 +613,9 @@ export default function App() {
 
   useEffect(() => {
     if (!booted || poweredOff) return;
+    const sessionKey = 'xlerion.boot.notified';
+    try { if (sessionStorage.getItem(sessionKey) === '1') return; } catch {}
+    try { sessionStorage.setItem(sessionKey, '1'); } catch {}
     let cancelled = false;
     const timers = noticeTimersRef.current;
     const clearTimers = () => { while (timers.length) clearTimeout(timers.pop()); };
@@ -593,22 +660,23 @@ export default function App() {
       const today = new Date().toDateString();
       const sameDay = story?.createdAt && new Date(story.createdAt).toDateString() === today;
       // Welcome notification on boot
-      pushNotice({ id: 'boot-welcome-' + Date.now(), order: -10, title: 'Bienvenido a Xlerion OS', body: 'Bienvenido a Xlerion OS.\n\nExplora servicios, proyectos y tecnología. También puedes agendar un diagnóstico gratuito.', actions: [
-        { label: 'Ver servicios', app: 'soluciones' },
-        { label: 'Agendar diagnóstico', app: 'contacto' },
-        { label: 'Abrir Star Scan', app: 'star-scan' }
+      const en = lang === 'en';
+      pushNotice({ id: 'boot-welcome-' + Date.now(), order: -10, title: en ? 'Welcome to Xlerion OS' : 'Bienvenido a Xlerion OS', body: en ? 'Welcome to Xlerion OS.\n\nExplore services, projects and technology. You can also book a free diagnostic.' : 'Bienvenido a Xlerion OS.\n\nExplora servicios, proyectos y tecnología. También puedes agendar un diagnóstico gratuito.', actions: [
+        { label: en ? 'View services' : 'Ver servicios', app: 'soluciones' },
+        { label: en ? 'Book diagnostic' : 'Agendar diagnóstico', app: 'contacto' },
+        { label: en ? 'Open Star Scan' : 'Abrir Star Scan', app: 'star-scan' }
       ] }, false);
       await new Promise(r => { timers.push(setTimeout(r, 1200)); });
       if (cancelled) return;
       if (!story || !sameDay) {
         // startup scan notifications (each boot after power off clears storage)
-        pushNotice({ id: 'boot-scan-' + Date.now(), order: -3, title: 'Star Scan iniciado', body: 'Escaneando el cielo visible para tu ubicación al iniciar Xlerion OS...' }, false);
+        pushNotice({ id: 'boot-scan-' + Date.now(), order: -3, title: en ? 'Star Scan started' : 'Star Scan iniciado', body: en ? 'Scanning the visible sky for your location as Xlerion OS starts...' : 'Escaneando el cielo visible para tu ubicación al iniciar Xlerion OS...' }, false);
         window.dispatchEvent(new CustomEvent('xlerion:star-scan-state', { detail: { running: true, progress: 0, current: null, speed: 35 } }));
         await new Promise(r => { timers.push(setTimeout(r, 1200)); });
         if (cancelled) return;
         const location = await getStarLocation();
         if (cancelled) return;
-        pushNotice({ id: 'boot-scan-loc-' + Date.now(), order: -2, title: 'Ubicación detectada', body: `Cielo calculado para ${location.city || 'tu ubicación'}${location.country ? ', ' + location.country : ''}. Buscando patrones...` }, false);
+        pushNotice({ id: 'boot-scan-loc-' + Date.now(), order: -2, title: en ? 'Location detected' : 'Ubicación detectada', body: en ? `Sky calculated for ${location.city || 'your location'}${location.country ? ', ' + location.country : ''}. Searching for patterns...` : `Cielo calculado para ${location.city || 'tu ubicación'}${location.country ? ', ' + location.country : ''}. Buscando patrones...` }, false);
         await new Promise(r => { timers.push(setTimeout(r, 900)); });
         if (cancelled) return;
 
@@ -642,7 +710,7 @@ export default function App() {
           localStorage.setItem(key, JSON.stringify(merged));
           localStorage.setItem('xlerion.star-scan.last', JSON.stringify({ at: new Date().toISOString(), count: merged.length, location, auto: true }));
         } catch {}
-        pushNotice({ id: 'boot-scan-interpret-' + Date.now(), order: -1, title: 'Interpretando hallazgos', body: `Se detectaron ${findings.length} coincidencias. Generando interpretación y leyenda...` }, false);
+        pushNotice({ id: 'boot-scan-interpret-' + Date.now(), order: -1, title: en ? 'Interpreting findings' : 'Interpretando hallazgos', body: en ? `${findings.length} matches detected. Generating interpretation and legend...` : `Se detectaron ${findings.length} coincidencias. Generando interpretación y leyenda...` }, false);
         await new Promise(r => { timers.push(setTimeout(r, 1200)); });
         if (cancelled) return;
         story = buildStarStory(findings, location);
@@ -713,7 +781,8 @@ export default function App() {
       const dx = ev.clientX - d.startX; const dy = ev.clientY - d.startY;
       if (Math.abs(dx) > 3 || Math.abs(dy) > 3) d.moved = true;
       const nx = Math.max(0, Math.min(window.innerWidth - 90, d.origX + dx));
-      const ny = Math.max(0, Math.min(window.innerHeight - 140, d.origY + dy));
+      const maxY = Math.max(16, window.innerHeight - 96 - 84); // keep above taskbar
+      const ny = Math.max(16, Math.min(maxY, d.origY + dy));
       setIconPos((prev) => ({ ...prev, [d.id]: { x: nx, y: ny } }));
     };
     const onUp = () => {
@@ -739,7 +808,8 @@ export default function App() {
       const dx = ev.clientX - d.startX; const dy = ev.clientY - d.startY;
       if (Math.abs(dx) > 3 || Math.abs(dy) > 3) d.moved = true;
       const nx = Math.max(0, Math.min(window.innerWidth - 90, d.origX + dx));
-      const ny = Math.max(0, Math.min(window.innerHeight - 140, d.origY + dy));
+      const maxY = Math.max(16, window.innerHeight - 96 - 84); // keep above taskbar
+      const ny = Math.max(16, Math.min(maxY, d.origY + dy));
       setDesktopItems(prev => prev.map(it => it.id === d.id ? { ...it, x: nx, y: ny } : it));
     };
     const onUp = (ev) => {
@@ -785,6 +855,46 @@ export default function App() {
 
   const openApp = useCallback((id) => {
     setStartOpen(false);
+    if (id === 'metal-winds') {
+      setZCounter((z) => {
+        const nz = z + 1;
+        setWindows((ws) => {
+          const exists = ws.find((w) => w.id === 'metal-winds');
+          if (exists) return ws.map((w) => (w.id === 'metal-winds' ? { ...w, minimized: false, z: nz, loading: true, url: undefined } : w));
+          const n = ws.length; const offset = (n % 6) * 28; const vw = typeof window !== 'undefined' ? window.innerWidth : 1200; const mobile = vw < 768;
+          return [...ws, { id:'metal-winds', title:'Metal Winds', icon:'game', minimized:false, maximized: !mobile, loading:true, z:nz, x:(mobile?8:120)+offset, y:(mobile?8:24)+offset }];
+        });
+        setActiveId('metal-winds');
+        return nz;
+      });
+      setTimeout(() => {
+        setWindows((ws) => ws.map((w) => w.id === 'metal-winds' ? { ...w, loading:false, url:'/metal-winds', title:'Metal Winds' } : w));
+      }, 1800);
+      return;
+    }
+    if (id === 'game-studio') {
+      const lines = [
+        { t: 'C:\\XlerionOS\\games> boot game-studio.exe', c: 'text-[#a7f3d0]' },
+        { t: '[OK] Cargando Xlerion Game Studio...', c: 'text-[#86efac]' },
+        { t: '[OK] Verificando módulos: render3d · physics · audio · ui', c: 'text-white/75' },
+        { t: '[OK] Montando assets y escena /game-studio', c: 'text-white/75' },
+        { t: '[OK] Compilando experiencia interactiva...', c: 'text-white/75' },
+        { t: '[OK] Sincronizando perfil local...', c: 'text-white/75' },
+        { t: '[LAUNCH] Abriendo Game Studio...', c: 'text-[#00e9fa]' },
+      ];
+      setGameLaunch({ lines: [], progress: 0, done: false });
+      let i = 0;
+      const timer = setInterval(() => {
+        i += 1;
+        setGameLaunch({ lines: lines.slice(0, i), progress: Math.min(100, Math.round((i / lines.length) * 100)), done: i >= lines.length });
+        try { playOsSound('notify'); } catch {}
+        if (i >= lines.length) {
+          clearInterval(timer);
+          setTimeout(() => { window.location.assign('/game-studio'); }, 900);
+        }
+      }, 480);
+      return;
+    }
     const def = APP_DEFS.find((a) => a.id === id);
     if (def?.href) {
       if (def.href.startsWith('/')) {
@@ -811,7 +921,7 @@ export default function App() {
       setActiveId(id);
       return nz;
     });
-  }, []);
+  }, [playOsSound]);
 
   const [tour, setTour] = useState(null); // {title,text,app,index,total,type,steps,paused}
   const tourTimerRef = React.useRef(null);
@@ -1096,6 +1206,20 @@ export default function App() {
       );
     }
     const win = windows.find(w => w.id === id);
+    if (win?.loading && id === 'metal-winds') {
+      return (
+        <div className="h-full min-h-[320px] flex items-center justify-center bg-[radial-gradient(circle_at_50%_35%,#18283a,#050814_72%)] text-white">
+          <div className="text-center px-6">
+            <img src="/xlerion-logo-transparent.png" alt="Xlerion" className="w-28 h-28 mx-auto object-contain drop-shadow-[0_0_24px_rgba(0,233,250,.35)] animate-pulse" />
+            <p className="mt-5 text-[11px] tracking-[0.35em] text-[#8fefff] font-mono">CARGANDO METAL WINDS...</p>
+            <div className="mt-4 w-56 h-1.5 bg-white/10 rounded-full overflow-hidden mx-auto">
+              <div className="h-full w-full bg-gradient-to-r from-[#00e9fa] to-[#7c3aed] origin-left animate-pulse" />
+            </div>
+            <p className="mt-4 text-xs text-white/45">Xlerion OS · Demo de juego</p>
+          </div>
+        </div>
+      );
+    }
     if (win?.url) {
       return (
         <div className="h-full bg-white">
@@ -1104,6 +1228,44 @@ export default function App() {
       );
     }
     switch (id) {
+      case 'proyectos-folder': {
+        const projects = [
+          { name: 'BioHostal', desc: W('Proyecto y documentación de BioHostal. (Acceso con contraseña)', 'BioHostal project and documentation. (Password protected)'), href: '/proyectos/biohostels', icon: 'work', locked: true },
+          { name: 'Tropical BioHostel', desc: W('Proyecto Tropical BioHostel.', 'Tropical BioHostel project.'), href: 'https://tropicalbiohostel.com', icon: 'work' },
+          { name: 'Alma y Semilla', desc: W('Proyecto Alma y Semilla.', 'Alma y Semilla project.'), href: 'https://alma-semilla.xlerionultimate.workers.dev/', icon: 'work' },
+          { name: 'El Ropero Mágico', desc: W('Proyecto El Ropero Mágico.', 'El Ropero Mágico project.'), href: 'https://elropero-magico-platform.xlerionultimate.workers.dev/', icon: 'work' },
+          { name: 'Xlerion Game Studio', desc: W('División de juegos y experiencias interactivas.', 'Games and interactive experiences division.'), href: '/game-studio', icon: 'game' },
+          { name: 'Metal Winds', desc: W('Demo jugable tipo rail shooter retro.', 'Playable retro rail-shooter demo.'), href: '/metal-winds', icon: 'game' },
+        ];
+        return (
+          <div className="p-6 md:p-8 max-w-5xl text-white">
+            <div className="flex items-center gap-3 mb-4">
+              <button onClick={() => closeApp(id)} className="h-9 px-3 rounded-lg border border-white/10 bg-white/[0.04] text-sm text-white/80 hover:bg-white/[0.08]">{lang==='en'?'← Back':'← Atrás'}</button>
+              <div>
+                <p className="text-[11px] font-mono tracking-[0.25em] text-[#00e9fa]/80 uppercase">Xlerion / {W('Proyectos','Projects')}</p>
+                <h2 className="text-2xl md:text-3xl font-bold">{W('Carpeta de proyectos','Projects folder')}</h2>
+              </div>
+            </div>
+            <p className="text-white/55 text-sm mb-6">{W('Abre un proyecto para verlo dentro del OS o en su página.', 'Open a project to view it inside the OS or on its page.')}</p>
+            <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-3">
+              {projects.map((p) => (
+                <button key={p.name} onClick={() => { if (p.href.startsWith('http')) window.open(p.href, '_blank', 'noopener,noreferrer'); else openUrlWindow(p.href, p.name); }} className="text-left rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] p-4 transition-colors group">
+                  <div className="flex items-start gap-3">
+                    <div className={"w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 " + (p.icon==='game' ? 'bg-[#1a1020]/90 border-[#a855f7]/40 text-[#c084fc]' : 'bg-[#101317]/90 border-[#00e9fa]/20 text-[#00e9fa]')}>
+                      <Icon name={p.icon} size={18} />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-medium text-white/90 group-hover:text-white">{p.name} {p.locked ? <span className="text-[10px] text-amber-300/80 font-mono">🔒</span> : null}</p>
+                      <p className="text-xs text-white/45 mt-1 leading-relaxed">{p.desc}</p>
+                      <p className="text-[11px] text-[#00e9fa]/70 mt-2 font-mono">{p.href}</p>
+                    </div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        );
+      }
       case 'home': return (
         <div className="p-6 md:p-8 max-w-5xl text-white">
           <p className="text-[11px] font-mono tracking-[0.25em] text-[#00e9fa]/80 uppercase mb-3">Xlerion OS / {W('Acerca de','About')}</p>
@@ -1248,6 +1410,7 @@ export default function App() {
     try {
       // always end session boot flag so it boots again on power on
       sessionStorage.removeItem('xlerion.booted');
+      sessionStorage.removeItem('xlerion.boot.notified');
       if (wipe) {
         sessionStorage.clear();
         localStorage.clear();
@@ -1371,7 +1534,7 @@ export default function App() {
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-[13px] font-semibold text-white/95 truncate">{n.title}</p>
-                  <span className="text-[10px] text-white/35 shrink-0">ahora</span>
+                  <span className="text-[10px] text-white/35 shrink-0">{lang==='en'?'now':'ahora'}</span>
                 </div>
                 <p className="mt-1 text-[12px] leading-relaxed text-white/72">{n.body}</p>
                 <p className="mt-2 text-[10px] text-[#8fefff]/70">Star Scan · Xlerion OS</p>
@@ -1381,11 +1544,42 @@ export default function App() {
         ))}
       </div>
 
-      <div id="os-main" role="main" tabIndex={-1} className={"relative z-10 min-h-screen " + (isMobile ? "pt-14 pb-24" : "pb-20")}>
-        {!isMobile && (
+      <div id="os-main" role="main" tabIndex={-1} className={"relative z-10 min-h-screen " + (isMobile ? "pt-14 pb-24 " : "pb-20 ") + (interactiveMode ? "pointer-events-none" : "")}>
+        {!isMobile && !interactiveMode && (
           <div className="absolute inset-0 z-[1]" onContextMenu={(e) => { if (e.target.closest('button')) return; e.preventDefault(); setContextMenu({ x: e.clientX, y: e.clientY, itemId: null }); }}>
-            {apps.map((app) => {
-              const pos = iconPos[app.id] || { x: 20, y: 20 + (apps.findIndex(a=>a.id===app.id) * 92) };
+            {(() => {
+              const top = 16;
+              const itemH = 96;
+              const colW = 96;
+              const taskbarReserve = 96; // keep icons above taskbar
+              const avail = Math.max(itemH, (typeof window !== 'undefined' ? window.innerHeight : 800) - top - taskbarReserve);
+              const perCol = Math.max(1, Math.floor(avail / itemH));
+              const defaultPos = (index) => {
+                const col = Math.floor(index / perCol);
+                const row = index % perCol;
+                return { x: 20 + col * colW, y: top + row * itemH };
+              };
+              const used = [];
+              const overlaps = (a,b) => Math.abs(a.x-b.x) < 76 && Math.abs(a.y-b.y) < 76;
+              const place = (raw, index) => {
+                const maxY = Math.max(top, (typeof window !== 'undefined' ? window.innerHeight : 800) - taskbarReserve - 84);
+                let pos = { x: Math.max(8, raw.x || 20), y: Math.min(maxY, Math.max(top, raw.y || top)) };
+                let tries = 0;
+                while (used.some(u => overlaps(u,pos)) && tries < 400) {
+                  pos = defaultPos((index + tries) % Math.max(1, apps.length + 20));
+                  tries++;
+                  // if default slot also used, advance linearly
+                  if (used.some(u => overlaps(u,pos))) {
+                    const n = index + tries;
+                    pos = defaultPos(n);
+                  }
+                }
+                used.push(pos);
+                return pos;
+              };
+              return apps.map((app, index) => {
+              const raw = iconPos[app.id] || defaultPos(index);
+              const pos = place(raw, index);
               return (
                 <button
                   key={app.id}
@@ -1398,15 +1592,18 @@ export default function App() {
                   aria-label={W('Abrir ' + app.title, 'Open ' + app.title)}
                   title={W('Arrastra para mover. Clic o Enter para abrir', 'Drag to move. Click or Enter to open')}
                 >
-                  <div className={"mx-auto w-11 h-11 rounded-xl border flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform " + (app.id === 'game-studio' ? 'bg-[#1a1020]/90 border-[#a855f7]/40 text-[#c084fc]' : 'bg-[#101317]/80 border-white/15 text-[#00e9fa]')}>
+                  <div className={"mx-auto w-11 h-11 rounded-xl border flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform " + ((app.id === 'game-studio' || app.id === 'metal-winds') ? 'bg-[#1a1020]/90 border-[#a855f7]/40 text-[#c084fc]' : 'bg-[#101317]/80 border-white/15 text-[#00e9fa]')}>
                     <Icon name={app.icon} size={20} />
                   </div>
                   <span className="mt-2 block text-[11px] leading-tight text-white/85 drop-shadow">{app.title}</span>
                 </button>
               );
-            })}
+            });
+            })()}
             {desktopItems.filter(i => !i.parentId).map((item, idx) => {
-              const pos = { x: item.x ?? (120 + (idx%4)*100), y: item.y ?? (120 + Math.floor(idx/4)*100) };
+              const rawPos = { x: item.x ?? (120 + (idx%4)*100), y: item.y ?? (120 + Math.floor(idx/4)*100) };
+              const maxY = Math.max(16, (typeof window !== 'undefined' ? window.innerHeight : 800) - 96 - 84);
+              const pos = { x: Math.max(8, rawPos.x), y: Math.min(maxY, Math.max(16, rawPos.y)) };
               return (
                 <button
                   key={item.id}
@@ -1447,7 +1644,7 @@ export default function App() {
               <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
                 {apps.map((app) => (
                   <button key={app.id} onClick={() => openApp(app.id)} className="rounded-2xl p-3 text-center bg-white/[0.04] border border-white/10 active:scale-[0.98] transition-transform">
-                    <div className={"mx-auto w-12 h-12 rounded-2xl border flex items-center justify-center shadow-lg " + (app.id === 'game-studio' ? 'bg-[#1a1020]/90 border-[#a855f7]/40 text-[#c084fc]' : 'bg-[#101317]/90 border-[#00e9fa]/20 text-[#00e9fa]')}>
+                    <div className={"mx-auto w-12 h-12 rounded-2xl border flex items-center justify-center shadow-lg " + ((app.id === 'game-studio' || app.id === 'metal-winds') ? 'bg-[#1a1020]/90 border-[#a855f7]/40 text-[#c084fc]' : 'bg-[#101317]/90 border-[#00e9fa]/20 text-[#00e9fa]')}>
                       <Icon name={app.icon} size={22} />
                     </div>
                     <span className="mt-2 block text-[11px] leading-tight text-white/85">{app.title}</span>
@@ -1739,13 +1936,12 @@ export default function App() {
                 <span className="hidden sm:inline">Xlerion</span>
               </button>
               <div className="w-px h-7 bg-white/10 mx-1 hidden md:block" />
-              <nav className="hidden md:flex items-center gap-1 flex-1 min-w-0 overflow-x-auto" aria-label="Programas abiertos">
+              <nav className="hidden md:flex items-center gap-1 flex-1 min-w-0 overflow-x-auto overflow-y-visible py-1" aria-label="Programas abiertos">
                 {windows.map(w => {
                   const isActive = activeId === w.id && !w.minimized;
                   return (
-                    <button key={w.id} onClick={() => onTaskbarAppClick(w.id)} className={"flex h-10 items-center gap-2 rounded-xl px-3 text-[13px] transition-all whitespace-nowrap border max-w-[220px] " + (isActive ? 'bg-white/[0.08] border-white/15 text-white shadow-[inset_0_-2px_0_#00e9fa]' : w.minimized ? 'border-transparent text-white/55 hover:bg-white/[0.06] hover:text-white' : 'border-transparent text-white/75 hover:bg-white/[0.06] hover:text-white')} title={titleFor(w.id)}>
-                      <span className="text-[#00e9fa] opacity-90"><Icon name={iconFor(w.id)} /></span>
-                      <span className="truncate">{titleFor(w.id)}</span>
+                    <button key={w.id} onClick={() => onTaskbarAppClick(w.id)} aria-label={titleFor(w.id)} title={titleFor(w.id)} className={"group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all border " + (isActive ? 'bg-white/[0.08] border-white/15 text-white shadow-[inset_0_-2px_0_#00e9fa]' : w.minimized ? 'border-transparent text-white/55 hover:bg-white/[0.06] hover:text-white' : 'border-transparent text-white/75 hover:bg-white/[0.06] hover:text-white')}>
+                      <span className={(isActive ? 'text-[#00e9fa]' : 'text-[#00e9fa] opacity-80')}><Icon name={iconFor(w.id)} /></span>
                     </button>
                   );
                 })}
@@ -1824,6 +2020,39 @@ export default function App() {
             </div>
           </div>
         </header>
+      )}
+
+      {gameLaunch && (
+        <div className="fixed inset-0 z-[120] bg-[#050608]/96 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-3xl space-y-4">
+            <div className="rounded-xl border border-[#7c3aed]/40 bg-[#0b0d10] shadow-2xl overflow-hidden">
+              <div className="h-10 px-4 flex items-center justify-between border-b border-white/10 bg-[#12151a]">
+                <div className="flex items-center gap-2 text-sm text-white/80"><span className="w-3 h-3 rounded-full bg-[#ff5f57]" /><span className="w-3 h-3 rounded-full bg-[#febc2e]" /><span className="w-3 h-3 rounded-full bg-[#28c840]" /><span className="ml-3 font-mono text-xs text-white/50">XlerionOS Launcher</span></div>
+                <span className="text-[11px] font-mono text-[#c084fc]">GAME STUDIO</span>
+              </div>
+              <div className="p-5">
+                <p className="text-[#c084fc] font-mono text-sm mb-3">Iniciando Xlerion Game Studio...</p>
+                <div className="h-2 rounded-full bg-white/10 overflow-hidden">
+                  <div className="h-full bg-gradient-to-r from-[#7c3aed] via-[#00e9fa] to-[#7c3aed] transition-all duration-300" style={{ width: (gameLaunch.progress || 0) + '%' }} />
+                </div>
+                <p className="mt-2 text-[11px] font-mono text-white/35">{gameLaunch.progress || 0}%</p>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-white/10 bg-[#0a0c0f] shadow-2xl overflow-hidden">
+              <div className="h-9 px-4 flex items-center gap-2 border-b border-white/10 bg-[#111418]">
+                <span className="font-mono text-[11px] text-white/45">C:\XlerionOS\System32\cmd.exe</span>
+              </div>
+              <div className="p-4 font-mono text-[12px] leading-6 min-h-[180px]">
+                {(gameLaunch.lines || []).map((line, i) => (
+                  <div key={i} className={line.c || 'text-white/75'}>{line.t}</div>
+                ))}
+                {!gameLaunch.done && <div className="text-[#00e9fa] animate-pulse">_</div>}
+                {gameLaunch.done && <div className="mt-3 text-[#c084fc]">Lanzando experiencia...</div>}
+              </div>
+            </div>
+          </div>
+        </div>
       )}
 
       <PrivacyModal isOpen={privacyOpen} onClose={() => setPrivacyOpen(false)} />

@@ -148,9 +148,10 @@
     var gateText = el('p');
     gateText.appendChild(el('strong', null, 'Aviso de privacidad. '));
     gateText.appendChild(document.createTextNode(
+      'Antes de continuar: este sitio usa cookies/almacenamiento local necesarios para que funciones básicas operen (recordar idioma, sesión del OS, preferencias, seguridad y funcionamiento del chat). ' +
+      'Sin estas cookies necesarias el sitio puede no funcionar correctamente. ' +
       'Tus mensajes se tratan conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013. ' +
-      'En este sitio no se almacena el texto de la conversación, solo un hash técnico para ' +
-      'auditoría; el procesamiento se realiza con un proveedor de IA externo. '
+      'En este sitio no se almacena el texto de la conversación, solo un hash técnico para auditoría; el procesamiento se realiza con un proveedor de IA externo. '
     ));
     var privacyLink = el('a', null, 'Política de tratamiento');
     privacyLink.href = PRIVACY_URL;
@@ -266,7 +267,7 @@
 
     function greet() {
       if (log.children.length) return;
-      addMessage('bot', 'Hola. Soy el asistente de Xlerion. Puedo contarte qué hacemos, nuestros servicios, casos reales y cómo empezar. ¿Qué necesitas?');
+      addMessage('bot', 'Hola. Soy el asistente de Xlerion. Puedo contarte qué hacemos, servicios, casos y cómo empezar.\n\nTip: escribe / para ver comandos internos (tour, soluciones, Game Studio, temas, etc.).');
     }
 
     function applyMode() {
@@ -335,12 +336,9 @@
       var root = document.documentElement;
       var on = typeof force === 'boolean' ? force : !root.classList.contains('xlerion-invert');
       root.classList.toggle('xlerion-invert', on);
-      if (!document.getElementById('xlerion-invert-style')) {
-        var st = document.createElement('style');
-        st.id = 'xlerion-invert-style';
-        st.textContent = 'html{transition:filter 900ms ease, background-color 900ms ease;} html.xlerion-invert{filter:invert(1) hue-rotate(180deg);} html.xlerion-invert img, html.xlerion-invert video{filter:invert(1) hue-rotate(180deg);}';
-        document.head.appendChild(st);
-      }
+      var st = document.getElementById('xlerion-invert-style');
+      if (!st) { st = document.createElement('style'); st.id = 'xlerion-invert-style'; document.head.appendChild(st); }
+      st.textContent = 'html{transition:filter 900ms ease, background-color 900ms ease;} html.xlerion-invert{filter:invert(1) hue-rotate(180deg) contrast(1.08);} html.xlerion-invert img, html.xlerion-invert video, html.xlerion-invert canvas, html.xlerion-invert iframe, html.xlerion-invert picture{filter:invert(1) hue-rotate(180deg) contrast(0.96) !important;} html.xlerion-invert svg{filter:drop-shadow(0 0 1px rgba(0,0,0,.35));} html.xlerion-invert [class*="text-white"], html.xlerion-invert button, html.xlerion-invert a{ text-shadow:0 0 0.5px rgba(0,0,0,.25);}';
       try { window.dispatchEvent(new CustomEvent('xlerion:easter-egg', { detail: { type: 'invert', on: on } })); } catch (_) {}
       return on;
     }
@@ -355,6 +353,7 @@
       { cmd: '/linux', name: 'Linux', desc: 'Activa estilo Linux Mint/Android según dispositivo.' },
       { cmd: '/windows', name: 'Windows', desc: 'Vuelve al estilo Windows.' },
       { cmd: '/normal', name: 'Normal', desc: 'Restaura el estilo original.' },
+      { cmd: '/interactive', name: 'Interactivo', desc: 'Explora el fondo estelar en primera persona.' },
       { cmd: '/ayuda', name: 'Ayuda', desc: 'Muestra los comandos disponibles.' }
     ];
 
@@ -408,7 +407,12 @@
         setInvertMode(false);
         document.documentElement.setAttribute('data-os-theme', 'windows');
         try { window.dispatchEvent(new CustomEvent('xlerion:os-command', { detail: { command: 'normal' } })); } catch (_) {}
+        try { window.dispatchEvent(new CustomEvent('xlerion:interactive-mode', { detail: { on: false } })); } catch (_) {}
         return 'Comando Normal: se restauró el estilo original.';
+      }
+      if (cmd === 'interactive' || cmd === 'interactivo') {
+        try { window.dispatchEvent(new CustomEvent('xlerion:interactive-mode', { detail: { on: true } })); } catch (_) {}
+        return 'Modo interactivo activado: explora el fondo de estrellas. Arrastra para mirar, W/S o rueda para eje Z (acercar/alejar), A/D lateral, Q/E vertical y click en una estrella escaneada para ir a ella.';
       }
       if (cmd === 'xlerion') {
         startTour('xlerion');
@@ -426,8 +430,8 @@
         startTour('gamestudio');
         return 'Iniciando tour de Xlerion Game Studio. Te mostraré cómo usamos simuladores y experiencias interactivas.';
       }
-      if (cmd === 'ayuda' || cmd === 'help' || cmd === 'comandos') {
-        return 'Comandos: /xlerion, /soluciones, /tour, /gamestudio, /colors, /mac, /linux, /windows, /normal.';
+      if (cmd === 'ayuda' || cmd === 'help' || cmd === 'comandos' || cmd === 'guia' || cmd === 'guía') {
+        return 'Comandos disponibles:\n/xlerion - historia de Xlerion y recorrido\n/soluciones - tour de soluciones\n/tour - tour completo para elegir servicio\n/gamestudio - tour de Game Studio\n/colors - invertir colores\n/mac - modo Mac/iPhone\n/linux - modo Linux/Android\n/windows - modo Windows\n/interactive - explorar estrellas\n/normal - restaurar estilo\n\nTip: también puedes escribir / y elegir un comando.';
       }
       return null;
     }
@@ -443,6 +447,13 @@
         addMessage('user', text);
         addMessage('bot', cmd);
         setTimeout(function(){ togglePanel(false); }, 350);
+        return;
+      }
+      var helpIntent = /(^|\b)(ayuda|help|guia|guía|comandos|que comandos|qué comandos|como uso|cómo uso)(\b|$)/i.test(normalized);
+      if (helpIntent) {
+        input.value = '';
+        addMessage('user', text);
+        addMessage('bot', 'Puedes usar comandos internos escribiendo / en el chat.\n\nComandos disponibles:\n/xlerion - historia de Xlerion y recorrido\n/soluciones - tour de soluciones\n/tour - tour completo para elegir servicio\n/gamestudio - tour de Game Studio\n/colors - invertir colores\n/mac - modo Mac/iPhone\n/linux - modo Linux/Android\n/windows - modo Windows\n/interactive - explorar estrellas\n/normal - restaurar estilo');
         return;
       }
       if (live === false) {

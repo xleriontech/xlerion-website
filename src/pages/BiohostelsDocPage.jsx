@@ -170,6 +170,9 @@ function DownloadCard({ doc }) {
 }
 
 export default function BiohostelsDocPage() {
+  const [unlocked, setUnlocked] = useState(() => { try { return sessionStorage.getItem('xlerion.biohostal.unlocked') === '1'; } catch { return false; } });
+  const [passInput, setPassInput] = useState('');
+  const [passErr, setPassErr] = useState(false);
   const { lang } = useLanguage();
   useAnalytics('Biohostels Documentación', 'proyecto');
   usePageSEO({
@@ -215,6 +218,28 @@ export default function BiohostelsDocPage() {
   }, []);
 
   const activeLabel = useMemo(() => INDEX.find((i) => i.id === active)?.label || '', [active]);
+
+  if (!unlocked) {
+    return (
+      <Layout>
+        <main className="min-h-screen px-6 py-16 flex items-center justify-center text-white">
+          <div className="w-full max-w-md rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+            <p className="text-[11px] font-mono tracking-[0.25em] text-[#00e9fa]/80 uppercase mb-3">Proyecto protegido</p>
+            <h1 className="text-2xl font-bold mb-2">BioHostal</h1>
+            <p className="text-sm text-white/60 mb-5">Este proyecto solo se abre con contraseña.</p>
+            <form onSubmit={(e) => { e.preventDefault(); const ok = passInput.trim() === 'BioHostal2026'; if (ok) { try { sessionStorage.setItem('xlerion.biohostal.unlocked','1'); } catch {} setUnlocked(true); setPassErr(false); } else { setPassErr(true); } }}>
+              <input type="password" value={passInput} onChange={(e)=>setPassInput(e.target.value)} placeholder="Contraseña" className="w-full h-11 rounded-lg bg-black/30 border border-white/15 px-3 text-white outline-none focus:border-[#00e9fa]/60" />
+              {passErr && <p className="mt-2 text-sm text-red-300">Contraseña incorrecta.</p>}
+              <div className="mt-4 flex gap-3">
+                <button type="submit" className="h-10 px-4 rounded-lg bg-[#00e9fa] text-[#041018] font-semibold">Entrar</button>
+                <Link to="/" className="h-10 px-4 rounded-lg border border-white/15 text-white/80 inline-flex items-center">Volver</Link>
+              </div>
+            </form>
+          </div>
+        </main>
+      </Layout>
+    );
+  }
 
   return (
     <Layout>

@@ -40,7 +40,7 @@ function Newsletter() {const { unlock, sfx } = useGame();
             Sé de los primeros en caer.
             <br />
             <span className="text-[var(--ink-soft)]">
-              Beta cerrada de <Em>AETHERFALL</Em>.
+              Beta cerrada de <Em>TOTAL DARKNESS</Em>.
             </span>
           </p>
           <p className="mt-5 max-w-md text-[var(--ink-soft)]">Más de 410.000 jugadores ya están dentro. Un email al mes, sin spam, y acceso prioritario a betas y eventos.</p>
@@ -160,21 +160,38 @@ function ContactForm() {const [topic, setTopic] = useState("negocios");
     return e;
   };
 
-  const submit = (ev) => {ev.preventDefault();
+  const submit = async (ev) => {ev.preventDefault();
     const e = validate();
     setErrors(e);
     if (Object.keys(e).length) {
       sfx("deny");
       return;
     }
+    if (form.bot) { setStatus("sent"); setTicket("XLR-00000"); return; }
     setStatus("sending");
-    window.setTimeout(
-      () => {setTicket(`XLR-${Math.floor(10000 + Math.random() * 89999)}`);
-        setStatus("sent");
-        sfx("coin");
-      },
-      form.bot ? 300 : 1100,
-    );
+    try {
+      const res = await fetch('/api/contact.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          company: form.company,
+          message: form.message + '\n\nTema: ' + topic,
+          interest: topic,
+          source: 'game-studio',
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.error || 'No se pudo enviar');
+      setTicket(data.ticketId || `XLR-${Math.floor(10000 + Math.random() * 89999)}`);
+      setStatus("sent");
+      sfx("coin");
+    } catch (err) {
+      setStatus("idle");
+      setErrors({ message: err?.message || 'No se pudo enviar. Intenta de nuevo.' });
+      sfx("deny");
+    }
   };
 
   if (status === "sent")

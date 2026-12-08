@@ -276,7 +276,8 @@ function Cabinet() {const { cabinetOpen, setCabinetOpen, unlocked, xp, level, ra
 function CursorFollower() {const ref = useRef(null);
   const labelRef = useRef(null);
   useEffect(() => {
-    if (!window.matchMedia("(pointer))").matches) return;
+    if (window.self !== window.top) return; // keep OS cursor when embedded
+    if (!window.matchMedia("(pointer:fine)").matches) return;
     let x = 0;
     let y = 0;
     let tx = 0;

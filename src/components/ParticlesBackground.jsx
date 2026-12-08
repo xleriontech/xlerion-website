@@ -91,13 +91,13 @@ function lstHours(date, lonDeg){
   return norm(gmst + lonDeg/15);
 }
 
-function project(raHours, decDeg, date, lat, lon, width, height){
+function project(raHours, decDeg, date, lat, lon, width, height, allowBelowHorizon=false){
   const lst = lstHours(date, lon);
   let ha = (lst - raHours) * 15;
   const haR = toRad(ha), decR = toRad(decDeg), latR = toRad(lat);
   const sinAlt = Math.sin(decR)*Math.sin(latR) + Math.cos(decR)*Math.cos(latR)*Math.cos(haR);
   const alt = Math.asin(sinAlt);
-  if (alt < -0.25) return null;
+  if (!allowBelowHorizon && alt < -0.25) return null;
   const cosAlt = Math.cos(alt);
   const sinAz = -Math.sin(haR)*Math.cos(decR) / (cosAlt || 1);
   const cosAz = (Math.sin(decR) - Math.sin(latR)*sinAlt) / (Math.cos(latR)*(cosAlt || 1));
@@ -203,6 +203,14 @@ export function ParticlesBackground() {
   const camRef = useRef({ x:0, y:0, zoom:1, tx:0, ty:0, tzoom:1, targetName:null });
   const sectionTargetRef = useRef('home');
   const viewRef = useRef({ phase: 'overview', travel: 0, fromLat: 0, fromLon: 0, toLat: 4.711, toLon: -74.0721 });
+  const [interactive, setInteractive] = useState(false);
+  const interactiveRef = useRef(false);
+  const [selectedStar, setSelectedStar] = useState(null);
+  const selectedStarRef = useRef(null);
+  const projectedRef = useRef([]);
+  const navRef = useRef({ dragging:false, lastX:0, lastY:0, yaw:0, pitch:0, zoom:1 });
+  const tooltipRef = useRef(null);
+  const flyRef = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -280,7 +288,15 @@ export function ParticlesBackground() {
       'game-studio': ['Schedar','Caph','Navi']
     };
     const onTarget = (e) => {
-      const section = e?.detail?.section || 'home';
+      const detail = e?.detail || {};
+      if (Array.isArray(detail.stars) && detail.stars.length) {
+        camRef.current.targetNames = detail.stars;
+        camRef.current.section = 'star-focus';
+        camRef.current.tzoom = 3.2;
+        flyRef.current = true;
+        return;
+      }
+      const section = detail.section || 'home';
       sectionTargetRef.current = section;
       let names = map[section] || map.home;
       try {
@@ -292,6 +308,7 @@ export function ParticlesBackground() {
       } catch {}
       camRef.current.targetNames = names;
       camRef.current.section = section;
+      flyRef.current = false;
     };
     window.addEventListener('xlerion:camera-target', onTarget);
     onTarget({ detail: { section: 'home' } });
@@ -394,16 +411,25 @@ export function ParticlesBackground() {
       // local sky calculation (existing)
       const basePoints = new Map();
       const visible = [];
+      const selectedName = selectedStarRef.current?.name;
       for (const [name, ra, dec, mag] of STARS) {
-        const p = project(ra, dec, now, loc.lat, loc.lon, width, height);
+        const force = selectedName === name;
+        const p = project(ra, dec, now, loc.lat, loc.lon, width, height, force);
         if (!p) continue;
-        basePoints.set(name, { ...p, mag });
-        visible.push({ name, x: p.x, y: p.y, mag });
+        basePoints.set(name, { ...p, mag, ra, dec, name });
+        visible.push({ name, x: p.x, y: p.y, mag, ra, dec });
       }
       const cam = camRef.current;
       const section = sectionTargetRef.current || 'home';
       const scan = scanStateRef.current;
-      let targets = (cam.targetNames || []).map(n => basePoints.get(n)).filter(Boolean);
+      let targets = (cam.targetNames || []).map(n => {
+        const bp = basePoints.get(n);
+        if (bp) return bp;
+        const meta = STARS.find(s => s[0] === n);
+        if (!meta) return null;
+        const p = project(meta[1], meta[2], now, loc.lat, loc.lon, width, height, true);
+        return p ? { ...p, mag: meta[3], name: n } : null;
+      }).filter(Boolean);
 
       // During scan: follow current/hit pattern
       let scanTargets = [];
@@ -420,7 +446,7 @@ export function ParticlesBackground() {
           scanTargets = [cur, ...near];
         }
       }
-      if (scanTargets.length) targets = scanTargets;
+      if (scanTargets.length && !(cam.section === 'star-focus' && cam.targetNames?.length)) targets = scanTargets;
 
       if (!targets.length) {
         const visibleList = Array.from(basePoints.values());
@@ -431,7 +457,11 @@ export function ParticlesBackground() {
         }
       }
       const zoomMap = { home:1.08, soluciones:1.16, casos:1.24, impacto:1.32, arquitectura:1.2, liderazgo:1.28, contacto:1.12, 'star-scan':1.4, 'game-studio':1.18 };
-      if (targets.length) {
+      const interactiveNow = interactiveRef.current;
+      const flying = flyRef.current;
+      if (interactiveNow && !flying) {
+        // manual controls update cam.tx/ty/tzoom
+      } else if (targets.length) {
         const cxT = targets.reduce((a,p)=>a+p.x,0)/targets.length;
         const cyT = targets.reduce((a,p)=>a+p.y,0)/targets.length;
         // frame bounding box
@@ -440,10 +470,11 @@ export function ParticlesBackground() {
         const bw = Math.max(80, maxX-minX), bh = Math.max(80, maxY-minY);
         const fit = Math.min((width*0.32)/bw, (height*0.28)/bh);
         const framedZoom = Math.max(1.1, Math.min(2.8, fit));
-        cam.tx = (width/2 - cxT) * 0.45;
-        cam.ty = (height*0.52 - cyT) * 0.45;
-        cam.tzoom = scanTargets.length ? framedZoom : (zoomMap[section] || 1.15);
-      } else {
+        const desiredZoom = flying ? 4.2 : (scanTargets.length ? framedZoom : (zoomMap[section] || 1.15));
+        cam.tzoom = desiredZoom;
+        cam.tx = (width/2 - cxT) * desiredZoom;
+        cam.ty = (height*0.52 - cyT) * desiredZoom;
+      } else if (!interactiveNow) {
         cam.tx = 0; cam.ty = 0; cam.tzoom = zoomMap[section] || 1.05;
       }
       cam.x += (cam.tx - cam.x) * 0.06;
@@ -451,7 +482,28 @@ export function ParticlesBackground() {
       cam.zoom += (cam.tzoom - cam.zoom) * 0.06;
       const points = new Map();
       const transform = (p) => ({ x: (p.x - width/2) * cam.zoom + width/2 + cam.x, y: (p.y - height*0.52) * cam.zoom + height*0.52 + cam.y });
-      for (const [name, p] of basePoints.entries()) points.set(name, { ...transform(p), mag: p.mag });
+      const projected = [];
+      for (const [name, p] of basePoints.entries()) {
+        const tp = { ...transform(p), mag: p.mag, name, ra: p.ra, dec: p.dec };
+        points.set(name, tp);
+        projected.push(tp);
+      }
+      projectedRef.current = projected;
+      // keep selected star tooltip anchored
+      if (selectedStarRef.current && tooltipRef.current) {
+        const hit = projected.find(p => p.name === selectedStarRef.current.name);
+        if (hit) {
+          selectedStarRef.current.x = hit.x;
+          selectedStarRef.current.y = hit.y;
+          selectedStarRef.current.mag = hit.mag;
+          const tt = tooltipRef.current;
+          tt.style.display = 'block';
+          tt.style.left = Math.min(hit.x + 16, width - 260) + 'px';
+          tt.style.top = Math.min(hit.y - 10, height - 140) + 'px';
+        } else {
+          tooltipRef.current.style.display = 'none';
+        }
+      }
       for (let i=0;i<visible.length;i++) { const t = transform(visible[i]); visible[i].x = t.x; visible[i].y = t.y; }
 
       if (phase !== 'local') {
@@ -492,6 +544,21 @@ export function ParticlesBackground() {
             ctx.fillStyle='rgba(255,255,255,0.75)'; ctx.font='10px Segoe UI, Noto Sans, sans-serif';
             ctx.fillText(n, pnt.x+8, pnt.y-8);
           }
+        }
+        const selName = selectedStarRef.current?.name;
+        if (selName && points.get(selName)) {
+          const sp = points.get(selName);
+          const pulse = 10 + Math.sin(Date.now()/180)*3;
+          ctx.beginPath(); ctx.arc(sp.x, sp.y, pulse+10, 0, Math.PI*2);
+          ctx.strokeStyle='rgba(0,233,250,0.95)'; ctx.lineWidth=1.5; ctx.stroke();
+          ctx.beginPath(); ctx.arc(sp.x, sp.y, 3, 0, Math.PI*2);
+          ctx.fillStyle='#00e9fa'; ctx.fill();
+          ctx.beginPath(); ctx.moveTo(sp.x-pulse-16, sp.y); ctx.lineTo(sp.x-pulse-4, sp.y); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(sp.x+pulse+4, sp.y); ctx.lineTo(sp.x+pulse+16, sp.y); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(sp.x, sp.y-pulse-16); ctx.lineTo(sp.x, sp.y-pulse-4); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(sp.x, sp.y+pulse+4); ctx.lineTo(sp.x, sp.y+pulse+16); ctx.stroke();
+          ctx.fillStyle='rgba(255,255,255,0.92)'; ctx.font='bold 11px Segoe UI, Noto Sans, sans-serif';
+          ctx.fillText(selName, sp.x+14, sp.y-14);
         }
         ctx.beginPath();
         ctx.ellipse(width/2, height*0.52, Math.min(width,height)*0.52, Math.min(width,height)*0.52, 0, 0, Math.PI*2);
@@ -563,6 +630,99 @@ export function ParticlesBackground() {
     return () => { window.removeEventListener('resize', resize); if (raf) cancelAnimationFrame(raf); };
   }, [loc]);
 
+  useEffect(() => {
+    const on = (e) => {
+      const v = !!e?.detail?.on; interactiveRef.current = v; setInteractive(v);
+      if (!v) { setSelectedStar(null); selectedStarRef.current = null; navRef.current = { dragging:false,lastX:0,lastY:0,yaw:0,pitch:0,zoom:1 }; flyRef.current = false; }
+    };
+    window.addEventListener('xlerion:interactive-mode', on);
+    return () => window.removeEventListener('xlerion:interactive-mode', on);
+  }, []);
+
+  useEffect(() => {
+    if (!interactive) return;
+    const id = setInterval(() => {
+      const cam = camRef.current;
+      if (!cam || flyRef.current) return;
+      cam.tx = navRef.current.yaw * 140;
+      cam.ty = navRef.current.pitch * 140;
+      cam.tzoom = navRef.current.zoom;
+      cam.targetNames = null;
+      cam.section = 'interactive';
+    }, 30);
+    return () => clearInterval(id);
+  }, [interactive]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const keys = {};
+    const onDown = (e) => { if (!interactiveRef.current) return; navRef.current.dragging = true; navRef.current.lastX = e.clientX; navRef.current.lastY = e.clientY; };
+    const onUp = () => { navRef.current.dragging = false; };
+    const onMove = (e) => {
+      if (!interactiveRef.current || !navRef.current.dragging) return;
+      const dx = e.clientX - navRef.current.lastX;
+      const dy = e.clientY - navRef.current.lastY;
+      navRef.current.lastX = e.clientX; navRef.current.lastY = e.clientY;
+      navRef.current.yaw += dx * 0.005;
+      navRef.current.pitch = Math.max(-1.2, Math.min(1.2, navRef.current.pitch + dy * 0.005));
+      flyRef.current = false;
+    };
+    const onWheel = (e) => {
+      if (!interactiveRef.current) return;
+      e.preventDefault();
+      navRef.current.zoom = Math.max(0.4, Math.min(6, navRef.current.zoom + (e.deltaY < 0 ? 0.18 : -0.18)));
+      flyRef.current = false;
+    };
+    const onKeyDown = (e) => { if (!interactiveRef.current) return; keys[e.key.toLowerCase()] = true; };
+    const onKeyUp = (e) => { keys[e.key.toLowerCase()] = false; };
+    const moveTick = setInterval(() => {
+      if (!interactiveRef.current) return;
+      let moved = false;
+      if (keys['w'] || keys['arrowup']) { navRef.current.zoom = Math.min(6, navRef.current.zoom + 0.08); moved = true; }
+      if (keys['s'] || keys['arrowdown']) { navRef.current.zoom = Math.max(0.4, navRef.current.zoom - 0.08); moved = true; }
+      if (keys['a'] || keys['arrowleft']) { navRef.current.yaw -= 0.04; moved = true; }
+      if (keys['d'] || keys['arrowright']) { navRef.current.yaw += 0.04; moved = true; }
+      if (keys['q']) { navRef.current.pitch -= 0.03; moved = true; }
+      if (keys['e']) { navRef.current.pitch += 0.03; moved = true; }
+      if (moved) flyRef.current = false;
+    }, 30);
+    const onClick = (e) => {
+      if (!interactiveRef.current) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      let best = null; let bestD = 99999;
+      for (const p of projectedRef.current) {
+        const d = Math.hypot(p.x - x, p.y - y);
+        if (d < bestD) { bestD = d; best = p; }
+      }
+      if (best && bestD < 30) {
+        const sel = { name: best.name, x: best.x, y: best.y, mag: best.mag, ra: best.ra, dec: best.dec };
+        selectedStarRef.current = sel;
+        setSelectedStar(sel);
+        window.dispatchEvent(new CustomEvent('xlerion:camera-target', { detail: { stars: [best.name], force: true } }));
+      }
+    };
+    canvas.addEventListener('mousedown', onDown);
+    window.addEventListener('mouseup', onUp);
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    canvas.addEventListener('wheel', onWheel, { passive: false });
+    canvas.addEventListener('click', onClick);
+    return () => {
+      canvas.removeEventListener('mousedown', onDown);
+      window.removeEventListener('mouseup', onUp);
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      canvas.removeEventListener('wheel', onWheel);
+      canvas.removeEventListener('click', onClick);
+      clearInterval(moveTick);
+    };
+  }, []);
+
   const exportFindings = () => {
     try {
       const data = localStorage.getItem('xlerion.star-scan.findings') || '[]';
@@ -574,10 +734,17 @@ export function ParticlesBackground() {
     } catch {}
   };
 
+  const scannedStars = (() => {
+    try {
+      const f = JSON.parse(localStorage.getItem('xlerion.star-scan.findings') || '[]');
+      return [...new Set(f.flatMap(x => x.stars || []))].slice(0, 18);
+    } catch { return []; }
+  })();
+
   return (
     <>
-      <canvas ref={canvasRef} className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true" />
-      <div className="fixed right-3 bottom-[96px] md:bottom-[92px] z-[5] pointer-events-auto">
+      <canvas ref={canvasRef} className={"fixed inset-0 z-0 " + (interactive ? 'pointer-events-auto cursor-crosshair' : 'pointer-events-none')} aria-hidden="true" />
+      <div className="fixed right-3 bottom-[96px] md:bottom-[92px] z-[20] pointer-events-auto">
         <button onClick={() => window.dispatchEvent(new CustomEvent('xlerion:open-app', { detail: 'star-scan' }))} className="rounded-lg border border-white/10 bg-[#0b0d10]/60 backdrop-blur px-2.5 py-2 text-[10px] text-white/60 font-mono text-left hover:bg-[#0b0d10]/80 transition-colors">
           <div className="flex items-center gap-2">
             <span className="inline-flex w-5 h-5 items-center justify-center rounded border border-[#00e9fa]/30 text-[#00e9fa]">+</span>
@@ -586,6 +753,41 @@ export function ParticlesBackground() {
           <div className="mt-1 text-[#00e9fa]/70">Abrir interprete</div>
         </button>
       </div>
+      {interactive && (
+        <div className="fixed top-20 left-5 z-[20] pointer-events-auto w-[min(340px,calc(100vw-2rem))] rounded-2xl border border-[#00e9fa]/25 bg-[#0b0f14]/82 backdrop-blur-xl p-4 text-white shadow-2xl">
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <p className="text-xs font-mono tracking-[0.18em] text-[#00e9fa] uppercase">Modo interactivo</p>
+            <button onClick={() => window.dispatchEvent(new CustomEvent('xlerion:interactive-mode',{detail:{on:false}}))} className="text-[11px] px-2 py-1 rounded-md border border-white/10 text-white/60 hover:text-white hover:bg-white/[0.06]">Salir</button>
+          </div>
+          <p className="text-[12px] text-white/65 mb-3 leading-relaxed">Explora el cielo en primera persona. Arrastra para mirar, rueda o W/S para eje Z (acercar/alejar), A/D para mover lateral y Q/E para vertical. Selecciona una estrella escaneada para viajar a ella.</p>
+          <p className="text-[10px] font-mono text-white/35 mb-2">ESTRELLAS ESCANEADAS</p>
+          <div className="max-h-48 overflow-auto space-y-1 pr-1">
+            {scannedStars.length ? scannedStars.map(name => (
+              <button key={name} onClick={() => {
+                const meta = STARS.find(s => s[0] === name);
+                const sel = { name, x: window.innerWidth*0.58, y: window.innerHeight*0.42, mag: meta?.[3], ra: meta?.[1], dec: meta?.[2] };
+                selectedStarRef.current = sel;
+                setSelectedStar(sel);
+                window.dispatchEvent(new CustomEvent('xlerion:camera-target',{detail:{stars:[name],force:true}}));
+              }} className={"w-full text-left px-3 py-2 rounded-lg text-xs transition-colors " + (selectedStar?.name===name ? 'bg-[#00e9fa]/15 text-[#00e9fa] border border-[#00e9fa]/20' : 'hover:bg-white/[0.06] text-white/80 border border-transparent')}>
+                ★ {name}
+              </button>
+            )) : <p className="text-[11px] text-white/35 py-2">No hay estrellas escaneadas aún. Ejecuta Star Scan.</p>}
+          </div>
+        </div>
+      )}
+      {selectedStar && interactive && (
+        <div ref={tooltipRef} className="fixed z-[21] pointer-events-none rounded-lg border border-[#00e9fa]/30 bg-[#0b0f14]/92 px-3 py-2 text-white shadow-xl min-w-[190px]" style={{ left: Math.min((selectedStar.x||window.innerWidth/2)+16, window.innerWidth-260), top: Math.min((selectedStar.y||window.innerHeight/2)-10, window.innerHeight-140) }}>
+          <p className="text-[10px] font-mono text-[#00e9fa]/80">Estrella seleccionada</p>
+          <p className="text-sm font-semibold">{selectedStar.name}</p>
+          <div className="mt-1 text-[10px] text-white/60 space-y-0.5">
+            {selectedStar.mag != null && <div>Magnitud: <span className="text-white/85">{selectedStar.mag}</span></div>}
+            {selectedStar.ra != null && <div>RA: <span className="text-white/85">{Number(selectedStar.ra).toFixed(3)} h</span></div>}
+            {selectedStar.dec != null && <div>Dec: <span className="text-white/85">{Number(selectedStar.dec).toFixed(3)}°</span></div>}
+            <div className="text-white/40">Fuente: catálogo estelar local</div>
+          </div>
+        </div>
+      )}
     </>
   );
 }
